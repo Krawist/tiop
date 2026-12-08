@@ -1,0 +1,80 @@
+{{Cookwork|unclear instructions and ingredients; needs more detail to be comprehensible}}{{Recipe summary
+| Category = Soup recipes
+| Servings = 8
+| Time = 1 hour and 45 minutes
+| Difficulty = 3
+| Image = [[File:Les plats du Cameroun-2.jpg|300px|Les_plats_du_Cameroun-2]]
+}}{{Recipe}}
+__NOTOC__
+'''Eru and water fufu''' is a common meal in Cameroon. It is very common among the Manyu people of the southwest region of Cameroon.
+
+== Ingredients ==
+
+=== Eru ===
+
+* [[Cookbook:Afang|Eru]] leaf, cleaned and [[Cookbook:Chopping|chopped]]
+* [[Cookbook:Waterleaf|Water leaf]], cleaned and chopped
+* ½ litre [[Cookbook:Palm Oil|palm oil]]
+* [[Cookbook:Dehydrated Broth|Maggi cube]]
+* 2 wrappings [[Cookbook:Ground Crayfish|ground crayfish]]
+* [[Cookbook:Dryfish|Dry fish]]
+* ½ kg [[Cookbook:Meat and Poultry|meat]]
+* ½ kg [[Cookbook:Ponmo|cow skin]], cut into pieces
+* [[Cookbook:Salt|Salt]]
+* Green pepper, ground
+* Chilli pepper (optional), ground
+* Smoked fish (optional)
+* [[Cookbook:Spinach|Spinach]] (optional)
+
+=== Water fufu ===
+
+* White wrappings of water fufu mixture
+* Water (to mix)
+
+== Equipment ==
+
+* Pot
+* [[Cookbook:Knife|Knife]]
+* [[Cookbook:Stovetop|Stovetop]]
+* [[Cookbook:Mortar and Pestle|Mortar and pestle]]
+* Cooking spoon
+
+== Procedure ==
+
+=== Eru ===
+
+==== Method 1 ====
+# Wash the meat and fish. Combine in a pot with 1 maggi cube and a pinch of salt, then steam for about 30 minutes. 
+# Add water leaf to the pot and cook for 3 minutes.
+# Add eru, and stir until the mixture is soft.
+# Serve with water fufu.
+
+==== Method 2 ====
+
+# Soak the eru leaves for 3–6 hours OR soak for 1 hour and [[Cookbook:Boiling|boil]] with baking soda for 30 minutes.
+# Boil the beef skin for 30 minutes, then add the previously cleaned and cut meat. Don't forget to salt it.
+# Boil for 10 minutes or until the desired gravy is achieved. 
+# Season with hot pepper if desired.
+# At the very end of cooking, add the soaked fish. The juice must be saved because it will be necessary for the remaining cooking.
+# Stir in the spinach or waterleaf to a saucepan. Cook for 10 minutes.
+# Stir in the eru. Boil, stirring occasionally.
+# Mix in the palm oil, and cook for 15 minutes.
+# Mix in the crayfish, and cook for 5–10 minutes.
+# Serve with water fufu.
+
+=== Water fufu ===
+
+# Place water fufu in a [[Cookbook:Saucepan|saucepan]] and stir with water until lumps are gone.
+# Place over a burner and stir with a wooden stick at regular intervals for about 45 minutes.
+# Check to see if it is properly cooked.
+# Shape into desired forms, then serve hot with eru.
+
+[[Category:Cameroonian recipes]]
+[[Category:Recipes for soup]]
+[[Category:Recipes using afang]]
+[[Category:Recipes using ground crayfish]]
+[[Category:Recipes using dehydrated broth]]
+[[Category:Recipes using fish]]
+[[Category:Recipes using palm oil]]
+[[Category:Recipes using pepper]]
+[[Category:Recipes using salt]]

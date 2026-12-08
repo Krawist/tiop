@@ -247,3 +247,9 @@ one depending on the other.
   crawl by first letter (a letter that fails is skipped), search, lookup, random. Ingredients and measures become
   `RawIngredient`s, the instructions are split into steps without the « STEP n » headings. Format checked against
   one live answer.
+- [x] **TIO-12** — `WikibooksCookbookSource` in `:core:sources` (MediaWiki API): crawls each country category under
+  « Category:African recipes » (its name gives the area, such as « Cameroonian »), then « African recipes » and
+  « Recipes with metric units », pages by 20 with continuation; search, fetch by title, random (up to five pages until
+  one is a recipe). `parseWikitextRecipe` reads the infobox (servings, time, image), the « Ingredients » list or table
+  and the numbered « Procedure » (first method only), without wiki markup; a page without both is reported to
+  `onSkip`. Origins keep the page, the revision, CC BY-SA 4.0 and « Wikibooks Cookbook contributors ». Checked live.
