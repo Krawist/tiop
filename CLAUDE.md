@@ -170,3 +170,10 @@ one depending on the other.
   of 72 kg, 172 cm and 37 years (2 253 to 2 754 kcal on a sport day, shown rounded as 2 250 to 2 750).
 - [x] **TIO-34** — `NutrientStatuses` / `NutrientStatusesImpl` in `:core:engine`: no status without an amount or a
   zone; a nutrient to limit ignores any minimum, even one set by hand.
+- [x] **TIO-36** — « Santé et nutrition » in `:feature:settings` (`health/`), opened from the rows « Santé et
+  nutrition » (« 72 kg · Maintien ») and « Samsung Health » (« Repas envoyés » / « Désactivé ») of Réglages. Weight,
+  height and age open a `NumberSheet` (limits in `HealthViewModel`), sex a `TiopSingleSelectSheet`, sport days a
+  `TiopMultiSelectSheet`; each need row opens `NeedSheet`, which explains the calculation from `DailyNeeds.basis`. New
+  catalogue components: `TiopSecondaryButton`, `TiopTextField`, `TiopMultiSelectSheet` (with the box of
+  `TiopSelectOption`), `TiopPrimaryButton(enabled)`; `nutrientName` and `unitOf` in `:core:design`. Engine rules are
+  bound in `:core:data` (`EngineModule`) with a `Clock`. Checked on the S23. The « Dernier envoi » row waits for TIO-41.

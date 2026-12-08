@@ -37,13 +37,13 @@ private fun amountLocale(): Locale = LocalConfiguration.current.locales[0]
 /** Returns the [amount] alone, such as « 2 280 », or « — » when it is unknown. */
 @Composable
 @ReadOnlyComposable
-internal fun amountNumber(amount: Double?): String =
+fun amountNumber(amount: Double?): String =
     amount?.let { formatAmount(amount = it, locale = amountLocale()) } ?: stringResource(R.string.nutrient_unknown)
 
 /** Returns the [amount] with its [unit], such as « 520 mg », or « — » when it is unknown. */
 @Composable
 @ReadOnlyComposable
-internal fun amountText(amount: Double?, unit: NutrientUnit): String = amount?.let {
+fun amountText(amount: Double?, unit: NutrientUnit): String = amount?.let {
     stringResource(
         R.string.nutrient_amount,
         formatAmount(amount = it, locale = amountLocale()),
@@ -79,7 +79,7 @@ internal fun zoneSentence(zone: NutrientZone, unit: NutrientUnit, limit: Boolean
 /** Returns the range of a good [zone], such as « 86–158 g », « dès 90 mg » or « jusqu'à 5 g ». */
 @Composable
 @ReadOnlyComposable
-internal fun zoneRange(zone: NutrientZone, unit: NutrientUnit): String {
+fun zoneRange(zone: NutrientZone, unit: NutrientUnit): String {
     val min = zone.min
     val max = zone.max
     return when {

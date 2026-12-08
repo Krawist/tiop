@@ -91,7 +91,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
     recipesGraph()
     placesGraph()
     historyGraph()
-    settingsGraph(onBack = { navController.popBackStack() })
+    settingsGraph(navController = navController)
 }
 
 // The bottom bar, only on the tabs: it goes down on « Bienvenue » and on Réglages.

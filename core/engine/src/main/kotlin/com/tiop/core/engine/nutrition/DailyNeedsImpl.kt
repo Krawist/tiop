@@ -42,8 +42,10 @@ private const val SALT_MAX = 5.0
 /** Default implementation for [DailyNeeds]. Public so that the app's Hilt modules can bind it. */
 @Singleton
 class DailyNeedsImpl @Inject constructor() : DailyNeeds {
-    override fun targetEnergy(profile: NutritionProfile, date: LocalDate): Double? = profile.bodyFigures()?.let {
-        targetEnergy(figures = it, sportDay = profile.isSportDay(date), goal = profile.goal)
+    override fun targetEnergy(profile: NutritionProfile, date: LocalDate): Double? = basis(profile, date)?.targetEnergy
+
+    override fun basis(profile: NutritionProfile, date: LocalDate): NeedBasis? = profile.bodyFigures()?.let {
+        basis(figures = it, sportDay = profile.isSportDay(date), goal = profile.goal)
     }
 
     override fun zones(
@@ -51,8 +53,9 @@ class DailyNeedsImpl @Inject constructor() : DailyNeeds {
         date: LocalDate,
         overrides: Collection<NutrientZoneOverride>,
     ): Map<Nutrient, NutrientZone> {
-        val computed = profile.bodyFigures()?.let {
-            computedZones(figures = it, sportDay = profile.isSportDay(date), goal = profile.goal)
+        val computed = profile.bodyFigures()?.let { figures ->
+            val basis = basis(figures = figures, sportDay = profile.isSportDay(date), goal = profile.goal)
+            computedZones(figures = figures, basis = basis)
         }.orEmpty()
         val custom = if (profile.goal == NutritionGoal.Custom) {
             overrides.associate { it.nutrient to NutrientZone(min = it.min, max = it.max) }
@@ -62,20 +65,15 @@ class DailyNeedsImpl @Inject constructor() : DailyNeeds {
         return computed + custom
     }
 
-    /** Returns the zones computed from the body [figures] for every nutrient, on a sport day or not, for the [goal]. */
-    private fun computedZones(
-        figures: BodyFigures,
-        sportDay: Boolean,
-        goal: NutritionGoal,
-    ): Map<Nutrient, NutrientZone> {
-        val energy = targetEnergy(figures = figures, sportDay = sportDay, goal = goal)
-        val protein = proteinPerKg(goal)
+    /** Returns the zones of every nutrient computed from the body [figures] and the figures of the day's [basis]. */
+    private fun computedZones(figures: BodyFigures, basis: NeedBasis): Map<Nutrient, NutrientZone> {
+        val energy = basis.targetEnergy
         return Nutrient.entries.associateWith { nutrient ->
             when (nutrient) {
                 Nutrient.Energy -> NutrientZone(min = energy * (1 - ENERGY_MARGIN), max = energy * (1 + ENERGY_MARGIN))
                 Nutrient.Protein -> NutrientZone(
-                    min = protein.start * figures.weightKg,
-                    max = protein.endInclusive * figures.weightKg,
+                    min = basis.proteinPerKgMin * basis.weightKg,
+                    max = basis.proteinPerKgMax * basis.weightKg,
                 )
                 Nutrient.Carbohydrates -> NutrientZone(
                     min = energy * CARBOHYDRATES_MIN_SHARE / KCAL_PER_GRAM_CARBOHYDRATES,
@@ -99,19 +97,31 @@ class DailyNeedsImpl @Inject constructor() : DailyNeeds {
     }
 
     /**
-     * Returns the energy the [goal] aims at in kilocalories: the maintenance energy (Mifflin–St Jeor times the
-     * activity of the day), 15 % lower to lose fat or 10 % higher to gain muscle.
+     * Returns the figures of a day from the body [figures]: the maintenance energy (Mifflin–St Jeor times the activity
+     * of the day), the energy the [goal] aims at (15 % lower to lose fat, 10 % higher to gain muscle) and the protein
+     * range per kilogram.
      */
-    private fun targetEnergy(figures: BodyFigures, sportDay: Boolean, goal: NutritionGoal): Double {
+    private fun basis(figures: BodyFigures, sportDay: Boolean, goal: NutritionGoal): NeedBasis {
         val sexTerm = if (figures.sex == Sex.Male) MSJ_MEN else MSJ_WOMEN
         val restingEnergy = MSJ_WEIGHT * figures.weightKg + MSJ_HEIGHT * figures.heightCm -
             MSJ_AGE * figures.ageYears + sexTerm
-        val maintenance = restingEnergy * if (sportDay) ACTIVITY_SPORT_DAY else ACTIVITY_REST_DAY
-        return maintenance * when (goal) {
-            NutritionGoal.LoseFat -> LOSE_FAT_ENERGY
-            NutritionGoal.GainMuscle -> GAIN_MUSCLE_ENERGY
-            NutritionGoal.Maintain, NutritionGoal.Custom -> 1.0
-        }
+        val activity = if (sportDay) ACTIVITY_SPORT_DAY else ACTIVITY_REST_DAY
+        val maintenance = restingEnergy * activity
+        val protein = proteinPerKg(goal)
+        return NeedBasis(
+            restingEnergy = restingEnergy,
+            sportDay = sportDay,
+            activityFactor = activity,
+            maintenanceEnergy = maintenance,
+            targetEnergy = maintenance * when (goal) {
+                NutritionGoal.LoseFat -> LOSE_FAT_ENERGY
+                NutritionGoal.GainMuscle -> GAIN_MUSCLE_ENERGY
+                NutritionGoal.Maintain, NutritionGoal.Custom -> 1.0
+            },
+            weightKg = figures.weightKg,
+            proteinPerKgMin = protein.start,
+            proteinPerKgMax = protein.endInclusive,
+        )
     }
 }
 

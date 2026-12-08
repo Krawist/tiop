@@ -4,6 +4,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
+import com.tiop.feature.settings.health.HealthRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -12,12 +13,21 @@ data object SettingsGraph
 @Serializable
 internal data object SettingsRoute
 
+@Serializable
+internal data object HealthRoute
+
 /** Opens Réglages. */
 fun NavController.navigateToSettings() = navigate(SettingsGraph)
 
-/** « Réglages »: for now, the display style. [onBack] leaves it. */
-fun NavGraphBuilder.settingsGraph(onBack: () -> Unit) {
+/** « Réglages » and « Santé et nutrition », which [navController] moves between and leaves. */
+fun NavGraphBuilder.settingsGraph(navController: NavController) {
     navigation<SettingsGraph>(startDestination = SettingsRoute) {
-        composable<SettingsRoute> { SettingsRoute(onBack = onBack) }
+        composable<SettingsRoute> {
+            SettingsRoute(
+                onBack = { navController.popBackStack() },
+                onOpenHealth = { navController.navigate(HealthRoute) },
+            )
+        }
+        composable<HealthRoute> { HealthRoute(onBack = { navController.popBackStack() }) }
     }
 }

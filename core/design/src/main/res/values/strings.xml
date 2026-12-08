@@ -8,6 +8,17 @@
     <string name="nutrient_info_need">Ton besoin</string>
     <string name="nutrient_info_purpose">À quoi ça sert</string>
     <string name="nutrient_info_sources">Où en trouver, par portion</string>
+    <string name="nutrient_name_added_sugars">Sucres ajoutés</string>
+    <string name="nutrient_name_calcium">Calcium</string>
+    <string name="nutrient_name_carbohydrates">Glucides</string>
+    <string name="nutrient_name_energy">Énergie</string>
+    <string name="nutrient_name_fat">Lipides</string>
+    <string name="nutrient_name_fibre">Fibres</string>
+    <string name="nutrient_name_iron">Fer</string>
+    <string name="nutrient_name_potassium">Potassium</string>
+    <string name="nutrient_name_protein">Protéines</string>
+    <string name="nutrient_name_salt">Sel</string>
+    <string name="nutrient_name_vitamin_c">Vitamine C</string>
     <string name="nutrient_range_between" translatable="false">%1$s–%2$s</string>
     <string name="nutrient_range_from">dès %1$s</string>
     <string name="nutrient_range_up_to">jusqu\'à %1$s</string>
@@ -20,19 +31,21 @@
     <string name="nutrient_zone_between">Bon entre %1$s et %2$s</string>
     <string name="nutrient_zone_from">Bon dès %1$s</string>
     <string name="nutrient_zone_up_to">Bon jusqu\'à %1$s</string>
+    <string name="select_clear">Effacer</string>
+    <string name="select_confirm">Valider · %1$d</string>
     <string name="unit_gram" translatable="false">g</string>
-    <string name="unit_kilocalorie" translatable="false">kcal</string>
-    <string name="unit_milligram" translatable="false">mg</string>
     <plurals name="unit_gram_spoken">
         <item quantity="one">%1$s gramme</item>
         <item quantity="many">%1$s grammes</item>
         <item quantity="other">%1$s grammes</item>
     </plurals>
+    <string name="unit_kilocalorie" translatable="false">kcal</string>
     <plurals name="unit_kilocalorie_spoken">
         <item quantity="one">%1$s kilocalorie</item>
         <item quantity="many">%1$s kilocalories</item>
         <item quantity="other">%1$s kilocalories</item>
     </plurals>
+    <string name="unit_milligram" translatable="false">mg</string>
     <plurals name="unit_milligram_spoken">
         <item quantity="one">%1$s milligramme</item>
         <item quantity="many">%1$s milligrammes</item>

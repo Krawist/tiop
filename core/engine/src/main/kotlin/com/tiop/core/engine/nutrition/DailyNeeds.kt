@@ -15,6 +15,12 @@ interface DailyNeeds {
     fun targetEnergy(profile: NutritionProfile, date: LocalDate): Double?
 
     /**
+     * Reads the [profile] and returns the figures its needs on [date] are computed from, or `null` while weight,
+     * height, age or sex is missing.
+     */
+    fun basis(profile: NutritionProfile, date: LocalDate): NeedBasis?
+
+    /**
      * Reads the [profile], the [date] and the zones the user set by hand, and creates the good zone of every
      * [Nutrient] for that day. The zones set by hand only apply under the Custom goal, each to its nutrient; the other
      * nutrients then keep the zones of the Maintain goal. Without weight, height, age or sex, only the zones set by

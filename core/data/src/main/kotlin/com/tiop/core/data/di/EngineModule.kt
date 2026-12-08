@@ -1,0 +1,21 @@
+package com.tiop.core.data.di
+
+import com.tiop.core.engine.nutrition.DailyNeeds
+import com.tiop.core.engine.nutrition.DailyNeedsImpl
+import com.tiop.core.engine.nutrition.NutrientStatuses
+import com.tiop.core.engine.nutrition.NutrientStatusesImpl
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+// The rules of `:core:engine` have no Hilt of their own: they are bound here, next to the data they read.
+@Module
+@InstallIn(SingletonComponent::class)
+internal interface EngineModule {
+    @Binds
+    fun bindDailyNeeds(impl: DailyNeedsImpl): DailyNeeds
+
+    @Binds
+    fun bindNutrientStatuses(impl: NutrientStatusesImpl): NutrientStatuses
+}

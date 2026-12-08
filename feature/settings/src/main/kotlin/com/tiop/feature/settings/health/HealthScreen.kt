@@ -1,0 +1,298 @@
+package com.tiop.feature.settings.health
+
+import android.content.Intent
+import android.os.Build
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.component.SelectOption
+import com.tiop.core.design.component.TiopBackdrop
+import com.tiop.core.design.component.TiopCard
+import com.tiop.core.design.component.TiopListRow
+import com.tiop.core.design.component.TiopMultiSelectSheet
+import com.tiop.core.design.component.TiopSecondaryButton
+import com.tiop.core.design.component.TiopSingleSelectSheet
+import com.tiop.core.design.component.TiopTopBar
+import com.tiop.core.design.nutrition.TiopHealthSyncRow
+import com.tiop.core.design.nutrition.nutrientName
+import com.tiop.core.design.nutrition.unitOf
+import com.tiop.core.design.nutrition.zoneRange
+import com.tiop.core.design.theme.TiopSpacing
+import com.tiop.core.design.theme.TiopTheme
+import com.tiop.core.engine.model.Nutrient
+import com.tiop.core.engine.model.NutrientZone
+import com.tiop.core.engine.model.NutritionGoal
+import com.tiop.core.engine.model.NutritionProfile
+import com.tiop.core.engine.model.Sex
+import com.tiop.core.engine.model.TiopStyle
+import com.tiop.core.engine.nutrition.NeedBasis
+import com.tiop.feature.settings.R
+import com.tiop.feature.settings.SettingsSection
+import com.tiop.feature.settings.dayName
+import com.tiop.feature.settings.decimalText
+import com.tiop.feature.settings.goalName
+import com.tiop.feature.settings.heightText
+import com.tiop.feature.settings.sexName
+import com.tiop.feature.settings.sportDaysText
+import com.tiop.feature.settings.weightText
+import io.github.krawist.design.glass.GlassScreen
+import java.time.DayOfWeek
+
+// The needs shown on the screen; the others are explained in the nutrient sheets.
+private val ShownNeeds = listOf(Nutrient.Energy, Nutrient.Protein, Nutrient.Carbohydrates, Nutrient.Fat)
+
+/** « Santé et nutrition » with the state of its [viewModel]. */
+@Composable
+internal fun HealthRoute(onBack: () -> Unit, viewModel: HealthViewModel = hiltViewModel()) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    uiState?.let { HealthScreen(uiState = it, actions = viewModel, onBack = onBack) }
+}
+
+/**
+ * « Santé et nutrition »: « Ton profil », whose rows open an entry or a choice, « Tes besoins par jour », whose rows
+ * explain how each need is computed, and « Samsung Health » with the switch that sends the meals.
+ */
+@Composable
+internal fun HealthScreen(
+    uiState: HealthUiState,
+    actions: HealthActions,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var sheet by remember { mutableStateOf<HealthSheet?>(null) }
+    val context = LocalContext.current
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .safeDrawingPadding()
+            .padding(horizontal = TiopSpacing.space4, vertical = TiopSpacing.space4),
+        verticalArrangement = Arrangement.spacedBy(TiopSpacing.space5),
+    ) {
+        TiopTopBar(
+            title = stringResource(R.string.settings_health),
+            backLabel = stringResource(R.string.settings_back),
+            onBack = onBack,
+        )
+        ProfileSection(profile = uiState.profile, onOpen = { sheet = it })
+        NeedsSection(zones = uiState.zones, onOpen = { sheet = HealthSheet.Need(it) })
+        SettingsSection(title = stringResource(R.string.health_samsung)) {
+            TiopHealthSyncRow(
+                checked = uiState.profile.sendToHealthConnect,
+                onCheckedChange = actions::onSendToHealthConnectChanged,
+            )
+            TiopSecondaryButton(
+                text = stringResource(R.string.health_open_health_connect),
+                onClick = { openHealthConnect(context) },
+            )
+        }
+    }
+    sheet?.let { HealthSheetContent(sheet = it, uiState = uiState, actions = actions, onDismiss = { sheet = null }) }
+}
+
+/** Draws « Ton profil »: weight, height, age, sex, goal and sport days, each opening its sheet with [onOpen]. */
+@Composable
+private fun ProfileSection(profile: NutritionProfile, onOpen: (HealthSheet) -> Unit) {
+    val unknown = stringResource(R.string.health_unknown)
+    SettingsSection(title = stringResource(R.string.health_profile)) {
+        TiopCard {
+            TiopListRow(
+                label = stringResource(R.string.health_weight),
+                value = profile.weightKg?.let { weightText(it) } ?: unknown,
+                onClick = { onOpen(HealthSheet.Weight) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.health_height),
+                value = profile.heightCm?.let { heightText(it) } ?: unknown,
+                onClick = { onOpen(HealthSheet.Height) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.health_age),
+                value = profile.ageYears?.let { stringResource(R.string.health_age_value, it) } ?: unknown,
+                onClick = { onOpen(HealthSheet.Age) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.health_sex),
+                value = profile.sex?.let { sexName(it) } ?: unknown,
+                onClick = { onOpen(HealthSheet.Sex) },
+            )
+            TiopListRow(label = stringResource(R.string.health_goal), value = goalName(profile.goal))
+            TiopListRow(
+                label = stringResource(R.string.health_sport),
+                value = sportDaysText(profile.sportDays),
+                last = true,
+                onClick = { onOpen(HealthSheet.Sport) },
+            )
+        }
+    }
+}
+
+/** Draws « Tes besoins par jour » from today's [zones], each row opening its explanation with [onOpen]. */
+@Composable
+private fun NeedsSection(zones: Map<Nutrient, NutrientZone>, onOpen: (Nutrient) -> Unit) {
+    SettingsSection(title = stringResource(R.string.health_needs)) {
+        if (ShownNeeds.all { it in zones }) {
+            TiopCard {
+                ShownNeeds.forEach { nutrient ->
+                    TiopListRow(
+                        label = nutrientName(nutrient),
+                        value = zones[nutrient]?.let { zoneRange(zone = it, unit = unitOf(nutrient)) },
+                        last = nutrient == ShownNeeds.last(),
+                        onClick = { onOpen(nutrient) },
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.health_needs_caption),
+                style = TiopTheme.type.subtitle,
+                color = TiopTheme.inkMuted,
+            )
+        } else {
+            Text(
+                text = stringResource(R.string.health_needs_missing_profile),
+                style = TiopTheme.type.subtitle,
+                color = TiopTheme.inkMuted,
+            )
+        }
+    }
+}
+
+/** Opens Health Connect, where the user sees what Tiop sent; nothing happens on a phone without it. */
+private fun openHealthConnect(context: android.content.Context) {
+    // Health Connect is part of Android from version 14; before, it is an app with its own action.
+    val action = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        "android.health.connect.action.HEALTH_HOME_SETTINGS"
+    } else {
+        "androidx.health.ACTION_HEALTH_CONNECT_SETTINGS"
+    }
+    runCatching { context.startActivity(Intent(action)) }
+}
+
+/** Draws the open [sheet], which saves through [actions] and closes with [onDismiss]. */
+@Composable
+private fun HealthSheetContent(
+    sheet: HealthSheet,
+    uiState: HealthUiState,
+    actions: HealthActions,
+    onDismiss: () -> Unit,
+) {
+    val profile = uiState.profile
+    when (sheet) {
+        HealthSheet.Weight -> NumberSheet(
+            field = NumberField.Weight,
+            initial = profile.weightKg?.let { decimalText(it, decimals = 1) }.orEmpty(),
+            onSave = actions::saveWeight,
+            onDismiss = onDismiss,
+        )
+        HealthSheet.Height -> NumberSheet(
+            field = NumberField.Height,
+            initial = profile.heightCm?.let { decimalText(it, decimals = 0) }.orEmpty(),
+            onSave = actions::saveHeight,
+            onDismiss = onDismiss,
+        )
+        HealthSheet.Age -> NumberSheet(
+            field = NumberField.Age,
+            initial = profile.ageYears?.toString().orEmpty(),
+            onSave = actions::saveAge,
+            onDismiss = onDismiss,
+        )
+        HealthSheet.Sex -> TiopSingleSelectSheet(
+            title = stringResource(R.string.health_sex),
+            subtitle = stringResource(R.string.health_sex_subtitle),
+            options = Sex.entries.map { SelectOption<Sex?>(value = it, title = sexName(it)) },
+            selected = profile.sex,
+            onSelect = { it?.let(actions::onSexSelected) },
+            onDismiss = onDismiss,
+        )
+        HealthSheet.Sport -> TiopMultiSelectSheet(
+            title = stringResource(R.string.health_sport),
+            subtitle = stringResource(R.string.health_sport_subtitle),
+            options = DayOfWeek.entries.map { SelectOption(value = it, title = dayName(it)) },
+            selected = profile.sportDays,
+            onConfirm = actions::onSportDaysSelected,
+            onDismiss = onDismiss,
+        )
+        is HealthSheet.Need -> uiState.basis?.let {
+            NeedSheet(
+                nutrient = sheet.nutrient,
+                zone = uiState.zones[sheet.nutrient],
+                basis = it,
+                goal = profile.goal,
+                onDismiss = onDismiss,
+            )
+        }
+    }
+}
+
+@Preview(heightDp = 1000)
+@Composable
+private fun HealthScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopStyle) {
+    TiopTheme(style = style) {
+        GlassScreen(background = { TiopBackdrop() }) {
+            HealthScreen(
+                uiState = HealthUiState(
+                    profile = NutritionProfile(
+                        weightKg = 72.0,
+                        heightCm = 174.0,
+                        ageYears = 27,
+                        sex = Sex.Male,
+                        sportDays = setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.SATURDAY),
+                        goal = NutritionGoal.Maintain,
+                        sendToHealthConnect = true,
+                    ),
+                    zones = mapOf(
+                        Nutrient.Energy to NutrientZone(min = 2_250.0, max = 2_750.0),
+                        Nutrient.Protein to NutrientZone(min = 86.0, max = 158.0),
+                        Nutrient.Carbohydrates to NutrientZone(min = 281.0, max = 375.0),
+                        Nutrient.Fat to NutrientZone(min = 56.0, max = 97.0),
+                    ),
+                    basis = NeedBasis(
+                        restingEnergy = 1_615.0,
+                        sportDay = true,
+                        activityFactor = 1.55,
+                        maintenanceEnergy = 2_503.0,
+                        targetEnergy = 2_503.0,
+                        weightKg = 72.0,
+                        proteinPerKgMin = 1.2,
+                        proteinPerKgMax = 2.2,
+                    ),
+                ),
+                actions = PreviewActions,
+                onBack = {},
+            )
+        }
+    }
+}
+
+// Actions that change nothing, for the preview.
+private object PreviewActions : HealthActions {
+    override fun saveWeight(text: String) = true
+
+    override fun saveHeight(text: String) = true
+
+    override fun saveAge(text: String) = true
+
+    override fun onSexSelected(sex: Sex) = Unit
+
+    override fun onSportDaysSelected(days: Set<DayOfWeek>) = Unit
+
+    override fun onSendToHealthConnectChanged(send: Boolean) = Unit
+}

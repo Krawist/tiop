@@ -1,7 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="day_friday">Vendredi</string>
+    <string name="day_friday_short">ven</string>
+    <string name="day_monday">Lundi</string>
+    <string name="day_monday_short">lun</string>
+    <string name="day_saturday">Samedi</string>
+    <string name="day_saturday_short">sam</string>
+    <string name="day_sunday">Dimanche</string>
+    <string name="day_sunday_short">dim</string>
+    <string name="day_thursday">Jeudi</string>
+    <string name="day_thursday_short">jeu</string>
+    <string name="day_tuesday">Mardi</string>
+    <string name="day_tuesday_short">mar</string>
+    <string name="day_wednesday">Mercredi</string>
+    <string name="day_wednesday_short">mer</string>
+    <string name="goal_custom">Sur mesure</string>
+    <string name="goal_gain_muscle">Prendre du muscle</string>
+    <string name="goal_lose_fat">Perdre du gras</string>
+    <string name="goal_maintain">Maintien</string>
+    <string name="health_age">Âge</string>
+    <string name="health_age_error">Un âge entre %1$s et %2$s ans.</string>
+    <string name="health_age_unit">ans</string>
+    <string name="health_age_value">%1$d ans</string>
+    <string name="health_goal">Objectif</string>
+    <string name="health_height">Taille</string>
+    <string name="health_height_error">Une taille entre %1$s et %2$s cm.</string>
+    <string name="health_height_unit">cm</string>
+    <string name="health_height_value" translatable="false">%1$s m</string>
+    <string name="health_need_carbohydrates">45 à 60 %% de tes %1$s kcal, à 4 kcal par gramme.</string>
+    <string name="health_need_energy_gain_muscle">Pour prendre du muscle, Tiop vise 10 %% au-dessus, soit %1$s kcal, à 10 %% près.</string>
+    <string name="health_need_energy_lose_fat">Pour perdre du gras, Tiop vise 15 %% en dessous, soit %1$s kcal, à 10 %% près.</string>
+    <string name="health_need_energy_maintain">Ta zone va de 10 % en dessous à 10 % au-dessus.</string>
+    <string name="health_need_energy_rest_day">Au repos, ton corps brûle %1$s kcal. Un jour sans sport, on multiplie par %2$s : ton maintien est de %3$s kcal.</string>
+    <string name="health_need_energy_sport_day">Au repos, ton corps brûle %1$s kcal. Un jour de sport, on multiplie par %2$s : ton maintien est de %3$s kcal.</string>
+    <string name="health_need_fat">20 à 35 %% de tes %1$s kcal, à 9 kcal par gramme.</string>
+    <string name="health_need_protein">%1$s à %2$s g par kilo de poids, pour %3$s kg.</string>
+    <string name="health_needs">Tes besoins par jour</string>
+    <string name="health_needs_caption">Calculés selon ton objectif et ton profil. Touche un besoin pour voir le calcul.</string>
+    <string name="health_needs_missing_profile">Remplis ton poids, ta taille, ton âge et ton sexe : Tiop calculera tes besoins.</string>
+    <string name="health_open_health_connect">Ouvrir Health Connect</string>
+    <string name="health_profile">Ton profil</string>
+    <string name="health_samsung">Samsung Health</string>
+    <string name="health_save">Enregistrer</string>
+    <string name="health_sex">Sexe</string>
+    <string name="health_sex_subtitle">Tes besoins en énergie et en minéraux en dépendent.</string>
+    <string name="health_sport">Sport</string>
+    <string name="health_sport_none">Aucun</string>
+    <string name="health_sport_subtitle">Les jours de sport, tes besoins en énergie montent.</string>
+    <string name="health_unknown">À remplir</string>
+    <string name="health_weight">Poids</string>
+    <string name="health_weight_error">Un poids entre %1$s et %2$s kg.</string>
+    <string name="health_weight_unit">kg</string>
+    <string name="health_weight_value" translatable="false">%1$s kg</string>
     <string name="settings_back">Retour</string>
     <string name="settings_display">Affichage</string>
+    <string name="settings_health">Santé et nutrition</string>
+    <string name="settings_health_summary" translatable="false">%1$s · %2$s</string>
+    <string name="settings_links">Liens</string>
+    <string name="settings_samsung_health">Samsung Health</string>
+    <string name="settings_samsung_health_off">Désactivé</string>
+    <string name="settings_samsung_health_on">Repas envoyés</string>
     <string name="settings_style">Style d\'affichage</string>
     <string name="settings_style_classic">Classique</string>
     <string name="settings_style_classic_subtitle">Des cartes pleines sur fond farine</string>
@@ -9,4 +67,7 @@
     <string name="settings_style_glass_subtitle">Des surfaces translucides sur un fond coloré</string>
     <string name="settings_style_sheet_subtitle">Tous les écrans changent tout de suite.</string>
     <string name="settings_title">Réglages</string>
+    <string name="settings_you">Toi</string>
+    <string name="sex_female">Femme</string>
+    <string name="sex_male">Homme</string>
 </resources>

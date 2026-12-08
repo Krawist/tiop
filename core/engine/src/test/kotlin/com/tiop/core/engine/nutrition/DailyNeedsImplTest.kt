@@ -115,6 +115,58 @@ internal class DailyNeedsImplTest {
     }
 
     @Nested
+    inner class Basis {
+        @Test
+        fun `should give the figures the needs of a sport day are computed from`() {
+            // given
+            val profile = NutritionProfile(
+                weightKg = 72.0,
+                heightCm = 172.0,
+                ageYears = 37,
+                sex = Sex.Male,
+                sportDays = setOf(DayOfWeek.MONDAY),
+                goal = NutritionGoal.LoseFat,
+                sendToHealthConnect = false,
+            )
+
+            // when
+            val basis = needs.basis(profile = profile, date = monday)
+
+            // then
+            basis.shouldNotBeNull() shouldBeEqualToComparingFields NeedBasis(
+                restingEnergy = 1615.0,
+                sportDay = true,
+                activityFactor = 1.55,
+                maintenanceEnergy = 2503.25,
+                targetEnergy = 2127.7625,
+                weightKg = 72.0,
+                proteinPerKgMin = 1.8,
+                proteinPerKgMax = 2.4,
+            )
+        }
+
+        @Test
+        fun `should give no figures while the profile is partial`() {
+            // given
+            val profile = NutritionProfile(
+                weightKg = 72.0,
+                heightCm = 172.0,
+                ageYears = 37,
+                sex = null,
+                sportDays = emptySet(),
+                goal = NutritionGoal.Maintain,
+                sendToHealthConnect = false,
+            )
+
+            // when
+            val basis = needs.basis(profile = profile, date = monday)
+
+            // then
+            basis.shouldBeNull()
+        }
+    }
+
+    @Nested
     inner class Zones {
         @Test
         fun `should give the zones of the mockups on a sport day under the maintain goal`() {

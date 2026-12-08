@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -32,6 +33,9 @@ val PrimaryButtonHeight = 52.dp
 /** Height of a primary button at the bottom of a screen. */
 val PrimaryButtonBottomHeight = 56.dp
 
+// A disabled button is faded to 45 %.
+private const val DISABLED_ALPHA = 0.45f
+
 // The Glass button is terracotta glass: the strong colour at 88 %, with a white border at 35 %.
 private const val GLASS_FILL_ALPHA = 0.88f
 private const val GLASS_BORDER_ALPHA = 0.35f
@@ -42,6 +46,7 @@ private val GlassBorderWidth = 1.dp
  * with white text.
  *
  * @param height [PrimaryButtonHeight] inside a screen, [PrimaryButtonBottomHeight] at its bottom.
+ * @param enabled Whether it can be touched; a disabled button is faded.
  */
 @Composable
 fun TiopPrimaryButton(
@@ -49,6 +54,7 @@ fun TiopPrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     height: Dp = PrimaryButtonHeight,
+    enabled: Boolean = true,
 ) {
     val palette = TiopTheme.palette
     val shape = RoundedCornerShape(TiopRadius.medium)
@@ -63,9 +69,10 @@ fun TiopPrimaryButton(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clip(shape)
             .then(fill)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = TiopSpacing.space4),
         contentAlignment = Alignment.Center,
     ) {

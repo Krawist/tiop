@@ -1,5 +1,6 @@
 package com.tiop.feature.settings
 
+import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.model.TiopStyle
 import io.kotest.matchers.shouldBe
@@ -21,6 +22,7 @@ import org.junit.jupiter.params.provider.EnumSource
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class SettingsViewModelTest {
     private val preferences = FakeUserPreferencesRepository()
+    private val profiles = FakeNutritionProfileRepository()
 
     @BeforeEach
     fun setUp() {
@@ -39,7 +41,7 @@ internal class SettingsViewModelTest {
         fun `should show the saved style`(style: TiopStyle) = runTest {
             // given
             preferences.style.value = style
-            val viewModel = SettingsViewModel(preferences)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
 
             // when
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
@@ -54,7 +56,7 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the chosen style`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
 
             // when
             viewModel.onStyleSelected(TiopStyle.Glass)
