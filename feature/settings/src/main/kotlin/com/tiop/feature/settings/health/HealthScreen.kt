@@ -56,6 +56,8 @@ import com.tiop.feature.settings.sportDaysText
 import com.tiop.feature.settings.weightText
 import io.github.krawist.design.glass.GlassScreen
 import java.time.DayOfWeek
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
 // The needs shown on the screen; the others are explained in the nutrient sheets.
 private val ShownNeeds = listOf(Nutrient.Energy, Nutrient.Protein, Nutrient.Carbohydrates, Nutrient.Fat)
@@ -112,6 +114,8 @@ internal fun HealthScreen(
         TiopSection(title = stringResource(R.string.health_samsung)) {
             TiopHealthSyncRow(
                 checked = uiState.profile.sendToHealthConnect,
+                sentAt = uiState.sentToday?.takeIf { uiState.profile.sendToHealthConnect }
+                    ?.format(DateTimeFormatter.ofPattern("HH:mm")),
                 onCheckedChange = { send ->
                     healthNote = if (send) null else R.string.health_sending_stopped
                     if (send) requestHealthConnect() else actions.onSendToHealthConnectChanged(false)
@@ -336,6 +340,7 @@ private fun HealthScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                         proteinPerKgMax = 2.2,
                     ),
                     adjusted = emptySet(),
+                    sentToday = LocalTime.parse("19:42"),
                 ),
                 actions = PreviewActions,
                 onBack = {},

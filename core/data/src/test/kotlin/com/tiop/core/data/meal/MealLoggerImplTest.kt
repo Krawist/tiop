@@ -1,12 +1,14 @@
 package com.tiop.core.data.meal
 
 import com.tiop.core.data.catalogue.FakeDishRepository
+import com.tiop.core.data.health.FakeMealSender
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.meal.Leftover
 import com.tiop.core.engine.meal.MealLog
 import com.tiop.core.engine.meal.MealOrigin
 import com.tiop.core.engine.meal.PortionRulesImpl
 import com.tiop.core.engine.meal.PortionSize
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.equality.shouldBeEqualToComparingFields
 import io.kotest.matchers.maps.shouldBeEmpty
@@ -25,12 +27,12 @@ internal class MealLoggerImplTest {
     private val leftovers = FakeLeftoverRepository()
     private val dishes = FakeDishRepository()
     private val preferences = FakeUserPreferencesRepository()
+    private val sender = FakeMealSender()
     private val logger = MealLoggerImpl(
-        meals = meals,
-        leftovers = leftovers,
-        dishes = dishes,
+        stores = MealStores(meals = meals, leftovers = leftovers, dishes = dishes),
         preferences = preferences,
         rules = PortionRulesImpl(),
+        sender = sender,
         clock = Clock.fixed(Instant.parse("2026-12-08T15:00:00Z"), ZoneOffset.UTC),
     )
 
@@ -213,6 +215,72 @@ internal class MealLoggerImplTest {
                 portions = 1.0,
                 goodUntil = LocalDate.parse("2026-12-09"),
             )
+        }
+    }
+
+    @Nested
+    inner class SendToHealthConnect {
+        @Test
+        fun `should send a meal once logged`() = runTest {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
+
+            // when
+            val meal = logger.log(
+                MealEntry(
+                    dishId = "my-dish-id",
+                    size = PortionSize.Normal,
+                    bought = false,
+                    priceFcfa = null,
+                    placeId = null,
+                    cookedPortions = null,
+                ),
+            )
+
+            // then
+            sender.sent shouldContainExactly listOf(meal.id)
+        }
+
+        @Test
+        fun `should send a meal again once resized`() = runTest {
+            // given
+            val meal = meal(id = "my-id", dishId = "my-dish-id")
+            meals.save(meal)
+
+            // when
+            logger.resize(meal = meal, size = PortionSize.Small)
+
+            // then
+            sender.sent shouldContainExactly listOf("my-id")
+        }
+
+        @Test
+        fun `should delete a meal sent before`() = runTest {
+            // given
+            val meal = meal(
+                id = "my-id",
+                dishId = "my-dish-id",
+            ).copy(healthSentAt = Instant.parse("2026-12-07T16:00:00Z"))
+            meals.save(meal)
+
+            // when
+            logger.delete(meal)
+
+            // then
+            sender.deleted shouldContainExactly listOf("my-health-record-id-my-id")
+        }
+
+        @Test
+        fun `should not delete a meal never sent`() = runTest {
+            // given
+            val meal = meal(id = "my-id", dishId = "my-dish-id")
+            meals.save(meal)
+
+            // when
+            logger.delete(meal)
+
+            // then
+            sender.deleted.shouldBeEmpty()
         }
     }
 

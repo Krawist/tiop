@@ -18,6 +18,8 @@ dependencies {
     implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.work.runtime)
     implementation(libs.play.services.location)
+    // The meals sent to Samsung Health.
+    implementation(libs.androidx.health.connect.client)
     implementation(libs.kotlinx.coroutines.core)
     ksp(libs.androidx.hilt.compiler)
 

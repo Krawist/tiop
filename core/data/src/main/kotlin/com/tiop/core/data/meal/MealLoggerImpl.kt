@@ -1,6 +1,6 @@
 package com.tiop.core.data.meal
 
-import com.tiop.core.data.catalogue.DishRepository
+import com.tiop.core.data.health.MealSender
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import com.tiop.core.engine.meal.Leftover
 import com.tiop.core.engine.meal.MealLog
@@ -28,13 +28,16 @@ private const val NEW_DISH_KEEPS_DAYS = 1
 /** Default implementation for [MealLogger]. */
 @Singleton
 internal class MealLoggerImpl @Inject constructor(
-    private val meals: MealRepository,
-    private val leftovers: LeftoverRepository,
-    private val dishes: DishRepository,
+    stores: MealStores,
     private val preferences: UserPreferencesRepository,
     private val rules: PortionRules,
+    private val sender: MealSender,
     private val clock: Clock,
 ) : MealLogger {
+    private val meals = stores.meals
+    private val leftovers = stores.leftovers
+    private val dishes = stores.dishes
+
     override suspend fun guesses(limit: Int): List<MealGuess> {
         val today = LocalDate.now(clock)
         val now = clock.instant()
@@ -111,6 +114,7 @@ internal class MealLoggerImpl @Inject constructor(
             healthSentAt = null,
         )
         meals.save(meal)
+        sender.send(meal.id)
         when {
             origin == MealOrigin.Leftover && leftover != null -> rules.eat(
                 leftover = leftover,
@@ -131,11 +135,14 @@ internal class MealLoggerImpl @Inject constructor(
 
     override suspend fun delete(meal: MealLog) {
         meals.delete(meal.id)
+        // A meal never sent has nothing to delete in Health Connect.
+        if (meal.healthSentAt != null) sender.delete(meal.healthRecordId)
         if (meal.origin == MealOrigin.Leftover) giveBack(meal = meal, portions = meal.portions)
     }
 
     override suspend fun resize(meal: MealLog, size: PortionSize) {
         meals.save(meal.copy(portions = size.factor))
+        sender.send(meal.id)
         if (meal.origin == MealOrigin.Leftover) giveBack(meal = meal, portions = meal.portions - size.factor)
     }
 

@@ -2,6 +2,7 @@ package com.tiop.feature.settings.health
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.tiop.core.data.health.MealSender
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientZoneOverride
@@ -26,16 +27,23 @@ import kotlinx.coroutines.launch
 internal class HealthViewModel @Inject constructor(
     private val profiles: NutritionProfileRepository,
     private val needs: DailyNeeds,
+    sender: MealSender,
     private val clock: Clock,
 ) : ViewModel(),
     HealthActions {
-    val uiState: StateFlow<HealthUiState?> = combine(profiles.profile, profiles.overrides) { profile, overrides ->
+    val uiState: StateFlow<HealthUiState?> = combine(
+        profiles.profile,
+        profiles.overrides,
+        sender.lastSentAt,
+    ) { profile, overrides, sent ->
         val today = LocalDate.now(clock)
+        val sentAt = sent?.atZone(clock.zone)
         HealthUiState(
             profile = profile,
             zones = needs.zones(profile = profile, date = today, overrides = overrides),
             basis = needs.basis(profile = profile, date = today),
             adjusted = if (profile.goal == NutritionGoal.Custom) overrides.map { it.nutrient }.toSet() else emptySet(),
+            sentToday = sentAt?.takeIf { it.toLocalDate() == today }?.toLocalTime(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 

@@ -81,3 +81,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   real bought meal there, name the place and save; then « Carte » shows it on the map, and its page shows the price and « Y aller ». This saves a
   real meal and a real place: do it with a real bought meal. On the emulator the position request never answered
   until a 10-second limit was added.
+
+- TIO-41: sending is off on the S23. Turn on « Envoyer mes repas » in « Santé et nutrition » (Health Connect asks
+  the permission), then log a real meal: « Envoyé à Samsung Health à HH:MM » shows, and Samsung Health lists the meal
+  in its food tracker once it is linked to Health Connect.

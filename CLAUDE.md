@@ -94,6 +94,9 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
 - KDoc says what a method reads and what it creates, linking the types: « Reads the given [X] and creates one or more
   [Y]… ».
 - Quality: `./gradlew ktlintCheck detekt testDebugUnitTest assembleDebug` must pass before a ticket is done.
+- KSP can keep stale Hilt code after a constructor changes: the build passes, then the app crashes with « Cannot
+  create an instance of …ViewModel ». After changing an injected constructor, run `./gradlew :<module>:kspDebugKotlin
+  --rerun` alone, then `:app:hiltAggregateDepsDebug --rerun`, and open the screen on the phone.
 - Everything in English: code, identifiers, comments, KDoc, commits and documentation. Only user-facing French strings
   stay in French. Commit messages start with the ticket: `TIO-01 · Initialise the project`.
 
@@ -186,11 +189,14 @@ one depending on the other.
   mesure » replaces the overrides with today's zones that differ from Maintain (`startingOverrides`); leaving it keeps
   them, unused. Under Custom, `NeedSheet` has min/max fields (`ZoneError`: not a number, empty, min above max) and
   « Revenir à Auto »; the need rows read « Ajusté · range ». Checked on the S23.
-- [ ] **TIO-41** (first part) — Tiop declares `WRITE_NUTRITION` only, with `HealthRationaleActivity` for Health
-  Connect's rationale and the Android 14 permission usage alias. Turning on « Envoyer mes repas » asks the permission
-  (`rememberHealthConnectRequest`); a refusal or a missing Health Connect leaves it off with a line. `connect-client`
-  1.1.0 was added to the Kit's catalog. Left: sending the meals, once they are logged. The texts « Tiop envoie, il ne
-  lit rien » stay true until TIO-42, which changes them.
+- [x] **TIO-41** — meals sent to Samsung Health: `MealRecord`, `MealType` and `MealRecordRules` in `:core:engine`
+  (`health/`: the known nutrients only, the meal type from the time, a snack as a snack); in `:core:data`
+  (`health/`): `MealRecordWriter` (a `NutritionRecord` of 15 minutes, client record ID `healthRecordId`, version the
+  time of the send, sodium from salt × 0.4; sugar is not sent, Tiop knows added sugars only), `MealSendWorker`
+  (WorkManager, five tries, none after a refused permission; keeps `healthSentAt`) and `MealSender` (only when « Envoyer
+  mes repas » is on). `MealLogger` sends a meal when logged or resized and deletes it when deleted, if it was sent
+  (`MealStores` holds its stores). « Santé et nutrition » shows « Envoyé à Samsung Health à HH:MM » for a send of
+  today; « Ton bilan du jour » already did. The permission is asked when the switch is turned on (first part).
 - [x] **TIO-02** — « Bienvenue » asks the first name, the meals per day and the household (`TiopSegmentedControl`;
   « Plus » opens a `TiopEntrySheet`) and saves them before opening Aujourd'hui. Réglages « Toi »: Prénom, Repas par
   jour, Personnes, Cuisine de base (`Cuisine` in `:core:engine`, a preference) and Santé et nutrition, through
