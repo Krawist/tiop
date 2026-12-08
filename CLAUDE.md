@@ -448,3 +448,12 @@ one depending on the other.
   « Jours de sport habituels », « 72 kg · Samsung Health », « Ton rythme » (`HabitsViewModel`: « Heure du repas »,
   « Je mange », the days seen). `parseTimeRange` in `:core:engine` is shared with the place hours. Checked on the S23
   up to the reads, which need the link turned off and on.
+- [x] **TIO-09** — packaged foods: « Scanner un emballage » in « Autre chose… » of « Enregistrer un repas » (camera
+  permission by `rememberCameraRequest` in `:core:design`; `scan/` in `:feature:history`: `BarcodeCamera` on CameraX
+  with ML Kit, EAN and UPC). `OpenFoodFactsSource` in `:core:sources` (API v0, which answers « status 0 » for an
+  unknown product; nutrients per 100 g, minerals from grams to milligrams); `PackagedProduct` and `ProductRules` in
+  `:core:engine` (`product/`: ingredient `off-<barcode>`, kind and added sugars from the categories, or the label's
+  added sugars); `PackagedFoods` in `:core:data` keeps the ingredient and a bought dish of one serving (100 g without a
+  serving, or above 500 g), and never fetches a product twice. An unknown product opens a form of the label; Open Food
+  Facts unreachable offers « Réessayer » or « Le décrire ». The dish comes back through the saved state of the
+  navigation entry (`LogMealLinks`). Scanned on the S23; the return to the meal waits for a new scan.

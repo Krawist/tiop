@@ -38,7 +38,7 @@ private const val PLACE_ID_KEY = "placeId"
 @HiltViewModel
 internal class LogMealViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    dishes: DishRepository,
+    private val dishes: DishRepository,
     private val logger: MealLogger,
     places: PlaceRepository,
     location: LocationReader,
@@ -151,6 +151,16 @@ internal class LogMealViewModel @Inject constructor(
 
     override fun onPriceChange(text: String) {
         form.update { it.copy(price = text.filter(Char::isDigit)) }
+    }
+
+    /** Chooses the dish of the packaged food [dishId] just scanned, which was bought. */
+    fun onScannedDish(dishId: String) {
+        viewModelScope.launch {
+            dishes.getRecipe(dishId)?.dish?.let {
+                onChoose(DishChoice(id = it.id, name = it.name))
+                onBoughtSelected(true)
+            }
+        }
     }
 
     override fun onSave() {

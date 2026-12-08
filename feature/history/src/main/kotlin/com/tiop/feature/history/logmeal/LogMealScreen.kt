@@ -41,12 +41,27 @@ import com.tiop.core.engine.model.TiopStyle
 import com.tiop.feature.history.R
 import io.github.krawist.design.glass.GlassScreen
 
-/** « Enregistrer un repas » with its view model; [onClose] leaves it, [onSaved] follows the meal recorded. */
+/**
+ * « Enregistrer un repas » with its view model and the [links] it opens; the dish of a packaged food scanned comes
+ * back as [scannedDishId], chosen as bought.
+ */
 @Composable
-internal fun LogMealRoute(onClose: () -> Unit, onSaved: () -> Unit, viewModel: LogMealViewModel = hiltViewModel()) {
+internal fun LogMealRoute(links: LogMealLinks, scannedDishId: String?, viewModel: LogMealViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(state.saved) { if (state.saved) onSaved() }
-    LogMealScreen(state = state, actions = viewModel, placeActions = viewModel.place, onClose = onClose)
+    LaunchedEffect(state.saved) { if (state.saved) links.onSaved() }
+    LaunchedEffect(scannedDishId) {
+        scannedDishId?.let {
+            viewModel.onScannedDish(it)
+            links.onScannedTaken()
+        }
+    }
+    LogMealScreen(
+        state = state,
+        actions = viewModel,
+        placeActions = viewModel.place,
+        onClose = links.onClose,
+        onScan = links.onScan,
+    )
 }
 
 /**
@@ -59,6 +74,7 @@ internal fun LogMealScreen(
     actions: LogMealActions,
     placeActions: MealPlaceActions,
     onClose: () -> Unit,
+    onScan: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -86,7 +102,7 @@ internal fun LogMealScreen(
             )
         }
     }
-    if (state.searching) OtherDishSheet(state = state, actions = actions)
+    if (state.searching) OtherDishSheet(state = state, actions = actions, onScan = onScan)
 }
 
 /** Draws the question about the dish, the portion, where it comes from and its price when bought. */

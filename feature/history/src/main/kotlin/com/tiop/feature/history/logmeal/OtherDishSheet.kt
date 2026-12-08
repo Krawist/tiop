@@ -9,18 +9,27 @@ import com.tiop.core.design.component.TiopBottomSheet
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSearchField
+import com.tiop.core.design.component.TiopSecondaryButton
+import com.tiop.core.design.permission.rememberCameraRequest
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.feature.history.R
 
 /**
- * « Autre chose… »: a search of the dishes, each found one a row the user picks, and a last row that adds a dish named
- * as searched.
+ * « Autre chose… »: « Scanner un emballage », which asks for the camera then gives way to [onScan], a search of the
+ * dishes, each found one a row the user picks, and a last row that adds a dish named as searched.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun OtherDishSheet(state: LogMealUiState, actions: LogMealActions) {
+internal fun OtherDishSheet(state: LogMealUiState, actions: LogMealActions, onScan: () -> Unit) {
+    val scan = rememberCameraRequest { allowed ->
+        if (allowed) {
+            actions.onSearching(false)
+            onScan()
+        }
+    }
     TiopBottomSheet(title = stringResource(R.string.log_meal_other_title), onDismiss = { actions.onSearching(false) }) {
         Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
+            TiopSecondaryButton(text = stringResource(R.string.scan_open), onClick = scan)
             TiopSearchField(
                 value = state.query,
                 onValueChange = actions::onQueryChange,

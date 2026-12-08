@@ -64,4 +64,23 @@
     <string name="log_meal_size_small">Small</string>
     <string name="log_meal_title">Your meal</string>
     <string name="log_meal_yes">Yes, %1$s</string>
+    <string name="scan_carbohydrates">Carbohydrates</string>
+    <string name="scan_describe">Describe it</string>
+    <string name="scan_energy">Energy</string>
+    <string name="scan_fat">Fat</string>
+    <string name="scan_hint">Aim at the barcode of the package.</string>
+    <string name="scan_name">Name of the product</string>
+    <string name="scan_name_missing">Give it a name.</string>
+    <string name="scan_offline">Open Food Facts does not answer. Check your connection, or describe the product yourself.</string>
+    <string name="scan_open">Scan a package</string>
+    <string name="scan_per_100g">Per 100 g</string>
+    <string name="scan_protein">Protein</string>
+    <string name="scan_retry">Try again</string>
+    <string name="scan_salt">Salt</string>
+    <string name="scan_save">Save</string>
+    <string name="scan_serving">One serving</string>
+    <string name="scan_sugars">of which sugars</string>
+    <string name="scan_sweet">Sweet product (biscuits, cakes, sodas)</string>
+    <string name="scan_title">Scan a package</string>
+    <string name="scan_unknown">Open Food Facts does not know this product. Copy what its label says.</string>
 </resources>

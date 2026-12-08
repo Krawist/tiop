@@ -1,10 +1,14 @@
 package com.tiop.feature.history
 
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
+import com.tiop.feature.history.logmeal.LogMealLinks
 import com.tiop.feature.history.logmeal.LogMealRoute
+import com.tiop.feature.history.scan.ScanRoute
 import java.time.LocalDate
 import kotlinx.serialization.Serializable
 
@@ -23,6 +27,12 @@ internal data object HistoryRoute
  */
 @Serializable
 internal data class LogMealRoute(val dishId: String? = null, val cookedPortions: Int = 0, val placeId: String? = null)
+
+@Serializable
+internal data object ScanRoute
+
+// The key the dish of a scanned product goes back under, in the saved state of « Enregistrer un repas ».
+private const val SCANNED_DISH_KEY = "scannedDishId"
 
 /**
  * Opens « Enregistrer un repas », for the dish [dishId] just cooked in [cookedPortions] portions when given, or for a
@@ -53,14 +63,34 @@ fun NavGraphBuilder.historyGraph(
             )
         }
     }
-    composable<LogMealRoute> {
+    composable<LogMealRoute> { entry ->
+        // The dish of a packaged food scanned comes back in the saved state of this screen's entry.
+        val scanned by entry.savedStateHandle.getStateFlow<String?>(
+            SCANNED_DISH_KEY,
+            null,
+        ).collectAsStateWithLifecycle()
         LogMealRoute(
-            onClose = { navController.popBackStack() },
-            // A meal is recorded at the time it is saved, so its day is today.
-            onSaved = {
+            links = LogMealLinks(
+                onClose = { navController.popBackStack() },
+                // A meal is recorded at the time it is saved, so its day is today.
+                onSaved = {
+                    navController.popBackStack()
+                    onOpenDay(LocalDate.now())
+                },
+                onScan = { navController.navigate(ScanRoute) },
+                onScannedTaken = { entry.savedStateHandle[SCANNED_DISH_KEY] = null },
+            ),
+            scannedDishId = scanned,
+        )
+    }
+    // The dish of the product goes back to « Enregistrer un repas », which waits for it in its saved state.
+    composable<ScanRoute> {
+        ScanRoute(
+            onDish = { dishId ->
+                navController.previousBackStackEntry?.savedStateHandle?.set(SCANNED_DISH_KEY, dishId)
                 navController.popBackStack()
-                onOpenDay(LocalDate.now())
             },
+            onClose = { navController.popBackStack() },
         )
     }
 }

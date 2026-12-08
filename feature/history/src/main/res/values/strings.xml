@@ -64,4 +64,23 @@
     <string name="log_meal_size_small">Petite</string>
     <string name="log_meal_title">Ton repas</string>
     <string name="log_meal_yes">Oui, %1$s</string>
+    <string name="scan_carbohydrates">Glucides</string>
+    <string name="scan_describe">Le décrire</string>
+    <string name="scan_energy">Énergie</string>
+    <string name="scan_fat">Lipides</string>
+    <string name="scan_hint">Vise le code-barres du paquet.</string>
+    <string name="scan_name">Nom du produit</string>
+    <string name="scan_name_missing">Donne-lui un nom.</string>
+    <string name="scan_offline">Open Food Facts ne répond pas. Vérifie ta connexion, ou décris le produit toi-même.</string>
+    <string name="scan_open">Scanner un emballage</string>
+    <string name="scan_per_100g">Pour 100 g</string>
+    <string name="scan_protein">Protéines</string>
+    <string name="scan_retry">Réessayer</string>
+    <string name="scan_salt">Sel</string>
+    <string name="scan_save">Enregistrer</string>
+    <string name="scan_serving">Une portion</string>
+    <string name="scan_sugars">dont sucres</string>
+    <string name="scan_sweet">Produit sucré (biscuits, gâteaux, sodas)</string>
+    <string name="scan_title">Scanner un emballage</string>
+    <string name="scan_unknown">Open Food Facts ne connaît pas ce produit. Recopie ce que dit son étiquette.</string>
 </resources>

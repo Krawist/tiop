@@ -68,6 +68,9 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   from the history yet, and no rule uses it so far (the activity of today counts once a session has ended, for a user
   who eats after the sport). The sport days seen in four weeks are offered under « Ton rythme », not under the sport
   row. The rationale screen of Health Connect keeps its layout, with the new texts.
+- **Packaged foods (TIO-09).** A scanned product is one serving (the label's, 100 g without one or above 500 g, which
+  is the package), but the meal's portion still follows the user's meal size: with one meal a day, a yogurt counts 1.5
+  servings. The scan has no mockup; it follows the page « Composants ».
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 
@@ -90,3 +93,8 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   no session, no calorie): Samsung Health does not share its data with Health Connect yet. In Samsung Health,
   Paramètres, Health Connect, let it write the steps, the exercise, the active calories and the weight; the next read
   (at start or daily) then brings them.
+
+- TIO-09: scanned on the S23 (« Broli » found on Open Food Facts), but the product did not come back to « Enregistrer
+  un repas » and its serving was 1 kg; both are fixed and wait for a new scan. Also check a reminder opened while the
+  app is closed (`adb shell am start -n com.tiop.debug/com.tiop.MainActivity --es com.tiop.reminder.target log_meal`
+  after a force stop): it opens « Enregistrer un repas ».
