@@ -21,6 +21,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.component.CardPadding
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopSwitch
@@ -53,7 +54,8 @@ fun TiopHealthSyncRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = RowMinHeight)
-                    .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+                    .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+                    .padding(horizontal = CardPadding),
                 horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

@@ -10,13 +10,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -26,7 +24,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.tiop.core.design.theme.TiopRadius
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -46,8 +43,8 @@ private const val CLASSIC_SELECTED_ALPHA = 0.08f
 private const val DISABLED_ALPHA = 0.45f
 
 /**
- * One row of a choice sheet: the [option]'s title and subtitle, and a control on the right, filled when the option is
- * [selected]. The whole row is the touch target.
+ * One row of a choice sheet, in a [TiopCard]: the [option]'s title and subtitle, and a control on the right, filled
+ * when the option is [selected]. The whole row, from edge to edge of the card, is the touch target.
  *
  * @param multiple Whether several options can be ticked: the control is then a square box instead of a ring.
  */
@@ -66,14 +63,12 @@ fun <T> TiopSelectOption(
         TiopTheme.style == TiopStyle.Glass -> palette.glassSelected
         else -> palette.terracotta.copy(alpha = CLASSIC_SELECTED_ALPHA)
     }
-    val shape = RoundedCornerShape(TiopRadius.small)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = OptionMinHeight)
             .alpha(if (option.enabled) 1f else DISABLED_ALPHA)
-            .clip(shape)
-            .background(background, shape)
+            .background(background)
             .selectable(
                 selected = selected,
                 enabled = option.enabled,

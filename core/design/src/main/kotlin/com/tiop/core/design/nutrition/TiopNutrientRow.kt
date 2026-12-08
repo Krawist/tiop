@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,6 +18,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.component.CardDivider
+import com.tiop.core.design.component.CardPadding
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.theme.TiopSpacing
@@ -29,10 +30,6 @@ import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 
 private val RowGap = 6.dp
-private val DividerWidth = 1.dp
-
-// On glass, the divider is ink at 8 % so that the backdrop shows through it.
-private const val GLASS_DIVIDER_ALPHA = 0.08f
 
 /**
  * One nutrient in a [TiopCard]: its name, amount and status pill, its bar, then its good zone in words. The whole row
@@ -69,7 +66,7 @@ fun TiopNutrientRow(
                     contentDescription = description
                     role = Role.Button
                 }
-                .padding(vertical = TiopSpacing.space3),
+                .padding(horizontal = CardPadding, vertical = TiopSpacing.space3),
             verticalArrangement = Arrangement.spacedBy(RowGap),
         ) {
             Row(
@@ -93,14 +90,7 @@ fun TiopNutrientRow(
                 )
             }
         }
-        if (!last) {
-            val divider = if (TiopTheme.style == TiopStyle.Glass) {
-                palette.ink.copy(alpha = GLASS_DIVIDER_ALPHA)
-            } else {
-                palette.line
-            }
-            HorizontalDivider(thickness = DividerWidth, color = divider)
-        }
+        if (!last) CardDivider()
     }
 }
 
