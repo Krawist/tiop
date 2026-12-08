@@ -114,7 +114,8 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   out through `tools/catalogue/dropped-recipes.json`: version 5 holds 387 recipes. Most Wikibooks dishes have no kind, so « Autres plats » is the largest group of « Toutes les recettes ».
 
 - TIO-29: Tiop's side is done; Cauri's side is not (`docs/cauri-link.md`, end). On the S23 the row « Cauri » reads
-  « Non autorisé »: Cauri's debug build is installed but does not declare `com.cauri.permission.LINK` yet. Once
+  « Non autorisé »: Cauri's debug build is installed but does not declare `com.cauri.debug.permission.LINK` yet (CAU-59, on its
+  branch). Once
   Cauri has it, install Tiop again so Android grants the permission. The dish to buy, « J'y vais » and « C'était
   quoi ? » are covered by the tests only: the phone has no place with a price yet. `TiopPlaceBox` and `TiopNote` are
   not on the page « Composants » yet: add them there. Walking minutes are not on the buy card yet (the mockup shows

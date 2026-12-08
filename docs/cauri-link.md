@@ -4,14 +4,16 @@ Tiop and Cauri run on the same phone and talk to each other locally. Nothing goe
 pending expense when the user goes to buy a meal. Cauri lets Tiop read its food expenses, so Tiop can ask what was
 eaten.
 
-This page is the contract. Tiop follows it since TIO-29. Cauri needs its own ticket to follow it (see the end).
+This page is the contract. Tiop follows it since TIO-29, Cauri since CAU-59.
 
 ## Packages and permission
 
 - Cauri is `com.cauri`, or `com.cauri.debug` for a debug build. Tiop uses the first one installed, in that order.
-- Cauri declares one permission, `com.cauri.permission.LINK`, with the protection level `signature`. Both apps are
-  signed with the same key, so Android grants it to Tiop without asking. Tiop declares
-  `<uses-permission android:name="com.cauri.permission.LINK" />`.
+- Each build of Cauri declares its own permission, `<package>.permission.LINK` (`com.cauri.permission.LINK` and
+  `com.cauri.debug.permission.LINK`), with the protection level `signature`. One name for both would not work: Android
+  refuses a second app that declares a permission already declared by an app signed with another key, and the
+  release and debug builds use different keys. Tiop declares both with `<uses-permission>`; Android grants the one of
+  the build signed with Tiop's own key, without asking.
 - Tiop declares both packages in `<queries>`, so it can see whether Cauri is installed.
 - Android grants a permission only when the app that declares it is already installed. When Tiop was installed
   before the version of Cauri that declares the permission, Tiop must be installed again (an update is enough).
@@ -23,7 +25,7 @@ This page is the contract. Tiop follows it since TIO-29. Cauri needs its own tic
 Tiop sends one explicit broadcast when the user taps « J'y vais » on a dish to buy. Nothing is sent without that tap.
 
 - Action: `com.cauri.action.ADD_PENDING_EXPENSE`, with the package of Cauri set on the intent.
-- Cauri's receiver is exported and protected by `com.cauri.permission.LINK`.
+- Cauri's receiver is exported and protected by `<package>.permission.LINK`.
 - Extras:
 
 | Extra                        | Type     | Content                                                          |
@@ -32,17 +34,18 @@ Tiop sends one explicit broadcast when the user taps « J'y vais » on a dish to
 | `com.cauri.extra.AMOUNT`     | `Long`   | The estimated amount, in CFA francs (the last price paid there)   |
 | `com.cauri.extra.CATEGORY`   | `String` | Always `food`                                                    |
 | `com.cauri.extra.MERCHANT`   | `String` | The name of the place                                            |
-| `com.cauri.extra.LATITUDE`   | `Double` | Where the place is                                               |
-| `com.cauri.extra.LONGITUDE`  | `Double` | Where the place is                                               |
+| `com.cauri.extra.LATITUDE`   | `Double` | Where the place is; optional, Cauri may ignore it                 |
+| `com.cauri.extra.LONGITUDE`  | `Double` | Where the place is; optional, Cauri may ignore it                 |
 | `com.cauri.extra.NOTE`       | `String` | The name of the dish                                             |
-| `com.cauri.extra.SOURCE`     | `String` | Always `tiop`                                                    |
+| `com.cauri.extra.SOURCE`     | `String` | Always `tiop`; optional, Cauri may ignore it                      |
 
 Cauri keeps the expense as pending. The user confirms it or corrects the amount later, in Cauri. A second broadcast
-with the same reference replaces the first one.
+with the same reference replaces the first one while it waits; once the user confirmed it or set it aside, their
+answer stays.
 
 ## Cauri to Tiop: the food expenses
 
-Cauri exports a read-only content provider, protected by `com.cauri.permission.LINK` (read and write).
+Cauri exports a content provider, protected by `<package>.permission.LINK` (read and write).
 
 - Authority: the package of Cauri followed by `.food`, such as `com.cauri.food`.
 - Query: `content://<authority>/expenses?since=<epoch milliseconds>` gives the expenses made since that time, the oldest
@@ -59,6 +62,7 @@ Cauri exports a read-only content provider, protected by `com.cauri.permission.L
 | `reference`   | `TEXT`    | The Tiop reference when the expense came from « J'y vais »; else `NULL`   |
 | `meal_id`     | `TEXT`    | The Tiop meal linked to it; `NULL` while none is linked                    |
 
+- An expense split in parts gives one row per part, each with its own `id`.
 - Update: `content://<authority>/expenses/<id>` with `meal_id` set links the expense to a Tiop meal. Tiop does it once
   the user said what they ate. An expense with a `meal_id` is never asked again.
 
@@ -69,6 +73,6 @@ again.
 
 ## What Cauri needs (its own ticket)
 
-- The permission `com.cauri.permission.LINK` (`signature`).
+- The permission `<package>.permission.LINK` (`signature`), one per build.
 - The receiver of `com.cauri.action.ADD_PENDING_EXPENSE`, which saves a pending expense of the category food.
 - The provider `<package>.food` with the query and the update above.

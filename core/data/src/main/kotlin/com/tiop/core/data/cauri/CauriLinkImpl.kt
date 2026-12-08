@@ -92,12 +92,23 @@ internal class CauriLinkImpl @Inject constructor(
     }
 
     /** Returns where the link stands, the user having turned it on when [linked]. */
-    private fun statusOf(linked: Boolean): CauriStatus = when {
-        installedPackage() == null -> CauriStatus.NotInstalled
-        context.checkSelfPermission(PERMISSION_LINK) != PackageManager.PERMISSION_GRANTED -> CauriStatus.NotAllowed
-        linked -> CauriStatus.Connected
-        else -> CauriStatus.Off
+    private fun statusOf(linked: Boolean): CauriStatus {
+        val app = installedPackage()
+        return when {
+            app == null -> CauriStatus.NotInstalled
+            context.checkSelfPermission(
+                permissionOf(app),
+            ) != PackageManager.PERMISSION_GRANTED -> CauriStatus.NotAllowed
+            linked -> CauriStatus.Connected
+            else -> CauriStatus.Off
+        }
     }
+
+    /**
+     * Returns the permission the build [app] of Cauri declares: each build its own, because Android refuses two apps
+     * signed with different keys that declare the same permission.
+     */
+    private fun permissionOf(app: String): String = "$app$PERMISSION_SUFFIX"
 
     /** Returns the package of Cauri on the phone, the release one first, or `null` when there is none. */
     private fun installedPackage(): String? = CAURI_PACKAGES.firstOrNull { app ->
@@ -114,7 +125,7 @@ internal class CauriLinkImpl @Inject constructor(
         const val TAG = "CauriLink"
         val Linked = booleanPreferencesKey("cauri_linked")
         val CAURI_PACKAGES = listOf("com.cauri", "com.cauri.debug")
-        const val PERMISSION_LINK = "com.cauri.permission.LINK"
+        const val PERMISSION_SUFFIX = ".permission.LINK"
         const val ACTION_ADD_PENDING_EXPENSE = "com.cauri.action.ADD_PENDING_EXPENSE"
         const val EXTRA_REFERENCE = "com.cauri.extra.REFERENCE"
         const val EXTRA_AMOUNT = "com.cauri.extra.AMOUNT"

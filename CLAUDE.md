@@ -487,7 +487,7 @@ one depending on the other.
   `tools/catalogue/dropped-recipes.json` (`BuildInputs.dropped`) lists dish IDs to leave out: the Wikibooks copies of
   Eru, Mbongo Tchobi and Sangah. Catalogue version 5: 387 recipes.
 - [ ] **TIO-29** — Tiop's side of the link with Cauri, on the contract `docs/cauri-link.md` (permission
-  `com.cauri.permission.LINK`, signature; broadcast `com.cauri.action.ADD_PENDING_EXPENSE`; provider
+  `<package>.permission.LINK` of each build of Cauri, signature; broadcast `com.cauri.action.ADD_PENDING_EXPENSE`; provider
   `<package>.food/expenses`). Dishes to buy: `BuyOption` and `SuggestionKind.Buy` in `:core:engine` (first on a busy day
   or a day the user often buys, after cooking otherwise); `CandidateReader.buyOptions` gives the dishes of the places
   open now, the cheapest first. « Aujourd'hui »: the card shows the place (`TiopPlaceBox`), « J'y vais » sends the
