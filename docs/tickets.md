@@ -236,7 +236,8 @@ Cookbook, normalizes and merges, and writes `catalogue-v<N>.json` into the app's
   nutrition is complete.
 - The app imports the asset at first launch and after an update that raises `N`. An update adds and corrects recipes
   but never overwrites a recipe the user edited, and never brings back one the user removed.
-- The first version is accepted when at least 80 % of the catalogue has complete nutrition.
+- The first version is accepted when the Cameroonian recipes of the Wikibooks Cookbook are all present and at least 80 %
+  of the catalogue has complete nutrition.
 
 Size: M. Dependencies: TIO-11, TIO-12, TIO-14.
 
@@ -665,3 +666,19 @@ any part of it, and without Health Connect at all the profile and the sport days
 
 Size: L. Dependencies: TIO-41, TIO-31, TIO-36. Mockup: « Santé et nutrition », whose « Tiop envoie, il ne lit rien »
 is replaced by the text above.
+
+### TIO-43 · Add more Cameroonian dishes to the catalogue
+
+Follow-up of TIO-15, whose sources hold few Cameroonian dishes (10 from the Wikibooks Cookbook, none from TheMealDB).
+The catalogue gains the dishes eaten every day in Cameroon, such as eru, koki, mbongo tchobi, poulet DG, sanga,
+kondrè, achu, okok, sauce jaune, corn chaff, bobolo, sauce d'arachide or mbanga soup.
+
+- Recipes come from sources whose licence allows them in the app, or are written for Tiop (by hand, or drafted by the
+  model and reviewed by the user), with their origin and attribution like every catalogue recipe.
+- They go through the same normalization (TIO-13): every line matched to a food of the tables, quantities in grams per
+  portion, so their nutrition is complete.
+- The catalogue tool takes them as one more source, so a new version of the catalogue brings them to the app (TIO-15
+  rules: a dish the user edited or removed is kept as it is).
+- The build report lists them with whether their nutrition is complete.
+
+Size: M. Dependencies: TIO-15.

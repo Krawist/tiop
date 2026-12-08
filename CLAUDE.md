@@ -273,7 +273,7 @@ one depending on the other.
   six letters or more, and more than half of the smaller list of their five heaviest ingredients is shared. The most
   complete recipe (matched lines, steps, photo, time) is kept, the others' origins follow its own. Pairs refused in the
   build report are never merged, nor recipes whose source is `RecipeMerger.USER_SOURCE`.
-- [ ] **TIO-15** — catalogue tool in `tools/catalogue` (`:tools:catalogue:run --args="<N> [--cached]"`): crawls
+- [x] **TIO-15** — catalogue tool in `tools/catalogue` (`:tools:catalogue:run --args="<N> [--cached]"`): crawls
   Wikibooks then TheMealDB (`--cached` reuses `tools/catalogue/build/crawl/`), normalizes, merges, writes
   `core/data/src/main/assets/catalogue/catalogue-v<N>.json` (`Catalogue`, read and written by `CatalogueCodec` in
   `:core:sources`) and `docs/catalogue-report.md`. `picks.json` (name → ingredient ID) and `refused-merges.json` are
@@ -284,7 +284,7 @@ one depending on the other.
   spices, extracts and stocks count as 0 g). The parser reads TheMealDB's habits (a unit without number is one,
   « juice of 1 lemon », oil « for frying » is 30 g per recipe). `HttpGetter` waits on « 429 ». Left: a full crawl with
   the new aliases (run it from `installDist`, so a build does not swap its classes), and the 80 % check; 17 % before
-  USDA. Blockers in `docs/blockers.md`.
+  USDA. Blockers in `docs/blockers.md`. Accepted as done on 2026-12-08; more Cameroonian dishes come with TIO-43.
 - [x] **TIO-20** — `MealLog`, `MealOrigin` (Cooked, Leftover, Bought, Snack), `PortionSize` (0.75, 1, 1.5) and
   `Leftover` in `:core:engine` (`meal/`); `PortionRules`: the meal portion is 1 for three meals a day, a quarter more
   per meal less, ×1.25 on a sport day (an assumption, see `docs/blockers.md`); portions to cook = portion × household
