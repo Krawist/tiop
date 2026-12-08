@@ -223,7 +223,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « agushi seeds »
 - 1 × « bazeen dough »
 
-## Low-confidence matches (6750 lines, 3458 names)
+## Low-confidence matches (6749 lines, 3457 names)
 
 - 144 × « salt to taste » → `fao-13_015`
 - 119 × « white granulated sugar » → `fao-13_002`

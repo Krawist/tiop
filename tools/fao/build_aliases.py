@@ -43,8 +43,11 @@ ALIASES = [
     ('02_005', ['cocoyam', 'macabo'], None, 200, None),
     ('02_015', ['taro'], None, 200, None),
     ('08_001', ['egg', 'large egg', 'oeuf', 'œuf'], None, 50, None),
-    ('07_030', ['chicken', 'whole chicken', 'poulet', 'poulet entier'], None, 1300, None),
-    ('07_030', ['chicken thigh', 'chicken leg', 'chicken drumstick', 'chicken piece', 'chicken wing', 'cuisse de poulet', 'pilon de poulet'], None, 120, None),
+    # The table counts the edible part: a chicken of 1.3 kg gives about 900 g of meat and skin, a piece of 120 g about
+    # 85 g; the bones bring nothing.
+    ('07_030', ['chicken', 'whole chicken', 'poulet', 'poulet entier'], None, 900, None),
+    ('07_030', ['chicken thigh', 'chicken leg', 'chicken drumstick', 'chicken piece', 'chicken wing', 'cuisse de poulet', 'cuisses de poulet', 'pilon de poulet',
+                'pilons de poulet'], None, 85, None),
     ('07_033', ['chicken breast', 'chicken fillet', 'blanc de poulet', 'filet de poulet'], None, 150, None),
     ('07_002', ['beef', 'stew beef', 'stewing beef', 'beef meat', 'beef chuck', 'meat', 'bœuf', 'boeuf', 'viande', 'viande de bœuf'], None, None, None),
     ('07_023', ['ground beef', 'minced beef', 'mince', 'viande hachée', 'bœuf haché'], None, None, None),

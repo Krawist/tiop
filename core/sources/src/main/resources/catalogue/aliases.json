@@ -352,7 +352,7 @@
     "poulet entier"
    ],
    "density": null,
-   "pieceGrams": 1300,
+   "pieceGrams": 900,
    "canGrams": null
   },
   {
@@ -364,10 +364,12 @@
     "chicken piece",
     "chicken wing",
     "cuisse de poulet",
-    "pilon de poulet"
+    "cuisses de poulet",
+    "pilon de poulet",
+    "pilons de poulet"
    ],
    "density": null,
-   "pieceGrams": 120,
+   "pieceGrams": 85,
    "canGrams": null
   },
   {
