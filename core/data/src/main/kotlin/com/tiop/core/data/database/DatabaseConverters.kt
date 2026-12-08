@@ -2,6 +2,8 @@ package com.tiop.core.data.database
 
 import androidx.room.TypeConverter
 import java.time.DayOfWeek
+import java.time.Instant
+import java.time.LocalDate
 
 /** Column types Room does not store natively. */
 internal class DatabaseConverters {
@@ -19,6 +21,20 @@ internal class DatabaseConverters {
 
     @TypeConverter
     fun textToTags(text: String): Set<String> = if (text.isEmpty()) emptySet() else text.split(TAG_SEPARATOR).toSet()
+
+    // Moments, as milliseconds since 1970-01-01 UTC, so a range of time is a range of numbers.
+    @TypeConverter
+    fun instantToMillis(instant: Instant): Long = instant.toEpochMilli()
+
+    @TypeConverter
+    fun millisToInstant(millis: Long): Instant = Instant.ofEpochMilli(millis)
+
+    // Days, as ISO text « 2026-12-08 », which sorts like the days.
+    @TypeConverter
+    fun dateToText(date: LocalDate): String = date.toString()
+
+    @TypeConverter
+    fun textToDate(text: String): LocalDate = LocalDate.parse(text)
 
     private companion object {
         const val TAG_SEPARATOR = "\u001F"

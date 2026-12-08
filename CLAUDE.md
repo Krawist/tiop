@@ -285,3 +285,9 @@ one depending on the other.
   « juice of 1 lemon », oil « for frying » is 30 g per recipe). `HttpGetter` waits on « 429 ». Left: a full crawl with
   the new aliases (run it from `installDist`, so a build does not swap its classes), and the 80 % check; 17 % before
   USDA. Blockers in `docs/blockers.md`.
+- [x] **TIO-20** — `MealLog`, `MealOrigin` (Cooked, Leftover, Bought, Snack), `PortionSize` (0.75, 1, 1.5) and
+  `Leftover` in `:core:engine` (`meal/`); `PortionRules`: the meal portion is 1 for three meals a day, a quarter more
+  per meal less, ×1.25 on a sport day (an assumption, see `docs/blockers.md`); portions to cook = portion × household
+  × days; a leftover keeps the portions not eaten, at most the eaten portions × the days the dish keeps; eating takes
+  from it; past `goodUntil` it is dropped. `TiopDatabase` version 5: `meal_logs` and `leftovers` (instants as epoch
+  milliseconds, days as ISO text); `MealRepository` and `LeftoverRepository` with their fakes.

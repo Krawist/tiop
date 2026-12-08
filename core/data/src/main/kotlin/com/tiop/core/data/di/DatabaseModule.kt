@@ -29,4 +29,10 @@ internal object DatabaseModule {
 
     @Provides
     fun provideExclusionDao(database: TiopDatabase) = database.exclusionDao()
+
+    @Provides
+    fun provideMealDao(database: TiopDatabase) = database.mealDao()
+
+    @Provides
+    fun provideLeftoverDao(database: TiopDatabase) = database.leftoverDao()
 }

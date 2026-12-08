@@ -2,6 +2,8 @@ package com.tiop.core.data.di
 
 import com.tiop.core.engine.catalogue.ExclusionRules
 import com.tiop.core.engine.catalogue.ExclusionRulesImpl
+import com.tiop.core.engine.meal.PortionRules
+import com.tiop.core.engine.meal.PortionRulesImpl
 import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.DishNutrition
@@ -28,4 +30,7 @@ internal interface EngineModule {
 
     @Binds
     fun bindNutrientStatuses(impl: NutrientStatusesImpl): NutrientStatuses
+
+    @Binds
+    fun bindPortionRules(impl: PortionRulesImpl): PortionRules
 }

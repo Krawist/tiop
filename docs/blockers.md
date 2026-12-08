@@ -15,6 +15,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   translation of the names most used (by the model once a key is set, then kept in the asset) would fix it.
 - **Structured output restricted to an enum (TIO-13).** The ticket asks for an `enum` of the candidates. The answer
   class gives a fixed schema, so Claude answers a number instead, and a number outside the list counts as « none ».
+- **Portion of one meal a day (TIO-20).** The ticket says the portion grows when the user eats fewer meals, without a
+  figure. It is 1 standard portion for three meals a day or more, a quarter more for each meal less (1.5 for one meal
+  a day), then a quarter more on a sport day. Computing it from the day's energy target would be closer, but needs the
+  dish's nutrition, which is often unknown.
 - **Map (TIO-19 and next).** MapLibre with OpenStreetMap tiles is the proposal: free, no key. To confirm.
 - **`TiopMotion` in the Kit.** It was copied from Griot. Moving it to the Kit would share it; it changes the Kit.
 - **FAO licence.** The WAFCT 2019 table is for non-commercial use, share-alike. To check before any public release.
