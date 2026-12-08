@@ -3,7 +3,6 @@ package com.tiop.core.data.preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.TiopStyle
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
@@ -175,34 +174,6 @@ internal class UserPreferencesRepositoryImplTest {
 
             // then
             style shouldBe TiopStyle.Classic
-        }
-    }
-
-    @Nested
-    inner class NutritionGoalPreference {
-        @Test
-        fun `should maintain until changed`() = runTest {
-            // given
-            val repository = UserPreferencesRepositoryImpl(dataStore())
-
-            // when
-            val goal = repository.nutritionGoal.first()
-
-            // then
-            goal shouldBe NutritionGoal.Maintain
-        }
-
-        @ParameterizedTest
-        @EnumSource(NutritionGoal::class)
-        fun `should give back the saved goal`(goal: NutritionGoal) = runTest {
-            // given
-            val repository = UserPreferencesRepositoryImpl(dataStore())
-
-            // when
-            repository.setNutritionGoal(goal)
-
-            // then
-            repository.nutritionGoal.first() shouldBe goal
         }
     }
 }

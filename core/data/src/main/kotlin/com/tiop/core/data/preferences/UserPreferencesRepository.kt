@@ -1,10 +1,9 @@
 package com.tiop.core.data.preferences
 
-import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.TiopStyle
 import kotlinx.coroutines.flow.Flow
 
-/** Small user settings that are not business data. The Room database will hold everything else. */
+/** Small user settings that are not business data. The Room database holds everything else. */
 interface UserPreferencesRepository {
     /** Whether the user went through « Bienvenue »; `false` until then. */
     val onboardingCompleted: Flow<Boolean>
@@ -21,9 +20,6 @@ interface UserPreferencesRepository {
     /** How the screens look; [TiopStyle.Classic] until changed. */
     val style: Flow<TiopStyle>
 
-    /** What the user wants from their meals; [NutritionGoal.Maintain] until changed. */
-    val nutritionGoal: Flow<NutritionGoal>
-
     /** Remembers that the user went through « Bienvenue »: the app then opens on Aujourd'hui. */
     suspend fun setOnboardingCompleted()
 
@@ -38,7 +34,4 @@ interface UserPreferencesRepository {
 
     /** Saves how the screens look; every screen follows at once. */
     suspend fun setStyle(style: TiopStyle)
-
-    /** Saves what the user wants from their meals. */
-    suspend fun setNutritionGoal(goal: NutritionGoal)
 }

@@ -98,8 +98,8 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
 |-----------------------|----------------------------------------------------------------------------------|
 | `:app`                | Application, `TiopApp`, navigation wiring, floating bottom bar, signing          |
 | `:core:design`        | `TiopTheme`, palette, type, radii, spacing, the two styles, backdrop, components |
-| `:core:data`          | DataStore `UserPreferencesRepository`; Room plugin wired, no database class yet  |
-| `:core:engine`        | Pure Kotlin: `TiopStyle`, `Mood`, `NutritionGoal`, `NutrientStatus`; rules later |
+| `:core:data`          | DataStore `UserPreferencesRepository`; Room `TiopDatabase` and repositories     |
+| `:core:engine`        | Pure Kotlin: shared models (`TiopStyle`, `Mood`, `Nutrient`…) and the rules     |
 | `:core:ai`            | Empty (AI providers by capability come later)                                    |
 | `:feature:onboarding` | « Bienvenue »                                                                    |
 | `:feature:today`      | « Aujourd'hui », with the button to Réglages                                     |
@@ -159,3 +159,8 @@ one depending on the other.
   `NutrientFigure`, `NutrientInfo` and `NutrientZone` (in `:core:engine`, ahead of TIO-30). The bar scale ends 20 % past
   the maximum, or at 1.8 times the minimum without a maximum. `TiopBottomSheet` takes a `null` title when the content
   draws its own header. Checks pass locally. Left: checking on a phone once a screen uses them.
+- [x] **TIO-30** — `Nutrient` (with its `limit` flag), `Sex`, `NutritionProfile` and `NutrientZoneOverride` in
+  `:core:engine`. `TiopDatabase` (version 1) in `:core:data` with `nutrition_profiles` and `nutrient_zone_overrides`,
+  keyed by `userId` (`LOCAL_USER_ID`); `NutritionProfileRepository` and its fake. The goal preference of TIO-01 was
+  removed: no screen could set it yet, so nothing had to be migrated. Room tests run on the JVM with the bundled
+  SQLite driver; use `@Insert(onConflict = REPLACE)`, not `@Upsert`, which fails with that driver.

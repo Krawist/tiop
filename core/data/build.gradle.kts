@@ -19,4 +19,5 @@ dependencies {
     testFixturesImplementation(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.sqlite.bundled.jvm)
 }

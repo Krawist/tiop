@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.TiopStyle
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -26,10 +25,6 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
     override val householdSize: Flow<Int> = dataStore.data.map { it[HouseholdSize] ?: 1 }
 
     override val style: Flow<TiopStyle> = dataStore.data.map { it[Style].toEnumOr(TiopStyle.Classic) }
-
-    override val nutritionGoal: Flow<NutritionGoal> = dataStore.data.map {
-        it[Goal].toEnumOr(NutritionGoal.Maintain)
-    }
 
     override suspend fun setOnboardingCompleted() {
         dataStore.edit { it[OnboardingCompleted] = true }
@@ -51,17 +46,12 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         dataStore.edit { it[Style] = style.name }
     }
 
-    override suspend fun setNutritionGoal(goal: NutritionGoal) {
-        dataStore.edit { it[Goal] = goal.name }
-    }
-
     private companion object {
         val OnboardingCompleted = booleanPreferencesKey("onboarding_completed")
         val FirstName = stringPreferencesKey("first_name")
         val MealsPerDay = intPreferencesKey("meals_per_day")
         val HouseholdSize = intPreferencesKey("household_size")
         val Style = stringPreferencesKey("style")
-        val Goal = stringPreferencesKey("nutrition_goal")
     }
 }
 

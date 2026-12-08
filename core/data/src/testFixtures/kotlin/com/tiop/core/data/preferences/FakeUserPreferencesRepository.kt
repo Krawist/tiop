@@ -1,6 +1,5 @@
 package com.tiop.core.data.preferences
 
-import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.TiopStyle
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -11,7 +10,6 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
     override val mealsPerDay = MutableStateFlow(1)
     override val householdSize = MutableStateFlow(1)
     override val style = MutableStateFlow(TiopStyle.Classic)
-    override val nutritionGoal = MutableStateFlow(NutritionGoal.Maintain)
 
     override suspend fun setOnboardingCompleted() {
         onboardingCompleted.value = true
@@ -31,9 +29,5 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
 
     override suspend fun setStyle(style: TiopStyle) {
         this.style.value = style
-    }
-
-    override suspend fun setNutritionGoal(goal: NutritionGoal) {
-        nutritionGoal.value = goal
     }
 }
