@@ -3,6 +3,7 @@ package com.tiop.core.data.catalogue
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.model.RecipeOrigin
 import com.tiop.core.sources.catalogue.Catalogue
 import com.tiop.core.sources.catalogue.CatalogueCodecImpl
 import io.kotest.matchers.booleans.shouldBeFalse
@@ -94,6 +95,27 @@ internal class CatalogueImporterImplTest {
         }
 
         @Test
+        fun `should retire the dishes of its sources it no longer holds, but those a meal uses`() = runTest {
+            // given
+            dishes.saveRecipe(recipe(id = "my-id-1", name = "my-name-1", source = "themealdb"))
+            dishes.saveRecipe(recipe(id = "my-id-2", name = "my-name-2", source = "themealdb"))
+            dishes.saveRecipe(recipe(id = "my-id-3", name = "my-name-3", source = "user"))
+            dishes.used += "my-id-2"
+            val importer = importerOf(
+                Catalogue(
+                    version = 1,
+                    recipes = listOf(recipe(id = "my-id-4", name = "my-name-4", source = "themealdb")),
+                ),
+            )
+
+            // when
+            importer.importIfNeeded()
+
+            // then
+            dishes.recipes.value.keys shouldContainExactly setOf("my-id-2", "my-id-3", "my-id-4")
+        }
+
+        @Test
         fun `should import nothing when the app ships no catalogue`() = runTest {
             // given
             val importer = CatalogueImporterImpl(
@@ -118,8 +140,8 @@ internal class CatalogueImporterImplTest {
             preferences = preferences,
         )
 
-        /** Returns a recipe of the dish [id] and [name], without lines. */
-        private fun recipe(id: String, name: String) = Recipe(
+        /** Returns a recipe of the dish [id] and [name], without lines, from the [source] when one is given. */
+        private fun recipe(id: String, name: String, source: String? = null) = Recipe(
             dish = Dish(
                 id = id,
                 name = name,
@@ -137,7 +159,18 @@ internal class CatalogueImporterImplTest {
             ),
             ingredients = emptyList(),
             steps = emptyList(),
-            origins = emptyList(),
+            origins = listOfNotNull(
+                source?.let {
+                    RecipeOrigin(
+                        source = it,
+                        externalId = "my-external-id",
+                        url = "my-url",
+                        licence = null,
+                        attribution = "my-attribution",
+                        revision = null,
+                    )
+                },
+            ),
         )
     }
 }

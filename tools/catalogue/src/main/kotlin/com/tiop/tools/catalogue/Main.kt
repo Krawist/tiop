@@ -25,7 +25,7 @@ private const val CRAWL_DIR = "tools/catalogue/build/crawl"
 /**
  * Builds the base catalogue: `./gradlew :tools:catalogue:run --args="<version> [--cached]"`. Crawls TheMealDB and the
  * Wikibooks Cookbook (or, with `--cached`, reads the last crawl), adds the Cameroonian recipes written for Tiop
- * (`tiop-recipes.json`), normalizes and merges, then writes
+ * (`tiop-recipes.json`), normalizes, keeps the African dishes ([AfricanAreas]) and merges them, then writes
  * `catalogue-v<version>.json` into the app's assets, in place of the older versions, and the review report into
  * `docs/`.
  */
@@ -52,6 +52,7 @@ internal fun main(args: Array<String>) {
                 refused = File(REFUSED).takeIf { it.exists() }
                     ?.let { Json.decodeFromString<List<Set<String>>>(it.readText()) }
                     ?: emptyList(),
+                areas = AfricanAreas,
             ),
             skippedPages = { skipped },
         )

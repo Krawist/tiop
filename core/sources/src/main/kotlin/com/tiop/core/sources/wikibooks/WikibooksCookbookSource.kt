@@ -59,11 +59,14 @@ class WikibooksCookbookSource(
         page?.jsonObject?.text("title")?.let { fetch(it) } ?: randomRecipe(tries - 1)
     }
 
-    /** Returns the categories to read, each with the area of its recipes: the African countries, then the others. */
+    /**
+     * Returns the categories to read, each with the area of its recipes: the African countries, the other African
+     * recipes, then the rest of the world.
+     */
     private suspend fun areaCategories(): List<Pair<String, String?>> {
         val countries = members(AFRICAN_RECIPES, namespace = CATEGORY_NAMESPACE)
             .map { it to it.removePrefix("Category:").removeSuffix(" recipes") }
-        return countries + (AFRICAN_RECIPES to null) + (METRIC_RECIPES to null)
+        return countries + (AFRICAN_RECIPES to AFRICAN) + (METRIC_RECIPES to null)
     }
 
     /** Returns the titles of the pages of [category] in [namespace], reading every continuation. */
@@ -136,6 +139,9 @@ class WikibooksCookbookSource(
         private const val PAGE_URL = "https://en.wikibooks.org/wiki/"
         private const val FILE_URL = "https://en.wikibooks.org/wiki/Special:FilePath/"
         private const val AFRICAN_RECIPES = "Category:African recipes"
+
+        // The area of the pages of « African recipes » that no country category holds.
+        private const val AFRICAN = "African"
         private const val METRIC_RECIPES = "Category:Recipes with metric units"
         private const val LICENCE = "CC BY-SA 4.0"
         private const val ATTRIBUTION = "Wikibooks Cookbook contributors"

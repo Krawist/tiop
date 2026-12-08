@@ -39,16 +39,18 @@ internal class CatalogueBuilderImpl(
             source.id to recipes
         }
         val all = normalized.values.flatten()
-        val merged = merger.merge(recipes = all.map { it.recipe }, refused = inputs.refused)
+        val kept = all.filter { it.recipe.dish.area in inputs.areas }
+        val merged = merger.merge(recipes = kept.map { it.recipe }, refused = inputs.refused)
         return BuildResult(
             catalogue = Catalogue(version = version, recipes = merged.recipes),
             report = BuildReport(
                 recipesBySource = normalized.mapValues { it.value.size },
                 skippedPages = skippedPages(),
-                unmatched = all.flatMap { it.lines }.filter { it.method == MatchMethod.None },
-                lowConfidence = all.flatMap { it.lines }
+                leftOut = all.size - kept.size,
+                unmatched = kept.flatMap { it.lines }.filter { it.method == MatchMethod.None },
+                lowConfidence = kept.flatMap { it.lines }
                     .filter { it.method != MatchMethod.None && it.confidence < SURE_CONFIDENCE },
-                servingsAssumed = all.filter(NormalizedRecipe::servingsAssumed).map { it.recipe.dish.id },
+                servingsAssumed = kept.filter(NormalizedRecipe::servingsAssumed).map { it.recipe.dish.id },
                 merges = merged.merges,
                 completeIds = merged.recipes.filter(::isComplete).map { it.dish.id }.toSet(),
                 cameroonian = merged.recipes.filter { it.dish.area == CAMEROONIAN }.associate {

@@ -1,8 +1,9 @@
 # Catalogue build report
 
-- Recipes: 1967 after merges (wikibooks 1203, themealdb 790, tiop 12).
-- Complete nutrition: 930 of 1967 (47 %).
-- Servings assumed: 1840.
+- Recipes: 391 after merges (wikibooks 1203, themealdb 790, tiop 12).
+- Left out, of an area not kept: 1612.
+- Complete nutrition: 206 of 391 (52 %).
+- Servings assumed: 332.
 - Skipped pages: 0.
 
 ## Cameroonian dishes (22)
@@ -30,162 +31,29 @@
 - Sauce d'arachide au poulet
 - Sese Plaintains (Cameroonian Plantain Stew)
 
-## Merges (35)
+## Merges (2)
 
 Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 
 - `wikibooks-cookbook-waakyne-ghanaian-rice-and-beans` ← `wikibooks-cookbook-waakye-ghanian-rice-and-beans`
 - `tiop-mbanga-soup` ← `wikibooks-cookbook-banga-soup`
-- `wikibooks-cookbook-anzac-biscuits-i` ← `themealdb-53111`
-- `wikibooks-cookbook-apple-pie-i` ← `wikibooks-cookbook-apple-pie-ii`
-- `wikibooks-cookbook-banana-bread-ii` ← `wikibooks-cookbook-banana-bread-i`
-- `wikibooks-cookbook-beef-stew-i` ← `wikibooks-cookbook-beef-stew-ii`
-- `themealdb-52904` ← `wikibooks-cookbook-boeuf-bourguignon`
-- `wikibooks-cookbook-carrot-cake-i` ← `themealdb-52897`
-- `wikibooks-cookbook-christmas-cake` ← `themealdb-52990`
-- `wikibooks-cookbook-christmas-pudding-i` ← `themealdb-52988`
-- `themealdb-52832` ← `wikibooks-cookbook-coq-au-vin-i`
-- `wikibooks-cookbook-date-squares` ← `themealdb-53338`
-- `wikibooks-cookbook-easy-nachos` ← `wikibooks-cookbook-nachos`
-- `wikibooks-cookbook-empanada` ← `themealdb-53134`
-- `themealdb-52802` ← `wikibooks-cookbook-fish-pie`
-- `wikibooks-cookbook-focaccia-ii` ← `wikibooks-cookbook-focaccia-i`
-- `themealdb-53553` ← `wikibooks-cookbook-frikadeller-danish-meatballs`
-- `wikibooks-cookbook-homemade-pie-crust` ← `wikibooks-cookbook-traditional-pie-crust`
-- `wikibooks-cookbook-jam-roly-poly` ← `themealdb-52890`
-- `themealdb-52947` ← `wikibooks-cookbook-mapo-tofu`
-- `wikibooks-cookbook-meatloaf-i` ← `wikibooks-cookbook-meatloaf-ii`, `wikibooks-cookbook-meatloaf-iii`
-- `wikibooks-cookbook-oatmeal-chocolate-chip-cookies-i` ← `wikibooks-cookbook-oatmeal-chocolate-chip-cookies-ii`
-- `wikibooks-cookbook-peanut-butter-cookies` ← `themealdb-52958`
-- `wikibooks-cookbook-pumpkin-pie-i` ← `themealdb-52857`, `wikibooks-cookbook-pumpkin-pie-ii`
-- `wikibooks-cookbook-poutine` ← `themealdb-52804`
-- `wikibooks-cookbook-rhubarb-crumble-i` ← `wikibooks-cookbook-rhubarb-crumble-ii`, `wikibooks-cookbook-rhubarb-crumble-iii`
-- `themealdb-52982` ← `wikibooks-cookbook-spaghetti-alla-carbonara`
-- `wikibooks-cookbook-tom-kha-kai` ← `themealdb-53207`
-- `wikibooks-cookbook-yorkshire-pudding` ← `themealdb-53097`
-- `themealdb-53454` ← `themealdb-53458`
-- `themealdb-52795` ← `themealdb-53358`
-- `themealdb-53343` ← `themealdb-52926`
-- `themealdb-52835` ← `themealdb-53064`
-- `themealdb-53296` ← `themealdb-53314`
-- `themealdb-53215` ← `themealdb-52963`
 
-## Unmatched ingredients (1727 lines, 695 names)
+## Unmatched ingredients (146 lines, 117 names)
 
-- 734 × «  »
-- 56 × « n/a »
-- 39 × « ea. »
-- 31 × « total »
-- 8 × « nuts »
-- 8 × « pine nuts »
-- 7 × « large »
-- 7 × « lce de leche »
-- 6 × « custard »
-- 5 × « boneless »
-- 5 × « hoisin sauce »
-- 4 × « fresh chiles »
-- 4 × « &nbsp;g »
-- 4 × « scallops »
-- 4 × « packet »
-- 4 × « barbeque sauce »
-- 4 × « pickles »
-- 4 × « oatmeal »
-- 4 × « vegetables »
-- 4 × « dried fruit »
+- 13 × «  »
+- 3 × « large »
 - 3 × « niter kibbeh »
 - 3 × « injera »
 - 3 × « dryfish »
-- 3 × « colspan="5" style="text-align: center; background: #f5f5f5;;" |dough »
-- 3 × « colspan="4" style="text-align: center; background: #f5f5f5;;" |filling »
-- 3 × « chopped nuts »
-- 3 × « hamburger buns »
-- 3 × « solid fat »
-- 3 × « colspan="5" style="text-align: center; background: #f5f5f5;" |filling »
-- 3 × « nước mắm »
-- 3 × « packets »
-- 3 × « skinless »
-- 3 × « poppy seeds »
-- 3 × « apricot »
-- 3 × « chimichurri sauce »
-- 3 × « soya bean »
 - 2 × « chile flakes »
-- 2 × « rosewater »
-- 2 × « fermentation starter »
 - 2 × « leftover injera »
-- 2 × « liver »
+- 2 × « nuts »
 - 2 × « shaki »
-- 2 × « flavoring of choice »
+- 2 × « fresh chiles »
 - 2 × « uziza leaves »
 - 2 × « potash »
 - 2 × « fruit chutney »
-- 2 × « dashi »
-- 2 × « anise seed »
-- 2 × « hickory chunks »
-- 2 × « colspan="4" style="text-align: center; background: #f5f5f5;;" |cake »
-- 2 × « marinara sauce »
-- 2 × « colspan="5" style="text-align: center; background: #f5f5f5;" |component 1 »
-- 2 × « dried »
-- 2 × « red capsicum »
-- 2 × « natural wheat bran »
-- 2 × « cannabis »
-- 2 × « colspan="5" style="text-align: center; background: #f5f5f5;" |dough »
-- 2 × « poultry shake »
-- 2 × « oysters »
-- 2 × « colspan="5" style="text-align: center; background: #f5f5f5;" |topping »
-- 2 × « petit pois »
-- 2 × « chiles »
-- 2 × « pizza dough »
-- 2 × « cooking spray »
-- 2 × « pizza sauce »
-- 2 × « crumbled cornbread »
-- 2 × « olive »
-- 2 × « half and half »
-- 2 × « &nbsp;cup »
-- 2 × « instant coffee powder »
-- 2 × « packages »
-- 2 × « rian »
-- 2 × « herbs and spices »
-- 2 × « hamburger bun per burger »
-- 2 × « msg »
-- 2 × « gula jawa »
-- 2 × « chipotle powder »
-- 2 × « rib rub »
-- 2 × « wasabi »
-- 2 × « english muffins »
-- 2 × « graham cracker crumbs »
-- 2 × « prosciutto »
-- 2 × « unbaked 9-inch pie shell »
-- 2 × « ground poppy seeds »
-- 2 × « toor dal »
-- 2 × « or more »
-- 2 × « barbecue sauce »
-- 2 × « frozen vegetables »
-- 2 × « pul biber »
-- 2 × « ck sauce »
-- 2 × « callaloo »
-- 2 × « black pudding »
-- 2 × « hummus »
-- 2 × « brie »
-- 2 × « oxtail »
-- 2 × « marzipan »
-- 2 × « buckwheat »
-- 2 × « pickle juice »
-- 2 × « candied peel »
-- 2 × « christmas pudding »
-- 2 × « grand marnier »
-- 2 × « sazon goya with azafran »
-- 2 × « conchs »
-- 2 × « ck legs »
-- 2 × « summer savoury »
-- 2 × « jamón ibérico »
-- 2 × « fruit mix »
-- 2 × « miniature marshmallows »
-- 2 × « mincemeat »
-- 2 × « pretzels »
-- 2 × « bamboo shoot »
-- 2 × « frozen seafood mix »
-- 2 × « stir-fry vegetables »
-- 2 × « vegetable millk »
+- 2 × « pine nuts »
 - 1 × « brewed black coffee »
 - 1 × « anise seeds »
 - 1 × « glass of pressed cherry juice »
@@ -202,7 +70,10 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « whole pigeons »
 - 1 × « jar of grape leaves in brine »
 - 1 × « nuts   for garnish »
+- 1 × « rosewater »
 - 1 × « assorted vegetables for stuffing »
+- 1 × « fermentation starter »
+- 1 × « boneless »
 - 1 × « dorowot »
 - 1 × « shredded injera »
 - 1 × « awaze sauce »
@@ -222,159 +93,223 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « bags of frozen mixed vegetables »
 - 1 × « agushi seeds »
 - 1 × « bazeen dough »
+- 1 × « grated mixed vegetables »
+- 1 × « liver »
+- 1 × « akamu paste »
+- 1 × « kpomo »
+- 1 × « banga spice »
+- 1 × « scent leaf »
+- 1 × « small bunch of atama leaves »
+- 1 × « small piece of uyayak »
+- 1 × « periwinkles »
+- 1 × « bottles   boom blackcurrant beverage »
+- 1 × « banga spice mix »
+- 1 × « scent leaves »
+- 1 × « periwinkle »
+- 1 × « tsamiya »
+- 1 × « flavoring of choice »
+- 1 × « kuli kuli »
+- 1 × « tamba »
+- 1 × « psyllium husk powder »
+- 1 × « dried or fresh tiger nuts »
+- 1 × « leafy vegetables »
+- 1 × « thumb-sized pieces of osumade stick »
+- 1 × « medium ball ogili »
+- 1 × « ponmo »
+- 1 × « ora leaves »
+- 1 × « nigerian dryfish »
+- 1 × « ogiri igbo »
+- 1 × « ogiri »
+- 1 × « small piece stockish »
+- 1 × « ogiri okpei »
+- 1 × « ehuru »
+- 1 × « dried yanrin »
+- 1 × « ground ogiri »
+- 1 × « fresh scent leaves »
+- 1 × « fresh ata rodo chiles »
+- 1 × « wrapping leaf »
+- 1 × « scent leaves or uziza leaves »
+- 1 × « mutton »
+- 1 × « spek »
+- 1 × « ground aniseed »
+- 1 × « dried and ground tangerine peel »
+- 1 × « chutney »
+- 1 × « heaped tbsp grated raw papaya for tenderness »
+- 1 × « gbotemi spice blend »
+- 1 × « crushed dried chiles »
+- 1 × « east african chapati »
+- 1 × « dried and ground wild orchid tubers »
+- 1 × « salth »
+- 1 × « fresh or dried mopane worms »
+- 1 × « fresh or dried flying ants »
+- 1 × « chibwabwa »
+- 1 × « masau   slices »
+- 1 × « matsoh meal »
+- 1 × « abacha »
+- 1 × « ugba »
+- 1 × « utazi leaves »
+- 1 × « octopus »
+- 1 × « ea.   swordfish fillets »
+- 1 × « mixed vegetables »
+- 1 × « attieke »
+- 1 × « frozen mixed vegetables »
+- 1 × « freekeh »
+- 1 × « apricot »
+- 1 × « vine leaves »
+- 1 × « mulukhiyah »
 
-## Low-confidence matches (6749 lines, 3457 names)
+## Low-confidence matches (1520 lines, 755 names)
 
-- 144 × « salt to taste » → `fao-13_015`
-- 119 × « white granulated sugar » → `fao-13_002`
-- 103 × « ground cumin » → `fao-13_009`
-- 78 × « large onion » → `fao-04_018`
-- 76 × « chopped onion » → `fao-04_018`
-- 65 × « minced garlic » → `fao-04_015`
-- 63 × « to taste salt » → `fao-13_015`
-- 53 × « pepper to taste » → `fao-13_014`
-- 49 × « medium onion » → `fao-04_018`
-- 42 × « garlic powder » → `fao-04_015`
-- 38 × « chopped garlic » → `fao-04_015`
-- 37 × « ground black pepper » → `fao-13_014`
-- 36 × « ground ginger » → `fao-04_082`
-- 36 × « to taste pepper » → `fao-13_014`
-- 33 × « small onion » → `fao-04_018`
-- 32 × « melted butter » → `fao-11_001`
+- 87 × « salt to taste » → `fao-13_015`
+- 63 × « ground cumin » → `fao-13_009`
+- 42 × « large onion » → `fao-04_018`
 - 31 × « ground cayenne pepper » → `fao-13_006`
 - 28 × « fresh parsley or cilantro »
+- 26 × « pepper to taste » → `fao-13_014`
 - 26 × « fresh cilantro or parsley » → `fao-04_045`
-- 26 × « extra virgin olive oil » → `fao-11_014`
-- 25 × « butter or margarine » → `fao-11_006`
-- 25 × « sesame seed oil » → `usda-170150`
-- 24 × « chopped parsley » → `fao-04_045`
-- 24 × « large onions » → `fao-04_018`
-- 24 × « beaten egg » → `fao-08_001`
-- 23 × « tomato sauce » → `fao-04_021`
-- 23 × « crushed garlic » → `fao-04_015`
-- 22 × « kosher salt » → `fao-13_015`
-- 22 × « peeled crushed garlic » → `fao-04_015`
-- 20 × « black pepper to taste » → `fao-13_014`
-- 20 × « grated parmesan cheese » → `usda-170848`
-- 19 × « active dry yeast » → `fao-13_017`
-- 18 × « grated ginger » → `fao-04_082`
-- 18 × « white vinegar » → `fao-13_003`
-- 18 × « red wine vinegar » → `usda-173190`
-- 18 × « cherry tomatoes » → `fao-04_021`
-- 18 × « chopped red chilli » → `fao-04_046`
-- 18 × « sliced onion » → `fao-04_018`
-- 17 × « fresh parsley » → `fao-04_045`
-- 17 × « medium potatoes » → `fao-02_009`
-- 17 × « freshly-ground black pepper » → `fao-13_014`
-- 17 × « chopped carrots » → `fao-04_006`
-- 16 × « large potatoes » → `fao-02_009`
-- 16 × « beaten eggs » → `fao-08_001`
-- 15 × « medium onions » → `fao-04_018`
-- 15 × « cooked rice » → `fao-01_036`
-- 15 × « chicken broth »
-- 15 × « medium carrots » → `fao-04_006`
-- 15 × « turmeric powder »
-- 14 × « muscovado sugar » → `fao-13_002`
-- 14 × « diced onion » → `fao-04_018`
-- 14 × « rice vinegar » → `fao-13_003`
-- 13 × « freshly ground black pepper » → `fao-13_014`
-- 13 × « diced tomatoes » → `fao-04_021`
-- 13 × « large carrots » → `fao-04_006`
-- 13 × « extra-virgin olive oil » → `fao-11_014`
-- 13 × « cheddar cheese » → `fao-10_006`
-- 13 × « chopped spring onions » → `fao-04_018`
-- 13 × « white wine vinegar » → `usda-173195`
-- 13 × « finely chopped garlic » → `fao-04_015`
-- 12 × « orange blossom water »
-- 12 × « fresh coriander »
-- 12 × « medium tomatoes » → `fao-04_021`
-- 12 × « fresh thyme » → `fao-04_083`
-- 12 × « sliced red chilli » → `fao-04_046`
-- 11 × « vegetable broth or water »
-- 11 × « large tomato » → `fao-04_021`
-- 11 × « salt or to taste » → `fao-13_015`
-- 11 × « canola oil » → `fao-11_010`
-- 11 × « clear honey » → `fao-13_001`
-- 10 × « pita bread » → `fao-01_046`
-- 10 × « siccated coconut » → `fao-06_002`
-- 10 × « ripe tomatoes » → `fao-04_021`
-- 10 × « onion powder » → `fao-04_018`
-- 10 × « lukewarm water »
-- 10 × « sliced red onions » → `fao-04_018`
-- 10 × « finely chopped onion » → `fao-04_018`
-- 10 × « chopped garlic clove » → `fao-04_015`
-- 9 × « cumin powder » → `fao-13_009`
-- 9 × « chicken stock cube » → `fao-13_008`
-- 9 × « black peppercorns »
-- 9 × « white cabbage » → `fao-04_005`
-- 9 × « chopped onions » → `fao-04_018`
-- 9 × « vanilla sugar » → `fao-13_002`
-- 9 × « chopped red pepper » → `fao-04_047`
-- 9 × « sliced red pepper » → `fao-04_047`
-- 9 × « sliced spring onions » → `fao-04_018`
-- 9 × « to taste black pepper » → `fao-13_014`
-- 9 × « thai red curry paste » → `fao-13_022`
-- 8 × « chopped celery » → `usda-169988`
-- 8 × « large tomatoes » → `fao-04_021`
+- 21 × « ground black pepper » → `fao-13_014`
+- 21 × « medium onion » → `fao-04_018`
+- 18 × « black pepper to taste » → `fao-13_014`
+- 17 × « ground ginger » → `fao-04_082`
+- 15 × « grated ginger » → `fao-04_082`
+- 13 × « large onions » → `fao-04_018`
+- 11 × « orange blossom water »
+- 10 × « vegetable broth or water »
+- 10 × « salt or to taste » → `fao-13_015`
+- 10 × « fresh coriander »
+- 8 × « fresh parsley » → `fao-04_045`
 - 8 × « medium-size onions » → `fao-04_018`
-- 8 × « fresh lemon juice » → `fao-12_010`
-- 8 × « scotch bonnet chile peppers » → `fao-04_046`
-- 8 × « oil for deep frying » → `fao-11_010`
-- 8 × « minced ginger » → `fao-04_082`
-- 8 × « hard boiled eggs » → `fao-08_001`
-- 8 × « rapeseed oil » → `fao-11_010`
-- 8 × « red cabbage » → `fao-04_005`
-- 8 × « raw king prawns » → `fao-09_059`
-- 8 × « sliced garlic clove » → `fao-04_015`
+- 8 × « ripe tomatoes » → `fao-04_021`
+- 8 × « to taste salt » → `fao-13_015`
 - 8 × « cubes maggi » → `fao-13_008`
-- 7 × « salt and pepper to taste » → `fao-13_014`
-- 7 × « uncooked rice » → `fao-01_036`
-- 7 × « fresh cilantro »
-- 7 × « oil for frying » → `fao-11_010`
-- 7 × « medium-sized onion » → `fao-04_018`
+- 7 × « medium onions » → `fao-04_018`
+- 7 × « diced tomatoes » → `fao-04_021`
+- 7 × « small onion » → `fao-04_018`
+- 7 × « chicken broth »
+- 7 × « medium potatoes » → `fao-02_009`
+- 7 × « scotch bonnet chile peppers » → `fao-04_046`
 - 7 × « dried beans » → `fao-03_022`
-- 7 × « cream of tartar » → `fao-10_009`
-- 7 × « tabasco sauce »
-- 7 × « packed brown sugar » → `fao-13_002`
-- 7 × « grated cheese » → `fao-10_006`
-- 7 × « light brown sugar » → `fao-13_002`
-- 7 × « sliced carrots » → `fao-04_006`
-- 7 × « chopped red onions » → `fao-04_018`
-- 7 × « sliced cucumber » → `fao-04_032`
-- 7 × « cannellini beans » → `fao-03_022`
-- 7 × « vegetable stock cube » → `fao-13_008`
-- 7 × « sherry vinegar » → `fao-13_003`
-- 7 × « chopped shallots » → `usda-170499`
-- 7 × « golden caster sugar » → `fao-13_002`
-- 6 × « ice cubes » → `fao-13_008`
-- 6 × « rose water »
-- 6 × « chile pepper » → `fao-13_014`
-- 6 × « red lentils » → `fao-03_030`
-- 6 × « fresh dill »
-- 6 × « chopped walnuts » → `usda-170187`
-- 6 × « ground cardamom »
+- 6 × « white granulated sugar » → `fao-13_002`
+- 6 × « garlic powder » → `fao-04_015`
 - 6 × « chicken bouillon cubes » → `fao-13_008`
 - 6 × « large sweet potatoes » → `fao-02_049`
 - 6 × « assorted meat » → `fao-07_002`
-- 6 × « big onion » → `fao-04_018`
-- 6 × « standard eggs » → `fao-08_001`
-- 6 × « ginger paste » → `fao-04_082`
-- 6 × « salted butter » → `fao-11_001`
-- 6 × « dark brown sugar » → `fao-13_002`
-- 6 × « dried rosemary »
-- 6 × « pork shoulder » → `fao-07_006`
-- 6 × « small potatoes » → `fao-02_009`
-- 6 × « whole cloves »
-- 6 × « salt cod » → `fao-09_048`
-- 6 × « palm sugar » → `fao-13_002`
-- 6 × « dried mint »
-- 6 × « chopped scallions » → `fao-04_018`
-- 6 × « beef brisket » → `fao-07_002`
-- 6 × « medium egg » → `fao-08_001`
-- 6 × « yellow pepper » → `fao-13_014`
-- 5 × « semolina flour » → `fao-01_043`
-- 5 × « fresh spinach » → `fao-04_057`
+- 5 × « red lentils » → `fao-03_030`
 - 5 × « ground beef or lamb » → `fao-07_023`
+- 5 × « fresh cilantro »
+- 5 × « ground cardamom »
+- 5 × « medium-sized onion » → `fao-04_018`
+- 5 × « onion powder » → `fao-04_018`
+- 5 × « palm oil or vegetable oil » → `fao-11_010`
+- 5 × « medium tomatoes » → `fao-04_021`
+- 5 × « crushed garlic » → `fao-04_015`
+- 5 × « minced garlic » → `fao-04_015`
+- 4 × « ice cubes » → `fao-13_008`
+- 4 × « semolina flour » → `fao-01_043`
+- 4 × « grated cassava » → `fao-02_001`
+- 4 × « active dry yeast » → `fao-13_017`
+- 4 × « fresh lemon juice » → `fao-12_010`
+- 4 × « chopped onion » → `fao-04_018`
+- 4 × « medium carrots » → `fao-04_006`
+- 4 × « chicken or vegetable broth »
+- 4 × « water or broth for cooking »
+- 4 × « cooked beans » → `fao-03_022`
+- 4 × « cumin powder » → `fao-13_009`
+- 3 × « fresh mint leaves »
+- 3 × « chopped parsley » → `fao-04_045`
+- 3 × « large tomatoes » → `fao-04_021`
+- 3 × « salt and pepper to taste » → `fao-13_014`
+- 3 × « water or broth »
+- 3 × « bouillon powder »
+- 3 × « fresh spinach » → `fao-04_057`
+- 3 × « freshly ground black pepper » → `fao-13_014`
+- 3 × « lemon wedges » → `fao-05_014`
+- 3 × « grated fresh ginger » → `fao-04_082`
+- 3 × « uncooked rice » → `fao-01_036`
+- 3 × « dried fava beans » → `fao-03_022`
+- 3 × « pita bread » → `fao-01_046`
+- 3 × « tomato sauce » → `fao-04_021`
+- 3 × « fresh mint »
+- 3 × « vegetable or chicken broth »
+- 3 × « oil for frying » → `fao-11_010`
+- 3 × « beef broth or water »
+- 3 × « niter kibbeh   or regular butter » → `fao-11_001`
+- 3 × « honey or sugar » → `fao-13_002`
+- 3 × « beef or lamb » → `usda-174370`
+- 3 × « freshly squeezed lemon juice » → `fao-12_010`
+- 3 × « cauliflower florets » → `usda-169986`
+- 3 × « broccoli florets » → `usda-170379`
+- 3 × « beef or chicken » → `fao-07_030`
+- 3 × « large ripe tomatoes » → `fao-04_021`
+- 3 × « chicken bouillon cube » → `fao-13_008`
+- 3 × « vegetable broth »
+- 3 × « paprika powder »
+- 3 × « medium-sized onions » → `fao-04_018`
+- 3 × « fresh cilantro leaves »
+- 3 × « cake flour » → `fao-01_043`
+- 3 × « white vinegar » → `fao-13_003`
+- 3 × « green cooking bananas » → `fao-05_028`
+- 3 × « medium-size tomatoes » → `fao-04_021`
+- 3 × « chopped red onions » → `fao-04_018`
+- 3 × « to taste pepper » → `fao-13_014`
+- 2 × « melted butter » → `fao-11_001`
+- 2 × « sugar cubes » → `fao-13_008`
+- 2 × « fine semolina » → `usda-168933`
+- 2 × « freshly-squeezed lemon juice » → `fao-12_010`
+- 2 × « sugar to taste » → `fao-13_002`
+- 2 × « rose water »
+- 2 × « scotch bonnet chile pepper » → `fao-04_046`
+- 2 × « habanero chile pepper » → `fao-13_014`
+- 2 × « maggi cube » → `fao-13_008`
+- 2 × « medium-size garlic cloves » → `fao-04_015`
+- 2 × « ground garlic » → `fao-04_015`
+- 2 × « water or chicken broth »
+- 2 × « millet flour » → `fao-01_043`
+- 2 × « water as needed »
+- 2 × « siccated coconut » → `fao-06_002`
+- 2 × « small red onion » → `fao-04_018`
+- 2 × « fresh okra pods » → `fao-04_017`
+- 2 × « fresh dill »
+- 2 × « chopped walnuts » → `usda-170187`
+- 2 × « ground cinnamon for garnish » → `fao-13_007`
+- 2 × « teff flour » → `fao-01_043`
+- 2 × « green chiles » → `fao-04_023`
+- 2 × « jalapeño pepper » → `fao-13_014`
+- 2 × « large potatoes » → `fao-02_009`
+- 2 × « berbere spice »
+- 2 × « lean beef » → `fao-07_002`
+- 2 × « freshly squeezed juice of 1 lemon » → `fao-05_014`
+- 2 × « niter kibbeh   or regular butter/oil » → `fao-11_010`
+- 2 × « medium-sized carrots » → `fao-04_006`
+- 2 × « medium-sized potatoes » → `fao-02_009`
+- 2 × « chickpea flour » → `fao-01_043`
+- 2 × « large tomato » → `fao-04_021`
+- 2 × « small cabbage » → `fao-04_005`
+- 2 × « diced pumpkin or squash » → `fao-04_051`
+- 2 × « diced eggplant » → `fao-04_012`
+- 2 × « sliced okra » → `fao-04_017`
+- 2 × « beef or chicken broth »
+- 2 × « sugar or honey » → `fao-13_001`
+- 2 × « lemon or lime juice » → `fao-12_010`
+- 2 × « green chilies » → `fao-04_046`
+- 2 × « ground red or black pepper to taste » → `fao-13_014`
+- 2 × « ginger powder » → `fao-04_082`
+- 2 × « medium size onions » → `fao-04_018`
+- 2 × « chicken broth or water »
+- 2 × « fresh fish » → `fao-09_041`
+- 2 × « large eggplants » → `fao-04_012`
+- 2 × « ground caraway seeds »
+- 2 × « green chile » → `fao-04_023`
+- 2 × « vinegar or lemon juice » → `fao-12_010`
+- 2 × « fresh habanero pepper » → `fao-13_014`
+- 2 × « medium green bell peppers » → `fao-04_049`
+- 2 × « ground chile pepper » → `fao-13_014`
+- 2 × « raw groundnuts » → `fao-06_025`
+- 2 × « scotch bonnet pepper » → `fao-04_046`
+- 2 × « meat or fish » → `fao-09_041`
+- 2 × « ugu leaves » → `fao-04_053`
+- 2 × « medium-sized yam » → `fao-02_019`
+- 2 × « butter or vegetable oil » → `fao-11_010`
 
 ## Skipped pages
 

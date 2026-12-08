@@ -2,6 +2,9 @@ package com.tiop.core.data.catalogue
 
 import com.tiop.core.data.database.TiopDatabase
 import com.tiop.core.data.database.inMemoryDatabase
+import com.tiop.core.data.meal.MealRepositoryImpl
+import com.tiop.core.engine.meal.MealLog
+import com.tiop.core.engine.meal.MealOrigin
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.DishStep
@@ -19,6 +22,7 @@ import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.equality.shouldBeEqualToComparingFields
 import io.kotest.matchers.nulls.shouldNotBeNull
+import java.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.AfterEach
@@ -238,6 +242,59 @@ internal class DishRepositoryImplTest {
             // then
             repository.summaries.first().single().dish.tags shouldContainExactly setOf("my-tag")
             repository.discovered.first().shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    inner class Retire {
+        @Test
+        fun `should delete the dishes no meal uses`() = runTest {
+            // given
+            listOf("my-dish-id-1", "my-dish-id-2").forEach { id ->
+                repository.saveRecipe(
+                    Recipe(
+                        dish = Dish(
+                            id = id,
+                            name = id,
+                            servings = 4,
+                            prepMinutes = null,
+                            keepsDays = 1,
+                            tags = emptySet(),
+                            area = null,
+                            category = null,
+                            bought = false,
+                            photoUrl = null,
+                            videoUrl = null,
+                            userEdited = false,
+                            userRemoved = false,
+                        ),
+                        ingredients = emptyList(),
+                        steps = emptyList(),
+                        origins = emptyList(),
+                    ),
+                )
+            }
+            MealRepositoryImpl(database.mealDao()).save(
+                MealLog(
+                    id = "my-meal-id",
+                    dishId = "my-dish-id-2",
+                    eatenAt = Instant.parse("2026-12-08T12:00:00Z"),
+                    portions = 1.0,
+                    origin = MealOrigin.Cooked,
+                    cookedBy = null,
+                    placeId = null,
+                    priceFcfa = null,
+                    photoUri = null,
+                    healthRecordId = "my-health-record-id",
+                    healthSentAt = null,
+                ),
+            )
+
+            // when
+            repository.retire(listOf("my-dish-id-1", "my-dish-id-2"))
+
+            // then
+            repository.dishes.first().map { it.id } shouldContainExactly listOf("my-dish-id-2")
         }
     }
 

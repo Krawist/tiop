@@ -13,6 +13,9 @@ class FakeDishRepository : DishRepository {
     /** The saved recipes, by dish identifier. */
     val recipes = MutableStateFlow<Map<String, Recipe>>(emptyMap())
 
+    /** The dishes a meal or a leftover uses, which [retire] keeps. */
+    val used = mutableSetOf<String>()
+
     override val dishes: Flow<List<Dish>> =
         recipes.map { saved -> saved.values.map { it.dish }.filterNot { it.userRemoved }.sortedBy { it.name } }
 
@@ -42,6 +45,10 @@ class FakeDishRepository : DishRepository {
         getRecipe(id)?.takeIf { DishTags.DISCOVERED in it.dish.tags }?.let { recipe ->
             saveRecipe(recipe.copy(dish = recipe.dish.copy(tags = recipe.dish.tags - DishTags.DISCOVERED)))
         }
+    }
+
+    override suspend fun retire(ids: Collection<String>) {
+        recipes.value -= ids.toSet() - used
     }
 
     override suspend fun remove(id: String) {

@@ -28,6 +28,12 @@ interface DishRepository {
     /** Makes the recipe [id] discovered a dish of the catalogue, once the user keeps it or cooks it. */
     suspend fun keep(id: String)
 
+    /**
+     * Deletes the dishes [ids] with their lines, steps and origins, once a catalogue no longer holds them; a dish
+     * that a meal or a leftover uses stays.
+     */
+    suspend fun retire(ids: Collection<String>)
+
     /** Hides the dish [id]: it leaves the catalogue, and a catalogue update never brings it back. */
     suspend fun remove(id: String)
 

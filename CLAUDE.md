@@ -60,6 +60,10 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
 - **Réglages is the fifth tab (decided on 2026-12-08).** The floating bar holds Aujourd'hui, Recettes, Carte,
   Historique and Réglages; the mockups still show four tabs and a gear on Aujourd'hui, which was removed. The pages
   Réglages opens sit beside its tab, so the bar hides there.
+- **African dishes only, for now (decided on 2026-12-08).** The catalogue tool keeps the dishes whose area is African
+  (`AfricanAreas`), Cameroonian ones included, and leaves out the others; the app itself does not sort by cuisine. A
+  new catalogue retires the dishes of its sources it no longer holds, except those a meal or a leftover uses. The
+  search on the internet (TIO-16) still reaches every recipe of the sources.
 - **User-facing texts** in `strings.xml`, French by default and English in `values-en`. Never hard-coded in a
   composable (the Kit's detekt rule `HardcodedUiText` checks it; previews may hold example text).
 
@@ -474,3 +478,9 @@ one depending on the other.
   New aliases for the local foods, with the closest food where the tables lack one (`docs/blockers.md`). Catalogue
   version 2: 1 967 recipes, 930 with complete nutrition, every Tiop recipe complete; the report marks the Cameroonian
   dishes whose nutrition is incomplete. To be reviewed by the user.
+- [x] **TIO-43 (catalogue)** — the catalogue keeps the African dishes only: `BuildInputs.areas` (`AfricanAreas`), the
+  Wikibooks pages of « African recipes » itself get the area « African », the report counts the recipes left out.
+  `CatalogueImporter` retires the dishes of the catalogue's sources it no longer holds (`DishRepository.retire`, never
+  one a meal or a leftover uses: deleting it would delete them). A chicken counts its edible part (900 g, 85 g a
+  piece). Catalogue version 4: 391 recipes, 52 % with complete nutrition; on the S23, 1 578 dishes retired, the meal
+  logged kept.

@@ -41,6 +41,7 @@ internal class CatalogueBuilderImplTest {
                     ingredients = emptyList(),
                     picks = emptyMap(),
                     refused = emptyList(),
+                    areas = setOf("Cameroonian"),
                 ),
                 skippedPages = { emptyList() },
             )
@@ -68,6 +69,7 @@ internal class CatalogueBuilderImplTest {
                     ingredients = emptyList(),
                     picks = emptyMap(),
                     refused = emptyList(),
+                    areas = setOf("Cameroonian"),
                 ),
                 skippedPages = { listOf("my-page") },
             )
@@ -78,17 +80,52 @@ internal class CatalogueBuilderImplTest {
             result.report.skippedPages shouldContainExactly listOf("my-page")
         }
 
-        /** Returns a Cameroonian recipe with one ingredient per line of [lines]. */
-        private fun rawRecipe(lines: List<String>) = RawRecipe(
+        @Test
+        fun `should leave out the recipes of an area not kept`() = runTest {
+            // given
+            val source = mockk<RecipeSource> {
+                every { id } returns "my-source"
+                every { crawl() } returns flowOf(
+                    rawRecipe(lines = emptyList(), externalId = "my-external-id-1"),
+                    rawRecipe(lines = emptyList(), externalId = "my-external-id-2", area = "British"),
+                    rawRecipe(lines = emptyList(), externalId = "my-external-id-3", area = null),
+                )
+            }
+
+            // when
+            val result = builder.build(
+                version = 1,
+                sources = listOf(source),
+                inputs = BuildInputs(
+                    aliases = emptyList(),
+                    ingredients = emptyList(),
+                    picks = emptyMap(),
+                    refused = emptyList(),
+                    areas = setOf("Cameroonian"),
+                ),
+                skippedPages = { emptyList() },
+            )
+
+            // then
+            result.catalogue.recipes.map { it.dish.id } shouldContainExactly listOf("my-source-my-external-id-1")
+            result.report.leftOut shouldBe 2
+        }
+
+        /** Returns a recipe of the [area], Cameroonian by default, with one ingredient per line of [lines]. */
+        private fun rawRecipe(
+            lines: List<String>,
+            externalId: String = "my-external-id",
+            area: String? = "Cameroonian",
+        ) = RawRecipe(
             source = "my-source",
-            externalId = "my-external-id",
+            externalId = externalId,
             url = "my-url",
             name = "my-name",
             servings = 2,
             totalMinutes = null,
             ingredients = lines.map { RawIngredient(text = it, name = null, measure = null) },
             steps = emptyList(),
-            area = "Cameroonian",
+            area = area,
             category = null,
             tags = emptySet(),
             photoUrl = null,

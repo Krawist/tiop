@@ -19,6 +19,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
+// Android before 11 takes 999 values at most in one query.
+private const val QUERY_CHUNK = 500
+
 /** Default implementation for [DishRepository]. */
 @Singleton
 internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) : DishRepository {
@@ -107,6 +110,10 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
         getRecipe(id)?.takeIf { DishTags.DISCOVERED in it.dish.tags }?.let { recipe ->
             saveRecipe(recipe.copy(dish = recipe.dish.copy(tags = recipe.dish.tags - DishTags.DISCOVERED)))
         }
+    }
+
+    override suspend fun retire(ids: Collection<String>) {
+        ids.chunked(QUERY_CHUNK).forEach { dao.deleteUnused(it) }
     }
 
     override suspend fun remove(id: String) {

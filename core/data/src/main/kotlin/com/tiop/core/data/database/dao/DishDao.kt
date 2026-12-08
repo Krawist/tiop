@@ -54,6 +54,13 @@ internal interface DishDao {
     @Query("UPDATE dishes SET userRemoved = :removed WHERE id = :id")
     suspend fun setRemoved(id: String, removed: Boolean)
 
+    // A dish a meal or a leftover uses stays: deleting it would delete them too.
+    @Query(
+        "DELETE FROM dishes WHERE id IN (:ids) AND id NOT IN (SELECT dishId FROM meal_logs) " +
+            "AND id NOT IN (SELECT dishId FROM leftovers)",
+    )
+    suspend fun deleteUnused(ids: List<String>)
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertDish(dish: DishEntity)
 
