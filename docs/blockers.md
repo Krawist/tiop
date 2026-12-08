@@ -105,5 +105,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   wait for the user's review (quantities, steps, names). The tables lack three Cameroonian foods, so their nutrition
   uses the closest food: eru and okok (Gnetum leaves) count as cassava leaves, morelle as amaranth leaves, njansang
   as egusi; mbongo spices, pèbè and kanwa count as 0 g, like other spices. Catalogue version 2 imported on the S23 in
-  about 35 seconds, with the twelve dishes. Opening one on the phone was stopped when another app came to the front.
+  about 35 seconds, with the twelve dishes. « Poulet DG » opens on the phone (« Recette : Tiop », no « Voir la source »). Its portion reads
+  1 559 kcal: « 1 poulet » counts 1 300 g of meat, bones included, so the figures run high; a weight of meat would be
+  closer. Dishes with piment stay hidden for a user who keeps it out, as they should.
   The Wikibooks Cookbook keeps its own Eru, Mbongo Tchobi and Sangah, with incomplete nutrition, beside these ones.
