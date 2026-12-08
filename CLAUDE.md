@@ -168,3 +168,5 @@ one depending on the other.
   reference intakes of iron, calcium, vitamin C and potassium come from the US Dietary Reference Intakes (RDA or AI to
   UL, NIH summary), adults only. Under Custom, overrides apply even to a partial profile. The mockups' fixture is a man
   of 72 kg, 172 cm and 37 years (2 253 to 2 754 kcal on a sport day, shown rounded as 2 250 to 2 750).
+- [x] **TIO-34** — `NutrientStatuses` / `NutrientStatusesImpl` in `:core:engine`: no status without an amount or a
+  zone; a nutrient to limit ignores any minimum, even one set by hand.
