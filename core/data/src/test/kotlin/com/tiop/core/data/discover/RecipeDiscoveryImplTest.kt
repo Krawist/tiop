@@ -27,7 +27,9 @@ internal class RecipeDiscoveryImplTest {
     private val source = TestSource()
     private val dishes = FakeDishRepository()
     private val discovery = RecipeDiscoveryImpl(
-        sources = DiscoverySources(listOf(source)),
+        sources = object : DiscoverySources {
+            override suspend fun active(): List<RecipeSource> = listOf(source)
+        },
         normalizer = RecipeNormalizerImpl(),
         aliasTable = object : AliasTable {
             override fun load(): List<AliasEntry> = emptyList()

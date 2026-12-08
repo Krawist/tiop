@@ -11,7 +11,13 @@ import com.tiop.core.ai.IngredientMatcherImpl
 import com.tiop.core.ai.LinePickerImpl
 import com.tiop.core.ai.claude.ClaudeApiFactory
 import com.tiop.core.ai.claude.ClaudeApiFactoryImpl
+import com.tiop.core.ai.gemini.GeminiApi
+import com.tiop.core.ai.gemini.GeminiApiImpl
+import com.tiop.core.ai.gemini.GeminiClient
+import com.tiop.core.ai.gemini.GeminiClientImpl
+import com.tiop.core.ai.gemini.VideoRecipeExtractorImpl
 import com.tiop.core.data.discover.LinePicker
+import com.tiop.core.data.discover.VideoRecipeExtractor
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -34,6 +40,15 @@ internal interface AiModule {
 
     @Binds
     fun bindLinePicker(impl: LinePickerImpl): LinePicker
+
+    @Binds
+    fun bindGeminiApi(impl: GeminiApiImpl): GeminiApi
+
+    @Binds
+    fun bindGeminiClient(impl: GeminiClientImpl): GeminiClient
+
+    @Binds
+    fun bindVideoRecipeExtractor(impl: VideoRecipeExtractorImpl): VideoRecipeExtractor
 
     @Binds
     fun bindClaudeApiFactory(impl: ClaudeApiFactoryImpl): ClaudeApiFactory

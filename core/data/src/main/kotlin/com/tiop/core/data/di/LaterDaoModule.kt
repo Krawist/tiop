@@ -24,4 +24,7 @@ internal object LaterDaoModule {
 
     @Provides
     fun provideFoodExpenseDao(database: TiopDatabase) = database.foodExpenseDao()
+
+    @Provides
+    fun provideYouTubeDao(database: TiopDatabase) = database.youTubeDao()
 }

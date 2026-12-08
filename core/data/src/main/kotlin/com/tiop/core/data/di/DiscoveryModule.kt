@@ -1,8 +1,10 @@
 package com.tiop.core.data.di
 
 import com.tiop.core.data.discover.DiscoverySources
+import com.tiop.core.data.discover.DiscoverySourcesImpl
 import com.tiop.core.data.discover.RecipeDiscovery
 import com.tiop.core.data.discover.RecipeDiscoveryImpl
+import com.tiop.core.data.youtube.SourceSettings
 import com.tiop.core.engine.normalize.IngredientCandidates
 import com.tiop.core.engine.normalize.IngredientCandidatesImpl
 import com.tiop.core.engine.normalize.RecipeNormalizer
@@ -31,7 +33,10 @@ internal interface DiscoveryModule {
 
     companion object {
         @Provides
-        fun provideDiscoverySources(http: HttpGetter): DiscoverySources =
-            DiscoverySources(listOf(TheMealDbSource(http), WikibooksCookbookSource(http)))
+        fun provideDiscoverySources(http: HttpGetter, settings: SourceSettings): DiscoverySources =
+            DiscoverySourcesImpl(
+                all = listOf(TheMealDbSource(http), WikibooksCookbookSource(http)),
+                settings = settings,
+            )
     }
 }

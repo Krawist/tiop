@@ -19,6 +19,8 @@ class FakeAiKeyRepository : AiKeyRepository {
 
     override suspend fun claudeKey(): String? = savedClaudeKey.value
 
+    override suspend fun geminiKey(): String? = savedGeminiKey.value
+
     override suspend fun saveClaudeKey(key: String): KeyCheck {
         if (check == KeyCheck.Accepted) {
             savedClaudeKey.value = key.trim()

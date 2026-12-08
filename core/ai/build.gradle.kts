@@ -14,6 +14,7 @@ dependencies {
     implementation(projects.core.data)
     implementation(libs.anthropic.java)
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.serialization.json)
 
     testFixturesImplementation(libs.kotlinx.coroutines.core)
 

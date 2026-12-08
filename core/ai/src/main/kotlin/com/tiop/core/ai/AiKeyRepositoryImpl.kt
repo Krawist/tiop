@@ -22,6 +22,8 @@ internal class AiKeyRepositoryImpl @Inject constructor(
 
     override suspend fun claudeKey(): String? = preferences.claudeKey.first()?.let { cipher.decrypt(it) }
 
+    override suspend fun geminiKey(): String? = preferences.geminiKey.first()?.let { cipher.decrypt(it) }
+
     override suspend fun saveClaudeKey(key: String): KeyCheck {
         val trimmed = key.trim()
         // A text that is not an Anthropic key is refused without being sent anywhere.

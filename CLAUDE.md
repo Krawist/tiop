@@ -498,3 +498,16 @@ one depending on the other.
   `CauriExpenses`, `CauriSyncWorker` daily and at start. Réglages « Liens »: « Cauri » (Connecté, Désactivé, Pas
   installé, Non autorisé), touched to turn on or off. `priceText` moved to `:core:design`. Left: Cauri's side (its own
   ticket), then checking both directions on the phone.
+- [x] **TIO-44** — YouTube channels as a recipe source: `YouTubeChannel`, `ChannelRole` (Meals, Desserts, Places),
+  `YouTubeVideo` and `VideoRules` (words of cooking, none of a vlog or a live in the title) in `:core:engine`
+  (`youtube/`); `YouTubeFeed` in `:core:sources` reads the public RSS feed and finds a channel from a link or a handle
+  (its page gives the channel ID, its feed the name). `VideoRecipeExtractor` (interface in `:core:data`, Gemini in
+  `:core:ai`: `GeminiApi` over HTTP with the key in a header, `GeminiClient` taking the Flash model of the highest
+  version the key lists, structured answer). Room version 11 (`youtube_channels`, `youtube_videos`, never read
+  twice), `ChannelRepository`, `SourceSettings` (a switch per source, the last check), `DiscoverySources.active()`.
+  `YouTubeDiscovery` adds the four default channels (never one the user removed), reads the new videos weekly in
+  `DiscoveryWorker` (three at most the first time), keeps aside the recipes (`RecipeDiscovery.setAside`), as
+  « Dessert » for a channel of desserts; without a Gemini key, the title, the description and the link. Réglages
+  « Recettes », « Sources de recettes » (`sources/`): channels with their role and new recipes, « Ajouter une
+  chaîne », a sheet per channel (role, « Retirer la chaîne »), the switches and the last check. Checked on the S23:
+  the page, the default channels, adding and removing a channel by its handle.

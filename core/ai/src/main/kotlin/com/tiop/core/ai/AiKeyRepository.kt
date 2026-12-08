@@ -16,6 +16,9 @@ interface AiKeyRepository {
     /** Returns the saved Claude key, or `null` when none is or it cannot be read back. */
     suspend fun claudeKey(): String?
 
+    /** Returns the saved Gemini key, or `null` when none is or it cannot be read back. */
+    suspend fun geminiKey(): String?
+
     /** Checks [key] with Anthropic, without the spaces around it, and saves it once accepted. */
     suspend fun saveClaudeKey(key: String): KeyCheck
 

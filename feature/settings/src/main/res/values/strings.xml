@@ -146,11 +146,13 @@
     <string name="settings_household_error">Un nombre entre %1$d et %2$d.</string>
     <string name="settings_links">Liens</string>
     <string name="settings_meals_per_day">Repas par jour</string>
+    <string name="settings_recipes">Recettes</string>
     <string name="settings_reminders">Rappels</string>
     <string name="settings_reminders_times">Heures des rappels</string>
     <string name="settings_samsung_health">Samsung Health</string>
     <string name="settings_samsung_health_off">Désactivé</string>
     <string name="settings_samsung_health_on">Repas envoyés</string>
+    <string name="settings_sources">Sources de recettes</string>
     <string name="settings_style">Style d\'affichage</string>
     <string name="settings_style_classic">Classique</string>
     <string name="settings_style_classic_subtitle">Des cartes pleines sur fond farine</string>
@@ -161,4 +163,30 @@
     <string name="settings_you">Toi</string>
     <string name="sex_female">Femme</string>
     <string name="sex_male">Homme</string>
+    <string name="sources_add">Ajouter une chaîne</string>
+    <string name="sources_add_title">Lien ou nom de la chaîne</string>
+    <string name="sources_channels">Chaînes YouTube</string>
+    <string name="sources_intro">Tiop vérifie ces sources une fois par semaine, en Wi-Fi et pendant la charge.</string>
+    <string name="sources_last_check">Dernière vérification : %1$s</string>
+    <string name="sources_never_checked">Pas encore vérifiées</string>
+    <plurals name="sources_new_videos">
+        <item quantity="one">%d nouvelle vidéo</item>
+        <item quantity="other">%d nouvelles vidéos</item>
+    </plurals>
+    <string name="sources_not_found">Aucune chaîne trouvée : colle le lien de la chaîne ou d\'une de ses vidéos.</string>
+    <string name="sources_off">Désactivée</string>
+    <string name="sources_on">Activée</string>
+    <string name="sources_others">Autres sources</string>
+    <string name="sources_remove">Retirer la chaîne</string>
+    <string name="sources_role_desserts">Desserts uniquement</string>
+    <string name="sources_role_meals">Repas</string>
+    <string name="sources_role_new">%1$s · %2$s</string>
+    <string name="sources_role_places">Carte · lieux à essayer</string>
+    <string name="sources_themealdb">TheMealDB</string>
+    <string name="sources_themealdb_subtitle">Recettes internationales</string>
+    <string name="sources_title">Sources de recettes</string>
+    <string name="sources_wikibooks">Wikibooks Cookbook</string>
+    <string name="sources_wikibooks_subtitle">Recettes africaines par pays</string>
+    <string name="sources_youtube">Chaînes YouTube</string>
+    <string name="sources_youtube_subtitle">Les nouvelles vidéos des chaînes ci-dessus</string>
 </resources>

@@ -121,3 +121,9 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   with a price yet. `TiopPlaceBox` and `TiopNote` are not on the page « Composants » yet: add them there. Walking
   minutes are not on the buy card yet (the mockup shows « 8 min à pied »): they need the position, which the card
   does not wait for.
+
+- TIO-44: the weekly check was not run on the phone (WorkManager does not run a periodic job before its time); it
+  comes with the next weekly run. No Gemini key is saved, so the videos are kept with their title, description and
+  link only; the reading by Gemini is covered by the tests only. The model is the Flash model of the highest version
+  the key lists, « gemini-2.5-flash » when the list cannot be read. A channel of places (« Carte ») is not read yet:
+  the places named in a video would need their position, which a video does not give.

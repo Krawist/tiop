@@ -34,15 +34,17 @@ internal class RecipeDiscoveryImpl @Inject constructor(
     private val aliases by lazy { aliasTable.load() }
 
     override suspend fun search(text: String): DiscoveryResult = reaching {
-        sources.all.flatMap { it.search(text).take(RESULTS_PER_SOURCE) }.map { keepAside(it) }
+        sources.active().flatMap { it.search(text).take(RESULTS_PER_SOURCE) }.map { keepAside(it) }
     }
 
     override suspend fun discover(): DiscoveryResult = reaching {
-        listOfNotNull(sources.all.shuffled().firstNotNullOfOrNull { it.random() }?.let { keepAside(it) })
+        listOfNotNull(sources.active().shuffled().firstNotNullOfOrNull { it.random() }?.let { keepAside(it) })
     }
 
+    override suspend fun setAside(recipe: RawRecipe): String = keepAside(recipe)
+
     override suspend fun refresh(count: Int) {
-        reaching { (1..count).mapNotNull { sources.all.random().random()?.let { keepAside(it) } } }
+        reaching { (1..count).mapNotNull { sources.active().randomOrNull()?.random()?.let { keepAside(it) } } }
     }
 
     /** Runs the [fetch] of recipes on the sources, and gives [DiscoveryResult.Offline] when they cannot be reached. */

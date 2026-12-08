@@ -94,29 +94,47 @@ internal fun SettingsScreen(
             onOpenHealth = links.onOpenHealth,
             onOpenExclusions = links.onOpenExclusions,
         )
-        TiopSection(title = stringResource(R.string.settings_display)) {
-            TiopCard {
-                TiopListRow(
-                    label = stringResource(R.string.settings_style),
-                    value = uiState.style?.let { styleName(it) },
-                    last = true,
-                    onClick = { sheet = SettingsSheet.Style },
-                )
-            }
-        }
-        TiopSection(title = stringResource(R.string.settings_reminders)) {
-            TiopCard {
-                TiopListRow(
-                    label = stringResource(R.string.settings_reminders_times),
-                    last = true,
-                    onClick = links.onOpenReminders,
-                )
-            }
-        }
+        PageSections(uiState = uiState, links = links, onOpenStyle = { sheet = SettingsSheet.Style })
         uiState.ai?.let { ai -> AiSection(ai = ai, onOpen = { sheet = it }) }
         LinksSection(uiState = uiState, onCauriLinked = actions::onCauriLinked, onOpenHealth = links.onOpenHealth)
     }
     sheet?.let { SettingsSheetContent(sheet = it, uiState = uiState, actions = actions, onDismiss = { sheet = null }) }
+}
+
+/**
+ * Draws « Affichage » with the display style, which [onOpenStyle] opens, then « Rappels » and « Recettes », whose rows
+ * open their pages through [links].
+ */
+@Composable
+private fun PageSections(uiState: SettingsUiState, links: SettingsLinks, onOpenStyle: () -> Unit) {
+    TiopSection(title = stringResource(R.string.settings_display)) {
+        TiopCard {
+            TiopListRow(
+                label = stringResource(R.string.settings_style),
+                value = uiState.style?.let { styleName(it) },
+                last = true,
+                onClick = onOpenStyle,
+            )
+        }
+    }
+    TiopSection(title = stringResource(R.string.settings_reminders)) {
+        TiopCard {
+            TiopListRow(
+                label = stringResource(R.string.settings_reminders_times),
+                last = true,
+                onClick = links.onOpenReminders,
+            )
+        }
+    }
+    TiopSection(title = stringResource(R.string.settings_recipes)) {
+        TiopCard {
+            TiopListRow(
+                label = stringResource(R.string.settings_sources),
+                last = true,
+                onClick = links.onOpenSources,
+            )
+        }
+    }
 }
 
 /** Draws « Toi »: the rows the user sets about themselves, each opening its sheet with [onOpen]. */
@@ -297,7 +315,8 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                     cauri = CauriStatus.Connected,
                 ),
                 actions = PreviewActions,
-                links = SettingsLinks(onOpenHealth = {}, onOpenExclusions = {}, onOpenReminders = {}),
+                links = SettingsLinks(onOpenHealth = {
+                }, onOpenExclusions = {}, onOpenReminders = {}, onOpenSources = {}),
             )
         }
     }
