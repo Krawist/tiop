@@ -17,8 +17,8 @@ a screen uses only those components. Names, dishes, prices and figures in the mo
 TIO-01 (project skeleton, theme, the two styles, navigation) is written in `../ticket.md`. Numbers are kept in blocks so
 tickets can be written in any order: TIO-02 to TIO-09 for the remaining foundations (database, mascot, logo and launch
 screen, AI providers), TIO-10 to TIO-19 for the recipe catalogue, TIO-20 to TIO-29 for the daily loop (suggestion
-engine, meal logging, leftovers, places) and TIO-30 to TIO-42 for nutrition and Samsung Health. All of them are written; phase 2 and 3
-features are listed at the end, not numbered yet. Some tickets still name others by subject (« the database ticket »,
+engine, meal logging, leftovers, places) and TIO-30 to TIO-42 for nutrition and Samsung Health. All of them are written; the phase 2 and 3
+features are TIO-44 to TIO-52, at the end. Some tickets still name others by subject (« the database ticket »,
 « the recipe page ticket »); each subject is named in the ticket that holds it.
 
 ## Order of work
@@ -437,10 +437,7 @@ Size: M. Dependencies: TIO-25, a Cauri ticket for the provider. Mockup: « Sugge
 
 ## Later phases
 
-Not numbered yet, in the order of the spec: YouTube channels as a source (RSS, then Gemini) with « Sources de
-recettes »; import from a shared link (« Importer une recette »); AI recipe adaptation; the weekly plan and the
-shopping list (« Plan de la semaine », « Liste de courses »); collections; sharing to WhatsApp; photo meal recognition;
-sharing with friends.
+The phase 2 and 3 features are TIO-44 to TIO-52, at the end, in the order of the spec.
 
 ## Phase 1 · Nutrition rules
 
@@ -682,3 +679,145 @@ kondrè, achu, okok, sauce jaune, corn chaff, bobolo, sauce d'arachide or mbanga
 - The build report lists them with whether their nutrition is complete.
 
 Size: M. Dependencies: TIO-15.
+
+## Phase 2 · More sources
+
+### TIO-44 · Follow YouTube channels as a recipe source
+
+A `RecipeSource` for YouTube channels and the page « Sources de recettes ». New videos come from each channel's public
+RSS feed (`feeds/videos.xml?channel_id=`), which costs no API quota. A channel is stored by its channel ID, read once
+from its page when the user adds it by link or handle.
+
+- A cheap pass on the title and the description keeps the recipe videos and drops vlogs and lives before any video is
+  sent to a model.
+- With a Gemini key, `VideoRecipeExtractor` reads the video from its public URL and gives a `RawRecipe` (ingredients,
+  steps, servings, time) through a structured answer; without one, Tiop keeps only the title, the description and the
+  link, and the recipe stays without nutrition until it is completed.
+- The recipes go through the same normalization (TIO-13) and land as discovered recipes (TIO-16): they join the
+  catalogue when the user keeps or cooks them, and « Pour toi » offers them under « Nouveautés ».
+- Each channel has a role: « Repas », « Desserts uniquement », or « Carte » (food tours: places to try, not recipes).
+  A « Carte » channel adds the places named in its videos to « Carte » as « À essayer », only with a key.
+- The default channels ship as a starting list the user can edit: Cooking With Claudy, Noelia's Cooking, Il était une
+  fois la pâtisserie (desserts, from its companion blog), Melo Aleau (« Carte »). A default channel the user removed
+  is never added back by an update.
+- « Sources de recettes » lists the channels with their role and the count of new videos, « Ajouter une chaîne », then
+  TheMealDB and the Wikibooks Cookbook, each with a switch, and the date of the last check. The weekly job of TIO-16
+  checks them on Wi-Fi while charging.
+- Every recipe keeps its video as its origin, with the channel as its author and « Regarder » on the recipe page.
+
+Size: L. Dependencies: TIO-07, TIO-13, TIO-16. Mockup: « Sources de recettes ».
+
+### TIO-45 · Import a recipe from a link or a photo
+
+« Importer une recette » takes a recipe the user shares to Tiop from another app (a web page or a video), or a photo
+of a printed recipe.
+
+- A web page is read from its JSON-LD `schema.org/Recipe` first, with no model; a page without it is read by Claude
+  when a key is set.
+- A YouTube link goes to `VideoRecipeExtractor` (TIO-44) when a Gemini key is set.
+- A photo of a printed recipe, taken or chosen, goes to Claude with a structured answer (`RecipeScanner`).
+- The screen shows the steps as they pass: the video or page found, « C'est bien une recette », ingredients and steps,
+  quantities for one person, nutrition. The import goes on in the background when the user leaves, and a notification
+  says when it is ready.
+- The recipe goes through the normalization (TIO-13) and opens on its page, kept in the catalogue as a recipe of the
+  user (it never merges with another), with its link as its origin.
+- Without the key a source needs, the screen says which key to add in Réglages instead of failing.
+
+Size: L. Dependencies: TIO-07, TIO-13, TIO-18, TIO-44. Mockup: « Importer une recette ».
+
+### TIO-46 · Adapt a recipe with the AI
+
+« Adapter avec l'IA » on the recipe page rewrites a recipe for a wish: « sans piment », « en 20 minutes », « avec ce
+que j'ai ». Claude gets the recipe, the wish, the user's exclusions and, for the last one, the fridge (TIO-27), and
+answers a recipe in a structured form.
+
+- The adapted recipe goes through the normalization (TIO-13), so its nutrition is computed by the code, never given by
+  the model.
+- It is shown beside the original, the changes marked, and kept only when the user keeps it: a new dish of the user,
+  linked to the original as its origin.
+- The quick wishes are chips; the user can also type or dictate one.
+- Without a Claude key, the button says a key is needed.
+
+Size: M. Dependencies: TIO-07, TIO-13, TIO-18. Mockup: « Fiche recette ».
+
+## Phase 2 · Planning
+
+### TIO-47 · Propose a plan for the week
+
+« Plan de la semaine »: a proposal, not a program, re-planned every day from what the user logged. Each day shows a
+dish and what it asks: cooking (with the days it covers), the leftovers, someone else cooking, or buying.
+
+- The plan comes from the suggestion engine (TIO-24) run day after day: a dish cooked for two days fills the next day
+  with its leftovers, and the rhythm of each weekday (TIO-23) says when the user buys or someone cooks.
+- Each day can be changed: another dish, « quelqu'un cuisine », « j'achète ». A change stays until that day passes.
+- Saturday cooked for two covers Sunday when the user's rhythm says so (« Le samedi en double couvre ton dimanche »).
+- What is logged replaces the plan: a past day shows what was eaten.
+- « Liste de courses » opens TIO-48 for the dishes to cook; « Envoyer le menu de … » opens TIO-50.
+
+Size: M. Dependencies: TIO-24, TIO-23. Mockup: « Plan de la semaine ».
+
+### TIO-48 · Make the shopping list
+
+« Courses » lists what to buy for the dishes to cook in the plan, minus what « Ton frigo » has (TIO-27), grouped by
+where it is bought: the market and Carrefour, by aisle.
+
+- Quantities come from the lines of the dishes for the people and the days (TIO-18), summed per ingredient and rounded
+  to what a shop sells (a tomato, a piece of fish).
+- Each item has an estimated price, from what the user paid before or typed; « Total prévu », « Déjà acheté » and
+  « Reste » follow the ticked items.
+- The user adds an item as they write it (« 2 tas de tomates »), read by the parser of the pantry (TIO-27).
+- A ticked item goes into « Ton frigo ».
+- « Envoyer à Cauri » sends each ticked item as a pending expense to Cauri (TIO-29), only on that tap.
+
+Size: M. Dependencies: TIO-47, TIO-27, TIO-29. Mockup: « Courses ».
+
+### TIO-49 · Keep recipes in collections
+
+The user groups recipes in collections they name, such as « Rapide », « Pour ma copine », « Desserts du dimanche ».
+
+- A recipe can be in several collections; « Ajouter à une collection » is on the recipe page and on a long press on a
+  recipe card.
+- « Recettes » shows the collections as chips in « Toutes les recettes », after the filters.
+- A collection can be renamed and deleted; deleting it keeps its recipes.
+
+Size: S. Dependencies: TIO-17, TIO-18. Mockup: none, built from « Toutes les recettes » and the catalogue components.
+
+### TIO-50 · Send a menu to WhatsApp
+
+When someone else cooks, Tiop writes a ready-to-send message: the dish, the shopping list with its quantities for the
+people and the days, and the steps in short. It opens the Android share sheet, WhatsApp first when it is installed.
+
+- From the recipe page (« Envoyer à quelqu'un ») and from a day of the plan (« Envoyer le menu de lundi »).
+- The message is plain text in French, short enough to read on a phone, with the link of the recipe when it has one.
+
+Size: S. Dependencies: TIO-18, TIO-47, TIO-48. Mockup: « Plan de la semaine ».
+
+## Phase 3
+
+### TIO-51 · Recognise a meal from a photo
+
+« Enregistrer un repas » takes a photo of the plate. Tiop never asks a model « what is this dish? », only « which of
+these candidates is it? ».
+
+- First a local match: an on-device image embedding is compared with the user's own validated photos.
+- Then Claude with context, when a key is set: the photo, five to ten candidates (catalogue dishes, likely leftovers,
+  frequent dishes), the recent history and one reference photo per top candidate (uploaded once through the Files API).
+  The structured answer is one of the candidates, with a confidence and an alternative.
+- High confidence shows one confirm tap, medium two buttons, no match asks for the name.
+- Every confirmed photo becomes a labelled example. The portion is not estimated from the photo: the user's small,
+  normal or large applies.
+
+Size: L. Dependencies: TIO-07, TIO-21. Mockup: « Enregistrer un repas ».
+
+### TIO-52 · Share with friends
+
+Once the app holds up for one user, a friend with Tiop can receive what the user shares, with no server: a file sent
+through any app.
+
+- The user exports a recipe, a collection or places of « Carte » as a Tiop file; opening it in a friend's Tiop shows
+  what it holds and imports what they choose.
+- Imported recipes keep their origins; imported places come as « À essayer ».
+- Nothing personal is in the file: no meals, no nutrition profile, no expenses.
+
+Size: M. Dependencies: TIO-28, TIO-49. Mockup: none. Open question of the spec: whether friends' maps are ever shared,
+and how; this ticket answers it with a file.
