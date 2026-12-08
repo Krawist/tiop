@@ -6,6 +6,11 @@
     <string name="health_sync_sent">Sent to Samsung Health at %1$s</string>
     <string name="health_sync_subtitle">Through Health Connect. Tiop sends, it reads nothing.</string>
     <string name="health_sync_title">Send my meals</string>
+    <string name="loader_cooking">Cooking</string>
+    <string name="loader_importing">Importing the recipe</string>
+    <string name="loader_recognizing">Tiop is looking at your plate</string>
+    <string name="loader_thinking">Tiop is thinking</string>
+    <string name="loader_waiting">One moment</string>
     <string name="mascot_alert">Tiop raises an eyebrow: something is missing this week</string>
     <string name="mascot_balanced">Tiop smiles: your week is going well</string>
     <string name="mascot_neutral">Tiop, the cooking pot</string>

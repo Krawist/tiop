@@ -23,6 +23,7 @@ internal class MascotColorsTest {
                 mouth = palette.ink,
                 eyeWhite = palette.surface,
                 pupil = palette.ink,
+                steam = palette.line,
             )
         }
 
@@ -38,6 +39,7 @@ internal class MascotColorsTest {
                 mouth = palette.surface,
                 eyeWhite = palette.surface,
                 pupil = palette.ink,
+                steam = palette.line,
             )
         }
 
@@ -53,6 +55,7 @@ internal class MascotColorsTest {
                 mouth = palette.ink,
                 eyeWhite = palette.surface,
                 pupil = palette.ink,
+                steam = palette.line,
             )
         }
     }

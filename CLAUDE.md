@@ -212,3 +212,6 @@ one depending on the other.
   from the logo artifact scaled into the safe zone, and a monochrome version for themed icons. Launch screen through
   the SplashScreen API (`Theme.Tiop.Starting`, terracotta), kept while `MainUiState` is `Loading`. minSdk 29, so no
   bitmap mipmaps are needed.
+- [x] **TIO-05** — `TiopLoader(kind)` with `LoaderKind` (Thinking, Recognizing, Cooking, Importing, Waiting), shown
+  after 300 ms and still under reduced motion. The mascot is drawn from a `MascotPose` (`MascotDrawing.kt`), which
+  `TiopMascot` and the loaders both set: face, eyebrow, pupils, blink, lid, stirring handle, steam and breath.

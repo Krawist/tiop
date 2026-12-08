@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Color
  * @property mouth The mouth and closed eyes, ink on a light body and flour on a dark one.
  * @property eyeWhite The whites of the open eyes.
  * @property pupil The pupils and the raised eyebrow.
+ * @property steam The puffs of steam above the pot.
  */
 internal data class MascotColors(
     val body: Color,
@@ -17,4 +18,5 @@ internal data class MascotColors(
     val mouth: Color,
     val eyeWhite: Color,
     val pupil: Color,
+    val steam: Color,
 )
