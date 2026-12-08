@@ -4,22 +4,18 @@ import androidx.lifecycle.SavedStateHandle
 import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.catalogue.FakeExclusionRepository
 import com.tiop.core.data.catalogue.FakeIngredientRepository
-import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
+import com.tiop.core.data.nutrition.FakeNeedsReader
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.meal.PortionRulesImpl
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.normalize.LineScalerImpl
-import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.DishNutritionImpl
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
 import com.tiop.core.engine.nutrition.PortionNutritionRulesImpl
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collect
@@ -48,7 +44,7 @@ internal class RecipeViewModelTest {
         viewModel = RecipeViewModel(
             savedStateHandle = SavedStateHandle(mapOf("dishId" to "my-dish-id")),
             dishes = dishes,
-            profiles = FakeNutritionProfileRepository(),
+            needs = FakeNeedsReader(),
             preferences = preferences,
             exclusions = exclusions,
             rules = RecipeRulesImpl(
@@ -57,11 +53,8 @@ internal class RecipeViewModelTest {
                 scaler = LineScalerImpl(),
                 nutrition = PortionNutritionRulesImpl(
                     nutrition = DishNutritionImpl(),
-                    needs = DailyNeedsImpl(),
                     statuses = NutrientStatusesImpl(),
-                    clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
                 ),
-                clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
             ),
         )
     }

@@ -6,24 +6,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
-import androidx.health.connect.client.permission.HealthPermission
-import androidx.health.connect.client.records.NutritionRecord
-
-// The only permission Tiop asks for: writing meals. It never asks to read.
-private val WritePermissions = setOf(HealthPermission.getWritePermission(NutritionRecord::class))
+import com.tiop.core.data.health.HealthPermissions
 
 /**
- * Remembers how to ask Health Connect for the permission to write meals. The returned function asks it and gives
- * [onResult] whether it is granted, or `null` when Health Connect is not available on the phone.
+ * Remembers how to ask Health Connect for the permissions of the link: writing meals, and reading the sessions, the
+ * active calories, the steps and the weight, each one refusable. The returned function asks them and gives
+ * [onResult] whether writing meals is granted, which the link needs, or `null` when Health Connect is not available.
  */
 @Composable
 internal fun rememberHealthConnectRequest(onResult: (Boolean?) -> Unit): () -> Unit {
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) {
-        onResult(it.containsAll(WritePermissions))
+        onResult(HealthPermissions.write in it)
     }
     return {
-        if (healthConnectAvailable(context)) launcher.launch(WritePermissions) else onResult(null)
+        if (healthConnectAvailable(context)) launcher.launch(HealthPermissions.all) else onResult(null)
     }
 }
 

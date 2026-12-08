@@ -8,11 +8,9 @@ import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.IngredientCategory
 import com.tiop.core.engine.model.IngredientSource
 import com.tiop.core.engine.model.Nutrient
-import com.tiop.core.engine.model.NutritionGoal
-import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.normalize.LineScalerImpl
-import com.tiop.core.engine.nutrition.DailyNeedsImpl
+import com.tiop.core.engine.nutrition.DayNeeds
 import com.tiop.core.engine.nutrition.DishNutritionImpl
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
 import com.tiop.core.engine.nutrition.PortionNutritionRulesImpl
@@ -20,10 +18,6 @@ import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
-import java.time.Clock
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.ZoneOffset
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -36,13 +30,7 @@ internal class RecipeRulesImplTest {
         ingredients = ingredients,
         portions = PortionRulesImpl(),
         scaler = LineScalerImpl(),
-        nutrition = PortionNutritionRulesImpl(
-            nutrition = DishNutritionImpl(),
-            needs = DailyNeedsImpl(),
-            statuses = NutrientStatusesImpl(),
-            clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
-        ),
-        clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
+        nutrition = PortionNutritionRulesImpl(nutrition = DishNutritionImpl(), statuses = NutrientStatusesImpl()),
     )
 
     @Nested
@@ -56,8 +44,7 @@ internal class RecipeRulesImplTest {
             val detail = rules.detailOf(
                 recipe = recipe,
                 ingredients = emptyMap(),
-                profile = profile(sportDays = emptySet()),
-                overrides = emptyList(),
+                needs = DayNeeds(zones = emptyMap(), basis = null, sportDay = false),
                 household = Household(mealsPerDay = 1, people = 2),
             )
 
@@ -76,8 +63,7 @@ internal class RecipeRulesImplTest {
             val detail = rules.detailOf(
                 recipe = recipe,
                 ingredients = mapOf("my-ingredient-id" to rice()),
-                profile = profile(sportDays = setOf(DayOfWeek.TUESDAY)),
-                overrides = emptyList(),
+                needs = DayNeeds(zones = emptyMap(), basis = null, sportDay = true),
                 household = Household(mealsPerDay = 3, people = 1),
             )
 
@@ -143,16 +129,5 @@ internal class RecipeRulesImplTest {
         pieceGrams = null,
         source = IngredientSource.Fao,
         sourceCode = null,
-    )
-
-    /** Returns a partial profile with the given [sportDays]. */
-    private fun profile(sportDays: Set<DayOfWeek>) = NutritionProfile(
-        weightKg = null,
-        heightCm = null,
-        ageYears = null,
-        sex = null,
-        sportDays = sportDays,
-        goal = NutritionGoal.Maintain,
-        sendToHealthConnect = false,
     )
 }

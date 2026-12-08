@@ -8,8 +8,8 @@
     <string name="greeting">Hello</string>
     <string name="greeting_named">Hello %1$s</string>
     <string name="health_sync_sent">Sent to Samsung Health at %1$s</string>
-    <string name="health_sync_subtitle">Through Health Connect. Tiop sends, it reads nothing.</string>
-    <string name="health_sync_title">Send my meals</string>
+    <string name="health_sync_subtitle">Tiop sends your meals and reads your activity and your weight.</string>
+    <string name="health_sync_title">Link to Samsung Health</string>
     <string name="loader_cooking">Cooking</string>
     <string name="loader_importing">Importing the recipe</string>
     <string name="loader_recognizing">Tiop is looking at your plate</string>
@@ -23,6 +23,7 @@
     <string name="need_added_sugars">Less than 10 %% of your %1$s kcal, at 4 kcal per gram.</string>
     <string name="need_adjusted">You set this zone yourself.</string>
     <string name="need_carbohydrates">45 to 60 %% of your %1$s kcal, at 4 kcal per gram.</string>
+    <string name="need_energy_active">At rest, your body burns %1$s kcal. With daily life (× %2$s) and %3$s kcal of activity read in Samsung Health, your maintenance is %4$s kcal.</string>
     <string name="need_energy_gain_muscle">To gain muscle, Tiop aims 10 %% higher, at %1$s kcal, give or take 10 %%.</string>
     <string name="need_energy_lose_fat">To lose fat, Tiop aims 15 %% lower, at %1$s kcal, give or take 10 %%.</string>
     <string name="need_energy_maintain">Your zone goes from 10 % below to 10 % above.</string>

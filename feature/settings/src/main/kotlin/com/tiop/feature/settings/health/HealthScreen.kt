@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tiop.core.data.activity.ActivitySyncSchedule
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopBackdrop
@@ -64,9 +65,21 @@ private val ShownNeeds = listOf(Nutrient.Energy, Nutrient.Protein, Nutrient.Carb
 
 /** « Santé et nutrition » with the state of its [viewModel]. */
 @Composable
-internal fun HealthRoute(onBack: () -> Unit, viewModel: HealthViewModel = hiltViewModel()) {
+internal fun HealthRoute(
+    onBack: () -> Unit,
+    viewModel: HealthViewModel = hiltViewModel(),
+    habitsViewModel: HabitsViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    uiState?.let { HealthScreen(uiState = it, actions = viewModel, onBack = onBack) }
+    val habits by habitsViewModel.uiState.collectAsStateWithLifecycle()
+    uiState?.let {
+        HealthScreen(
+            uiState = it,
+            actions = viewModel,
+            onBack = onBack,
+            habits = { habits?.let { shown -> HabitsSection(habits = shown, actions = habitsViewModel) } },
+        )
+    }
 }
 
 /**
@@ -79,6 +92,7 @@ internal fun HealthScreen(
     actions: HealthActions,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    habits: @Composable () -> Unit = {},
 ) {
     var sheet by remember { mutableStateOf<HealthSheet?>(null) }
     val context = LocalContext.current
@@ -86,7 +100,11 @@ internal fun HealthScreen(
     var healthNote by remember { mutableStateOf<Int?>(null) }
     val requestHealthConnect = rememberHealthConnectRequest { granted ->
         when (granted) {
-            true -> actions.onSendToHealthConnectChanged(true)
+            true -> {
+                actions.onSendToHealthConnectChanged(true)
+                // The activity and the weight are read at once, with whatever the user allowed.
+                ActivitySyncSchedule.schedule(context)
+            }
             false -> healthNote = R.string.health_permission_refused
             null -> healthNote = R.string.health_connect_missing
         }
@@ -105,6 +123,7 @@ internal fun HealthScreen(
             onBack = onBack,
         )
         ProfileSection(profile = uiState.profile, onOpen = { sheet = it })
+        habits()
         NeedsSection(
             zones = uiState.zones,
             adjusted = uiState.adjusted,
@@ -141,7 +160,13 @@ private fun ProfileSection(profile: NutritionProfile, onOpen: (HealthSheet) -> U
         TiopCard {
             TiopListRow(
                 label = stringResource(R.string.health_weight),
-                value = profile.weightKg?.let { weightText(it) } ?: unknown,
+                value = profile.weightKg?.let { weight ->
+                    if (profile.weightFromHealth) {
+                        stringResource(R.string.health_weight_from_health, weightText(weight))
+                    } else {
+                        weightText(weight)
+                    }
+                } ?: unknown,
                 onClick = { onOpen(HealthSheet.Weight) },
             )
             TiopListRow(
@@ -333,6 +358,7 @@ private fun HealthScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                         restingEnergy = 1_615.0,
                         sportDay = true,
                         activityFactor = 1.55,
+                        activeCalories = null,
                         maintenanceEnergy = 2_503.0,
                         targetEnergy = 2_503.0,
                         weightKg = 72.0,

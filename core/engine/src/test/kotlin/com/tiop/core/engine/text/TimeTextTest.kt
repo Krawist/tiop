@@ -31,4 +31,29 @@ internal class TimeTextTest {
             found.shouldBeNull()
         }
     }
+
+    @Nested
+    inner class ParseTimeRange {
+        @ParameterizedTest
+        @CsvSource("14:00 - 17:00,14:00,17:00", "7h à 22h,07:00,22:00", "18:00 to 2:00,18:00,02:00")
+        fun `should read the two times of a range`(text: String, from: String, to: String) {
+            // when
+            val found = parseTimeRange(text)
+
+            // then
+            val (start, end) = found.shouldNotBeNull()
+            start.toString() shouldBe from
+            end.toString() shouldBe to
+        }
+
+        @ParameterizedTest
+        @ValueSource(strings = ["14:00", "14:00 - plus tard", "1 - 2 - 3"])
+        fun `should refuse what is not a range`(text: String) {
+            // when
+            val found = parseTimeRange(text)
+
+            // then
+            found.shouldBeNull()
+        }
+    }
 }

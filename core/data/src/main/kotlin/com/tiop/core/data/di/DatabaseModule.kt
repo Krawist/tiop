@@ -35,13 +35,4 @@ internal object DatabaseModule {
 
     @Provides
     fun provideLeftoverDao(database: TiopDatabase) = database.leftoverDao()
-
-    @Provides
-    fun provideMorningAnswerDao(database: TiopDatabase) = database.morningAnswerDao()
-
-    @Provides
-    fun providePantryDao(database: TiopDatabase) = database.pantryDao()
-
-    @Provides
-    fun providePlaceDao(database: TiopDatabase) = database.placeDao()
 }

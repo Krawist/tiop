@@ -2,9 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Tiop only writes meals to Health Connect: it never asks to read anything. -->
+    <!-- Linked to Samsung Health, Tiop writes the meals and reads the activity and the weight of the last 30 days. -->
     <!-- Photos of the dishes, and the sources and AI providers the user chooses. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <uses-permission android:name="android.permission.health.READ_WEIGHT" />
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION" />
 
     <queries>

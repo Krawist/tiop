@@ -31,10 +31,12 @@ internal fun startingOverrides(
     date: LocalDate,
     overrides: Collection<NutrientZoneOverride>,
 ): Collection<NutrientZoneOverride> {
-    val current = needs.zones(profile = profile, date = date, overrides = overrides)
+    // « Sur mesure » starts from the usual sport days, not from the activity of one day.
+    val current = needs.zones(profile = profile, date = date, activity = null, overrides = overrides)
     val maintain = needs.zones(
         profile = profile.copy(goal = NutritionGoal.Maintain),
         date = date,
+        activity = null,
         overrides = emptyList(),
     )
     return current.filter { (nutrient, zone) -> maintain[nutrient] != zone }

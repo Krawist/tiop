@@ -1,5 +1,6 @@
 package com.tiop.core.data.nutrition
 
+import com.tiop.core.data.activity.FakeActivityReader
 import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.catalogue.FakeIngredientRepository
 import com.tiop.core.data.meal.FakeMealRepository
@@ -40,6 +41,12 @@ internal class NutritionReaderImplTest {
     private val ingredients = FakeIngredientRepository()
     private val meals = FakeMealRepository()
     private val profiles = FakeNutritionProfileRepository()
+    private val needs = NeedsReaderImpl(
+        profiles = profiles,
+        activity = FakeActivityReader(),
+        needs = DailyNeedsImpl(),
+        clock = Clock.fixed(Instant.parse("2026-12-08T18:00:00Z"), ZoneOffset.UTC),
+    )
     private val reader = NutritionReaderImpl(
         dishes = dishes,
         ingredients = ingredients,
@@ -47,17 +54,13 @@ internal class NutritionReaderImplTest {
         profiles = profiles,
         rules = NutritionRules(
             dish = DishNutritionImpl(),
-            portion = PortionNutritionRulesImpl(
-                nutrition = DishNutritionImpl(),
-                needs = DailyNeedsImpl(),
-                statuses = NutrientStatusesImpl(),
-                clock = clock,
-            ),
+            portion = PortionNutritionRulesImpl(nutrition = DishNutritionImpl(), statuses = NutrientStatusesImpl()),
             portions = MealPortionsImpl(
                 preferences = FakeUserPreferencesRepository(),
-                profiles = profiles,
+                needs = needs,
                 rules = PortionRulesImpl(),
             ),
+            needs = needs,
         ),
         clock = clock,
     )

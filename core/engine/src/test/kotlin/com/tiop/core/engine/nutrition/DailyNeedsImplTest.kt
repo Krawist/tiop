@@ -1,11 +1,13 @@
 package com.tiop.core.engine.nutrition
 
+import com.tiop.core.engine.activity.DayActivity
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientZone
 import com.tiop.core.engine.model.NutrientZoneOverride
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Sex
+import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.equality.shouldBeEqualToComparingFields
@@ -14,6 +16,7 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -47,7 +50,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val energy = needs.targetEnergy(profile = profile, date = monday)
+            val energy = needs.targetEnergy(profile = profile, date = monday, activity = null)
 
             // then
             energy.shouldNotBeNull() shouldBe (expected plusOrMinus 0.001)
@@ -67,7 +70,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val energy = needs.targetEnergy(profile = profile, date = tuesday)
+            val energy = needs.targetEnergy(profile = profile, date = tuesday, activity = null)
 
             // then
             energy.shouldNotBeNull() shouldBe (2261.0 plusOrMinus 0.001)
@@ -87,7 +90,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val energy = needs.targetEnergy(profile = profile, date = monday)
+            val energy = needs.targetEnergy(profile = profile, date = monday, activity = null)
 
             // then
             energy.shouldNotBeNull() shouldBe (1848.35 plusOrMinus 0.001)
@@ -107,7 +110,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val energy = needs.targetEnergy(profile = profile, date = monday)
+            val energy = needs.targetEnergy(profile = profile, date = monday, activity = null)
 
             // then
             energy.shouldBeNull()
@@ -130,13 +133,14 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val basis = needs.basis(profile = profile, date = monday)
+            val basis = needs.basis(profile = profile, date = monday, activity = null)
 
             // then
             basis.shouldNotBeNull() shouldBeEqualToComparingFields NeedBasis(
                 restingEnergy = 1615.0,
                 sportDay = true,
                 activityFactor = 1.55,
+                activeCalories = null,
                 maintenanceEnergy = 2503.25,
                 targetEnergy = 2127.7625,
                 weightKg = 72.0,
@@ -159,7 +163,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val basis = needs.basis(profile = profile, date = monday)
+            val basis = needs.basis(profile = profile, date = monday, activity = null)
 
             // then
             basis.shouldBeNull()
@@ -182,7 +186,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             val energy = zones.getValue(Nutrient.Energy)
@@ -207,7 +211,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             zones.keys shouldContainExactlyInAnyOrder Nutrient.entries
@@ -232,7 +236,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             val energy = zones.getValue(Nutrient.Energy)
@@ -254,7 +258,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = tuesday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = tuesday, activity = null, overrides = emptyList())
 
             // then
             val energy = zones.getValue(Nutrient.Energy)
@@ -277,7 +281,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             val protein = zones.getValue(Nutrient.Protein)
@@ -303,7 +307,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             val zone = zones.getValue(nutrient)
@@ -325,7 +329,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             val sugars = zones.getValue(Nutrient.AddedSugars)
@@ -355,7 +359,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             zones.getValue(nutrient) shouldBeEqualToComparingFields NutrientZone(min = min, max = max)
@@ -388,7 +392,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             zones.getValue(nutrient) shouldBeEqualToComparingFields NutrientZone(min = min, max = max)
@@ -408,7 +412,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             zones.getValue(Nutrient.Calcium) shouldBeEqualToComparingFields NutrientZone(min = 1200.0, max = 2000.0)
@@ -428,7 +432,7 @@ internal class DailyNeedsImplTest {
             )
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = emptyList())
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = emptyList())
 
             // then
             zones.shouldBeEmpty()
@@ -449,7 +453,7 @@ internal class DailyNeedsImplTest {
             val overrides = listOf(NutrientZoneOverride(nutrient = Nutrient.Fibre, min = 30.0, max = null))
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = overrides)
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = overrides)
 
             // then
             zones.getValue(Nutrient.Fibre) shouldBeEqualToComparingFields NutrientZone(min = 30.0, max = null)
@@ -470,7 +474,7 @@ internal class DailyNeedsImplTest {
             val overrides = listOf(NutrientZoneOverride(nutrient = Nutrient.Fibre, min = 30.0, max = null))
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = overrides)
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = overrides)
 
             // then
             val protein = zones.getValue(Nutrient.Protein)
@@ -494,7 +498,7 @@ internal class DailyNeedsImplTest {
             val overrides = listOf(NutrientZoneOverride(nutrient = Nutrient.Fibre, min = 30.0, max = null))
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = overrides)
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = overrides)
 
             // then
             zones.getValue(Nutrient.Fibre) shouldBeEqualToComparingFields NutrientZone(min = 25.0, max = 70.0)
@@ -515,10 +519,94 @@ internal class DailyNeedsImplTest {
             val overrides = listOf(NutrientZoneOverride(nutrient = Nutrient.Salt, min = null, max = 4.0))
 
             // when
-            val zones = needs.zones(profile = profile, date = monday, overrides = overrides)
+            val zones = needs.zones(profile = profile, date = monday, activity = null, overrides = overrides)
 
             // then
             zones.keys shouldContainExactlyInAnyOrder listOf(Nutrient.Salt)
         }
+    }
+
+    @Nested
+    inner class WithActivity {
+        @Test
+        fun `should add the active calories read to daily life`() {
+            // given
+            val profile = profile()
+            val activity = DayActivity(date = tuesday, activeCalories = 600.0, sessionEnds = emptyList(), steps = 4_000)
+
+            // when
+            val energy = needs.targetEnergy(profile = profile, date = tuesday, activity = activity)
+
+            // then
+            // 1 615 kcal at rest × 1.2 for daily life, plus 600 kcal of activity.
+            energy.shouldNotBeNull() shouldBe (2538.0 plusOrMinus 0.001)
+        }
+
+        @Test
+        fun `should count a day with a session but no calories as a sport day`() {
+            // given
+            val profile = profile()
+            val activity = DayActivity(
+                date = tuesday,
+                activeCalories = null,
+                sessionEnds = listOf(Instant.parse("2026-12-08T17:00:00Z")),
+                steps = null,
+            )
+
+            // when
+            val energy = needs.targetEnergy(profile = profile, date = tuesday, activity = activity)
+
+            // then
+            energy.shouldNotBeNull() shouldBe (2503.25 plusOrMinus 0.001)
+        }
+
+        @Test
+        fun `should keep the usual sport days when only the steps are read`() {
+            // given
+            val profile = profile()
+            val activity = DayActivity(date = monday, activeCalories = null, sessionEnds = null, steps = 12_000)
+
+            // when
+            val energy = needs.targetEnergy(profile = profile, date = monday, activity = activity)
+
+            // then
+            energy.shouldNotBeNull() shouldBe (2503.25 plusOrMinus 0.001)
+        }
+
+        @Test
+        fun `should count a usual sport day without a session read as a rest day`() {
+            // given
+            val profile = profile()
+            val activity = DayActivity(date = monday, activeCalories = null, sessionEnds = emptyList(), steps = null)
+
+            // when
+            val energy = needs.targetEnergy(profile = profile, date = monday, activity = activity)
+
+            // then
+            energy.shouldNotBeNull() shouldBe (2261.0 plusOrMinus 0.001)
+        }
+
+        @Test
+        fun `should keep the usual sport days when nothing is read`() {
+            // given
+            val profile = profile()
+
+            // when
+            val needs = needs.needsOf(profile = profile, date = monday, activity = null, overrides = emptyList())
+
+            // then
+            needs.sportDay.shouldBeTrue()
+        }
+
+        /** Returns the man of the mockups, who does sport on Mondays, at maintenance. */
+        private fun profile() = NutritionProfile(
+            weightKg = 72.0,
+            heightCm = 172.0,
+            ageYears = 37,
+            sex = Sex.Male,
+            sportDays = setOf(DayOfWeek.MONDAY),
+            goal = NutritionGoal.Maintain,
+            sendToHealthConnect = false,
+        )
     }
 }

@@ -3,6 +3,7 @@ package com.tiop.feature.settings.health
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.health.MealSender
+import com.tiop.core.data.nutrition.NeedsReader
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientZoneOverride
@@ -28,27 +29,32 @@ internal class HealthViewModel @Inject constructor(
     private val profiles: NutritionProfileRepository,
     private val needs: DailyNeeds,
     sender: MealSender,
+    needsToday: NeedsReader,
     private val clock: Clock,
 ) : ViewModel(),
     HealthActions {
     val uiState: StateFlow<HealthUiState?> = combine(
         profiles.profile,
         profiles.overrides,
+        needsToday.needsToday,
         sender.lastSentAt,
-    ) { profile, overrides, sent ->
+    ) { profile, overrides, day, sent ->
         val today = LocalDate.now(clock)
         val sentAt = sent?.atZone(clock.zone)
         HealthUiState(
             profile = profile,
-            zones = needs.zones(profile = profile, date = today, overrides = overrides),
-            basis = needs.basis(profile = profile, date = today),
+            zones = day.zones,
+            basis = day.basis,
             adjusted = if (profile.goal == NutritionGoal.Custom) overrides.map { it.nutrient }.toSet() else emptySet(),
             sentToday = sentAt?.takeIf { it.toLocalDate() == today }?.toLocalTime(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
     override fun saveWeight(text: String): Boolean = parseNumber(text, WEIGHT_RANGE)
-        ?.also { weight -> updateProfile { it.copy(weightKg = weight) } } != null
+        ?.also { weight ->
+            // A weight typed now stays until Samsung Health measures a newer one.
+            updateProfile { it.copy(weightKg = weight, weightUpdatedAt = clock.instant(), weightFromHealth = false) }
+        } != null
 
     override fun saveHeight(text: String): Boolean = parseNumber(text, HEIGHT_RANGE)
         ?.also { height -> updateProfile { it.copy(heightCm = height) } } != null

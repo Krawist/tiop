@@ -1,5 +1,6 @@
 package com.tiop.core.data.nutrition
 
+import com.tiop.core.data.activity.FakeActivityReader
 import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.catalogue.FakeIngredientRepository
 import com.tiop.core.engine.model.Dish
@@ -18,7 +19,10 @@ import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldBeNull
+import java.time.Clock
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Nested
@@ -32,7 +36,12 @@ internal class NutrientDetailsReaderImplTest {
         dishes = dishes,
         ingredients = ingredients,
         profiles = profiles,
-        needs = DailyNeedsImpl(),
+        needs = NeedsReaderImpl(
+            profiles = profiles,
+            activity = FakeActivityReader(),
+            needs = DailyNeedsImpl(),
+            clock = Clock.fixed(Instant.parse("2026-12-08T18:00:00Z"), ZoneOffset.UTC),
+        ),
         sources = NutrientSourcesImpl(),
     )
 

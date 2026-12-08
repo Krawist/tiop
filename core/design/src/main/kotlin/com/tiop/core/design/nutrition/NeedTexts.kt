@@ -44,16 +44,30 @@ fun needExplanation(
     }
 }
 
-/** Returns how the energy is computed: the resting energy, the day's activity, then what the [goal] aims at. */
+/**
+ * Returns how the energy is computed: the resting energy, the day's activity (or daily life plus the active calories
+ * read), then what the [goal] aims at.
+ */
 @Composable
 @ReadOnlyComposable
 private fun energyExplanation(basis: NeedBasis, goal: NutritionGoal): String {
-    val maintenance = stringResource(
-        if (basis.sportDay) R.string.need_energy_sport_day else R.string.need_energy_rest_day,
-        amountNumber(basis.restingEnergy),
-        decimalText(basis.activityFactor, decimals = 2),
-        amountNumber(basis.maintenanceEnergy),
-    )
+    val active = basis.activeCalories
+    val maintenance = if (active != null) {
+        stringResource(
+            R.string.need_energy_active,
+            amountNumber(basis.restingEnergy),
+            decimalText(basis.activityFactor, decimals = 2),
+            amountNumber(active),
+            amountNumber(basis.maintenanceEnergy),
+        )
+    } else {
+        stringResource(
+            if (basis.sportDay) R.string.need_energy_sport_day else R.string.need_energy_rest_day,
+            amountNumber(basis.restingEnergy),
+            decimalText(basis.activityFactor, decimals = 2),
+            amountNumber(basis.maintenanceEnergy),
+        )
+    }
     val aim = when (goal) {
         NutritionGoal.LoseFat -> stringResource(R.string.need_energy_lose_fat, amountNumber(basis.targetEnergy))
         NutritionGoal.GainMuscle -> stringResource(R.string.need_energy_gain_muscle, amountNumber(basis.targetEnergy))

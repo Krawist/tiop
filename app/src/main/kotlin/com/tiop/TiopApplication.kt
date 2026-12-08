@@ -6,6 +6,7 @@ import androidx.work.Configuration
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import com.tiop.core.data.activity.ActivitySyncSchedule
 import com.tiop.core.data.food.FoodTableImport
 import com.tiop.core.design.image.tiopImageLoader
 import com.tiop.feature.today.reminder.ReminderScheduler
@@ -37,6 +38,7 @@ internal class TiopApplication :
     override fun onCreate() {
         super.onCreate()
         FoodTableImport.schedule(this)
+        ActivitySyncSchedule.schedule(this)
         reminders.start()
     }
 }

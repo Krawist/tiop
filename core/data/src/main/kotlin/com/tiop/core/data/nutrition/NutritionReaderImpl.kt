@@ -24,15 +24,15 @@ internal class NutritionReaderImpl @Inject constructor(
     private val clock: Clock,
 ) : NutritionReader {
     override fun dish(dishId: String, userPortions: Double, date: LocalDate): Flow<DishReport?> =
-        combine(profiles.profile, profiles.overrides) { profile, overrides ->
+        combine(profiles.profile, rules.needs.needsOn(date)) { profile, needs ->
             dishes.getRecipe(dishId)?.takeIf { !it.dish.userRemoved }?.let { recipe ->
                 val facts =
                     factsOf(recipe = recipe, standardPortions = rules.portions.standardPortions(userPortions, date))
                 DishReport(
                     name = recipe.dish.name,
                     goal = profile.goal,
-                    sportDay = date.dayOfWeek in profile.sportDays,
-                    nutrition = rules.portion.nutritionOf(facts = facts, profile = profile, overrides = overrides),
+                    sportDay = needs.sportDay,
+                    nutrition = rules.portion.nutritionOf(facts = facts, zones = needs.zones),
                     known = facts?.amounts?.get(Nutrient.Energy) != null,
                 )
             }
@@ -43,7 +43,7 @@ internal class NutritionReaderImpl @Inject constructor(
             from = date.atStartOfDay(clock.zone).toInstant(),
             to = date.plusDays(1).atStartOfDay(clock.zone).toInstant(),
         )
-        return combine(logged, profiles.profile, profiles.overrides) { eaten, profile, overrides ->
+        return combine(logged, profiles.profile, rules.needs.needsOn(date)) { eaten, profile, needs ->
             val recipes = eaten.map { it.dishId }.distinct().associateWith { dishes.getRecipe(it) }
             val facts = eaten.map { meal ->
                 recipes[meal.dishId]?.let { recipe ->
@@ -55,12 +55,11 @@ internal class NutritionReaderImpl @Inject constructor(
                     DayMeal(dishId = it.dishId, name = recipes[it.dishId]?.dish?.name, portions = it.portions)
                 },
                 goal = profile.goal,
-                sportDay = date.dayOfWeek in profile.sportDays,
+                sportDay = needs.sportDay,
                 // A meal of unknown facts makes the day unknown: the sum would say too little.
                 nutrition = rules.portion.nutritionOf(
                     facts = if (facts.any { it == null }) null else rules.dish.sum(facts.filterNotNull()),
-                    profile = profile,
-                    overrides = overrides,
+                    zones = needs.zones,
                 ),
                 sentAt = eaten.mapNotNull { it.healthSentAt }.maxOrNull(),
             )

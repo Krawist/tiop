@@ -64,6 +64,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   nothing to show until something adds such places (TIO-16 discovery, or a « + » on the map). The hours are typed
   on the place page (« 7:00 - 22:00 »), one range for every day. The map uses OpenStreetMap's own tile server, fine
   for one user; many users would need a tile provider.
+- **Activity and weight (TIO-42).** « Heure du repas » shows 12:00 – 14:00 until the user sets it: it is not learned
+  from the history yet, and no rule uses it so far (the activity of today counts once a session has ended, for a user
+  who eats after the sport). The sport days seen in four weeks are offered under « Ton rythme », not under the sport
+  row. The rationale screen of Health Connect keeps its layout, with the new texts.
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 
@@ -82,6 +86,6 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   real meal and a real place: do it with a real bought meal. On the emulator the position request never answered
   until a 10-second limit was added.
 
-- TIO-41: sending is off on the S23. Turn on « Envoyer mes repas » in « Santé et nutrition » (Health Connect asks
-  the permission), then log a real meal: « Envoyé à Samsung Health à HH:MM » shows, and Samsung Health lists the meal
-  in its food tracker once it is linked to Health Connect.
+- TIO-42: the link was turned on with the TIO-41 build, which asked to write only. Turn « Lier à Samsung Health » off
+  and on: Health Connect asks the four reads. Then the weight row reads « … · Samsung Health » once a newer weight is
+  read, and a day with active calories explains the energy with them (« Tes besoins par jour », Énergie).

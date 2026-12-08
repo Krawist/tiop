@@ -8,10 +8,13 @@ import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientZoneOverride
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
+import java.time.LocalTime
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+
+private const val SECONDS_PER_MINUTE = 60
 
 /** Default implementation for [NutritionProfileRepository]. */
 @Singleton
@@ -61,6 +64,11 @@ private fun NutritionProfileEntity.toProfile() = NutritionProfile(
     sportDays = sportDays,
     goal = goal,
     sendToHealthConnect = sendToHealthConnect,
+    weightUpdatedAt = weightUpdatedAt,
+    weightFromHealth = weightFromHealth,
+    mealFrom = mealFrom?.let { LocalTime.ofSecondOfDay(it.toLong() * SECONDS_PER_MINUTE) },
+    mealTo = mealTo?.let { LocalTime.ofSecondOfDay(it.toLong() * SECONDS_PER_MINUTE) },
+    sportTiming = sportTiming,
 )
 
 /** Reads this profile and creates the row that stores it for the local user. */
@@ -73,6 +81,11 @@ private fun NutritionProfile.toEntity() = NutritionProfileEntity(
     sportDays = sportDays,
     goal = goal,
     sendToHealthConnect = sendToHealthConnect,
+    weightUpdatedAt = weightUpdatedAt,
+    weightFromHealth = weightFromHealth,
+    mealFrom = mealFrom?.let { it.toSecondOfDay() / SECONDS_PER_MINUTE },
+    mealTo = mealTo?.let { it.toSecondOfDay() / SECONDS_PER_MINUTE },
+    sportTiming = sportTiming,
 )
 
 /** Reads this zone set by hand and creates the row that stores it for the local user. */

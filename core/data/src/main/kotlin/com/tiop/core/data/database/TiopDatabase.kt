@@ -4,6 +4,7 @@ import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.tiop.core.data.database.dao.DayActivityDao
 import com.tiop.core.data.database.dao.DishDao
 import com.tiop.core.data.database.dao.ExclusionDao
 import com.tiop.core.data.database.dao.IngredientDao
@@ -13,6 +14,7 @@ import com.tiop.core.data.database.dao.MorningAnswerDao
 import com.tiop.core.data.database.dao.NutritionProfileDao
 import com.tiop.core.data.database.dao.PantryDao
 import com.tiop.core.data.database.dao.PlaceDao
+import com.tiop.core.data.database.entity.DayActivityEntity
 import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
 import com.tiop.core.data.database.entity.DishStepEntity
@@ -45,8 +47,9 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         MorningAnswerEntity::class,
         PantryItemEntity::class,
         PlaceEntity::class,
+        DayActivityEntity::class,
     ],
-    version = 8,
+    version = 9,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -55,6 +58,7 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         AutoMigration(from = 5, to = 6),
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8),
+        AutoMigration(from = 8, to = 9),
     ],
 )
 @TypeConverters(DatabaseConverters::class)
@@ -76,4 +80,6 @@ internal abstract class TiopDatabase : RoomDatabase() {
     abstract fun pantryDao(): PantryDao
 
     abstract fun placeDao(): PlaceDao
+
+    abstract fun dayActivityDao(): DayActivityDao
 }

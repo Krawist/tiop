@@ -4,7 +4,6 @@ import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.IngredientRepository
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutritionGoal
-import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.NutrientSource
 import com.tiop.core.engine.nutrition.NutrientSources
 import java.time.LocalDate
@@ -24,19 +23,23 @@ internal class NutrientDetailsReaderImpl @Inject constructor(
     private val dishes: DishRepository,
     private val ingredients: IngredientRepository,
     private val profiles: NutritionProfileRepository,
-    private val needs: DailyNeeds,
+    private val needs: NeedsReader,
     private val sources: NutrientSources,
 ) : NutrientDetailsReader {
-    override fun details(nutrient: Nutrient, date: LocalDate): Flow<NutrientDetails> =
-        combine(profiles.profile, profiles.overrides, flow { emit(sourcesOf(nutrient)) }) { profile, overrides, found ->
-            NutrientDetails(
-                basis = needs.basis(profile = profile, date = date),
-                goal = profile.goal,
-                zone = needs.zones(profile = profile, date = date, overrides = overrides)[nutrient],
-                adjusted = profile.goal == NutritionGoal.Custom && overrides.any { it.nutrient == nutrient },
-                sources = found,
-            )
-        }
+    override fun details(nutrient: Nutrient, date: LocalDate): Flow<NutrientDetails> = combine(
+        profiles.profile,
+        profiles.overrides,
+        needs.needsOn(date),
+        flow { emit(sourcesOf(nutrient)) },
+    ) { profile, overrides, day, found ->
+        NutrientDetails(
+            basis = day.basis,
+            goal = profile.goal,
+            zone = day.zones[nutrient],
+            adjusted = profile.goal == NutritionGoal.Custom && overrides.any { it.nutrient == nutrient },
+            sources = found,
+        )
+    }
 
     /** Returns the ingredients of the dishes the user kept that bring the most of the [nutrient] per portion. */
     private suspend fun sourcesOf(nutrient: Nutrient): List<NutrientSource> {

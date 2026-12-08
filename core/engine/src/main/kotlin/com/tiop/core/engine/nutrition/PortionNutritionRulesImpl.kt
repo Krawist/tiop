@@ -2,12 +2,9 @@ package com.tiop.core.engine.nutrition
 
 import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.Nutrient
-import com.tiop.core.engine.model.NutrientZoneOverride
+import com.tiop.core.engine.model.NutrientZone
 import com.tiop.core.engine.model.NutritionFacts
-import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Recipe
-import java.time.Clock
-import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -15,29 +12,20 @@ import javax.inject.Singleton
 @Singleton
 class PortionNutritionRulesImpl @Inject constructor(
     private val nutrition: DishNutrition,
-    private val needs: DailyNeeds,
     private val statuses: NutrientStatuses,
-    private val clock: Clock,
 ) : PortionNutritionRules {
     override fun nutritionOf(
         recipe: Recipe,
         ingredients: Map<String, Ingredient>,
         portions: Double,
-        profile: NutritionProfile,
-        overrides: Collection<NutrientZoneOverride>,
+        zones: Map<Nutrient, NutrientZone>,
     ): PortionNutrition = nutritionOf(
         facts = nutrition.factsOf(lines = recipe.ingredients, ingredients = ingredients, portions = portions),
-        profile = profile,
-        overrides = overrides,
+        zones = zones,
     )
 
-    override fun nutritionOf(
-        facts: NutritionFacts?,
-        profile: NutritionProfile,
-        overrides: Collection<NutrientZoneOverride>,
-    ): PortionNutrition {
+    override fun nutritionOf(facts: NutritionFacts?, zones: Map<Nutrient, NutrientZone>): PortionNutrition {
         val amounts = facts?.amounts.orEmpty()
-        val zones = needs.zones(profile = profile, date = LocalDate.now(clock), overrides = overrides)
         return PortionNutrition(
             amounts = amounts,
             zones = zones,

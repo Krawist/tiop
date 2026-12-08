@@ -1,5 +1,6 @@
 package com.tiop.core.engine.nutrition
 
+import com.tiop.core.engine.activity.DayActivity
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientZone
 import com.tiop.core.engine.model.NutrientZoneOverride
@@ -19,6 +20,10 @@ private const val MSJ_WOMEN = -161.0
 
 private const val ACTIVITY_SPORT_DAY = 1.55
 private const val ACTIVITY_REST_DAY = 1.4
+
+// With the active calories read, the resting energy is raised for daily life and digestion only, and the calories
+// burned by moving are added on top.
+private const val ACTIVITY_DAILY_LIFE = 1.2
 
 // The energy zone keeps a width of ± 10 % around the energy the goal aims at.
 private const val ENERGY_MARGIN = 0.10
@@ -42,20 +47,27 @@ private const val SALT_MAX = 5.0
 /** Default implementation for [DailyNeeds]. Public so that the app's Hilt modules can bind it. */
 @Singleton
 class DailyNeedsImpl @Inject constructor() : DailyNeeds {
-    override fun targetEnergy(profile: NutritionProfile, date: LocalDate): Double? = basis(profile, date)?.targetEnergy
+    override fun targetEnergy(profile: NutritionProfile, date: LocalDate, activity: DayActivity?): Double? =
+        basis(profile = profile, date = date, activity = activity)?.targetEnergy
 
-    override fun basis(profile: NutritionProfile, date: LocalDate): NeedBasis? = profile.bodyFigures()?.let {
-        basis(figures = it, sportDay = profile.isSportDay(date), goal = profile.goal)
-    }
+    override fun basis(profile: NutritionProfile, date: LocalDate, activity: DayActivity?): NeedBasis? =
+        profile.bodyFigures()?.let {
+            basis(
+                figures = it,
+                effort = effortOf(profile = profile, date = date, activity = activity),
+                goal = profile.goal,
+            )
+        }
 
     override fun zones(
         profile: NutritionProfile,
         date: LocalDate,
+        activity: DayActivity?,
         overrides: Collection<NutrientZoneOverride>,
     ): Map<Nutrient, NutrientZone> {
         val computed = profile.bodyFigures()?.let { figures ->
-            val basis = basis(figures = figures, sportDay = profile.isSportDay(date), goal = profile.goal)
-            computedZones(figures = figures, basis = basis)
+            val effort = effortOf(profile = profile, date = date, activity = activity)
+            computedZones(figures = figures, basis = basis(figures = figures, effort = effort, goal = profile.goal))
         }.orEmpty()
         val custom = if (profile.goal == NutritionGoal.Custom) {
             overrides.associate { it.nutrient to NutrientZone(min = it.min, max = it.max) }
@@ -64,6 +76,17 @@ class DailyNeedsImpl @Inject constructor() : DailyNeeds {
         }
         return computed + custom
     }
+
+    override fun needsOf(
+        profile: NutritionProfile,
+        date: LocalDate,
+        activity: DayActivity?,
+        overrides: Collection<NutrientZoneOverride>,
+    ): DayNeeds = DayNeeds(
+        zones = zones(profile = profile, date = date, activity = activity, overrides = overrides),
+        basis = basis(profile = profile, date = date, activity = activity),
+        sportDay = effortOf(profile = profile, date = date, activity = activity).sportDay,
+    )
 
     /** Returns the zones of every nutrient computed from the body [figures] and the figures of the day's [basis]. */
     private fun computedZones(figures: BodyFigures, basis: NeedBasis): Map<Nutrient, NutrientZone> {
@@ -97,21 +120,37 @@ class DailyNeedsImpl @Inject constructor() : DailyNeeds {
     }
 
     /**
-     * Returns the figures of a day from the body [figures]: the maintenance energy (Mifflin–St Jeor times the activity
-     * of the day), the energy the [goal] aims at (15 % lower to lose fat, 10 % higher to gain muscle) and the protein
-     * range per kilogram.
+     * Returns the effort of the day: the active calories of the [activity] when read, else whether it is a sport day,
+     * from the sessions read or, without them, from the usual sport days of the [profile]. Steps alone change nothing.
      */
-    private fun basis(figures: BodyFigures, sportDay: Boolean, goal: NutritionGoal): NeedBasis {
+    private fun effortOf(profile: NutritionProfile, date: LocalDate, activity: DayActivity?): DayEffort = DayEffort(
+        sportDay = activity?.sessionEnds?.isNotEmpty() ?: profile.isSportDay(date),
+        activeCalories = activity?.activeCalories,
+    )
+
+    /**
+     * Returns the figures of a day from the body [figures]: the maintenance energy (Mifflin–St Jeor times the activity
+     * of the day, or times daily life plus the active calories of the [effort]), the energy the [goal] aims at (15 %
+     * lower to lose fat, 10 % higher to gain muscle) and the protein range per kilogram.
+     */
+    private fun basis(figures: BodyFigures, effort: DayEffort, goal: NutritionGoal): NeedBasis {
         val sexTerm = if (figures.sex == Sex.Male) MSJ_MEN else MSJ_WOMEN
         val restingEnergy = MSJ_WEIGHT * figures.weightKg + MSJ_HEIGHT * figures.heightCm -
             MSJ_AGE * figures.ageYears + sexTerm
-        val activity = if (sportDay) ACTIVITY_SPORT_DAY else ACTIVITY_REST_DAY
-        val maintenance = restingEnergy * activity
+        val sportDay = effort.sportDay
+        val active = effort.activeCalories
+        val activity = when {
+            active != null -> ACTIVITY_DAILY_LIFE
+            sportDay -> ACTIVITY_SPORT_DAY
+            else -> ACTIVITY_REST_DAY
+        }
+        val maintenance = restingEnergy * activity + (active ?: 0.0)
         val protein = proteinPerKg(goal)
         return NeedBasis(
             restingEnergy = restingEnergy,
             sportDay = sportDay,
             activityFactor = activity,
+            activeCalories = active,
             maintenanceEnergy = maintenance,
             targetEnergy = maintenance * when (goal) {
                 NutritionGoal.LoseFat -> LOSE_FAT_ENERGY

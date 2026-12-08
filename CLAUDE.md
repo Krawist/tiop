@@ -197,6 +197,7 @@ one depending on the other.
   mes repas » is on). `MealLogger` sends a meal when logged or resized and deletes it when deleted, if it was sent
   (`MealStores` holds its stores). « Santé et nutrition » shows « Envoyé à Samsung Health à HH:MM » for a send of
   today; « Ton bilan du jour » already did. The permission is asked when the switch is turned on (first part).
+  Checked on the S23: a meal sent at 20:27.
 - [x] **TIO-02** — « Bienvenue » asks the first name, the meals per day and the household (`TiopSegmentedControl`;
   « Plus » opens a `TiopEntrySheet`) and saves them before opening Aujourd'hui. Réglages « Toi »: Prénom, Repas par
   jour, Personnes, Cuisine de base (`Cuisine` in `:core:engine`, a preference) and Santé et nutrition, through
@@ -433,3 +434,17 @@ one depending on the other.
   (typed), « Plats et prix ». `tiopHttpClient` names Tiop to the tile and photo servers; `parseTime` in
   `:core:engine` is shared with « Rappels ». `PlaceholderScreen` was removed. Not yet checked on the phone
   (`docs/blockers.md`).
+- [x] **TIO-42** — the activity and the weight from Samsung Health: `DayActivity` (active calories, session ends,
+  steps; each `null` when not read) and `ActivityRules` in `:core:engine` (a past day counts as read; today, after the
+  sport once a session has ended, before the sport never; the sport days seen in two of four weeks). `DailyNeeds`
+  takes the day's activity: active calories make the maintenance resting × 1.2 plus them; a session makes a sport day;
+  steps alone change nothing; nothing read keeps the usual sport days (`DayNeeds`, `needsOf`). `PortionNutritionRules`
+  now takes the zones; `NeedsReader` in `:core:data` gives the needs of a day with the activity that counts (used by the
+  nutrition reports, the portions, the nutrient sheets, the recipe page and « Santé et nutrition »). Room version 9:
+  `day_activities`, and the profile keeps the weight's date and source, the meal window and `SportTiming`.
+  `HealthReader` reads 30 days (only what is allowed) and the newest weight; `ActivitySync` keeps them and takes a
+  weight newer than the typed one; `ActivitySyncWorker` runs daily and at start, silent on failure. The link asks the
+  write and the four reads together (`HealthPermissions`), « Lier à Samsung Health ». « Santé et nutrition »:
+  « Jours de sport habituels », « 72 kg · Samsung Health », « Ton rythme » (`HabitsViewModel`: « Heure du repas »,
+  « Je mange », the days seen). `parseTimeRange` in `:core:engine` is shared with the place hours. Checked on the S23
+  up to the reads, which need the link turned off and on.

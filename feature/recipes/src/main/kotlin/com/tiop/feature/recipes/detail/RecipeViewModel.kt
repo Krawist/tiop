@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.ExclusionRepository
-import com.tiop.core.data.nutrition.NutritionProfileRepository
+import com.tiop.core.data.nutrition.NeedsReader
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -31,7 +31,7 @@ private const val DISH_ID_KEY = "dishId"
 internal class RecipeViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     dishes: DishRepository,
-    profiles: NutritionProfileRepository,
+    needs: NeedsReader,
     preferences: UserPreferencesRepository,
     exclusions: ExclusionRepository,
     private val rules: RecipeRules,
@@ -60,10 +60,9 @@ internal class RecipeViewModel @Inject constructor(
 
     /** The recipe page; `null` while it loads. */
     val uiState: StateFlow<RecipeUiState?> =
-        combine(loaded, profiles.profile, profiles.overrides, household, kept) {
+        combine(loaded, needs.needsToday, household, kept) {
                 recipe,
-                profile,
-                overrides,
+                today,
                 home,
                 groups,
             ->
@@ -72,8 +71,7 @@ internal class RecipeViewModel @Inject constructor(
                     rules.detailOf(
                         recipe = dish,
                         ingredients = ingredients,
-                        profile = profile,
-                        overrides = overrides,
+                        needs = today,
                         household = home,
                     ).copy(kept = groups),
                 )

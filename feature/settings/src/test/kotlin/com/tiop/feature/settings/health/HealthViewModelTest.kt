@@ -2,6 +2,7 @@ package com.tiop.feature.settings.health
 
 import com.tiop.core.data.health.FakeMealSender
 import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
+import com.tiop.core.data.nutrition.ProfileNeedsReader
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientZoneOverride
 import com.tiop.core.engine.model.NutritionGoal
@@ -47,7 +48,13 @@ internal class HealthViewModelTest {
     private val clock = Clock.fixed(Instant.parse("2026-12-07T12:00:00Z"), ZoneOffset.UTC)
 
     private val viewModel by lazy {
-        HealthViewModel(profiles = profiles, needs = DailyNeedsImpl(), sender = FakeMealSender(), clock = clock)
+        HealthViewModel(
+            profiles = profiles,
+            needs = DailyNeedsImpl(),
+            sender = FakeMealSender(),
+            needsToday = ProfileNeedsReader(profiles = profiles, clock = clock),
+            clock = clock,
+        )
     }
 
     @BeforeEach
