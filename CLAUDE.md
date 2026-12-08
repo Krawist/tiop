@@ -52,9 +52,11 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
   Maintain, GainMuscle, Custom }`. NotEnough is plantain with an arrow down, Good is leaf with a check, Excess is tomato
   with an arrow up; the icon always goes with the colour. Statuses are computed when read, never stored, so changing
   the goal recolours the history too.
-- **Samsung Health, send only.** Each logged meal is written to Health Connect as a `NutritionRecord` with a stable
-  client record ID; Tiop never reads Health Connect. Weight, height, age, goal and sport days live in Tiop's own
-  profile.
+- **Samsung Health, both ways (decided on 2026-12-08).** Each logged meal is written to Health Connect as a
+  `NutritionRecord` with a stable client record ID (TIO-41). Tiop also reads the exercise sessions, active calories,
+  steps and weight (TIO-42) to compute the needs and portions from the real activity; everything read is optional, and
+  the profile's weight and usual sport days stay the fallback. When the user eats relative to the sport (« Avant » or
+  « Après le sport ») and at what time is a preference of each user.
 - **User-facing texts** in `strings.xml`, French by default and English in `values-en`. Never hard-coded in a
   composable (the Kit's detekt rule `HardcodedUiText` checks it; previews may hold example text).
 
@@ -184,4 +186,5 @@ one depending on the other.
 - [ ] **TIO-41** (first part) — Tiop declares `WRITE_NUTRITION` only, with `HealthRationaleActivity` for Health
   Connect's rationale and the Android 14 permission usage alias. Turning on « Envoyer mes repas » asks the permission
   (`rememberHealthConnectRequest`); a refusal or a missing Health Connect leaves it off with a line. `connect-client`
-  1.1.0 was added to the Kit's catalog. Left: sending the meals, once they are logged.
+  1.1.0 was added to the Kit's catalog. Left: sending the meals, once they are logged. The texts « Tiop envoie, il ne
+  lit rien » stay true until TIO-42, which changes them.

@@ -17,7 +17,7 @@ a screen uses only those components. Names, dishes, prices and figures in the mo
 TIO-01 (project skeleton, theme, the two styles, navigation) is written in `../ticket.md`. Numbers are kept in blocks so
 tickets can be written in any order: TIO-02 to TIO-09 for the remaining foundations (database, mascot, logo and launch
 screen, AI providers), TIO-10 to TIO-19 for the recipe catalogue, TIO-20 to TIO-29 for the daily loop (suggestion
-engine, meal logging, leftovers, places) and TIO-30 to TIO-41 for nutrition. All of them are written; phase 2 and 3
+engine, meal logging, leftovers, places) and TIO-30 to TIO-42 for nutrition and Samsung Health. All of them are written; phase 2 and 3
 features are listed at the end, not numbered yet. Some tickets still name others by subject (« the database ticket »,
 « the recipe page ticket »); each subject is named in the ticket that holds it.
 
@@ -457,7 +457,8 @@ of the week, goal, send to Health Connect). In `:core:data`, the profile is stor
 - The profile is created empty; until weight, height, age and sex are filled, every status shows as unknown, never as a
   guess.
 - The goal defaults to `Maintain`, read from the preference added in TIO-01 and moved into the profile here.
-- Sport days default to none; the profile screen (TIO-36) sets them. Tiop never reads them from Health Connect.
+- Sport days default to none; the profile screen (TIO-36) sets them. They are the user's usual sport days: once Tiop
+  reads the activity from Health Connect (TIO-42), the real activity of a day comes first and they are the fallback.
 
 Size: S. Dependencies: TIO-01, the database ticket.
 
@@ -618,10 +619,10 @@ Size: M. Dependencies: TIO-35, TIO-38. Mockup: « Fiche d'un nutriment ».
 ### TIO-41 · Send meals to Samsung Health
 
 Each logged meal is written to Health Connect as one `NutritionRecord`, which Samsung Health shows in its food tracker
-once the user has linked it to Health Connect. Tiop only writes.
+once the user has linked it to Health Connect. Reading the activity and the weight is TIO-42.
 
-- Only the write permission for nutrition is requested (`WRITE_NUTRITION`), when the user turns on « Envoyer mes
-  repas », with the rationale screen Health Connect requires. No read permission is ever requested.
+- The write permission for nutrition (`WRITE_NUTRITION`) is requested when the user turns on « Envoyer mes repas »,
+  with the rationale screen Health Connect requires.
 - The record carries the dish name, the meal time, the meal type, energy, protein, total carbohydrates, total fat,
   fibre, sugar, sodium, iron, calcium, vitamin C and potassium. A nutrient unknown for the dish is left out, never sent
   as zero.
@@ -632,3 +633,36 @@ once the user has linked it to Health Connect. Tiop only writes.
 - Changing the goal changes nothing in Health Connect: the records hold figures, not statuses.
 
 Size: M. Dependencies: TIO-36, TIO-39. Mockups: « Santé et nutrition », « Bilan du jour ».
+
+### TIO-42 · Read the activity and the weight from Samsung Health
+
+Tiop reads what Samsung Health knows about the user's body and effort through Health Connect, to compute the needs and
+the portions from what really happened instead of what was declared. Everything Tiop reads is optional: it works with
+any part of it, and without Health Connect at all the profile and the sport days of TIO-36 stay the only source.
+
+- Permissions: exercise sessions, active calories burned, steps and weight (`READ_EXERCISE`,
+  `READ_ACTIVE_CALORIES_BURNED`, `READ_STEPS`, `READ_WEIGHT`), asked together with `WRITE_NUTRITION` when the user
+  turns on the link, each one refusable. Tiop reads the last 30 days only and never asks for the history permission.
+- The meal and the sport are preferences of each user, in « Ton profil »: « Heure du repas », a time window (from the
+  history once there is one, 12:00 to 14:00 by default), and « Je mange », « Avant le sport » or « Après le sport ».
+  For the primary user: 14:00 to 17:00, after the sport.
+- A day's energy: when the day's active calories are known, the maintenance energy is the resting energy times 1.2
+  (daily life and digestion) plus those active calories, instead of the factor of the sport days (TIO-31). Without
+  active calories, a day with an exercise session counts as a sport day and steps alone change nothing. Without
+  anything read, the declared sport days apply.
+- Which activity counts depends on « Je mange »: after the sport, the suggestion and the portions use the day's activity
+  once its session has ended, the usual sport days before that; before the sport, they use the usual sport days, and
+  the daily summary (TIO-39) is judged again with the real activity at the end of the day.
+- Weight: a weight recorded in Samsung Health that is newer than the profile's replaces it, and the row reads « 72 kg ·
+  Samsung Health ». A weight typed in Tiop stays until a newer one is read.
+- « Jours de sport » becomes « Jours de sport habituels »; when four weeks of sessions disagree with them, Tiop offers
+  the days it saw, in one line, without changing them on its own.
+- Reading runs when the app opens and in a daily WorkManager job; a failure keeps the last values and is never shown
+  as an error on a screen.
+- Texts: the switch becomes « Lier à Samsung Health » with « Tiop envoie tes repas et lit ton activité et ton poids. »,
+  and the rationale screen lists what is read, why, and that nothing leaves the phone.
+- `DailyNeeds` takes the day's activity as an input; tests cover active calories known, a session without calories,
+  steps only, nothing read, and both « Je mange » choices.
+
+Size: L. Dependencies: TIO-41, TIO-31, TIO-36. Mockup: « Santé et nutrition », whose « Tiop envoie, il ne lit rien »
+is replaced by the text above.
