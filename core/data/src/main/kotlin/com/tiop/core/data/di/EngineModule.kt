@@ -10,6 +10,8 @@ import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.DishNutrition
 import com.tiop.core.engine.nutrition.DishNutritionImpl
+import com.tiop.core.engine.nutrition.NutrientSources
+import com.tiop.core.engine.nutrition.NutrientSourcesImpl
 import com.tiop.core.engine.nutrition.NutrientStatuses
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
 import com.tiop.core.engine.nutrition.NutritionAdviser
@@ -33,6 +35,9 @@ internal interface EngineModule {
 
     @Binds
     fun bindDishNutrition(impl: DishNutritionImpl): DishNutrition
+
+    @Binds
+    fun bindNutrientSources(impl: NutrientSourcesImpl): NutrientSources
 
     @Binds
     fun bindNutrientStatuses(impl: NutrientStatusesImpl): NutrientStatuses

@@ -3,8 +3,12 @@ package com.tiop.feature.nutrition.dish
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.tiop.core.data.nutrition.NutrientDetailsReader
 import com.tiop.core.data.nutrition.NutritionReader
+import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.nutrition.NutritionAdviser
+import com.tiop.feature.nutrition.NutrientSheetHolder
+import com.tiop.feature.nutrition.OpenNutrient
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
 import java.time.LocalDate
@@ -36,6 +40,7 @@ internal class DishNutritionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     reader: NutritionReader,
     adviser: NutritionAdviser,
+    details: NutrientDetailsReader,
     clock: Clock,
 ) : ViewModel() {
     // Navigation keeps the arguments of [DishNutritionRoute] under the names of its properties. Read by their keys
@@ -43,6 +48,10 @@ internal class DishNutritionViewModel @Inject constructor(
     private val dishId = checkNotNull(savedStateHandle.get<String>(DISH_ID_KEY)) { "No dish to show" }
     private val portions = MutableStateFlow(savedStateHandle.get<Double>(PORTIONS_KEY) ?: 1.0)
     private val today = LocalDate.now(clock)
+    private val sheets = NutrientSheetHolder(reader = details, date = today, scope = viewModelScope)
+
+    /** The sheet of the nutrient open; `null` when none is. */
+    val nutrientSheet: StateFlow<OpenNutrient?> = sheets.sheet
 
     /** The nutrition page; `null` while it loads. */
     val uiState: StateFlow<DishNutritionUiState?> = portions.flatMapLatest { shown ->
@@ -58,6 +67,11 @@ internal class DishNutritionViewModel @Inject constructor(
             } ?: DishNutritionUiState.Missing
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
+
+    /** Opens the sheet of the [nutrient], or closes the sheet when `null`. */
+    fun onOpenNutrient(nutrient: Nutrient?) {
+        sheets.open(nutrient)
+    }
 
     /** Shows the step of portions below, if any. */
     fun onFewerPortions() {

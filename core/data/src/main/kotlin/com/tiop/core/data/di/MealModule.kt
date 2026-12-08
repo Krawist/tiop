@@ -14,6 +14,8 @@ import com.tiop.core.data.meal.WeekReview
 import com.tiop.core.data.meal.WeekReviewImpl
 import com.tiop.core.data.nutrition.MealPortions
 import com.tiop.core.data.nutrition.MealPortionsImpl
+import com.tiop.core.data.nutrition.NutrientDetailsReader
+import com.tiop.core.data.nutrition.NutrientDetailsReaderImpl
 import com.tiop.core.data.nutrition.NutritionReader
 import com.tiop.core.data.nutrition.NutritionReaderImpl
 import dagger.Binds
@@ -42,6 +44,9 @@ internal interface MealModule {
 
     @Binds
     fun bindMealPortions(impl: MealPortionsImpl): MealPortions
+
+    @Binds
+    fun bindNutrientDetailsReader(impl: NutrientDetailsReaderImpl): NutrientDetailsReader
 
     @Binds
     fun bindNutritionReader(impl: NutritionReaderImpl): NutritionReader

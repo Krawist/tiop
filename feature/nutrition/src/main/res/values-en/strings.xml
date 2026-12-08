@@ -29,6 +29,7 @@
     <string name="day_summary_unknown_hint">One of the meals has no known ingredients</string>
     <string name="dish_nutrition_missing">This dish is no longer in your recipes.</string>
     <string name="dish_nutrition_title">Dish nutrition</string>
+    <string name="nutrient_source">%1$s · %2$s</string>
     <string name="nutrition_back">Back</string>
     <string name="nutrition_change">Change</string>
     <string name="nutrition_compared">Compared to your needs of the day</string>
@@ -39,11 +40,25 @@
     <string name="nutrition_goal_sport_day">%1$s · sport day</string>
     <string name="nutrition_limits">To limit</string>
     <string name="nutrition_more_portions">More portions</string>
+    <string name="nutrition_period_day">that day</string>
+    <string name="nutrition_period_portion">in your portion</string>
     <string name="nutrition_portion">Your portion</string>
     <plurals name="nutrition_portions">
         <item quantity="one">%1$s portion</item>
         <item quantity="other">%1$s portions</item>
     </plurals>
+    <string name="nutrition_touch_hint">Touch a nutrient to learn what it is for.</string>
     <string name="nutrition_unknown">Nutrition unknown</string>
     <string name="nutrition_unknown_hint">Add the ingredients to compute it</string>
+    <string name="purpose_added_sugars">Added sugars give energy, without vitamins or fibre. Too much harms the teeth and makes you gain weight.</string>
+    <string name="purpose_calcium">Calcium builds your bones and teeth. It also helps your muscles and your heart contract.</string>
+    <string name="purpose_carbohydrates">Carbohydrates are the favourite fuel of your muscles and your brain. They matter most on sport days.</string>
+    <string name="purpose_energy">Energy keeps your body running: breathing, digesting, moving. Too little tires you, too much makes you gain weight.</string>
+    <string name="purpose_fat">Fat gives energy and helps your body absorb vitamins A, D, E and K. Your body also needs it for its hormones.</string>
+    <string name="purpose_fibre">Fibre helps your digestion and feeds the good bacteria of your gut. It also slows the rise of sugar in the blood.</string>
+    <string name="purpose_iron">Iron carries oxygen in your blood. Without enough iron, you get tired quickly.</string>
+    <string name="purpose_potassium">Potassium helps your muscles and your heart work well. It also limits the effect of salt on blood pressure.</string>
+    <string name="purpose_protein">Protein builds and repairs your muscles, skin and organs. It also helps you last until the next meal.</string>
+    <string name="purpose_salt">Salt keeps the water of your body in balance, but too much raises blood pressure. Stock cubes and ready meals bring a lot of it.</string>
+    <string name="purpose_vitamin_c">Vitamin C protects your cells and helps wounds heal. It also helps your body absorb the iron of plants.</string>
 </resources>

@@ -2,6 +2,7 @@ package com.tiop.feature.nutrition
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -12,6 +13,7 @@ import com.tiop.core.design.nutrition.TiopNutrientRow
 import com.tiop.core.design.nutrition.TiopNutritionSummary
 import com.tiop.core.design.nutrition.nutrientFigure
 import com.tiop.core.design.theme.TiopSpacing
+import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.nutrition.NutritionAdvice
 import com.tiop.core.engine.nutrition.PortionNutrition
@@ -52,6 +54,11 @@ internal fun NutritionSections(
             nutrients = Nutrient.entries.filter { it.limit },
             nutrition = nutrition,
             onOpenNutrient = onOpenNutrient,
+        )
+        Text(
+            text = stringResource(R.string.nutrition_touch_hint),
+            style = TiopTheme.type.caption,
+            color = TiopTheme.inkMuted,
         )
     }
 }

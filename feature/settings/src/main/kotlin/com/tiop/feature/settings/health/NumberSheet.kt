@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.tiop.core.design.component.TiopEntrySheet
+import com.tiop.core.design.nutrition.decimalText
 import com.tiop.feature.settings.R
-import com.tiop.feature.settings.decimalText
 
 /**
  * A sheet to enter one number of the profile, the [field], starting from [initial]. « Enregistrer » gives the text to

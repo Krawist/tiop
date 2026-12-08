@@ -48,6 +48,11 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   model is set. « Nutrition inconnue » opens nothing yet: there is no ingredient editing. The suggestion card of
   Aujourd'hui has no summary to open the page from, so the page opens from the recipe page and from a meal of
   Historique. The nutrient sheets come with TIO-40.
+- **Nutrient sheets (TIO-40).** « Où en trouver » gives each ingredient the grams the catalogue's dishes usually put
+  in one portion (the middle of their lines), not a fixed portion per kind of food: a fixed portion made dried thyme
+  the first source of iron. USDA foods show their English names there (see above). The texts « À quoi ça sert »
+  follow the NIH Office of Dietary Supplements fact sheets and the WHO for salt and sugars; they were not reviewed by
+  a dietitian.
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 

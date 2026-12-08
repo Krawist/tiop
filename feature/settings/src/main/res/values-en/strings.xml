@@ -49,16 +49,7 @@
     <string name="health_goal">Goal</string>
     <string name="health_height">Height</string>
     <string name="health_height_error">A height between %1$s and %2$s cm.</string>
-    <string name="health_need_adjusted">You set this zone yourself.</string>
     <string name="health_need_adjusted_value">Adjusted · %1$s</string>
-    <string name="health_need_carbohydrates">45 to 60 %% of your %1$s kcal, at 4 kcal per gram.</string>
-    <string name="health_need_energy_gain_muscle">To gain muscle, Tiop aims 10 %% higher, at %1$s kcal, give or take 10 %%.</string>
-    <string name="health_need_energy_lose_fat">To lose fat, Tiop aims 15 %% lower, at %1$s kcal, give or take 10 %%.</string>
-    <string name="health_need_energy_maintain">Your zone goes from 10 % below to 10 % above.</string>
-    <string name="health_need_energy_rest_day">At rest, your body burns %1$s kcal. On a day without sport, it is multiplied by %2$s: your maintenance is %3$s kcal.</string>
-    <string name="health_need_energy_sport_day">At rest, your body burns %1$s kcal. On a sport day, it is multiplied by %2$s: your maintenance is %3$s kcal.</string>
-    <string name="health_need_fat">20 to 35 %% of your %1$s kcal, at 9 kcal per gram.</string>
-    <string name="health_need_protein">%1$s to %2$s g per kilo of body weight, for %3$s kg.</string>
     <string name="health_needs">Your daily needs</string>
     <string name="health_needs_caption">Computed from your goal and your profile. Touch a need to see how.</string>
     <string name="health_needs_caption_custom">Computed from your goal and your profile. Touch a need to see how or to set your own zone.</string>

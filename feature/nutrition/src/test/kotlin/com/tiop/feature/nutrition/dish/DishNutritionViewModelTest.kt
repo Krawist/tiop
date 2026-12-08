@@ -2,7 +2,9 @@ package com.tiop.feature.nutrition.dish
 
 import androidx.lifecycle.SavedStateHandle
 import com.tiop.core.data.nutrition.DishReport
+import com.tiop.core.data.nutrition.FakeNutrientDetailsReader
 import com.tiop.core.data.nutrition.FakeNutritionReader
+import com.tiop.core.data.nutrition.NutrientDetails
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientStatus
 import com.tiop.core.engine.model.NutrientZone
@@ -10,6 +12,7 @@ import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.nutrition.NutritionAdvice
 import com.tiop.core.engine.nutrition.NutritionAdviserImpl
 import com.tiop.core.engine.nutrition.PortionNutrition
+import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -34,6 +37,7 @@ import org.junit.jupiter.api.Test
 internal class DishNutritionViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val reader = FakeNutritionReader()
+    private val details = FakeNutrientDetailsReader()
 
     @BeforeEach
     fun setUp() {
@@ -50,6 +54,7 @@ internal class DishNutritionViewModelTest {
         savedStateHandle = SavedStateHandle(mapOf("dishId" to "my-dish-id", "portions" to portions)),
         reader = reader,
         adviser = NutritionAdviserImpl(),
+        details = details,
         clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
     )
 
@@ -152,6 +157,53 @@ internal class DishNutritionViewModelTest {
 
             // then
             reader.askedPortions.shouldNotBeNull() shouldBe 1.0
+        }
+    }
+
+    @Nested
+    inner class OnOpenNutrient {
+        @Test
+        fun `should open the sheet of the nutrient touched`() = runTest(dispatcher) {
+            // given
+            details.nutrientDetails.value = NutrientDetails(
+                basis = null,
+                goal = NutritionGoal.Maintain,
+                zone = null,
+                adjusted = false,
+                sources = emptyList(),
+            )
+            val viewModel = viewModelAt(portions = 1.0)
+            backgroundScope.launch { viewModel.nutrientSheet.collect() }
+
+            // when
+            viewModel.onOpenNutrient(Nutrient.Iron)
+            advanceUntilIdle()
+
+            // then
+            viewModel.nutrientSheet.value.shouldNotBeNull().nutrient shouldBe Nutrient.Iron
+        }
+
+        @Test
+        fun `should close the sheet`() = runTest(dispatcher) {
+            // given
+            details.nutrientDetails.value = NutrientDetails(
+                basis = null,
+                goal = NutritionGoal.Maintain,
+                zone = null,
+                adjusted = false,
+                sources = emptyList(),
+            )
+            val viewModel = viewModelAt(portions = 1.0)
+            backgroundScope.launch { viewModel.nutrientSheet.collect() }
+            viewModel.onOpenNutrient(Nutrient.Iron)
+            advanceUntilIdle()
+
+            // when
+            viewModel.onOpenNutrient(null)
+            advanceUntilIdle()
+
+            // then
+            viewModel.nutrientSheet.value.shouldBeNull()
         }
     }
 }

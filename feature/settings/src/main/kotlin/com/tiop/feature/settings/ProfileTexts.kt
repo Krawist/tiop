@@ -2,13 +2,12 @@ package com.tiop.feature.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import com.tiop.core.design.nutrition.decimalText
 import com.tiop.core.design.nutrition.goalName
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Sex
-import java.text.NumberFormat
 import java.time.DayOfWeek
 
 private const val CENTIMETRES_PER_METRE = 100.0
@@ -72,15 +71,6 @@ internal fun sportDaysText(days: Set<DayOfWeek>): String = if (days.isEmpty()) {
     stringResource(R.string.health_sport_none)
 } else {
     days.sorted().map { dayShortName(it) }.joinToString(separator = ", ").replaceFirstChar { it.uppercase() }
-}
-
-/** Returns a number in the app's language with at most [decimals] decimals, such as « 1,55 ». */
-@Composable
-@ReadOnlyComposable
-internal fun decimalText(value: Double, decimals: Int): String {
-    val format = NumberFormat.getNumberInstance(LocalConfiguration.current.locales[0])
-    format.maximumFractionDigits = decimals
-    return format.format(value)
 }
 
 /** Returns the weight in [kg], such as « 72 kg ». */

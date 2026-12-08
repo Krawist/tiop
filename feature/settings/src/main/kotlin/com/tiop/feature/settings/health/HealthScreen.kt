@@ -33,6 +33,7 @@ import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.nutrition.TiopHealthSyncRow
+import com.tiop.core.design.nutrition.decimalText
 import com.tiop.core.design.nutrition.goalName
 import com.tiop.core.design.nutrition.nutrientName
 import com.tiop.core.design.nutrition.unitOf
@@ -48,7 +49,6 @@ import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.nutrition.NeedBasis
 import com.tiop.feature.settings.R
 import com.tiop.feature.settings.dayName
-import com.tiop.feature.settings.decimalText
 import com.tiop.feature.settings.goalEffect
 import com.tiop.feature.settings.heightText
 import com.tiop.feature.settings.sexName

@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import com.tiop.core.design.R
 import com.tiop.core.engine.model.NutrientStatus
 import com.tiop.core.engine.model.NutrientZone
+import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -27,6 +28,15 @@ internal fun statusIcon(status: NutrientStatus): Int = when (status) {
     NutrientStatus.NotEnough -> R.drawable.ic_status_not_enough
     NutrientStatus.Good -> R.drawable.ic_status_good
     NutrientStatus.Excess -> R.drawable.ic_status_excess
+}
+
+/** Returns a number in the app's language with at most [decimals] decimals, such as « 1,55 ». */
+@Composable
+@ReadOnlyComposable
+fun decimalText(value: Double, decimals: Int): String {
+    val format = NumberFormat.getNumberInstance(amountLocale())
+    format.maximumFractionDigits = decimals
+    return format.format(value)
 }
 
 /** Returns the locale the amounts are written in, the app's. */

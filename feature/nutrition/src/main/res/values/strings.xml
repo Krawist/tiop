@@ -29,6 +29,7 @@
     <string name="day_summary_unknown_hint">Un des repas n\'a pas d\'ingrédients connus</string>
     <string name="dish_nutrition_missing">Ce plat n\'est plus dans tes recettes.</string>
     <string name="dish_nutrition_title">Nutrition du plat</string>
+    <string name="nutrient_source">%1$s · %2$s</string>
     <string name="nutrition_back">Retour</string>
     <string name="nutrition_change">Changer</string>
     <string name="nutrition_compared">Comparé à tes besoins du jour</string>
@@ -39,11 +40,25 @@
     <string name="nutrition_goal_sport_day">%1$s · jour de sport</string>
     <string name="nutrition_limits">À limiter</string>
     <string name="nutrition_more_portions">Plus de portions</string>
+    <string name="nutrition_period_day">ce jour-là</string>
+    <string name="nutrition_period_portion">dans ta portion</string>
     <string name="nutrition_portion">Ta portion</string>
     <plurals name="nutrition_portions">
         <item quantity="one">%1$s portion</item>
         <item quantity="other">%1$s portions</item>
     </plurals>
+    <string name="nutrition_touch_hint">Touche un nutriment pour savoir à quoi il sert.</string>
     <string name="nutrition_unknown">Nutrition inconnue</string>
     <string name="nutrition_unknown_hint">Ajoute les ingrédients pour la calculer</string>
+    <string name="purpose_added_sugars">Les sucres ajoutés donnent de l\'énergie, sans vitamines ni fibres. Trop abîme les dents et fait prendre du poids.</string>
+    <string name="purpose_calcium">Le calcium construit tes os et tes dents. Il aide aussi tes muscles et ton cœur à se contracter.</string>
+    <string name="purpose_carbohydrates">Les glucides sont le carburant préféré de tes muscles et de ton cerveau. Ils comptent surtout les jours de sport.</string>
+    <string name="purpose_energy">L\'énergie fait tourner ton corps : respirer, digérer, bouger. Trop peu fatigue, trop fait prendre du poids.</string>
+    <string name="purpose_fat">Les lipides donnent de l\'énergie et aident ton corps à absorber les vitamines A, D, E et K. Ton corps en a aussi besoin pour ses hormones.</string>
+    <string name="purpose_fibre">Les fibres aident ta digestion et nourrissent les bonnes bactéries de ton intestin. Elles ralentissent aussi la montée du sucre dans le sang.</string>
+    <string name="purpose_iron">Le fer transporte l\'oxygène dans ton sang. Sans assez de fer, on se fatigue vite.</string>
+    <string name="purpose_potassium">Le potassium aide tes muscles et ton cœur à bien fonctionner. Il limite aussi l\'effet du sel sur la tension.</string>
+    <string name="purpose_protein">Les protéines construisent et réparent tes muscles, ta peau et tes organes. Elles aident aussi à tenir jusqu\'au repas suivant.</string>
+    <string name="purpose_salt">Le sel garde l\'eau de ton corps en équilibre, mais trop fait monter la tension. Les cubes et les plats préparés en apportent beaucoup.</string>
+    <string name="purpose_vitamin_c">La vitamine C protège tes cellules et aide à cicatriser. Elle aide aussi ton corps à absorber le fer des plantes.</string>
 </resources>

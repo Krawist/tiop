@@ -40,7 +40,9 @@ import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.nutrition.NutritionAdvice
 import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.nutrition.GoalCard
+import com.tiop.feature.nutrition.NutrientSheet
 import com.tiop.feature.nutrition.NutritionSections
+import com.tiop.feature.nutrition.OpenNutrient
 import com.tiop.feature.nutrition.R
 import com.tiop.feature.nutrition.UnknownNutrition
 import com.tiop.feature.nutrition.portionsText
@@ -54,15 +56,23 @@ import java.time.format.DateTimeFormatter
 @Composable
 internal fun DaySummaryRoute(links: DaySummaryLinks, viewModel: DaySummaryViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    DaySummaryScreen(state = state, links = links)
+    val sheet by viewModel.nutrientSheet.collectAsStateWithLifecycle()
+    DaySummaryScreen(state = state, sheet = sheet, links = links, onOpenNutrient = viewModel::onOpenNutrient)
 }
 
 /**
  * « Ton bilan du jour »: the day, the goal with « Changer », when it was sent to Samsung Health, the meals, each
- * opening its dish, then the figures of the day with what Tiop says of them. A loader while it loads.
+ * opening its dish, then the figures of the day with what Tiop says of them; the [sheet] of the nutrient touched, which
+ * [onOpenNutrient] opens and closes. A loader while it loads.
  */
 @Composable
-internal fun DaySummaryScreen(state: DaySummaryUiState?, links: DaySummaryLinks, modifier: Modifier = Modifier) {
+internal fun DaySummaryScreen(
+    state: DaySummaryUiState?,
+    sheet: OpenNutrient?,
+    links: DaySummaryLinks,
+    onOpenNutrient: (Nutrient?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize().safeDrawingPadding(),
         contentPadding = PaddingValues(horizontal = TiopSpacing.space5, vertical = TiopSpacing.space4),
@@ -88,8 +98,18 @@ internal fun DaySummaryScreen(state: DaySummaryUiState?, links: DaySummaryLinks,
                 GoalCard(goal = report.goal, sportDay = report.sportDay, onChangeGoal = links.onChangeGoal)
             }
             report.sentAt?.let { sent -> item(key = "sent") { SentLine(sentAt = sent) } }
-            item(key = "figures") { DayFigures(state = state, onOpenDish = links.onOpenDish) }
+            item(key = "figures") {
+                DayFigures(state = state, onOpenDish = links.onOpenDish, onOpenNutrient = onOpenNutrient)
+            }
         }
+    }
+    if (sheet != null && state != null) {
+        NutrientSheet(
+            open = sheet,
+            nutrition = state.report.nutrition,
+            period = stringResource(R.string.nutrition_period_day),
+            onDismiss = { onOpenNutrient(null) },
+        )
     }
 }
 
@@ -119,11 +139,16 @@ private fun SentLine(sentAt: Instant) {
 }
 
 /**
- * Draws the meals of the day, each giving its dish and portions to [onOpenDish], then the figures of the day, or
- * « Nutrition inconnue » when a meal does not tell, or that nothing was recorded.
+ * Draws the meals of the day, each giving its dish and portions to [onOpenDish], then the figures of the day, each
+ * given to [onOpenNutrient] when touched, or « Nutrition inconnue » when a meal does not tell, or that nothing was
+ * recorded.
  */
 @Composable
-private fun DayFigures(state: DaySummaryUiState, onOpenDish: (dishId: String, portions: Double) -> Unit) {
+private fun DayFigures(
+    state: DaySummaryUiState,
+    onOpenDish: (dishId: String, portions: Double) -> Unit,
+    onOpenNutrient: (Nutrient) -> Unit,
+) {
     val report = state.report
     if (report.meals.isEmpty()) {
         Text(text = stringResource(R.string.day_summary_empty), style = TiopTheme.type.body, color = TiopTheme.inkMuted)
@@ -144,8 +169,7 @@ private fun DayFigures(state: DaySummaryUiState, onOpenDish: (dishId: String, po
             if (report.nutrition.amounts[Nutrient.Energy] == null) {
                 UnknownNutrition(hint = stringResource(R.string.day_summary_unknown_hint))
             } else {
-                // The sheet of each nutrient comes with its own ticket (TIO-40).
-                NutritionSections(nutrition = report.nutrition, advice = state.advice, onOpenNutrient = {})
+                NutritionSections(nutrition = report.nutrition, advice = state.advice, onOpenNutrient = onOpenNutrient)
             }
         }
     }
@@ -161,6 +185,8 @@ private fun DaySummaryScreenPreview(@PreviewParameter(TiopStyles::class) style: 
     TiopTheme(style = style) {
         GlassScreen(background = { TiopBackdrop() }) {
             DaySummaryScreen(
+                sheet = null,
+                onOpenNutrient = {},
                 state = DaySummaryUiState(
                     date = LocalDate.parse("2026-12-08"),
                     report = DayReport(

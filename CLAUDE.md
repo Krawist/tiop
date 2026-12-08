@@ -385,3 +385,10 @@ one depending on the other.
   « Nutrition inconnue » when one meal does not tell. Opened by « Enregistrer » of « Enregistrer un repas » (in its
   place), « Voir mon bilan du jour » on the card of Aujourd'hui once a meal is logged, and « Bilan de ce jour » on a
   meal of Historique (`MealRow.date`). Only previews so far: the phone has no meal logged (`docs/blockers.md`).
+- [x] **TIO-40** — the nutrient sheets: touching a figure of a nutrition page (dish or day) opens
+  `TiopNutrientInfoSheet` (`NutrientSheet`, `NutrientSheetHolder` in each view model): the figure « dans ta portion »
+  or « ce jour-là », `zoneDetail` (the zone and what is missing or exceeding), « À quoi ça sert » (`purpose_*`, two
+  sentences), « Ton besoin » (`needExplanation`, moved from Réglages to `:core:design` with `decimalText`; it now
+  explains fibre, salt, sugars and the minerals too) and « Où en trouver » (`NutrientSources` in `:core:engine`: the
+  five ingredients of the catalogue richest per usual portion, from `NutrientDetailsReader` in `:core:data`).
+  Checked on the S23.

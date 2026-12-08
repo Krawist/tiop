@@ -2,6 +2,7 @@ package com.tiop.feature.nutrition.day
 
 import androidx.lifecycle.SavedStateHandle
 import com.tiop.core.data.nutrition.DayReport
+import com.tiop.core.data.nutrition.FakeNutrientDetailsReader
 import com.tiop.core.data.nutrition.FakeNutritionReader
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientStatus
@@ -30,6 +31,7 @@ import org.junit.jupiter.api.Test
 internal class DaySummaryViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val reader = FakeNutritionReader()
+    private val details = FakeNutrientDetailsReader()
 
     @BeforeEach
     fun setUp() {
@@ -61,6 +63,7 @@ internal class DaySummaryViewModelTest {
                 savedStateHandle = SavedStateHandle(mapOf("date" to "2026-12-08")),
                 reader = reader,
                 adviser = NutritionAdviserImpl(),
+                details = details,
             )
             backgroundScope.launch { viewModel.uiState.collect() }
 

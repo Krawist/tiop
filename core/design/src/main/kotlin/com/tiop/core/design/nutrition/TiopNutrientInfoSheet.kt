@@ -21,12 +21,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.component.TiopBottomSheet
+import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import io.github.krawist.design.glass.GlassSurface
 
 private val ChipHeight = 32.dp
-private val SectionGap = 4.dp
 private val ValueGap = 6.dp
 
 /**
@@ -92,13 +92,13 @@ internal fun NutrientInfoContent(figure: NutrientFigure, info: NutrientInfo, lim
             }
             Text(text = info.zoneDetail, style = type.caption, color = TiopTheme.inkMuted)
         }
-        InfoSection(title = stringResource(R.string.nutrient_info_purpose)) {
+        TiopSection(title = stringResource(R.string.nutrient_info_purpose)) {
             Text(text = info.purpose, style = type.row, color = palette.ink)
         }
-        InfoSection(title = stringResource(R.string.nutrient_info_need)) {
+        TiopSection(title = stringResource(R.string.nutrient_info_need)) {
             Text(text = info.need, style = type.row, color = palette.ink)
         }
-        InfoSection(title = stringResource(R.string.nutrient_info_sources)) {
+        TiopSection(title = stringResource(R.string.nutrient_info_sources)) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space2),
                 verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2),
@@ -107,20 +107,6 @@ internal fun NutrientInfoContent(figure: NutrientFigure, info: NutrientInfo, lim
             }
         }
         Text(text = stringResource(R.string.nutrient_info_margin), style = type.caption, color = TiopTheme.inkMuted)
-    }
-}
-
-/** Draws a section [title] above its [content]. */
-@Composable
-private fun InfoSection(title: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(SectionGap)) {
-        Text(
-            text = title,
-            style = TiopTheme.type.label,
-            color = TiopTheme.inkMuted,
-            modifier = Modifier.semantics { heading() },
-        )
-        content()
     }
 }
 

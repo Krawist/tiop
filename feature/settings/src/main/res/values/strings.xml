@@ -52,16 +52,7 @@
     <string name="health_height_error">Une taille entre %1$s et %2$s cm.</string>
     <string name="health_height_unit">cm</string>
     <string name="health_height_value" translatable="false">%1$s m</string>
-    <string name="health_need_adjusted">Tu as fixé cette zone toi-même.</string>
     <string name="health_need_adjusted_value">Ajusté · %1$s</string>
-    <string name="health_need_carbohydrates">45 à 60 %% de tes %1$s kcal, à 4 kcal par gramme.</string>
-    <string name="health_need_energy_gain_muscle">Pour prendre du muscle, Tiop vise 10 %% au-dessus, soit %1$s kcal, à 10 %% près.</string>
-    <string name="health_need_energy_lose_fat">Pour perdre du gras, Tiop vise 15 %% en dessous, soit %1$s kcal, à 10 %% près.</string>
-    <string name="health_need_energy_maintain">Ta zone va de 10 % en dessous à 10 % au-dessus.</string>
-    <string name="health_need_energy_rest_day">Au repos, ton corps brûle %1$s kcal. Un jour sans sport, on multiplie par %2$s : ton maintien est de %3$s kcal.</string>
-    <string name="health_need_energy_sport_day">Au repos, ton corps brûle %1$s kcal. Un jour de sport, on multiplie par %2$s : ton maintien est de %3$s kcal.</string>
-    <string name="health_need_fat">20 à 35 %% de tes %1$s kcal, à 9 kcal par gramme.</string>
-    <string name="health_need_protein">%1$s à %2$s g par kilo de poids, pour %3$s kg.</string>
     <string name="health_needs">Tes besoins par jour</string>
     <string name="health_needs_caption">Calculés selon ton objectif et ton profil. Touche un besoin pour voir le calcul.</string>
     <string name="health_needs_caption_custom">Calculés selon ton objectif et ton profil. Touche un besoin pour voir le calcul ou fixer ta propre zone.</string>

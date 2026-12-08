@@ -39,7 +39,9 @@ import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.nutrition.NutritionAdvice
 import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.nutrition.GoalCard
+import com.tiop.feature.nutrition.NutrientSheet
 import com.tiop.feature.nutrition.NutritionSections
+import com.tiop.feature.nutrition.OpenNutrient
 import com.tiop.feature.nutrition.R
 import com.tiop.feature.nutrition.UnknownNutrition
 import com.tiop.feature.nutrition.portionsText
@@ -53,25 +55,29 @@ internal fun DishNutritionRoute(
     viewModel: DishNutritionViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val sheet by viewModel.nutrientSheet.collectAsStateWithLifecycle()
     DishNutritionScreen(
         state = state,
+        sheet = sheet,
         actions = DishNutritionActions(
             onBack = onBack,
             onChangeGoal = onChangeGoal,
             onFewerPortions = viewModel::onFewerPortions,
             onMorePortions = viewModel::onMorePortions,
+            onOpenNutrient = viewModel::onOpenNutrient,
         ),
     )
 }
 
 /**
  * The nutrition page of one dish: the dish, the goal it is compared against with « Changer », the portions, then the
- * figures with what Tiop says of them, or « Nutrition inconnue » when its ingredients do not tell. A loader while it
- * loads.
+ * figures with what Tiop says of them, or « Nutrition inconnue » when its ingredients do not tell; the [sheet] of the
+ * nutrient touched. A loader while it loads.
  */
 @Composable
 internal fun DishNutritionScreen(
     state: DishNutritionUiState?,
+    sheet: OpenNutrient?,
     actions: DishNutritionActions,
     modifier: Modifier = Modifier,
 ) {
@@ -105,15 +111,26 @@ internal fun DishNutritionScreen(
                 item(key = "portions") { PortionsRow(state = state, actions = actions) }
                 item(key = "figures") {
                     if (state.report.known) {
-                        // The sheet of each nutrient comes with its own ticket (TIO-40).
-                        NutritionSections(nutrition = state.report.nutrition, advice = state.advice, onOpenNutrient = {
-                        })
+                        NutritionSections(
+                            nutrition = state.report.nutrition,
+                            advice = state.advice,
+                            onOpenNutrient = actions.onOpenNutrient,
+                        )
                     } else {
                         UnknownNutrition(hint = stringResource(R.string.nutrition_unknown_hint))
                     }
                 }
             }
         }
+    }
+    val shown = state as? DishNutritionUiState.Shown
+    if (sheet != null && shown != null) {
+        NutrientSheet(
+            open = sheet,
+            nutrition = shown.report.nutrition,
+            period = stringResource(R.string.nutrition_period_portion),
+            onDismiss = { actions.onOpenNutrient(null) },
+        )
     }
 }
 
@@ -161,6 +178,7 @@ private fun DishNutritionScreenPreview(@PreviewParameter(TiopStyles::class) styl
     TiopTheme(style = style) {
         GlassScreen(background = { TiopBackdrop() }) {
             DishNutritionScreen(
+                sheet = null,
                 state = DishNutritionUiState.Shown(
                     report = DishReport(
                         name = "Ndolè aux crevettes",
@@ -188,8 +206,13 @@ private fun DishNutritionScreenPreview(@PreviewParameter(TiopStyles::class) styl
                     canLower = true,
                     canRaise = true,
                 ),
-                actions = DishNutritionActions(onBack = {
-                }, onChangeGoal = {}, onFewerPortions = {}, onMorePortions = {}),
+                actions = DishNutritionActions(
+                    onBack = {},
+                    onChangeGoal = {},
+                    onFewerPortions = {},
+                    onMorePortions = {},
+                    onOpenNutrient = {},
+                ),
             )
         }
     }
