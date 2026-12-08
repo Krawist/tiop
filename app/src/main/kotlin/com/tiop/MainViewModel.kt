@@ -4,15 +4,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.meal.WeekReview
 import com.tiop.core.data.preferences.UserPreferencesRepository
+import com.tiop.feature.today.reminder.ReminderTarget
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Reads what the root of the app needs: whether the onboarding is done, and the display style. */
+/**
+ * Reads what the root of the app needs: whether the onboarding is done, the display style, and the screen a reminder
+ * asks for.
+ */
 @HiltViewModel
 internal class MainViewModel @Inject constructor(
     private val preferences: UserPreferencesRepository,
@@ -22,6 +28,24 @@ internal class MainViewModel @Inject constructor(
         combine(preferences.onboardingCompleted, preferences.style, review.state) { onboardingCompleted, style, week ->
             MainUiState.Ready(onboardingCompleted = onboardingCompleted, style = style, mood = week.mood)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), MainUiState.Loading)
+
+    private val openedReminder = MutableStateFlow<ReminderTarget?>(null)
+
+    /**
+     * Where a reminder notification asks to go, until its screen is open; kept here rather than in the activity, which
+     * Android may create again while the app starts.
+     */
+    val reminderTarget: StateFlow<ReminderTarget?> = openedReminder.asStateFlow()
+
+    /** Asks to open the screen of the reminder [target]. */
+    fun onReminder(target: ReminderTarget) {
+        openedReminder.value = target
+    }
+
+    /** Forgets the reminder target, once its screen is open. */
+    fun onReminderOpened() {
+        openedReminder.value = null
+    }
 
     /** Remembers that the user went through « Bienvenue ». */
     fun onOnboardingCompleted() {

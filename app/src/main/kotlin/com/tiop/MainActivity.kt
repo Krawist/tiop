@@ -12,20 +12,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
-import com.tiop.feature.today.reminder.ReminderTarget
 import com.tiop.feature.today.reminder.dismissReminders
 import com.tiop.feature.today.reminder.reminderTargetOf
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.MutableStateFlow
 
 @AndroidEntryPoint
 internal class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
 
-    // Where a reminder notification asks to go; read once, so that turning the phone does not open it again.
-    private val reminderTarget = MutableStateFlow<ReminderTarget?>(null)
-
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Read once: an activity created again, such as after turning the phone, keeps the target in its view model.
         if (savedInstanceState == null) openReminder(intent)
         // The launch screen stays until the preferences are read, so the first screen appears whole.
         installSplashScreen().setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading }
@@ -33,7 +29,7 @@ internal class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-            val target by reminderTarget.collectAsStateWithLifecycle()
+            val target by viewModel.reminderTarget.collectAsStateWithLifecycle()
             // A new style recomposes every screen at once, without restarting the activity.
             val ready = uiState as? MainUiState.Ready
             TiopTheme(
@@ -45,7 +41,7 @@ internal class MainActivity : ComponentActivity() {
                     uiState = uiState,
                     onOnboardingCompleted = viewModel::onOnboardingCompleted,
                     reminderTarget = target,
-                    onReminderOpened = { reminderTarget.value = null },
+                    onReminderOpened = viewModel::onReminderOpened,
                 )
             }
         }
@@ -60,7 +56,7 @@ internal class MainActivity : ComponentActivity() {
     /** Asks to open the screen of the reminder that sent the [intent], if any, and takes the reminders away. */
     private fun openReminder(intent: Intent) {
         reminderTargetOf(intent)?.let {
-            reminderTarget.value = it
+            viewModel.onReminder(it)
             dismissReminders(this)
         }
     }
