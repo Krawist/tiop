@@ -26,6 +26,7 @@ import com.tiop.core.design.component.TiopPrimaryButton
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepList
+import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
@@ -41,18 +42,20 @@ import com.tiop.core.engine.normalize.ScaledLine
 import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.recipes.R
 import com.tiop.feature.recipes.adapt.AdaptSheet
+import com.tiop.feature.recipes.collections.CollectionSheet
 import io.github.krawist.design.glass.GlassScreen
 
 // The source of a recipe the model adapted from another.
 private const val ADAPTED = "adapted"
 
 /**
- * The page of one recipe with its view model; [onOpenNutrition] opens the nutrition of one portion of the user,
- * [onCook] starts the cooking of the dish with the factor of its quantities and the people it is for, and
- * [onOpenRecipe] opens a recipe adapted from it.
+ * The page of the recipe of the dish [dishId] with its view model; [onOpenNutrition] opens the nutrition of one
+ * portion of the user, [onCook] starts the cooking of the dish with the factor of its quantities and the people it is
+ * for, and [onOpenRecipe] opens a recipe adapted from it.
  */
 @Composable
 internal fun RecipeRoute(
+    dishId: String,
     onBack: () -> Unit,
     onOpenNutrition: () -> Unit,
     onCook: (factor: Double, people: Int) -> Unit,
@@ -61,6 +64,8 @@ internal fun RecipeRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var adapting by rememberSaveable { mutableStateOf(false) }
+    var collecting by rememberSaveable { mutableStateOf(false) }
+    if (collecting) CollectionSheet(dishId = dishId, onDismiss = { collecting = false })
     if (adapting) {
         AdaptSheet(
             onOpenRecipe = {
@@ -85,6 +90,7 @@ internal fun RecipeRoute(
             },
             onKeep = viewModel::onKeep,
             onAdapt = { adapting = true },
+            onCollect = { collecting = true },
         ),
     )
 }
@@ -153,6 +159,9 @@ private fun LazyListScope.recipeEnd(detail: RecipeDetail, actions: RecipeActions
     if (detail.discovered) {
         item(key = "keep") { DiscoveredNotice(adapted = detail.origin?.source == ADAPTED, onKeep = actions.onKeep) }
     }
+    item(key = "collect") {
+        TiopTextLink(text = stringResource(R.string.collections_add), onClick = actions.onCollect)
+    }
     item(key = "adapt") { TiopSecondaryButton(text = stringResource(R.string.adapt_button), onClick = actions.onAdapt) }
     item(key = "start") { TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook) }
 }
@@ -210,6 +219,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                     onCook = {},
                     onKeep = {},
                     onAdapt = {},
+                    onCollect = {},
                 ),
             )
         }

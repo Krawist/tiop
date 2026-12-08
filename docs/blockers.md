@@ -140,3 +140,5 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   not the shop names; the aisles of Carrefour are not known, so the supermarket items are not sorted by aisle. The
   prices are typed by the user: Tiop has no prices of the market. The weight of a piece comes from the food table,
   which few foods have, so most items are in grams.
+
+- TIO-49: « Ajouter à une collection » is on the recipe page only; the long press on a recipe card is not built.

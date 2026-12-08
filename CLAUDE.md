@@ -546,3 +546,9 @@ one depending on the other.
   (`PendingExpense` now takes no position for a shop). The page: « Total prévu », « Déjà acheté », « Reste », an
   item typed as usual (read by the pantry parser), the market then Carrefour with their totals, a sheet per item
   (price, « Acheté », « Retirer »). Checked on the S23: the list of the plan.
+- [x] **TIO-49** — collections of recipes: `RecipeCollection` in `:core:engine`; Room version 14 (`collections`,
+  `collection_dishes`, deleted with their collection), `CollectionRepository` in `:core:data` (`collection/`).
+  `CollectionsViewModel` in `:feature:recipes` (`collections/`) serves both places: `CollectionChips` after the
+  filters of « Toutes les recettes » (a collection chosen keeps its dishes; « Renommer », « Supprimer la
+  collection ») and `CollectionSheet` from « Ajouter à une collection » on the recipe page (tick the collections, or
+  « Nouvelle collection »). `allRecipesContent` now takes `RecipesLinks`. Checked on the S23: create, filter, delete.

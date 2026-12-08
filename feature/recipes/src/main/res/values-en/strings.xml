@@ -12,6 +12,11 @@
     <string name="adapt_running">Rewriting the recipe…</string>
     <string name="adapt_title">Adapt with AI</string>
     <string name="adapt_with_fridge">With what I have</string>
+    <string name="collections_add">Add to a collection</string>
+    <string name="collections_delete">Delete the collection</string>
+    <string name="collections_empty_name">Give the collection a name.</string>
+    <string name="collections_new">New collection</string>
+    <string name="collections_rename">Rename</string>
     <string name="cooking_channel_countdown">Running timer</string>
     <string name="cooking_channel_ring">Timer end</string>
     <string name="cooking_close">Leave cooking</string>

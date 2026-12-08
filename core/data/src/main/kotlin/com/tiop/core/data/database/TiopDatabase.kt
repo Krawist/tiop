@@ -4,6 +4,7 @@ import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.tiop.core.data.database.dao.CollectionDao
 import com.tiop.core.data.database.dao.DayActivityDao
 import com.tiop.core.data.database.dao.DishDao
 import com.tiop.core.data.database.dao.ExclusionDao
@@ -18,6 +19,8 @@ import com.tiop.core.data.database.dao.PlaceDao
 import com.tiop.core.data.database.dao.PlanDao
 import com.tiop.core.data.database.dao.ShoppingDao
 import com.tiop.core.data.database.dao.YouTubeDao
+import com.tiop.core.data.database.entity.CollectionDishEntity
+import com.tiop.core.data.database.entity.CollectionEntity
 import com.tiop.core.data.database.entity.DayActivityEntity
 import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
@@ -62,8 +65,10 @@ import com.tiop.core.data.database.entity.YouTubeVideoEntity
         YouTubeVideoEntity::class,
         PlanChoiceEntity::class,
         ShoppingMarkEntity::class,
+        CollectionEntity::class,
+        CollectionDishEntity::class,
     ],
-    version = 13,
+    version = 14,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -77,6 +82,7 @@ import com.tiop.core.data.database.entity.YouTubeVideoEntity
         AutoMigration(from = 10, to = 11),
         AutoMigration(from = 11, to = 12),
         AutoMigration(from = 12, to = 13),
+        AutoMigration(from = 13, to = 14),
     ],
 )
 @TypeConverters(DatabaseConverters::class)
@@ -110,4 +116,6 @@ internal abstract class TiopDatabase : RoomDatabase() {
     abstract fun planDao(): PlanDao
 
     abstract fun shoppingDao(): ShoppingDao
+
+    abstract fun collectionDao(): CollectionDao
 }

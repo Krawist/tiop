@@ -10,6 +10,7 @@ package com.tiop.feature.recipes.detail
  * @property onCook Starts the cooking.
  * @property onKeep Adds a recipe discovered to the user's recipes.
  * @property onAdapt Opens « Adapter avec l'IA ».
+ * @property onCollect Opens « Ajouter à une collection ».
  */
 internal data class RecipeActions(
     val onBack: () -> Unit,
@@ -19,4 +20,5 @@ internal data class RecipeActions(
     val onCook: () -> Unit,
     val onKeep: () -> Unit,
     val onAdapt: () -> Unit,
+    val onCollect: () -> Unit,
 )

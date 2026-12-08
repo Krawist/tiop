@@ -19,19 +19,19 @@ import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.feature.recipes.importing.ImportLink
-import com.tiop.feature.recipes.importing.ImportRequest
 
 /**
  * Adds « Toutes les recettes » to the list: the search, the filter chips, then the dishes found by kind. Without a
- * search, « Découvrir » fetches a random recipe of the sources and « Importer une recette » [onImport]s a link or a
- * photo; with one, the sources can be searched too.
+ * search, « Découvrir » fetches a random recipe of the sources and « Importer une recette » imports a link or a photo;
+ * with one, the sources can be searched too. The [collections] follow the filters; a [collection] chosen keeps its
+ * dishes only.
  */
 internal fun LazyListScope.allRecipesContent(
     state: RecipesUiState,
     actions: RecipesActions,
-    onOpenRecipe: (String) -> Unit,
-    onCook: (String) -> Unit,
-    onImport: (ImportRequest) -> Unit,
+    links: RecipesLinks,
+    collection: Set<String>?,
+    collections: @Composable () -> Unit,
 ) {
     item(key = "search") {
         TiopSearchField(
@@ -41,26 +41,33 @@ internal fun LazyListScope.allRecipesContent(
         )
     }
     item(key = "filters") { FilterRow(selected = state.filter, onSelect = actions::onFilterSelected) }
+    item(key = "collections") { collections() }
     if (state.query.isBlank()) {
         item(key = "discover") { DiscoverButton(status = state.online, onDiscover = actions::onDiscover) }
-        item(key = "import") { ImportLink(onImport = onImport) }
+        item(key = "import") { ImportLink(onImport = links.onImport) }
     }
     if (state.sections.isEmpty()) {
         item(key = "empty") {
             Text(text = stringResource(R.string.recipes_empty), style = TiopTheme.type.body, color = TiopTheme.inkMuted)
         }
     }
-    state.sections.forEach { section ->
+    // A collection chosen keeps its dishes only.
+    val sections = collection?.let { ids ->
+        state.sections.map {
+            it.copy(items = it.items.filter { item -> item.id in ids })
+        }.filter { it.items.isNotEmpty() }
+    } ?: state.sections
+    sections.forEach { section ->
         item(key = "section-${section.category}") {
-            SectionCard(section = section, onOpenRecipe = onOpenRecipe, onCook = onCook)
+            SectionCard(section = section, onOpenRecipe = links.onOpenRecipe, onCook = links.onCook)
         }
     }
     if (state.query.isNotBlank()) {
         onlineContent(
             state = state,
             actions = actions,
-            onOpenRecipe = onOpenRecipe,
-            onCook = onCook,
+            onOpenRecipe = links.onOpenRecipe,
+            onCook = links.onCook,
         )
     }
 }

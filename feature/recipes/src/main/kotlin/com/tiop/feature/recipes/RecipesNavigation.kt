@@ -97,6 +97,7 @@ fun NavGraphBuilder.recipesGraph(
     composable<RecipeRoute> { entry ->
         val dishId = entry.toRoute<RecipeRoute>().dishId
         RecipeRoute(
+            dishId = dishId,
             onBack = { navController.popBackStack() },
             onOpenNutrition = { onOpenNutrition(dishId) },
             onCook = { factor, people ->

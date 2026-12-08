@@ -27,11 +27,17 @@ import com.tiop.core.design.mascot.TiopLoader
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.feature.recipes.collections.CollectionChips
+import com.tiop.feature.recipes.collections.CollectionsViewModel
 import io.github.krawist.design.glass.GlassScreen
 
 /** « Recettes » with its view model; [onOpenRecipe] and [onCook] receive the dish touched. */
 @Composable
-internal fun RecipesRoute(links: RecipesLinks, viewModel: RecipesViewModel = hiltViewModel()) {
+internal fun RecipesRoute(
+    links: RecipesLinks,
+    viewModel: RecipesViewModel = hiltViewModel(),
+    collections: CollectionsViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // « Découvrir » opens the recipe it found once.
     LaunchedEffect(state.opened) {
@@ -40,7 +46,14 @@ internal fun RecipesRoute(links: RecipesLinks, viewModel: RecipesViewModel = hil
             links.onOpenRecipe(it)
         }
     }
-    RecipesScreen(state = state, actions = viewModel, links = links)
+    val chosen by collections.uiState.collectAsStateWithLifecycle()
+    RecipesScreen(
+        state = state,
+        actions = viewModel,
+        links = links,
+        collection = chosen.selected?.dishIds,
+        collections = { CollectionChips(state = chosen, viewModel = collections) },
+    )
 }
 
 /** « Recettes »: « Pour toi » and « Toutes les recettes » behind a tab switch, above the floating bar. */
@@ -50,6 +63,8 @@ internal fun RecipesScreen(
     actions: RecipesActions,
     links: RecipesLinks,
     modifier: Modifier = Modifier,
+    collection: Set<String>? = null,
+    collections: @Composable () -> Unit = {},
 ) {
     if (state.loading) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -95,9 +110,9 @@ internal fun RecipesScreen(
                 RecipesTab.All -> allRecipesContent(
                     state = state,
                     actions = actions,
-                    onOpenRecipe = links.onOpenRecipe,
-                    onCook = links.onCook,
-                    onImport = links.onImport,
+                    links = links,
+                    collection = collection,
+                    collections = collections,
                 )
             }
         }
