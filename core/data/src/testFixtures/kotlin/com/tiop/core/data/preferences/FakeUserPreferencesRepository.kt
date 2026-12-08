@@ -12,6 +12,12 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
     override val householdSize = MutableStateFlow(1)
     override val baseCuisine = MutableStateFlow(Cuisine.Cameroonian)
 
+    override val claudeKey = MutableStateFlow<String?>(null)
+
+    override val geminiKey = MutableStateFlow<String?>(null)
+
+    override val claudeModel = MutableStateFlow("claude-fable-5-2")
+
     override val style = MutableStateFlow(TiopStyle.Classic)
 
     override suspend fun setOnboardingCompleted() {
@@ -28,6 +34,18 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
 
     override suspend fun setHouseholdSize(householdSize: Int) {
         this.householdSize.value = householdSize
+    }
+
+    override suspend fun setClaudeKey(encryptedKey: String?) {
+        claudeKey.value = encryptedKey
+    }
+
+    override suspend fun setGeminiKey(encryptedKey: String?) {
+        geminiKey.value = encryptedKey
+    }
+
+    override suspend fun setClaudeModel(model: String) {
+        claudeModel.value = model
     }
 
     override suspend fun setBaseCuisine(cuisine: Cuisine) {

@@ -16,4 +16,13 @@ internal enum class SettingsSheet {
 
     /** The choice of the display style. */
     Style,
+
+    /** The entry of the Claude key. */
+    ClaudeKey,
+
+    /** The entry of the Claude model. */
+    ClaudeModel,
+
+    /** The entry of the Gemini key. */
+    GeminiKey,
 }

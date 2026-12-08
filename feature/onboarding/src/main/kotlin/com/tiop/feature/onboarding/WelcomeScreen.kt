@@ -113,15 +113,15 @@ internal fun WelcomeScreen(
         )
     }
     if (largeHousehold) {
+        val householdError = stringResource(
+            R.string.onboarding_household_error,
+            WelcomeViewModel.LARGE_HOUSEHOLD.first,
+            WelcomeViewModel.LARGE_HOUSEHOLD.last,
+        )
         TiopEntrySheet(
             title = stringResource(R.string.onboarding_household),
             initial = uiState.householdSize.takeIf { it > COUPLE }?.toString().orEmpty(),
-            error = stringResource(
-                R.string.onboarding_household_error,
-                WelcomeViewModel.LARGE_HOUSEHOLD.first,
-                WelcomeViewModel.LARGE_HOUSEHOLD.last,
-            ),
-            onSave = onLargeHouseholdEntered,
+            onSave = { text -> householdError.takeUnless { onLargeHouseholdEntered(text) } },
             onDismiss = { largeHousehold = false },
             suffix = stringResource(R.string.onboarding_household_unit),
             keyboardType = KeyboardType.Number,

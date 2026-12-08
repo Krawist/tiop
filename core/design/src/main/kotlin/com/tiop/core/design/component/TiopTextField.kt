@@ -20,6 +20,8 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -43,6 +45,7 @@ private val LabelGap = 6.dp
  * @param suffix Unit written after the text, such as « kg »; `null` for none.
  * @param error Why the text is refused, written under the field in tomato; `null` while it is accepted.
  * @param keyboardType Keyboard to open, such as [KeyboardType.Decimal] for a weight.
+ * @param secret Whether the text is a secret, such as a key: its characters are hidden and never suggested.
  * @param onDone What the keyboard's « OK » key does; `null` to only close the keyboard.
  */
 @Composable
@@ -55,6 +58,7 @@ fun TiopTextField(
     suffix: String? = null,
     error: String? = null,
     keyboardType: KeyboardType = KeyboardType.Text,
+    secret: Boolean = false,
     onDone: (() -> Unit)? = null,
 ) {
     val palette = TiopTheme.palette
@@ -72,7 +76,12 @@ fun TiopTextField(
                 textStyle = type.row.copy(color = palette.ink),
                 singleLine = true,
                 cursorBrush = SolidColor(palette.terracottaStrong),
-                keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Done),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (secret) KeyboardType.Password else keyboardType,
+                    autoCorrectEnabled = !secret,
+                    imeAction = ImeAction.Done,
+                ),
+                visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardActions = KeyboardActions(onDone = onDone?.let { { it() } }),
                 decorationBox = { field ->
                     Row(

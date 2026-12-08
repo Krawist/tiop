@@ -2,6 +2,8 @@ package com.tiop.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.tiop.core.ai.AiKeyRepository
+import com.tiop.core.ai.KeyCheck
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import com.tiop.core.engine.model.Cuisine
@@ -19,6 +21,7 @@ import kotlinx.coroutines.launch
 internal class SettingsViewModel @Inject constructor(
     private val preferences: UserPreferencesRepository,
     profiles: NutritionProfileRepository,
+    private val keys: AiKeyRepository,
 ) : ViewModel(),
     SettingsActions {
     val uiState: StateFlow<SettingsUiState> = combine(
@@ -30,13 +33,15 @@ internal class SettingsViewModel @Inject constructor(
                 mealsPerDay = null,
                 householdSize = null,
                 baseCuisine = null,
+                ai = null,
             )
         },
-        preferences.mealsPerDay,
-        preferences.householdSize,
-        preferences.baseCuisine,
-    ) { state, mealsPerDay, householdSize, baseCuisine ->
-        state.copy(mealsPerDay = mealsPerDay, householdSize = householdSize, baseCuisine = baseCuisine)
+        combine(preferences.mealsPerDay, preferences.householdSize, preferences.baseCuisine, ::Triple),
+        combine(keys.hasClaudeKey, preferences.claudeModel, keys.hasGeminiKey) { claude, model, gemini ->
+            AiSettings(hasClaudeKey = claude, claudeModel = model, hasGeminiKey = gemini)
+        },
+    ) { state, (mealsPerDay, householdSize, baseCuisine), ai ->
+        state.copy(mealsPerDay = mealsPerDay, householdSize = householdSize, baseCuisine = baseCuisine, ai = ai)
     }.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
@@ -47,6 +52,7 @@ internal class SettingsViewModel @Inject constructor(
             mealsPerDay = null,
             householdSize = null,
             baseCuisine = null,
+            ai = null,
         ),
     )
 
@@ -68,6 +74,16 @@ internal class SettingsViewModel @Inject constructor(
     override fun onBaseCuisineSelected(cuisine: Cuisine) {
         viewModelScope.launch { preferences.setBaseCuisine(cuisine) }
     }
+
+    override suspend fun saveClaudeKey(text: String): KeyCheck = keys.saveClaudeKey(text)
+
+    override fun saveClaudeModel(text: String): Boolean {
+        val model = text.trim().takeIf { it.isNotEmpty() }
+        model?.let { viewModelScope.launch { preferences.setClaudeModel(it) } }
+        return model != null
+    }
+
+    override suspend fun saveGeminiKey(text: String): KeyCheck = keys.saveGeminiKey(text)
 
     override fun onStyleSelected(style: TiopStyle) {
         viewModelScope.launch { preferences.setStyle(style) }

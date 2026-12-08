@@ -27,11 +27,11 @@ internal fun NumberSheet(field: NumberField, initial: String, onSave: (String) -
             NumberField.Age -> R.string.health_age_unit
         },
     )
+    val error = rangeError(field)
     TiopEntrySheet(
         title = title,
         initial = initial,
-        error = rangeError(field),
-        onSave = onSave,
+        onSave = { text -> error.takeUnless { onSave(text) } },
         onDismiss = onDismiss,
         suffix = suffix,
         keyboardType = if (field == NumberField.Weight) KeyboardType.Decimal else KeyboardType.Number,

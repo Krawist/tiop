@@ -13,6 +13,7 @@ import com.tiop.core.engine.model.TiopStyle
  * @property mealsPerDay How many meals the user eats a day.
  * @property householdSize How many people the user cooks for, themselves included.
  * @property baseCuisine The cooking the user eats most.
+ * @property ai The keys and the model of the AI providers.
  */
 internal data class SettingsUiState(
     val style: TiopStyle?,
@@ -21,4 +22,5 @@ internal data class SettingsUiState(
     val mealsPerDay: Int?,
     val householdSize: Int?,
     val baseCuisine: Cuisine?,
+    val ai: AiSettings?,
 )

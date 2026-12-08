@@ -24,6 +24,15 @@ interface UserPreferencesRepository {
     /** How the screens look; [TiopStyle.Classic] until changed. */
     val style: Flow<TiopStyle>
 
+    /** The Claude key, encrypted by [com.tiop.core.data.security.SecretCipher]; `null` until the user gives one. */
+    val claudeKey: Flow<String?>
+
+    /** The Gemini key, encrypted like [claudeKey]; `null` until the user gives one. */
+    val geminiKey: Flow<String?>
+
+    /** The Claude model Tiop asks, such as « claude-fable-5-2 »; a setting, so a cheaper one can replace it. */
+    val claudeModel: Flow<String>
+
     /** Remembers that the user went through « Bienvenue »: the app then opens on Aujourd'hui. */
     suspend fun setOnboardingCompleted()
 
@@ -35,6 +44,15 @@ interface UserPreferencesRepository {
 
     /** Saves how many people the user cooks for. */
     suspend fun setHouseholdSize(householdSize: Int)
+
+    /** Saves the encrypted Claude key; `null` forgets it. */
+    suspend fun setClaudeKey(encryptedKey: String?)
+
+    /** Saves the encrypted Gemini key; `null` forgets it. */
+    suspend fun setGeminiKey(encryptedKey: String?)
+
+    /** Saves the Claude model Tiop asks. */
+    suspend fun setClaudeModel(model: String)
 
     /** Saves the cooking the user eats most. */
     suspend fun setBaseCuisine(cuisine: Cuisine)

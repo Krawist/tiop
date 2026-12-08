@@ -8,6 +8,8 @@ import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.data.nutrition.NutritionProfileRepositoryImpl
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import com.tiop.core.data.preferences.UserPreferencesRepositoryImpl
+import com.tiop.core.data.security.SecretCipher
+import com.tiop.core.data.security.SecretCipherImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -27,4 +29,7 @@ internal interface RepositoryModule {
 
     @Binds
     fun bindUserPreferencesRepository(impl: UserPreferencesRepositoryImpl): UserPreferencesRepository
+
+    @Binds
+    fun bindSecretCipher(impl: SecretCipherImpl): SecretCipher
 }

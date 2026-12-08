@@ -205,4 +205,59 @@ internal class UserPreferencesRepositoryImplTest {
             repository.baseCuisine.first() shouldBe cuisine
         }
     }
+
+    @Nested
+    inner class ClaudeKeyPreference {
+        @Test
+        fun `should give back the saved key`() = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+
+            // when
+            repository.setClaudeKey("my-claude-key")
+
+            // then
+            repository.claudeKey.first() shouldBe "my-claude-key"
+        }
+
+        @Test
+        fun `should forget the key`() = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+            repository.setClaudeKey("my-claude-key")
+
+            // when
+            repository.setClaudeKey(null)
+
+            // then
+            repository.claudeKey.first().shouldBeNull()
+        }
+    }
+
+    @Nested
+    inner class ClaudeModelPreference {
+        @Test
+        fun `should ask claude fable 5_2 until changed`() = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+
+            // when
+            val model = repository.claudeModel.first()
+
+            // then
+            model shouldBe "claude-fable-5-2"
+        }
+
+        @Test
+        fun `should give back the saved model`() = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+
+            // when
+            repository.setClaudeModel("claude-sonnet-5-5")
+
+            // then
+            repository.claudeModel.first() shouldBe "claude-sonnet-5-5"
+        }
+    }
 }

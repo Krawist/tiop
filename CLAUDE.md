@@ -215,3 +215,11 @@ one depending on the other.
 - [x] **TIO-05** — `TiopLoader(kind)` with `LoaderKind` (Thinking, Recognizing, Cooking, Importing, Waiting), shown
   after 300 ms and still under reduced motion. The mascot is drawn from a `MascotPose` (`MascotDrawing.kt`), which
   `TiopMascot` and the loaders both set: face, eyebrow, pupils, blink, lid, stirring handle, steam and breath.
+- [x] **TIO-07** — `:core:ai`: `AiKeyRepository` (keys encrypted by `SecretCipher`, Android Keystore, in the
+  preferences; a Claude key is checked with `models().retrieve`, a Gemini key only by its `AIza` prefix), `AiRouter`
+  (`AiCapability` → `AiRoute`: Claude, Gemini for videos, else none) and `ClaudeClient.ask(instructions, prompt,
+  answerType)`, on anthropic-java with structured outputs from a Kotlin class and server-side fallbacks
+  (`fallbacksDefault`). The model is a preference, `claude-fable-5-2` by default. Réglages « Intelligence
+  artificielle »: Claude, Modèle Claude, Gemini, IA du téléphone (« Bientôt »). `TiopEntrySheet` now saves through a
+  `suspend (String) -> String?` (the error, or `null` once saved) and can hide a secret. Each capability interface
+  (`RecipeNormalizer`, `SuggestionWriter`…) comes with the ticket that uses it. Not yet called with a real key.

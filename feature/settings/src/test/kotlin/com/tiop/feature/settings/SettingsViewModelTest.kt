@@ -1,5 +1,7 @@
 package com.tiop.feature.settings
 
+import com.tiop.core.ai.FakeAiKeyRepository
+import com.tiop.core.ai.KeyCheck
 import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.model.Cuisine
@@ -27,6 +29,7 @@ import org.junit.jupiter.params.provider.ValueSource
 internal class SettingsViewModelTest {
     private val preferences = FakeUserPreferencesRepository()
     private val profiles = FakeNutritionProfileRepository()
+    private val keys = FakeAiKeyRepository()
 
     @BeforeEach
     fun setUp() {
@@ -45,7 +48,7 @@ internal class SettingsViewModelTest {
         fun `should show the saved style`(style: TiopStyle) = runTest {
             // given
             preferences.style.value = style
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
 
             // when
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
@@ -60,7 +63,7 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the chosen style`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
 
             // when
             viewModel.onStyleSelected(TiopStyle.Glass)
@@ -75,7 +78,7 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save a number of people`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
 
             // when
             val saved = viewModel.saveHouseholdSize("3")
@@ -89,7 +92,7 @@ internal class SettingsViewModelTest {
         @ValueSource(strings = ["0", "21", "deux"])
         fun `should refuse what is not a number of people`(text: String) = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
 
             // when
             val saved = viewModel.saveHouseholdSize(text)
@@ -105,7 +108,7 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the first name without its spaces`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
 
             // when
             viewModel.saveFirstName(" Krawist ")
@@ -120,13 +123,58 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the base cuisine`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
 
             // when
             viewModel.onBaseCuisineSelected(Cuisine.WestAfrican)
 
             // then
             preferences.baseCuisine.value shouldBe Cuisine.WestAfrican
+        }
+    }
+
+    @Nested
+    inner class SaveClaudeModel {
+        @Test
+        fun `should save the model without its spaces`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+
+            // when
+            val saved = viewModel.saveClaudeModel(" claude-sonnet-5-5 ")
+
+            // then
+            saved.shouldBeTrue()
+            preferences.claudeModel.value shouldBe "claude-sonnet-5-5"
+        }
+
+        @Test
+        fun `should refuse an empty model`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+
+            // when
+            val saved = viewModel.saveClaudeModel("  ")
+
+            // then
+            saved.shouldBeFalse()
+            preferences.claudeModel.value shouldBe "claude-fable-5-2"
+        }
+    }
+
+    @Nested
+    inner class SaveClaudeKey {
+        @Test
+        fun `should give back what anthropic says of the key`() = runTest {
+            // given
+            keys.check = KeyCheck.Refused
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+
+            // when
+            val check = viewModel.saveClaudeKey("sk-ant-my-key")
+
+            // then
+            check shouldBe KeyCheck.Refused
         }
     }
 }

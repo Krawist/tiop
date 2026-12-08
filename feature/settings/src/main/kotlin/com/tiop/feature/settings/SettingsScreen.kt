@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tiop.core.ai.KeyCheck
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopBackdrop
@@ -88,6 +89,7 @@ internal fun SettingsScreen(
                 )
             }
         }
+        uiState.ai?.let { ai -> AiSection(ai = ai, onOpen = { sheet = it }) }
         LinksSection(profile = uiState.profile, onOpenHealth = onOpenHealth)
     }
     sheet?.let { SettingsSheetContent(sheet = it, uiState = uiState, actions = actions, onDismiss = { sheet = null }) }
@@ -140,8 +142,7 @@ private fun SettingsSheetContent(
         SettingsSheet.FirstName -> TiopEntrySheet(
             title = stringResource(R.string.settings_first_name),
             initial = uiState.firstName.orEmpty(),
-            error = "",
-            onSave = actions::saveFirstName,
+            onSave = { text -> null.also { actions.saveFirstName(text) } },
             onDismiss = onDismiss,
         )
         SettingsSheet.MealsPerDay -> TiopSingleSelectSheet(
@@ -151,17 +152,10 @@ private fun SettingsSheetContent(
             onSelect = actions::onMealsPerDaySelected,
             onDismiss = onDismiss,
         )
-        SettingsSheet.Household -> TiopEntrySheet(
-            title = stringResource(R.string.settings_household),
+        SettingsSheet.Household -> HouseholdSheet(
             initial = uiState.householdSize?.toString().orEmpty(),
-            error = stringResource(
-                R.string.settings_household_error,
-                SettingsViewModel.HOUSEHOLD_RANGE.first,
-                SettingsViewModel.HOUSEHOLD_RANGE.last,
-            ),
             onSave = actions::saveHouseholdSize,
             onDismiss = onDismiss,
-            keyboardType = KeyboardType.Number,
         )
         SettingsSheet.Cuisine -> TiopSingleSelectSheet(
             title = stringResource(R.string.settings_cuisine),
@@ -179,7 +173,26 @@ private fun SettingsSheetContent(
             onSelect = actions::onStyleSelected,
             onDismiss = onDismiss,
         )
+        SettingsSheet.ClaudeKey, SettingsSheet.ClaudeModel, SettingsSheet.GeminiKey ->
+            AiSheet(sheet = sheet, model = uiState.ai?.claudeModel.orEmpty(), actions = actions, onDismiss = onDismiss)
     }
+}
+
+/** Draws the entry of the household size, refused outside [SettingsViewModel.HOUSEHOLD_RANGE]. */
+@Composable
+private fun HouseholdSheet(initial: String, onSave: (String) -> Boolean, onDismiss: () -> Unit) {
+    val error = stringResource(
+        R.string.settings_household_error,
+        SettingsViewModel.HOUSEHOLD_RANGE.first,
+        SettingsViewModel.HOUSEHOLD_RANGE.last,
+    )
+    TiopEntrySheet(
+        title = stringResource(R.string.settings_household),
+        initial = initial,
+        onSave = { text -> error.takeUnless { onSave(text) } },
+        onDismiss = onDismiss,
+        keyboardType = KeyboardType.Number,
+    )
 }
 
 /** Returns the name of the [cuisine], such as « Camerounaise ». */
@@ -253,6 +266,7 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                     mealsPerDay = 1,
                     householdSize = 1,
                     baseCuisine = Cuisine.Cameroonian,
+                    ai = AiSettings(hasClaudeKey = true, claudeModel = "claude-fable-5-2", hasGeminiKey = false),
                 ),
                 actions = PreviewActions,
                 onBack = {},
@@ -271,6 +285,12 @@ private object PreviewActions : SettingsActions {
     override fun saveHouseholdSize(text: String) = true
 
     override fun onBaseCuisineSelected(cuisine: Cuisine) = Unit
+
+    override suspend fun saveClaudeKey(text: String) = KeyCheck.Accepted
+
+    override fun saveClaudeModel(text: String) = true
+
+    override suspend fun saveGeminiKey(text: String) = KeyCheck.Accepted
 
     override fun onStyleSelected(style: TiopStyle) = Unit
 }

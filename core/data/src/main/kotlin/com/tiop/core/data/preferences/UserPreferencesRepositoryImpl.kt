@@ -27,6 +27,12 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
 
     override val baseCuisine: Flow<Cuisine> = dataStore.data.map { it[BaseCuisine].toEnumOr(Cuisine.Cameroonian) }
 
+    override val claudeKey: Flow<String?> = dataStore.data.map { it[ClaudeKey] }
+
+    override val geminiKey: Flow<String?> = dataStore.data.map { it[GeminiKey] }
+
+    override val claudeModel: Flow<String> = dataStore.data.map { it[ClaudeModel] ?: DEFAULT_CLAUDE_MODEL }
+
     override val style: Flow<TiopStyle> = dataStore.data.map { it[Style].toEnumOr(TiopStyle.Classic) }
 
     override suspend fun setOnboardingCompleted() {
@@ -45,6 +51,22 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         dataStore.edit { it[HouseholdSize] = householdSize }
     }
 
+    override suspend fun setClaudeKey(encryptedKey: String?) {
+        dataStore.edit { preferences ->
+            encryptedKey?.let { preferences[ClaudeKey] = it } ?: preferences.remove(ClaudeKey)
+        }
+    }
+
+    override suspend fun setGeminiKey(encryptedKey: String?) {
+        dataStore.edit { preferences ->
+            encryptedKey?.let { preferences[GeminiKey] = it } ?: preferences.remove(GeminiKey)
+        }
+    }
+
+    override suspend fun setClaudeModel(model: String) {
+        dataStore.edit { it[ClaudeModel] = model }
+    }
+
     override suspend fun setBaseCuisine(cuisine: Cuisine) {
         dataStore.edit { it[BaseCuisine] = cuisine.name }
     }
@@ -60,6 +82,12 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         val HouseholdSize = intPreferencesKey("household_size")
         val Style = stringPreferencesKey("style")
         val BaseCuisine = stringPreferencesKey("base_cuisine")
+        val ClaudeKey = stringPreferencesKey("claude_key")
+        val GeminiKey = stringPreferencesKey("gemini_key")
+        val ClaudeModel = stringPreferencesKey("claude_model")
+
+        // The most capable Claude model, as the specification asks.
+        const val DEFAULT_CLAUDE_MODEL = "claude-fable-5-2"
     }
 }
 

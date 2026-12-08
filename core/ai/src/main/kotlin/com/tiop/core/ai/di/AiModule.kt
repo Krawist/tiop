@@ -1,0 +1,30 @@
+package com.tiop.core.ai.di
+
+import com.tiop.core.ai.AiKeyRepository
+import com.tiop.core.ai.AiKeyRepositoryImpl
+import com.tiop.core.ai.AiRouter
+import com.tiop.core.ai.AiRouterImpl
+import com.tiop.core.ai.ClaudeClient
+import com.tiop.core.ai.ClaudeClientImpl
+import com.tiop.core.ai.claude.ClaudeApiFactory
+import com.tiop.core.ai.claude.ClaudeApiFactoryImpl
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+internal interface AiModule {
+    @Binds
+    fun bindAiKeyRepository(impl: AiKeyRepositoryImpl): AiKeyRepository
+
+    @Binds
+    fun bindAiRouter(impl: AiRouterImpl): AiRouter
+
+    @Binds
+    fun bindClaudeClient(impl: ClaudeClientImpl): ClaudeClient
+
+    @Binds
+    fun bindClaudeApiFactory(impl: ClaudeApiFactoryImpl): ClaudeApiFactory
+}

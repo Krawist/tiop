@@ -78,6 +78,22 @@
     <string name="health_zone_max">Maximum</string>
     <string name="health_zone_min">Minimum</string>
     <string name="health_zone_reset">Revenir à Auto</string>
+    <string name="settings_ai">Intelligence artificielle</string>
+    <string name="settings_ai_claude" translatable="false">Claude</string>
+    <string name="settings_ai_claude_key">Clé Claude</string>
+    <string name="settings_ai_claude_model">Modèle Claude</string>
+    <string name="settings_ai_gemini" translatable="false">Gemini</string>
+    <string name="settings_ai_gemini_add">Vidéos YouTube · ajouter une clé</string>
+    <string name="settings_ai_gemini_key">Clé Gemini</string>
+    <string name="settings_ai_gemini_refused">Ce n\'est pas une clé Google : elle commence par AIza.</string>
+    <string name="settings_ai_gemini_saved">Vidéos YouTube · clé enregistrée</string>
+    <string name="settings_ai_key_add">Ajouter une clé</string>
+    <string name="settings_ai_key_refused">Anthropic refuse cette clé.</string>
+    <string name="settings_ai_key_saved">Clé enregistrée</string>
+    <string name="settings_ai_key_unreachable">Anthropic ne répond pas. Vérifie ta connexion et réessaie.</string>
+    <string name="settings_ai_model_empty">Écris le nom du modèle, par exemple claude-fable-5-2.</string>
+    <string name="settings_ai_phone">IA du téléphone</string>
+    <string name="settings_ai_phone_later">Bientôt</string>
     <string name="settings_back">Retour</string>
     <string name="settings_cuisine">Cuisine de base</string>
     <string name="settings_cuisine_subtitle">Tiop la propose plus souvent, sans cacher les autres.</string>
