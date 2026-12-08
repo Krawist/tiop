@@ -21,13 +21,11 @@ internal data object MorningRoute
 fun NavController.navigateToMorning() = navigate(MorningRoute)
 
 /**
- * « Aujourd'hui », the first tab, and « Question du matin » beside it, which [navController] leaves;
- * [onOpenSettings] opens Réglages, [onCook] the page of a dish to cook, [onLogMeal] « Enregistrer un repas » and
- * [onOpenDay] « Ton bilan du jour ».
+ * « Aujourd'hui », the first tab, and « Question du matin » beside it, which [navController] leaves; [onCook] opens
+ * the page of a dish to cook, [onLogMeal] « Enregistrer un repas » and [onOpenDay] « Ton bilan du jour ».
  */
 fun NavGraphBuilder.todayGraph(
     navController: NavController,
-    onOpenSettings: () -> Unit,
     onCook: (String) -> Unit,
     onLogMeal: () -> Unit,
     onOpenDay: (LocalDate) -> Unit,
@@ -36,7 +34,6 @@ fun NavGraphBuilder.todayGraph(
         composable<TodayRoute> {
             TodayRoute(
                 navigation = TodayLinks(
-                    onOpenSettings = onOpenSettings,
                     onCook = onCook,
                     onLogMeal = onLogMeal,
                     onOpenDay = onOpenDay,

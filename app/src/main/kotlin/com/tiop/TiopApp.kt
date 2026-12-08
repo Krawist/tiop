@@ -37,8 +37,8 @@ import com.tiop.feature.places.placesGraph
 import com.tiop.feature.recipes.RecipesGraph
 import com.tiop.feature.recipes.navigateToRecipe
 import com.tiop.feature.recipes.recipesGraph
+import com.tiop.feature.settings.SettingsGraph
 import com.tiop.feature.settings.navigateToHealthSettings
-import com.tiop.feature.settings.navigateToSettings
 import com.tiop.feature.settings.settingsGraph
 import com.tiop.feature.today.TodayGraph
 import com.tiop.feature.today.navigateToMorning
@@ -86,7 +86,7 @@ private fun NavHostController.openReminder(target: ReminderTarget) {
 }
 
 // The tabs of the bottom bar, in order, by the route of their graph.
-private val TabRoutes = listOf(TodayGraph, RecipesGraph, PlacesGraph, HistoryGraph)
+private val TabRoutes = listOf(TodayGraph, RecipesGraph, PlacesGraph, HistoryGraph, SettingsGraph)
 
 @Composable
 private fun TiopNavHost(
@@ -127,7 +127,6 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
     )
     todayGraph(
         navController = navController,
-        onOpenSettings = { navController.navigateToSettings() },
         onCook = { navController.navigateToRecipe(it) },
         onLogMeal = { navController.navigateToLogMeal() },
         onOpenDay = { navController.navigateToDaySummary(it) },
@@ -147,7 +146,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
     nutritionPages(navController = navController, onChangeGoal = { navController.navigateToHealthSettings() })
 }
 
-// The bottom bar, only on the tabs: it goes down on « Bienvenue » and on Réglages.
+// The bottom bar, only on the tabs: it goes down on « Bienvenue » and on the pages a tab opens.
 @Composable
 private fun BoxScope.TabsOverlay(navController: NavHostController) {
     val destination = navController.currentBackStackEntryAsState().value?.destination
@@ -165,6 +164,7 @@ private fun BoxScope.TabsOverlay(navController: NavHostController) {
                 BottomBarTab(icon = DesignR.drawable.ic_tab_recipes, label = stringResource(R.string.tab_recipes)),
                 BottomBarTab(icon = DesignR.drawable.ic_tab_places, label = stringResource(R.string.tab_places)),
                 BottomBarTab(icon = DesignR.drawable.ic_tab_history, label = stringResource(R.string.tab_history)),
+                BottomBarTab(icon = DesignR.drawable.ic_settings, label = stringResource(R.string.tab_settings)),
             ),
             selectedTab = tab,
             onTabSelected = { index -> navController.navigateToTab(TabRoutes[index]) },

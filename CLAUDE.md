@@ -57,6 +57,9 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
   steps and weight (TIO-42) to compute the needs and portions from the real activity; everything read is optional, and
   the profile's weight and usual sport days stay the fallback. When the user eats relative to the sport (« Avant » or
   « Après le sport ») and at what time is a preference of each user.
+- **Réglages is the fifth tab (decided on 2026-12-08).** The floating bar holds Aujourd'hui, Recettes, Carte,
+  Historique and Réglages; the mockups still show four tabs and a gear on Aujourd'hui, which was removed. The pages
+  Réglages opens sit beside its tab, so the bar hides there.
 - **User-facing texts** in `strings.xml`, French by default and English in `values-en`. Never hard-coded in a
   composable (the Kit's detekt rule `HardcodedUiText` checks it; previews may hold example text).
 
@@ -98,13 +101,13 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
 
 | Module                | Content                                                                          |
 |-----------------------|----------------------------------------------------------------------------------|
-| `:app`                | Application, `TiopApp`, navigation wiring, floating bottom bar, signing          |
+| `:app`                | Application, `TiopApp`, navigation wiring, floating bottom bar (5 tabs), signing |
 | `:core:design`        | `TiopTheme`, palette, type, radii, spacing, the two styles, backdrop, components |
 | `:core:data`          | DataStore `UserPreferencesRepository`; Room `TiopDatabase` and repositories     |
 | `:core:engine`        | Pure Kotlin: shared models (`TiopStyle`, `Mood`, `Nutrient`…) and the rules     |
 | `:core:ai`            | Empty (AI providers by capability come later)                                    |
 | `:feature:onboarding` | « Bienvenue »                                                                    |
-| `:feature:today`      | « Aujourd'hui », with the button to Réglages                                     |
+| `:feature:today`      | « Aujourd'hui », « Question du matin » and the reminders                         |
 | `:feature:recipes`    | « Recettes »                                                                     |
 | `:feature:places`     | « Carte »                                                                        |
 | `:feature:history`    | « Historique »                                                                   |

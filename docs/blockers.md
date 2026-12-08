@@ -77,7 +77,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - TIO-15: the first launch after the update imports the catalogue (about 700 recipes) after the food table. Check
   the time it takes on the S23 and that the user's data stays.
 
-- TIO-28: on the S23, log a meal as « Acheté », touch « Ajouter le lieu où je suis », allow the position, name the
-  place and save; then « Carte » shows it on the map, and its page shows the price and « Y aller ». This saves a
+- TIO-28: checked on the S23 up to « Nouveau lieu » (empty « Carte », the position allowed and read). Left: log a
+  real bought meal there, name the place and save; then « Carte » shows it on the map, and its page shows the price and « Y aller ». This saves a
   real meal and a real place: do it with a real bought meal. On the emulator the position request never answered
   until a 10-second limit was added.

@@ -24,27 +24,26 @@ internal data object ExclusionsRoute
 @Serializable
 internal data object RemindersRoute
 
-/** Opens Réglages. */
-fun NavController.navigateToSettings() = navigate(SettingsGraph)
-
 /** Opens « Santé et nutrition », where the profile and the goal are set. */
 fun NavController.navigateToHealthSettings() = navigate(HealthRoute)
 
-/** « Réglages » and the pages it opens, which [navController] moves between and leaves. */
+/**
+ * « Réglages », the last tab, and the pages it opens, which sit beside the tab so that the floating bar hides there;
+ * [navController] moves between them.
+ */
 fun NavGraphBuilder.settingsGraph(navController: NavController) {
     navigation<SettingsGraph>(startDestination = SettingsRoute) {
         composable<SettingsRoute> {
             SettingsRoute(
                 links = SettingsLinks(
-                    onBack = { navController.popBackStack() },
                     onOpenHealth = { navController.navigate(HealthRoute) },
                     onOpenExclusions = { navController.navigate(ExclusionsRoute) },
                     onOpenReminders = { navController.navigate(RemindersRoute) },
                 ),
             )
         }
-        composable<RemindersRoute> { RemindersScreenRoute(onBack = { navController.popBackStack() }) }
-        composable<ExclusionsRoute> { ExclusionsScreenRoute(onBack = { navController.popBackStack() }) }
-        composable<HealthRoute> { HealthRoute(onBack = { navController.popBackStack() }) }
     }
+    composable<RemindersRoute> { RemindersScreenRoute(onBack = { navController.popBackStack() }) }
+    composable<ExclusionsRoute> { ExclusionsScreenRoute(onBack = { navController.popBackStack() }) }
+    composable<HealthRoute> { HealthRoute(onBack = { navController.popBackStack() }) }
 }
