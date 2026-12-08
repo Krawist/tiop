@@ -229,3 +229,10 @@ one depending on the other.
   `TiopAddChip`, which opens a search of the ingredients then « sous toutes ses formes » or « cru seulement ». Both
   chips are not on the page « Composants » yet: add them there. The search finds nothing until TIO-32 imports the
   food table; the recipe page notice and the suggestion filter come with TIO-18 and TIO-24.
+- [x] **TIO-32** — the FAO/INFOODS table for Western Africa (2019), converted by `tools/fao/convert_wafct.py` from
+  FAO's `WAFCT_2019.xlsx` (sheet « 05 NV_sum_57 », the file is not committed) into the asset
+  `core/data/src/main/assets/food/wafct-2019.json`: 1 028 foods per 100 g of edible part, French name shown, English
+  name as alias, category from the FAO group (leaves → `LeafyGreen`), salt from sodium, blanks unknown, « tr » as 0.
+  The table has no sugars: added sugars (sugar, honey, jam, sweetened condensed milk, sweets) count their available
+  carbohydrates as sugars. `FoodTableImporter` imports it in `FoodTableImportWorker` (Hilt WorkManager, started by
+  `TiopApplication`) when its version is higher than the one imported; about one second on the S23.

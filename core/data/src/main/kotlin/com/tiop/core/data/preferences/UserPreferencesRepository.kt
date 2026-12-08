@@ -33,6 +33,12 @@ interface UserPreferencesRepository {
     /** The Claude model Tiop asks, such as « claude-fable-5-2 »; a setting, so a cheaper one can replace it. */
     val claudeModel: Flow<String>
 
+    /** Version of the food composition table last imported; 0 until the first import. */
+    val foodTableVersion: Flow<Int>
+
+    /** Remembers that the food composition table of [version] is imported. */
+    suspend fun setFoodTableVersion(version: Int)
+
     /** Remembers that the user went through « Bienvenue »: the app then opens on Aujourd'hui. */
     suspend fun setOnboardingCompleted()
 

@@ -33,6 +33,8 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
 
     override val claudeModel: Flow<String> = dataStore.data.map { it[ClaudeModel] ?: DEFAULT_CLAUDE_MODEL }
 
+    override val foodTableVersion: Flow<Int> = dataStore.data.map { it[FoodTableVersion] ?: 0 }
+
     override val style: Flow<TiopStyle> = dataStore.data.map { it[Style].toEnumOr(TiopStyle.Classic) }
 
     override suspend fun setOnboardingCompleted() {
@@ -49,6 +51,10 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
 
     override suspend fun setHouseholdSize(householdSize: Int) {
         dataStore.edit { it[HouseholdSize] = householdSize }
+    }
+
+    override suspend fun setFoodTableVersion(version: Int) {
+        dataStore.edit { it[FoodTableVersion] = version }
     }
 
     override suspend fun setClaudeKey(encryptedKey: String?) {
@@ -83,6 +89,7 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         val Style = stringPreferencesKey("style")
         val BaseCuisine = stringPreferencesKey("base_cuisine")
         val ClaudeKey = stringPreferencesKey("claude_key")
+        val FoodTableVersion = intPreferencesKey("food_table_version")
         val GeminiKey = stringPreferencesKey("gemini_key")
         val ClaudeModel = stringPreferencesKey("claude_model")
 

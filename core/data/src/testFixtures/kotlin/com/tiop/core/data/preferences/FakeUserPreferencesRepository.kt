@@ -18,6 +18,8 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
 
     override val claudeModel = MutableStateFlow("claude-fable-5-2")
 
+    override val foodTableVersion = MutableStateFlow(0)
+
     override val style = MutableStateFlow(TiopStyle.Classic)
 
     override suspend fun setOnboardingCompleted() {
@@ -34,6 +36,10 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
 
     override suspend fun setHouseholdSize(householdSize: Int) {
         this.householdSize.value = householdSize
+    }
+
+    override suspend fun setFoodTableVersion(version: Int) {
+        foodTableVersion.value = version
     }
 
     override suspend fun setClaudeKey(encryptedKey: String?) {

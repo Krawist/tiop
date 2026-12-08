@@ -6,6 +6,10 @@ import com.tiop.core.data.catalogue.ExclusionRepository
 import com.tiop.core.data.catalogue.ExclusionRepositoryImpl
 import com.tiop.core.data.catalogue.IngredientRepository
 import com.tiop.core.data.catalogue.IngredientRepositoryImpl
+import com.tiop.core.data.food.FoodTableImporter
+import com.tiop.core.data.food.FoodTableImporterImpl
+import com.tiop.core.data.food.FoodTableReader
+import com.tiop.core.data.food.FoodTableReaderImpl
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.data.nutrition.NutritionProfileRepositoryImpl
 import com.tiop.core.data.preferences.UserPreferencesRepository
@@ -37,4 +41,10 @@ internal interface RepositoryModule {
 
     @Binds
     fun bindSecretCipher(impl: SecretCipherImpl): SecretCipher
+
+    @Binds
+    fun bindFoodTableImporter(impl: FoodTableImporterImpl): FoodTableImporter
+
+    @Binds
+    fun bindFoodTableReader(impl: FoodTableReaderImpl): FoodTableReader
 }
