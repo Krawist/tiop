@@ -1,10 +1,8 @@
 package com.tiop.core.engine.catalogue
 
-import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.Exclusion
 import com.tiop.core.engine.model.Preparation
-import com.tiop.core.engine.model.Recipe
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import org.junit.jupiter.api.Nested
@@ -25,32 +23,13 @@ internal class ExclusionRulesImplTest {
             broken: Boolean,
         ) {
             // given
-            val recipe = Recipe(
-                dish = Dish(
-                    id = "my-dish-id",
-                    name = "Salade",
-                    servings = 1,
-                    prepMinutes = 10,
-                    keepsDays = 0,
-                    tags = emptySet(),
-                    area = null,
-                    category = null,
-                    bought = false,
-                    photoUrl = null,
-                    videoUrl = null,
-                    userEdited = false,
-                    userRemoved = false,
+            val ingredients = listOf(
+                DishIngredient(
+                    ingredientId = "my-ingredient-id",
+                    gramsPerPortion = 30.0,
+                    preparation = line,
+                    text = "my-text",
                 ),
-                ingredients = listOf(
-                    DishIngredient(
-                        ingredientId = "my-ingredient-id",
-                        gramsPerPortion = 30.0,
-                        preparation = line,
-                        text = "my-text",
-                    ),
-                ),
-                steps = emptyList(),
-                origins = emptyList(),
             )
             val exclusion = Exclusion(
                 ingredientId = "my-ingredient-id",
@@ -60,46 +39,27 @@ internal class ExclusionRulesImplTest {
             )
 
             // when
-            val brokenBy = rules.brokenBy(recipe = recipe, exclusions = listOf(exclusion))
+            val brokenBy = rules.brokenBy(ingredients = ingredients, exclusions = listOf(exclusion))
 
             // then
             brokenBy shouldContainExactly if (broken) listOf(exclusion) else emptyList()
         }
 
         @Test
-        fun `should keep a recipe without the excluded food`() {
+        fun `should keep a dish without the excluded food`() {
             // given
-            val recipe = Recipe(
-                dish = Dish(
-                    id = "my-dish-id",
-                    name = "Omelette",
-                    servings = 1,
-                    prepMinutes = 10,
-                    keepsDays = 0,
-                    tags = emptySet(),
-                    area = null,
-                    category = null,
-                    bought = false,
-                    photoUrl = null,
-                    videoUrl = null,
-                    userEdited = false,
-                    userRemoved = false,
+            val ingredients = listOf(
+                DishIngredient(
+                    ingredientId = "my-ingredient-id-1",
+                    gramsPerPortion = 100.0,
+                    preparation = null,
+                    text = "my-text",
                 ),
-                ingredients = listOf(
-                    DishIngredient(
-                        ingredientId = "my-ingredient-id-1",
-                        gramsPerPortion = 100.0,
-                        preparation = null,
-                        text = "my-text",
-                    ),
-                ),
-                steps = emptyList(),
-                origins = emptyList(),
             )
 
             // when
             val brokenBy = rules.brokenBy(
-                recipe = recipe,
+                ingredients = ingredients,
                 exclusions = listOf(
                     Exclusion(
                         ingredientId = "my-ingredient-id-2",

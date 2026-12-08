@@ -9,11 +9,13 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.DishStep
+import com.tiop.core.engine.model.DishSummary
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.model.RecipeOrigin
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 /** Default implementation for [DishRepository]. */
@@ -23,17 +25,26 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
         dishes.map { it.toDish() }
     }
 
+    override val summaries: Flow<List<DishSummary>> = combine(
+        dao.observeDishes(LOCAL_USER_ID),
+        dao.observeIngredientLines(LOCAL_USER_ID),
+        dao.observePrimaryOrigins(LOCAL_USER_ID),
+    ) { dishes, lines, origins ->
+        val linesByDish = lines.groupBy { it.dishId }
+        val sourceByDish = origins.associate { it.dishId to it.source }
+        dishes.map { dish ->
+            DishSummary(
+                dish = dish.toDish(),
+                source = sourceByDish[dish.id],
+                ingredients = linesByDish[dish.id].orEmpty().map { it.toDishIngredient() },
+            )
+        }
+    }
+
     override suspend fun getRecipe(id: String): Recipe? = dao.get(id)?.let { dish ->
         Recipe(
             dish = dish.toDish(),
-            ingredients = dao.getIngredients(id).map {
-                DishIngredient(
-                    ingredientId = it.ingredientId,
-                    gramsPerPortion = it.gramsPerPortion,
-                    preparation = it.preparation,
-                    text = it.text,
-                )
-            },
+            ingredients = dao.getIngredients(id).map { it.toDishIngredient() },
             steps = dao.getSteps(id).map { DishStep(text = it.text, durationSeconds = it.durationSeconds) },
             origins = dao.getOrigins(id).map {
                 RecipeOrigin(
@@ -91,6 +102,14 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
 
     override suspend fun hasAllIngredients(id: String): Boolean = dao.countUnmatched(id) == 0
 }
+
+/** Reads this stored ingredient line and creates its [DishIngredient]. */
+private fun DishIngredientEntity.toDishIngredient() = DishIngredient(
+    ingredientId = ingredientId,
+    gramsPerPortion = gramsPerPortion,
+    preparation = preparation,
+    text = text,
+)
 
 /** Reads this stored dish and creates its [Dish]. */
 private fun DishEntity.toDish() = Dish(

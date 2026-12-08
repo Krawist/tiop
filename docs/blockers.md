@@ -23,7 +23,15 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - **`TiopMotion` in the Kit.** It was copied from Griot. Moving it to the Kit would share it; it changes the Kit.
 - **FAO licence.** The WAFCT 2019 table is for non-commercial use, share-alike. To check before any public release.
 - **Page « Composants ».** New components are not in the catalogue artifact yet: `TiopSaveField`, `TiopEntrySheet`
-  (async save), `TiopSegmentedControl`, `TiopListRow(subtitle)`.
+  (async save), `TiopSegmentedControl`, `TiopListRow(subtitle)`, `TiopRecipeMedia` (TIO-17).
+- **Photos of the dishes (TIO-17).** The cards and rows show the place of the photo only: loading the photos needs an
+  image library (Coil, in the Kit's catalog) and the INTERNET permission. Both change shared parts, so they wait for a
+  yes.
+- **Chip of the base cuisine (TIO-17).** The ticket lists a chip for the base cuisine (« Camerounais »). It is left
+  out for now: the app does not sort dishes by cuisine, and the catalogue gives an area to few of them. It can come
+  back with TIO-43.
+- **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
+  Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 
 ## Phone checks waiting
 

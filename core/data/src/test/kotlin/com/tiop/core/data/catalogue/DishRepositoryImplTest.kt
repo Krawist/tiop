@@ -5,6 +5,7 @@ import com.tiop.core.data.database.inMemoryDatabase
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.DishStep
+import com.tiop.core.engine.model.DishSummary
 import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.IngredientCategory
 import com.tiop.core.engine.model.IngredientSource
@@ -136,6 +137,68 @@ internal class DishRepositoryImplTest {
             // then
             repository.getRecipe("my-dish-id").shouldNotBeNull().steps shouldContainExactly listOf(
                 DishStep(text = "my-text-2", durationSeconds = null),
+            )
+        }
+    }
+
+    @Nested
+    inner class Summaries {
+        @Test
+        fun `should give each dish not removed with its source and its lines`() = runTest {
+            // given
+            val kept = Recipe(
+                dish = Dish(
+                    id = "my-dish-id-1",
+                    name = "Eru",
+                    servings = 4,
+                    prepMinutes = 75,
+                    keepsDays = 2,
+                    tags = emptySet(),
+                    area = null,
+                    category = null,
+                    bought = false,
+                    photoUrl = null,
+                    videoUrl = null,
+                    userEdited = false,
+                    userRemoved = false,
+                ),
+                ingredients = listOf(
+                    DishIngredient(ingredientId = null, gramsPerPortion = null, preparation = null, text = "my-text"),
+                ),
+                steps = emptyList(),
+                origins = listOf(
+                    RecipeOrigin(
+                        source = "my-source-1",
+                        externalId = "my-external-id-1",
+                        url = "my-url-1",
+                        licence = null,
+                        attribution = "my-attribution-1",
+                        revision = null,
+                    ),
+                    RecipeOrigin(
+                        source = "my-source-2",
+                        externalId = "my-external-id-2",
+                        url = "my-url-2",
+                        licence = null,
+                        attribution = "my-attribution-2",
+                        revision = null,
+                    ),
+                ),
+            )
+            repository.saveRecipe(kept)
+            repository.saveRecipe(
+                kept.copy(dish = kept.dish.copy(id = "my-dish-id-2", name = "Ndolé"), origins = emptyList()),
+            )
+            repository.remove("my-dish-id-2")
+
+            // when
+            val summaries = repository.summaries.first()
+
+            // then
+            summaries.single() shouldBeEqualToComparingFields DishSummary(
+                dish = kept.dish,
+                source = "my-source-1",
+                ingredients = kept.ingredients,
             )
         }
     }

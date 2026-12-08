@@ -1,6 +1,7 @@
 package com.tiop.core.data.catalogue
 
 import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.DishSummary
 import com.tiop.core.engine.model.Recipe
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,6 +14,16 @@ class FakeDishRepository : DishRepository {
 
     override val dishes: Flow<List<Dish>> =
         recipes.map { saved -> saved.values.map { it.dish }.filterNot { it.userRemoved }.sortedBy { it.name } }
+
+    override val summaries: Flow<List<DishSummary>> = recipes.map { saved ->
+        saved.values.filterNot { it.dish.userRemoved }.sortedBy { it.dish.name }.map { recipe ->
+            DishSummary(
+                dish = recipe.dish,
+                source = recipe.origins.firstOrNull()?.source,
+                ingredients = recipe.ingredients,
+            )
+        }
+    }
 
     override suspend fun getRecipe(id: String): Recipe? = recipes.value[id]
 

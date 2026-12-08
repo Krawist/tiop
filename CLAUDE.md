@@ -291,3 +291,12 @@ one depending on the other.
   × days; a leftover keeps the portions not eaten, at most the eaten portions × the days the dish keeps; eating takes
   from it; past `goodUntil` it is dropped. `TiopDatabase` version 5: `meal_logs` and `leftovers` (instants as epoch
   milliseconds, days as ISO text); `MealRepository` and `LeftoverRepository` with their fakes.
+- [x] **TIO-17** — « Recettes » in `:feature:recipes`: `TiopTabSwitch` « Pour toi » / « Toutes les recettes ».
+  « Pour toi »: the dish « Sur un coup de tête » (`TiopButtonPair` « Je cuisine » / « Surprends-moi », the next dish
+  of the day's order), then « En moins de 20 minutes » (four `TiopRecipeCard`s); « Avec ce que tu as » waits for the
+  pantry (TIO-27). « Toutes »: `TiopSearchField` (no accents nor case), `TiopFilterChip`s Tout / Rapide (20 min or less)
+  / Sucré (desserts), sections by category (French names of TheMealDB's), the largest first, in `TiopRecipeRow`s.
+  Dishes that break an exclusion or are bought never show. `DishRepository.summaries` gives each dish with its primary
+  source and lines; `ExclusionRules.brokenBy` now takes the lines. New components: `TiopTag` (`TagTone`),
+  `TiopRecipeMedia` (the photo's place until photos load). Checked on the S23 in Classic with the real catalogue.
+  Left: photos (Coil), the base cuisine chip, the Glass style on the phone, opening a dish (TIO-18, TIO-19).

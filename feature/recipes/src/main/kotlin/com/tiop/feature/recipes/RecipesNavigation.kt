@@ -14,6 +14,7 @@ internal data object RecipesRoute
 /** « Recettes », the tab of the recipes. */
 fun NavGraphBuilder.recipesGraph() {
     navigation<RecipesGraph>(startDestination = RecipesRoute) {
-        composable<RecipesRoute> { RecipesScreen() }
+        // The recipe page and the cooking mode come with TIO-18 and TIO-19: until then, a dish touched opens nothing.
+        composable<RecipesRoute> { RecipesRoute(onOpenRecipe = {}, onCook = {}) }
     }
 }

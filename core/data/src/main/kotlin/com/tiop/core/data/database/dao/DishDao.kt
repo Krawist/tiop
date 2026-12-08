@@ -21,6 +21,20 @@ internal interface DishDao {
     @Query("SELECT * FROM dishes WHERE userId = :userId AND userRemoved = 0 ORDER BY name")
     fun observeDishes(userId: String): Flow<List<DishEntity>>
 
+    /** The ingredient lines of the dishes of [userId] that were not removed, again after each change. */
+    @Query(
+        "SELECT dish_ingredients.* FROM dish_ingredients JOIN dishes ON dishes.id = dish_ingredients.dishId " +
+            "WHERE dishes.userId = :userId AND dishes.userRemoved = 0 ORDER BY dishId, position",
+    )
+    fun observeIngredientLines(userId: String): Flow<List<DishIngredientEntity>>
+
+    /** The primary origins of the dishes of [userId] that were not removed, again after each change. */
+    @Query(
+        "SELECT recipe_origins.* FROM recipe_origins JOIN dishes ON dishes.id = recipe_origins.dishId " +
+            "WHERE dishes.userId = :userId AND dishes.userRemoved = 0 AND recipe_origins.position = 0",
+    )
+    fun observePrimaryOrigins(userId: String): Flow<List<RecipeOriginEntity>>
+
     @Query("SELECT * FROM dishes WHERE id = :id")
     suspend fun get(id: String): DishEntity?
 

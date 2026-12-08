@@ -1,31 +1,145 @@
 package com.tiop.feature.recipes
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.catalog.TiopStyles
-import com.tiop.core.design.component.PlaceholderScreen
 import com.tiop.core.design.component.TiopBackdrop
+import com.tiop.core.design.component.TiopTabSwitch
+import com.tiop.core.design.mascot.LoaderKind
+import com.tiop.core.design.mascot.TiopLoader
+import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 
-/** « Recettes », the tab of the recipes. A placeholder until its ticket. */
+/** « Recettes » with its view model; [onOpenRecipe] and [onCook] receive the dish touched. */
 @Composable
-internal fun RecipesScreen(modifier: Modifier = Modifier) {
-    PlaceholderScreen(
-        title = stringResource(R.string.recipes_title),
-        subtitle = stringResource(R.string.recipes_text),
-        modifier = modifier,
-    )
+internal fun RecipesRoute(
+    onOpenRecipe: (String) -> Unit,
+    onCook: (String) -> Unit,
+    viewModel: RecipesViewModel = hiltViewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    RecipesScreen(state = state, actions = viewModel, onOpenRecipe = onOpenRecipe, onCook = onCook)
 }
 
-@Preview
+/** « Recettes »: « Pour toi » and « Toutes les recettes » behind a tab switch, above the floating bar. */
+@Composable
+internal fun RecipesScreen(
+    state: RecipesUiState,
+    actions: RecipesActions,
+    onOpenRecipe: (String) -> Unit,
+    onCook: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    if (state.loading) {
+        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            TiopLoader(kind = LoaderKind.Importing)
+        }
+    } else {
+        LazyColumn(
+            modifier = modifier.fillMaxSize().safeDrawingPadding(),
+            contentPadding = PaddingValues(
+                start = TiopSpacing.space5,
+                end = TiopSpacing.space5,
+                top = TiopSpacing.space6,
+                bottom = TiopSpacing.bottomBarClearance,
+            ),
+            verticalArrangement = Arrangement.spacedBy(TiopSpacing.space5),
+        ) {
+            item(key = "title") {
+                Text(
+                    text = stringResource(R.string.recipes_title),
+                    style = TiopTheme.type.title,
+                    color = TiopTheme.palette.ink,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
+            item(key = "tabs") {
+                TiopTabSwitch(
+                    options = listOf(
+                        stringResource(R.string.recipes_tab_for_you),
+                        stringResource(R.string.recipes_tab_all),
+                    ),
+                    selected = state.tab.ordinal,
+                    onSelect = { actions.onTabSelected(RecipesTab.entries[it]) },
+                )
+            }
+            when (state.tab) {
+                RecipesTab.ForYou -> forYouContent(
+                    state = state,
+                    actions = actions,
+                    onOpenRecipe = onOpenRecipe,
+                    onCook = onCook,
+                )
+                RecipesTab.All -> allRecipesContent(
+                    state = state,
+                    actions = actions,
+                    onOpenRecipe = onOpenRecipe,
+                    onCook = onCook,
+                )
+            }
+        }
+    }
+}
+
+@Preview(heightDp = 1200)
 @Composable
 private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopStyle) {
+    val items = listOf(
+        RecipeItem(
+            id = "1",
+            name = "Spaghettis sautés au thon",
+            minutes = 20,
+            source = "themealdb",
+            category = "Pasta",
+        ),
+        RecipeItem(id = "2", name = "Omelette, plantain et avocat", minutes = 15, source = "user", category = null),
+        RecipeItem(id = "3", name = "Ndolé", minutes = 90, source = "wikibooks", category = null),
+    )
     TiopTheme(style = style) {
-        GlassScreen(background = { TiopBackdrop() }) { RecipesScreen() }
+        GlassScreen(background = { TiopBackdrop() }) {
+            RecipesScreen(
+                state = RecipesUiState(
+                    loading = false,
+                    tab = RecipesTab.ForYou,
+                    pick = items[2],
+                    quick = items.take(2),
+                    query = "",
+                    filter = RecipeFilter.All,
+                    sections = emptyList(),
+                ),
+                actions = PreviewRecipesActions,
+                onOpenRecipe = {},
+                onCook = {},
+            )
+        }
     }
+}
+
+/** Actions that do nothing, for the previews. */
+private object PreviewRecipesActions : RecipesActions {
+    override fun onTabSelected(selected: RecipesTab) = Unit
+
+    override fun onQueryChange(text: String) = Unit
+
+    override fun onFilterSelected(selected: RecipeFilter) = Unit
+
+    override fun onSurprise() = Unit
 }

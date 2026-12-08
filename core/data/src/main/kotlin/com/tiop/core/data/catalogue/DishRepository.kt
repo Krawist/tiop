@@ -1,6 +1,7 @@
 package com.tiop.core.data.catalogue
 
 import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.DishSummary
 import com.tiop.core.engine.model.Recipe
 import kotlinx.coroutines.flow.Flow
 
@@ -8,6 +9,9 @@ import kotlinx.coroutines.flow.Flow
 interface DishRepository {
     /** The dishes the user did not remove, by name, again after each change. */
     val dishes: Flow<List<Dish>>
+
+    /** The [DishSummary] of each dish the user did not remove, by name, again after each change. */
+    val summaries: Flow<List<DishSummary>>
 
     /** Returns the recipe of the dish [id], or `null` when there is none. */
     suspend fun getRecipe(id: String): Recipe?
