@@ -2,6 +2,8 @@ package com.tiop.core.data.di
 
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.DishRepositoryImpl
+import com.tiop.core.data.catalogue.ExclusionRepository
+import com.tiop.core.data.catalogue.ExclusionRepositoryImpl
 import com.tiop.core.data.catalogue.IngredientRepository
 import com.tiop.core.data.catalogue.IngredientRepositoryImpl
 import com.tiop.core.data.nutrition.NutritionProfileRepository
@@ -20,6 +22,9 @@ import dagger.hilt.components.SingletonComponent
 internal interface RepositoryModule {
     @Binds
     fun bindDishRepository(impl: DishRepositoryImpl): DishRepository
+
+    @Binds
+    fun bindExclusionRepository(impl: ExclusionRepositoryImpl): ExclusionRepository
 
     @Binds
     fun bindIngredientRepository(impl: IngredientRepositoryImpl): IngredientRepository

@@ -98,6 +98,18 @@
     <string name="settings_cuisine">Cuisine de base</string>
     <string name="settings_cuisine_subtitle">Tiop la propose plus souvent, sans cacher les autres.</string>
     <string name="settings_display">Affichage</string>
+    <string name="settings_exclusion_add">Ajouter</string>
+    <string name="settings_exclusion_always">%1$s, sous toutes ses formes</string>
+    <string name="settings_exclusion_cooked">%1$s cuit</string>
+    <string name="settings_exclusion_none_found">Aucun ingrédient ne porte ce nom. La table des aliments arrive bientôt.</string>
+    <string name="settings_exclusion_raw">%1$s cru</string>
+    <string name="settings_exclusion_raw_only">%1$s cru seulement : cuit, il reste permis</string>
+    <string name="settings_exclusion_remove">Retirer %1$s</string>
+    <string name="settings_exclusion_search">Ingrédient</string>
+    <string name="settings_exclusion_search_placeholder">Piment, oignon, arachide…</string>
+    <string name="settings_exclusion_sheet_subtitle">Tiop ne te le proposera jamais.</string>
+    <string name="settings_exclusion_sheet_title">Jamais dans mes plats</string>
+    <string name="settings_exclusions">Jamais dans mes plats</string>
     <string name="settings_first_name">Prénom</string>
     <string name="settings_health">Santé et nutrition</string>
     <string name="settings_health_summary" translatable="false">%1$s · %2$s</string>

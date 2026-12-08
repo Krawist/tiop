@@ -2,12 +2,18 @@ package com.tiop.feature.settings
 
 import com.tiop.core.ai.FakeAiKeyRepository
 import com.tiop.core.ai.KeyCheck
+import com.tiop.core.data.catalogue.FakeExclusionRepository
+import com.tiop.core.data.catalogue.FakeIngredientRepository
 import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.model.Cuisine
+import com.tiop.core.engine.model.Exclusion
+import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.TiopStyle
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,6 +36,8 @@ internal class SettingsViewModelTest {
     private val preferences = FakeUserPreferencesRepository()
     private val profiles = FakeNutritionProfileRepository()
     private val keys = FakeAiKeyRepository()
+    private val ingredients = FakeIngredientRepository()
+    private val exclusions = FakeExclusionRepository()
 
     @BeforeEach
     fun setUp() {
@@ -48,7 +56,13 @@ internal class SettingsViewModelTest {
         fun `should show the saved style`(style: TiopStyle) = runTest {
             // given
             preferences.style.value = style
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
@@ -63,7 +77,13 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the chosen style`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             viewModel.onStyleSelected(TiopStyle.Glass)
@@ -78,7 +98,13 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save a number of people`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             val saved = viewModel.saveHouseholdSize("3")
@@ -92,7 +118,13 @@ internal class SettingsViewModelTest {
         @ValueSource(strings = ["0", "21", "deux"])
         fun `should refuse what is not a number of people`(text: String) = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             val saved = viewModel.saveHouseholdSize(text)
@@ -108,7 +140,13 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the first name without its spaces`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             viewModel.saveFirstName(" Krawist ")
@@ -123,7 +161,13 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the base cuisine`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             viewModel.onBaseCuisineSelected(Cuisine.WestAfrican)
@@ -138,7 +182,13 @@ internal class SettingsViewModelTest {
         @Test
         fun `should save the model without its spaces`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             val saved = viewModel.saveClaudeModel(" claude-sonnet-5-5 ")
@@ -151,7 +201,13 @@ internal class SettingsViewModelTest {
         @Test
         fun `should refuse an empty model`() = runTest {
             // given
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             val saved = viewModel.saveClaudeModel("  ")
@@ -168,13 +224,67 @@ internal class SettingsViewModelTest {
         fun `should give back what anthropic says of the key`() = runTest {
             // given
             keys.check = KeyCheck.Refused
-            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles, keys = keys)
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
 
             // when
             val check = viewModel.saveClaudeKey("sk-ant-my-key")
 
             // then
             check shouldBe KeyCheck.Refused
+        }
+    }
+
+    @Nested
+    inner class AddExclusion {
+        @Test
+        fun `should keep the food out only raw`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
+
+            // when
+            viewModel.addExclusion(ingredientId = "my-ingredient-id", preparation = Preparation.Raw)
+
+            // then
+            exclusions.exclusions.value shouldContainExactly listOf(
+                Exclusion(
+                    ingredientId = "my-ingredient-id",
+                    ingredientName = "my-ingredient-id",
+                    preparation = Preparation.Raw,
+                ),
+            )
+        }
+    }
+
+    @Nested
+    inner class SearchIngredients {
+        @Test
+        fun `should search nothing for an empty text`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                ingredients = ingredients,
+                exclusions = exclusions,
+            )
+
+            // when
+            val found = viewModel.searchIngredients("  ")
+
+            // then
+            found.shouldBeEmpty()
         }
     }
 }

@@ -31,8 +31,11 @@ import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Cuisine
+import com.tiop.core.engine.model.Exclusion
+import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
+import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.Sex
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
@@ -88,6 +91,13 @@ internal fun SettingsScreen(
                     onClick = { sheet = SettingsSheet.Style },
                 )
             }
+        }
+        uiState.exclusions?.let { exclusions ->
+            ExclusionSection(
+                exclusions = exclusions,
+                onRemove = actions::removeExclusion,
+                onAdd = { sheet = SettingsSheet.Exclusion },
+            )
         }
         uiState.ai?.let { ai -> AiSection(ai = ai, onOpen = { sheet = it }) }
         LinksSection(profile = uiState.profile, onOpenHealth = onOpenHealth)
@@ -173,6 +183,7 @@ private fun SettingsSheetContent(
             onSelect = actions::onStyleSelected,
             onDismiss = onDismiss,
         )
+        SettingsSheet.Exclusion -> ExclusionSheet(actions = actions, onDismiss = onDismiss)
         SettingsSheet.ClaudeKey, SettingsSheet.ClaudeModel, SettingsSheet.GeminiKey ->
             AiSheet(sheet = sheet, model = uiState.ai?.claudeModel.orEmpty(), actions = actions, onDismiss = onDismiss)
     }
@@ -267,6 +278,10 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                     householdSize = 1,
                     baseCuisine = Cuisine.Cameroonian,
                     ai = AiSettings(hasClaudeKey = true, claudeModel = "claude-fable-5-2", hasGeminiKey = false),
+                    exclusions = listOf(
+                        Exclusion(ingredientId = "piment", ingredientName = "Piment", preparation = null),
+                        Exclusion(ingredientId = "oignon", ingredientName = "Oignon", preparation = Preparation.Raw),
+                    ),
                 ),
                 actions = PreviewActions,
                 onBack = {},
@@ -277,6 +292,7 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
 }
 
 // Actions that change nothing, for the preview.
+@Suppress("TooManyFunctions")
 private object PreviewActions : SettingsActions {
     override fun saveFirstName(text: String) = true
 
@@ -291,6 +307,12 @@ private object PreviewActions : SettingsActions {
     override fun saveClaudeModel(text: String) = true
 
     override suspend fun saveGeminiKey(text: String) = KeyCheck.Accepted
+
+    override suspend fun searchIngredients(text: String) = emptyList<Ingredient>()
+
+    override fun addExclusion(ingredientId: String, preparation: Preparation?) = Unit
+
+    override fun removeExclusion(exclusion: Exclusion) = Unit
 
     override fun onStyleSelected(style: TiopStyle) = Unit
 }

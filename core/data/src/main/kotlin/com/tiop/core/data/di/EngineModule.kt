@@ -1,5 +1,7 @@
 package com.tiop.core.data.di
 
+import com.tiop.core.engine.catalogue.ExclusionRules
+import com.tiop.core.engine.catalogue.ExclusionRulesImpl
 import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.NutrientStatuses
@@ -13,6 +15,9 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface EngineModule {
+    @Binds
+    fun bindExclusionRules(impl: ExclusionRulesImpl): ExclusionRules
+
     @Binds
     fun bindDailyNeeds(impl: DailyNeedsImpl): DailyNeeds
 

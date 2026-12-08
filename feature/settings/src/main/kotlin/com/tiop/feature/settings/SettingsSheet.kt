@@ -25,4 +25,7 @@ internal enum class SettingsSheet {
 
     /** The entry of the Gemini key. */
     GeminiKey,
+
+    /** The search of a food to keep out of the dishes. */
+    Exclusion,
 }

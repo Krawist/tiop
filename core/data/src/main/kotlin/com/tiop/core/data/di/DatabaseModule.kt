@@ -26,4 +26,7 @@ internal object DatabaseModule {
 
     @Provides
     fun provideDishDao(database: TiopDatabase) = database.dishDao()
+
+    @Provides
+    fun provideExclusionDao(database: TiopDatabase) = database.exclusionDao()
 }

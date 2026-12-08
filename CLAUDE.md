@@ -223,3 +223,9 @@ one depending on the other.
   artificielle »: Claude, Modèle Claude, Gemini, IA du téléphone (« Bientôt »). `TiopEntrySheet` now saves through a
   `suspend (String) -> String?` (the error, or `null` once saved) and can hide a secret. Each capability interface
   (`RecipeNormalizer`, `SuggestionWriter`…) comes with the ticket that uses it. Not yet called with a real key.
+- [x] **TIO-08** — `Exclusion` (ingredient, preparation or `null` for every form) in Room (`exclusions`, version 3),
+  `ExclusionRepository` and `ExclusionRules.brokenBy(recipe, exclusions)` in `:core:engine`: a line whose preparation
+  is unknown is not taken for the excluded one. Réglages « Jamais dans mes plats »: `TiopRemovableChip` per food and
+  `TiopAddChip`, which opens a search of the ingredients then « sous toutes ses formes » or « cru seulement ». Both
+  chips are not on the page « Composants » yet: add them there. The search finds nothing until TIO-32 imports the
+  food table; the recipe page notice and the suggestion filter come with TIO-18 and TIO-24.
