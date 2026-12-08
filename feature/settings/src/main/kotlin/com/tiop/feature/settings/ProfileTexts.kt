@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import com.tiop.core.design.nutrition.goalName
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Sex
@@ -11,18 +12,6 @@ import java.text.NumberFormat
 import java.time.DayOfWeek
 
 private const val CENTIMETRES_PER_METRE = 100.0
-
-/** Returns the name of the [goal], such as « Maintien ». */
-@Composable
-@ReadOnlyComposable
-internal fun goalName(goal: NutritionGoal): String = stringResource(
-    when (goal) {
-        NutritionGoal.LoseFat -> R.string.goal_lose_fat
-        NutritionGoal.Maintain -> R.string.goal_maintain
-        NutritionGoal.GainMuscle -> R.string.goal_gain_muscle
-        NutritionGoal.Custom -> R.string.goal_custom
-    },
-)
 
 /** Returns what the [goal] does to the zones, such as « Énergie 10 % au-dessus, protéines 1,6 à 2,2 g/kg ». */
 @Composable

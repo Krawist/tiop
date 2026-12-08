@@ -12,6 +12,10 @@ import com.tiop.core.engine.nutrition.DishNutrition
 import com.tiop.core.engine.nutrition.DishNutritionImpl
 import com.tiop.core.engine.nutrition.NutrientStatuses
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
+import com.tiop.core.engine.nutrition.NutritionAdviser
+import com.tiop.core.engine.nutrition.NutritionAdviserImpl
+import com.tiop.core.engine.nutrition.PortionNutritionRules
+import com.tiop.core.engine.nutrition.PortionNutritionRulesImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -32,6 +36,12 @@ internal interface EngineModule {
 
     @Binds
     fun bindNutrientStatuses(impl: NutrientStatusesImpl): NutrientStatuses
+
+    @Binds
+    fun bindNutritionAdviser(impl: NutritionAdviserImpl): NutritionAdviser
+
+    @Binds
+    fun bindPortionNutritionRules(impl: PortionNutritionRulesImpl): PortionNutritionRules
 
     @Binds
     fun bindLineScaler(impl: LineScalerImpl): LineScaler

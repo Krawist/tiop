@@ -14,10 +14,17 @@ import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.meal.PortionSize
 import kotlin.math.abs
 
-/** The sheet of one meal: its portion, changed at once, and « Supprimer ce repas ». */
+/**
+ * The sheet of one meal: its portion, changed at once, « Voir la nutrition », which [onOpenNutrition] opens for the
+ * dish and the portion eaten, and « Supprimer ce repas ».
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun MealSheet(row: MealRow, actions: HistoryActions) {
+internal fun MealSheet(
+    row: MealRow,
+    actions: HistoryActions,
+    onOpenNutrition: (dishId: String, portions: Double) -> Unit,
+) {
     val size = PortionSize.entries.minBy { abs(it.factor - row.meal.portions) }
     TiopBottomSheet(
         title = row.dishName ?: stringResource(R.string.history_removed_dish),
@@ -39,6 +46,15 @@ internal fun MealSheet(row: MealRow, actions: HistoryActions) {
                 selected = size.ordinal,
                 onSelect = { actions.onResize(PortionSize.entries[it]) },
             )
+            if (row.dishName != null) {
+                TiopSecondaryButton(
+                    text = stringResource(R.string.history_nutrition),
+                    onClick = {
+                        actions.onEdit(null)
+                        onOpenNutrition(row.meal.dishId, row.meal.portions)
+                    },
+                )
+            }
             TiopSecondaryButton(text = stringResource(R.string.history_delete), onClick = actions::onDelete)
         }
     }

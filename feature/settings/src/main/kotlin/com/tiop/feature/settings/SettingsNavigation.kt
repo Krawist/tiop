@@ -23,6 +23,9 @@ internal data object ExclusionsRoute
 /** Opens Réglages. */
 fun NavController.navigateToSettings() = navigate(SettingsGraph)
 
+/** Opens « Santé et nutrition », where the profile and the goal are set. */
+fun NavController.navigateToHealthSettings() = navigate(HealthRoute)
+
 /** « Réglages » and the pages it opens, which [navController] moves between and leaves. */
 fun NavGraphBuilder.settingsGraph(navController: NavController) {
     navigation<SettingsGraph>(startDestination = SettingsRoute) {

@@ -7,6 +7,7 @@ import com.tiop.core.engine.model.NutrientZoneOverride
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.normalize.LineScaler
+import com.tiop.core.engine.nutrition.PortionNutritionRules
 import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject

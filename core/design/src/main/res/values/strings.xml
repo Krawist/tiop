@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="entry_save">Enregistrer</string>
+    <string name="goal_custom">Sur mesure</string>
+    <string name="goal_gain_muscle">Prendre du muscle</string>
+    <string name="goal_lose_fat">Perdre du gras</string>
+    <string name="goal_maintain">Maintien</string>
     <string name="greeting">Bonjour</string>
     <string name="greeting_named">Bonjour %1$s</string>
     <string name="health_sync_sent">Envoyé à Samsung Health à %1$s</string>

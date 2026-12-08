@@ -369,3 +369,13 @@ one depending on the other.
   (typed or dictated with `RecognizerIntent`): « 25 min » limits the time, each food named raises the dishes using it
   (`SuggestionInput.available`). Checked on the S23. Left: « J'y vais » for a dish to buy (TIO-28), the sentence by a
   model.
+- [x] **TIO-38** — « Nutrition du plat » in the new `:feature:nutrition` (`DishNutritionRoute(dishId, portions)`,
+  `navigateToDishNutrition`, `nutritionPages`): the dish, « Comparé à tes besoins du jour » with the goal and
+  « Changer » (`navigateToHealthSettings`), « Ta portion » (`TiopStepper`, 0.5 to 3 portions, nothing logged changes),
+  « L'essentiel », Tiop's sentence (`NutritionAdviser` in `:core:engine`: excess first, then a missing essential, then
+  a low detail; a fixed sentence per pattern with a fix per nutrient), « Fibres, vitamines et minéraux » and « À
+  limiter » (`NutritionSections`, shared with TIO-39), or « Nutrition inconnue ». `NutritionReader` in `:core:data`
+  gives a dish or a day against the needs; `PortionNutritionRules` moved to `:core:engine`. Opened from the summary of
+  the recipe page (which now says when one portion is not enough for the day) and « Voir la nutrition » on a meal of
+  Historique, with its portion. New shared components: `TiopSection`, `TiopSectionLabel`, `nutrientFigure`,
+  `goalName`. Checked on the S23.

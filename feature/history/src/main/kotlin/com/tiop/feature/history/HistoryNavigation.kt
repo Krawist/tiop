@@ -28,11 +28,17 @@ fun NavController.navigateToLogMeal(dishId: String? = null, cookedPortions: Int 
 
 /**
  * « Historique », the tab of the meals of the past days, and « Enregistrer un repas », which [navController] opens and
- * leaves. The meal screen sits beside the tab, so the floating bar hides while it shows.
+ * leaves. The meal screen sits beside the tab, so the floating bar hides while it shows. [onOpenNutrition] opens the
+ * nutrition of a meal eaten, with its dish and portion.
  */
-fun NavGraphBuilder.historyGraph(navController: NavController) {
+fun NavGraphBuilder.historyGraph(
+    navController: NavController,
+    onOpenNutrition: (dishId: String, portions: Double) -> Unit,
+) {
     navigation<HistoryGraph>(startDestination = HistoryRoute) {
-        composable<HistoryRoute> { HistoryRoute(onAddMeal = { navController.navigateToLogMeal() }) }
+        composable<HistoryRoute> {
+            HistoryRoute(onAddMeal = { navController.navigateToLogMeal() }, onOpenNutrition = onOpenNutrition)
+        }
     }
     // « Ton bilan du jour » (TIO-39) will follow the meal recorded; until then the screen closes.
     composable<LogMealRoute> {

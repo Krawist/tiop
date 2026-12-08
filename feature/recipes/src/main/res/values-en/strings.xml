@@ -30,6 +30,7 @@
     <string name="recipe_missing">This dish is no longer in your recipes.</string>
     <string name="recipe_more_people">One more person</string>
     <string name="recipe_photo_credit">Photo: %1$s</string>
+    <string name="recipe_portion_not_enough">One portion does not cover your day: add another meal.</string>
     <string name="recipe_source">See the source</string>
     <string name="recipe_start">Start cooking</string>
     <string name="recipe_steps">Steps</string>

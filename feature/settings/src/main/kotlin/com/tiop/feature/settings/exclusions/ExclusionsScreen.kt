@@ -25,6 +25,7 @@ import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopPrimaryButton
+import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSegmentedControl
 import com.tiop.core.design.component.TiopSelectOption
 import com.tiop.core.design.component.TiopTextField
@@ -38,7 +39,6 @@ import com.tiop.core.engine.model.IngredientSource
 import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.feature.settings.R
-import com.tiop.feature.settings.SettingsSection
 import io.github.krawist.design.glass.GlassScreen
 
 /** « Jamais dans mes plats » with the state of its [viewModel]. */
@@ -113,7 +113,7 @@ private fun ExcludedFoods(groups: List<ExclusionGroup>?, onRemove: (ExclusionGro
             style = TiopTheme.type.body,
             color = TiopTheme.inkMuted,
         )
-        else -> SettingsSection(title = stringResource(R.string.exclusions_kept_out)) {
+        else -> TiopSection(title = stringResource(R.string.exclusions_kept_out)) {
             TiopCard {
                 groups.forEach { group ->
                     TiopListRow(

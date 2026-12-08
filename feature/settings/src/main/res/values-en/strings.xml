@@ -34,13 +34,9 @@
         <item quantity="one">%1$d variant</item>
         <item quantity="other">%1$d variants</item>
     </plurals>
-    <string name="goal_custom">Custom</string>
     <string name="goal_custom_effect">You set the zone of each nutrient yourself</string>
-    <string name="goal_gain_muscle">Gain muscle</string>
     <string name="goal_gain_muscle_effect">Energy 10 % higher, protein 1.6 to 2.2 g/kg</string>
-    <string name="goal_lose_fat">Lose fat</string>
     <string name="goal_lose_fat_effect">Energy 15 % below your maintenance, protein 1.8 to 2.4 g/kg</string>
-    <string name="goal_maintain">Maintain</string>
     <string name="goal_maintain_effect">Keep your weight: energy at maintenance, protein 1.2 to 2.2 g/kg</string>
     <string name="goal_sheet_note">Changing the goal recolours the history too: past meals are judged with the new goal.</string>
     <string name="goal_sheet_subtitle">It sets your zones, so the colours of the whole app.</string>

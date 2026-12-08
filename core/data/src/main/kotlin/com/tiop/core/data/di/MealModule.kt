@@ -12,6 +12,10 @@ import com.tiop.core.data.meal.Suggester
 import com.tiop.core.data.meal.SuggesterImpl
 import com.tiop.core.data.meal.WeekReview
 import com.tiop.core.data.meal.WeekReviewImpl
+import com.tiop.core.data.nutrition.MealPortions
+import com.tiop.core.data.nutrition.MealPortionsImpl
+import com.tiop.core.data.nutrition.NutritionReader
+import com.tiop.core.data.nutrition.NutritionReaderImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -35,6 +39,12 @@ internal interface MealModule {
 
     @Binds
     fun bindCandidateReader(impl: CandidateReaderImpl): CandidateReader
+
+    @Binds
+    fun bindMealPortions(impl: MealPortionsImpl): MealPortions
+
+    @Binds
+    fun bindNutritionReader(impl: NutritionReaderImpl): NutritionReader
 
     @Binds
     fun bindSuggester(impl: SuggesterImpl): Suggester

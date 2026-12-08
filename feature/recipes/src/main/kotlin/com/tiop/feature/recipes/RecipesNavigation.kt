@@ -38,10 +38,15 @@ internal data class CookingRoute(val dishId: String, val lineFactor: Double, val
 
 /**
  * « Recettes », the tab of the recipes, the page of a recipe and its cooking mode, which [navController] opens and
- * leaves. They sit beside the tab rather than in it, so the floating bar hides while they show. Once a dish is cooked,
- * [onCooked] receives it with the people it was cooked for.
+ * leaves. They sit beside the tab rather than in it, so the floating bar hides while they show. [onOpenNutrition]
+ * opens the nutrition of one portion of a dish; once a dish is cooked, [onCooked] receives it with the people it was
+ * cooked for.
  */
-fun NavGraphBuilder.recipesGraph(navController: NavController, onCooked: (dishId: String, people: Int) -> Unit) {
+fun NavGraphBuilder.recipesGraph(
+    navController: NavController,
+    onOpenNutrition: (dishId: String) -> Unit,
+    onCooked: (dishId: String, people: Int) -> Unit,
+) {
     navigation<RecipesGraph>(startDestination = RecipesRoute) {
         // Until the cooking mode (TIO-19), « cuisiner » opens the recipe page too, where the cooking starts.
         composable<RecipesRoute> {
@@ -55,6 +60,7 @@ fun NavGraphBuilder.recipesGraph(navController: NavController, onCooked: (dishId
         val dishId = entry.toRoute<RecipeRoute>().dishId
         RecipeRoute(
             onBack = { navController.popBackStack() },
+            onOpenNutrition = { onOpenNutrition(dishId) },
             onCook = { factor, people ->
                 navController.navigate(CookingRoute(dishId = dishId, lineFactor = factor, people = people))
             },

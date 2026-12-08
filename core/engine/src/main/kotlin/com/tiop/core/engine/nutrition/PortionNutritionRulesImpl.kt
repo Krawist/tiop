@@ -1,21 +1,19 @@
-package com.tiop.feature.recipes.detail
+package com.tiop.core.engine.nutrition
 
 import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientZoneOverride
+import com.tiop.core.engine.model.NutritionFacts
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Recipe
-import com.tiop.core.engine.nutrition.DailyNeeds
-import com.tiop.core.engine.nutrition.DishNutrition
-import com.tiop.core.engine.nutrition.NutrientStatuses
 import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Default implementation for [PortionNutritionRules]. */
+/** Default implementation for [PortionNutritionRules]. Public so that the app's Hilt modules can bind it. */
 @Singleton
-internal class PortionNutritionRulesImpl @Inject constructor(
+class PortionNutritionRulesImpl @Inject constructor(
     private val nutrition: DishNutrition,
     private val needs: DailyNeeds,
     private val statuses: NutrientStatuses,
@@ -27,10 +25,18 @@ internal class PortionNutritionRulesImpl @Inject constructor(
         portions: Double,
         profile: NutritionProfile,
         overrides: Collection<NutrientZoneOverride>,
+    ): PortionNutrition = nutritionOf(
+        facts = nutrition.factsOf(lines = recipe.ingredients, ingredients = ingredients, portions = portions),
+        profile = profile,
+        overrides = overrides,
+    )
+
+    override fun nutritionOf(
+        facts: NutritionFacts?,
+        profile: NutritionProfile,
+        overrides: Collection<NutrientZoneOverride>,
     ): PortionNutrition {
-        val amounts = nutrition.factsOf(lines = recipe.ingredients, ingredients = ingredients, portions = portions)
-            ?.amounts
-            .orEmpty()
+        val amounts = facts?.amounts.orEmpty()
         val zones = needs.zones(profile = profile, date = LocalDate.now(clock), overrides = overrides)
         return PortionNutrition(
             amounts = amounts,

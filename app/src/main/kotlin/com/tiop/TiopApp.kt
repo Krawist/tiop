@@ -26,6 +26,8 @@ import com.tiop.core.design.theme.TiopTheme
 import com.tiop.feature.history.HistoryGraph
 import com.tiop.feature.history.historyGraph
 import com.tiop.feature.history.navigateToLogMeal
+import com.tiop.feature.nutrition.navigateToDishNutrition
+import com.tiop.feature.nutrition.nutritionPages
 import com.tiop.feature.onboarding.OnboardingGraph
 import com.tiop.feature.onboarding.onboardingGraph
 import com.tiop.feature.places.PlacesGraph
@@ -33,6 +35,7 @@ import com.tiop.feature.places.placesGraph
 import com.tiop.feature.recipes.RecipesGraph
 import com.tiop.feature.recipes.navigateToRecipe
 import com.tiop.feature.recipes.recipesGraph
+import com.tiop.feature.settings.navigateToHealthSettings
 import com.tiop.feature.settings.navigateToSettings
 import com.tiop.feature.settings.settingsGraph
 import com.tiop.feature.today.TodayGraph
@@ -98,11 +101,16 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
     )
     recipesGraph(
         navController = navController,
+        onOpenNutrition = { navController.navigateToDishNutrition(it) },
         onCooked = { dishId, people -> navController.navigateToLogMeal(dishId = dishId, cookedPortions = people) },
     )
     placesGraph()
-    historyGraph(navController = navController)
+    historyGraph(
+        navController = navController,
+        onOpenNutrition = { dishId, portions -> navController.navigateToDishNutrition(dishId, portions) },
+    )
     settingsGraph(navController = navController)
+    nutritionPages(navController = navController, onChangeGoal = { navController.navigateToHealthSettings() })
 }
 
 // The bottom bar, only on the tabs: it goes down on « Bienvenue » and on Réglages.

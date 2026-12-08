@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopPrimaryButton
+import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepList
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.mascot.LoaderKind
@@ -32,26 +33,31 @@ import com.tiop.core.engine.model.NutrientZone
 import com.tiop.core.engine.model.RecipeOrigin
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.normalize.ScaledLine
+import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.recipes.R
 import io.github.krawist.design.glass.GlassScreen
 
 /**
- * The page of one recipe with its view model; [onCook] starts the cooking of the dish with the factor of its
- * quantities and the people it is for.
+ * The page of one recipe with its view model; [onOpenNutrition] opens the nutrition of one portion of the user, and
+ * [onCook] starts the cooking of the dish with the factor of its quantities and the people it is for.
  */
 @Composable
 internal fun RecipeRoute(
     onBack: () -> Unit,
+    onOpenNutrition: () -> Unit,
     onCook: (factor: Double, people: Int) -> Unit,
     viewModel: RecipeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     RecipeScreen(
         state = state,
-        onBack = onBack,
-        onFewerPeople = viewModel::onFewerPeople,
-        onMorePeople = viewModel::onMorePeople,
-        onCook = { (state as? RecipeUiState.Shown)?.let { onCook(it.detail.lineFactor, it.detail.people) } },
+        actions = RecipeActions(
+            onBack = onBack,
+            onOpenNutrition = onOpenNutrition,
+            onFewerPeople = viewModel::onFewerPeople,
+            onMorePeople = viewModel::onMorePeople,
+            onCook = { (state as? RecipeUiState.Shown)?.let { onCook(it.detail.lineFactor, it.detail.people) } },
+        ),
     )
 }
 
@@ -60,14 +66,7 @@ internal fun RecipeRoute(
  * chosen, the steps, its source, then « Commencer la cuisson ». A loader while it loads.
  */
 @Composable
-internal fun RecipeScreen(
-    state: RecipeUiState?,
-    onBack: () -> Unit,
-    onFewerPeople: () -> Unit,
-    onMorePeople: () -> Unit,
-    onCook: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+internal fun RecipeScreen(state: RecipeUiState?, actions: RecipeActions, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier.fillMaxSize().safeDrawingPadding(),
         contentPadding = PaddingValues(horizontal = TiopSpacing.space5, vertical = TiopSpacing.space4),
@@ -77,7 +76,7 @@ internal fun RecipeScreen(
             TiopTopBar(
                 title = stringResource(R.string.recipe_title),
                 backLabel = stringResource(R.string.recipe_back),
-                onBack = onBack,
+                onBack = actions.onBack,
             )
         }
         when (state) {
@@ -97,21 +96,23 @@ internal fun RecipeScreen(
                 val detail = state.detail
                 item(key = "media") { RecipeMedia(detail = detail) }
                 item(key = "header") { RecipeHeader(detail = detail) }
-                item(key = "nutrition") { RecipeNutrition(nutrition = detail.nutrition) }
+                item(key = "nutrition") {
+                    RecipeNutrition(nutrition = detail.nutrition, onOpen = actions.onOpenNutrition)
+                }
                 item(key = "ingredients") {
                     RecipeIngredients(
                         detail = detail,
-                        onFewerPeople = onFewerPeople.takeIf { detail.people > 1 },
-                        onMorePeople = onMorePeople,
+                        onFewerPeople = actions.onFewerPeople.takeIf { detail.people > 1 },
+                        onMorePeople = actions.onMorePeople,
                     )
                 }
                 if (detail.steps.isNotEmpty()) {
-                    item(key = "steps-title") { SectionLabel(text = stringResource(R.string.recipe_steps)) }
+                    item(key = "steps-title") { TiopSectionLabel(text = stringResource(R.string.recipe_steps)) }
                     item(key = "steps") { TiopStepList(steps = detail.steps.map { it.text }) }
                 }
                 item(key = "source") { RecipeSource(detail = detail) }
                 item(key = "start") {
-                    TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = onCook)
+                    TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook)
                 }
             }
         }
@@ -162,10 +163,13 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                         ),
                     ),
                 ),
-                onBack = {},
-                onFewerPeople = {},
-                onMorePeople = {},
-                onCook = {},
+                actions = RecipeActions(
+                    onBack = {},
+                    onOpenNutrition = {},
+                    onFewerPeople = {},
+                    onMorePeople = {},
+                    onCook = {},
+                ),
             )
         }
     }

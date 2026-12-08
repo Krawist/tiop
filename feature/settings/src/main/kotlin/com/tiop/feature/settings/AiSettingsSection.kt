@@ -13,6 +13,7 @@ import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSaveField
 import com.tiop.core.design.component.TiopSecondaryButton
+import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSelectOption
 import com.tiop.core.design.theme.TiopTheme
 import kotlinx.coroutines.launch
@@ -25,7 +26,7 @@ import kotlinx.coroutines.launch
 internal fun AiSection(ai: AiSettings, onOpen: (SettingsSheet) -> Unit) {
     val saved = stringResource(R.string.settings_ai_key_saved)
     val missing = stringResource(R.string.settings_ai_key_add)
-    SettingsSection(title = stringResource(R.string.settings_ai)) {
+    TiopSection(title = stringResource(R.string.settings_ai)) {
         TiopCard {
             TiopListRow(
                 label = stringResource(R.string.settings_ai_claude),
@@ -150,7 +151,7 @@ private fun KeySettings(
 /** Draws the Claude models, from the most capable to the cheapest, the [selected] one ticked; a touch saves it. */
 @Composable
 private fun ClaudeModels(selected: String, onSelect: (String) -> Unit) {
-    SettingsSection(title = stringResource(R.string.settings_ai_claude_model)) {
+    TiopSection(title = stringResource(R.string.settings_ai_claude_model)) {
         TiopCard {
             ClaudeModel.entries.forEach { model ->
                 TiopSelectOption(

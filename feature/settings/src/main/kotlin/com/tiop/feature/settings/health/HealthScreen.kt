@@ -29,9 +29,11 @@ import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopMultiSelectSheet
 import com.tiop.core.design.component.TiopSecondaryButton
+import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.nutrition.TiopHealthSyncRow
+import com.tiop.core.design.nutrition.goalName
 import com.tiop.core.design.nutrition.nutrientName
 import com.tiop.core.design.nutrition.unitOf
 import com.tiop.core.design.nutrition.zoneRange
@@ -45,11 +47,9 @@ import com.tiop.core.engine.model.Sex
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.nutrition.NeedBasis
 import com.tiop.feature.settings.R
-import com.tiop.feature.settings.SettingsSection
 import com.tiop.feature.settings.dayName
 import com.tiop.feature.settings.decimalText
 import com.tiop.feature.settings.goalEffect
-import com.tiop.feature.settings.goalName
 import com.tiop.feature.settings.heightText
 import com.tiop.feature.settings.sexName
 import com.tiop.feature.settings.sportDaysText
@@ -109,7 +109,7 @@ internal fun HealthScreen(
             custom = uiState.profile.goal == NutritionGoal.Custom,
             onOpen = { sheet = HealthSheet.Need(it) },
         )
-        SettingsSection(title = stringResource(R.string.health_samsung)) {
+        TiopSection(title = stringResource(R.string.health_samsung)) {
             TiopHealthSyncRow(
                 checked = uiState.profile.sendToHealthConnect,
                 onCheckedChange = { send ->
@@ -133,7 +133,7 @@ internal fun HealthScreen(
 @Composable
 private fun ProfileSection(profile: NutritionProfile, onOpen: (HealthSheet) -> Unit) {
     val unknown = stringResource(R.string.health_unknown)
-    SettingsSection(title = stringResource(R.string.health_profile)) {
+    TiopSection(title = stringResource(R.string.health_profile)) {
         TiopCard {
             TiopListRow(
                 label = stringResource(R.string.health_weight),
@@ -181,7 +181,7 @@ private fun NeedsSection(
     custom: Boolean,
     onOpen: (Nutrient) -> Unit,
 ) {
-    SettingsSection(title = stringResource(R.string.health_needs)) {
+    TiopSection(title = stringResource(R.string.health_needs)) {
         if (ShownNeeds.all { it in zones }) {
             TiopCard {
                 ShownNeeds.forEach { nutrient ->

@@ -15,6 +15,7 @@ import com.tiop.core.engine.normalize.LineScalerImpl
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.DishNutritionImpl
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
+import com.tiop.core.engine.nutrition.PortionNutritionRulesImpl
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.nulls.shouldNotBeNull

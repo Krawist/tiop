@@ -3,6 +3,7 @@ package com.tiop.feature.recipes.detail
 import com.tiop.core.engine.model.DishStep
 import com.tiop.core.engine.model.RecipeOrigin
 import com.tiop.core.engine.normalize.ScaledLine
+import com.tiop.core.engine.nutrition.PortionNutrition
 
 /**
  * A recipe as its page shows it.

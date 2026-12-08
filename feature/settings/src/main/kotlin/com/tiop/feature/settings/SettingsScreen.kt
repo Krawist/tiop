@@ -26,6 +26,7 @@ import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopEntrySheet
 import com.tiop.core.design.component.TiopListRow
+import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.theme.TiopSpacing
@@ -95,7 +96,7 @@ internal fun SettingsScreen(
             onOpenHealth = onOpenHealth,
             onOpenExclusions = onOpenExclusions,
         )
-        SettingsSection(title = stringResource(R.string.settings_display)) {
+        TiopSection(title = stringResource(R.string.settings_display)) {
             TiopCard {
                 TiopListRow(
                     label = stringResource(R.string.settings_style),
@@ -119,7 +120,7 @@ private fun YouSection(
     onOpenHealth: () -> Unit,
     onOpenExclusions: () -> Unit,
 ) {
-    SettingsSection(title = stringResource(R.string.settings_you)) {
+    TiopSection(title = stringResource(R.string.settings_you)) {
         TiopCard {
             TiopListRow(
                 label = stringResource(R.string.settings_first_name),
@@ -235,7 +236,7 @@ private fun cuisineName(cuisine: Cuisine): String = stringResource(
 /** Draws « Liens »: whether the meals are sent to Samsung Health, a row that opens « Santé et nutrition ». */
 @Composable
 private fun LinksSection(profile: NutritionProfile?, onOpenHealth: () -> Unit) {
-    SettingsSection(title = stringResource(R.string.settings_links)) {
+    TiopSection(title = stringResource(R.string.settings_links)) {
         TiopCard {
             TiopListRow(
                 label = stringResource(R.string.settings_samsung_health),

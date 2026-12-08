@@ -29,6 +29,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - **Page « Composants ».** New components are not in the catalogue artifact yet: `TiopSaveField`, `TiopEntrySheet`
   (async save), `TiopSegmentedControl`, `TiopListRow(subtitle)`, `TiopRecipeMedia` (TIO-17), `TiopInfoChip` (TIO-19),
   `TiopAnswerButton` (TIO-21). `TiopSuggestionCard`, `TiopWeekStrip` and `TiopAskField` (TIO-25) follow the page.
+  `TiopSection` and `TiopSectionLabel` (TIO-38) are the small titles of a page, shared since then.
 - **« C'est bien {plat} ? » (TIO-21).** The mockup writes « C'est du ndolé ? », but French needs the right article
   (du, de la, des) for each dish, which Tiop does not know. The question reads « C'est bien Ndolé ? » for now.
 - **Size of the Wikibooks photos (TIO-17).** Coil 3.6.3 loads the photos since 2026-12-08 (3.7 needs compileSdk 37.1
@@ -40,6 +41,13 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - **Lint and a « % » in a text (TIO-37).** `lintDebug` reports `goal_gain_muscle_effect` (« 10 % ») as a bad format
   string. The text is never formatted, so it shows well; `formatted="false"` on it would silence lint. Lint is not
   in the required checks.
+- **Other lint errors.** `lintDebug` also reports locales read in a non-observable way in composables (Aujourd'hui,
+  Historique: `Locale.getDefault()` instead of `LocalConfiguration`) and four settings texts without English (units
+  and « Samsung Health »). None breaks the app. The calls that needed Android 14 (`LocalDate.ofInstant`) were fixed.
+- **Dish nutrition page (TIO-38).** Tiop's sentence is a fixed one per pattern; `SuggestionWriter` writes it once a
+  model is set. « Nutrition inconnue » opens nothing yet: there is no ingredient editing. The suggestion card of
+  Aujourd'hui has no summary to open the page from, so the page opens from the recipe page and from a meal of
+  Historique. The nutrient sheets come with TIO-40.
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 

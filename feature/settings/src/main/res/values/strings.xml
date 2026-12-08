@@ -35,13 +35,9 @@
         <item quantity="many">%1$d variantes</item>
         <item quantity="other">%1$d variantes</item>
     </plurals>
-    <string name="goal_custom">Sur mesure</string>
     <string name="goal_custom_effect">Tu fixes toi-même la zone de chaque nutriment</string>
-    <string name="goal_gain_muscle">Prendre du muscle</string>
     <string name="goal_gain_muscle_effect">Énergie 10 % au-dessus, protéines 1,6 à 2,2 g/kg</string>
-    <string name="goal_lose_fat">Perdre du gras</string>
     <string name="goal_lose_fat_effect">Énergie 15 % sous ton maintien, protéines 1,8 à 2,4 g/kg</string>
-    <string name="goal_maintain">Maintien</string>
     <string name="goal_maintain_effect">Garder ton poids : énergie au maintien, protéines 1,2 à 2,2 g/kg</string>
     <string name="goal_sheet_note">Changer d\'objectif recolore aussi l\'historique : les repas passés sont jugés avec le nouvel objectif.</string>
     <string name="goal_sheet_subtitle">Il fixe tes zones, donc les couleurs de toute l\'app.</string>

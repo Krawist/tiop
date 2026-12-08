@@ -5,6 +5,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.res.stringResource
 import com.tiop.core.design.R
 import com.tiop.core.engine.model.Nutrient
+import com.tiop.core.engine.model.NutritionGoal
 
 /** Returns the unit the [nutrient] is shown in: kilocalories for energy, milligrams for minerals and vitamins. */
 fun unitOf(nutrient: Nutrient): NutrientUnit = when (nutrient) {
@@ -30,5 +31,17 @@ fun nutrientName(nutrient: Nutrient): String = stringResource(
         Nutrient.Calcium -> R.string.nutrient_name_calcium
         Nutrient.VitaminC -> R.string.nutrient_name_vitamin_c
         Nutrient.Potassium -> R.string.nutrient_name_potassium
+    },
+)
+
+/** Returns the name of the [goal], such as « Maintien ». */
+@Composable
+@ReadOnlyComposable
+fun goalName(goal: NutritionGoal): String = stringResource(
+    when (goal) {
+        NutritionGoal.LoseFat -> R.string.goal_lose_fat
+        NutritionGoal.Maintain -> R.string.goal_maintain
+        NutritionGoal.GainMuscle -> R.string.goal_gain_muscle
+        NutritionGoal.Custom -> R.string.goal_custom
     },
 )

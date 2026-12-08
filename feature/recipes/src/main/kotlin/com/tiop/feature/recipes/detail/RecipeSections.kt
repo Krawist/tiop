@@ -17,15 +17,16 @@ import com.tiop.core.design.component.GalleryItem
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopMediaGallery
+import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepper
 import com.tiop.core.design.component.TiopTextLink
-import com.tiop.core.design.nutrition.NutrientFigure
 import com.tiop.core.design.nutrition.TiopNutritionSummary
-import com.tiop.core.design.nutrition.nutrientName
-import com.tiop.core.design.nutrition.unitOf
+import com.tiop.core.design.nutrition.nutrientFigure
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Nutrient
+import com.tiop.core.engine.model.NutrientStatus
+import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.recipes.R
 import com.tiop.feature.recipes.sourceName
 
@@ -75,31 +76,30 @@ internal fun RecipeHeader(detail: RecipeDetail) {
     }
 }
 
-/** Draws what one portion of the user brings to their day: energy, protein, carbohydrates and fat. */
+/**
+ * Draws what one portion of the user brings to their day: energy, protein, carbohydrates and fat, which [onOpen] opens
+ * in full, with a hint when one portion is not enough energy for the day.
+ */
 @Composable
-internal fun RecipeNutrition(nutrition: PortionNutrition) {
+internal fun RecipeNutrition(nutrition: PortionNutrition, onOpen: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
-        SectionLabel(text = stringResource(R.string.recipe_for_your_day))
-        // The detail of every nutrient is the dish nutrition page, which comes with its own ticket.
+        TiopSectionLabel(text = stringResource(R.string.recipe_for_your_day))
         TiopNutritionSummary(
-            energy = figureOf(Nutrient.Energy, nutrition),
-            protein = figureOf(Nutrient.Protein, nutrition),
-            carbohydrates = figureOf(Nutrient.Carbohydrates, nutrition),
-            fat = figureOf(Nutrient.Fat, nutrition),
-            onClick = {},
+            energy = nutrientFigure(Nutrient.Energy, nutrition),
+            protein = nutrientFigure(Nutrient.Protein, nutrition),
+            carbohydrates = nutrientFigure(Nutrient.Carbohydrates, nutrition),
+            fat = nutrientFigure(Nutrient.Fat, nutrition),
+            onClick = onOpen,
         )
+        if (nutrition.statuses[Nutrient.Energy] == NutrientStatus.NotEnough) {
+            Text(
+                text = stringResource(R.string.recipe_portion_not_enough),
+                style = TiopTheme.type.caption,
+                color = TiopTheme.inkMuted,
+            )
+        }
     }
 }
-
-/** Returns the figure of [nutrient] in the [nutrition] of a portion. */
-@Composable
-private fun figureOf(nutrient: Nutrient, nutrition: PortionNutrition) = NutrientFigure(
-    name = nutrientName(nutrient),
-    amount = nutrition.amounts[nutrient],
-    unit = unitOf(nutrient),
-    zone = nutrition.zones[nutrient],
-    status = nutrition.statuses[nutrient],
-)
 
 /** Draws the ingredients for the people chosen, with the stepper that changes how many they are. */
 @Composable
@@ -110,7 +110,7 @@ internal fun RecipeIngredients(detail: RecipeDetail, onFewerPeople: (() -> Unit)
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SectionLabel(text = stringResource(R.string.recipe_ingredients))
+            TiopSectionLabel(text = stringResource(R.string.recipe_ingredients))
             TiopStepper(
                 label = stringResource(R.string.recipe_for_people, detail.people),
                 onDecrease = onFewerPeople,
@@ -142,15 +142,4 @@ internal fun RecipeSource(detail: RecipeDetail) {
             TiopTextLink(text = stringResource(R.string.recipe_source), onClick = { uriHandler.openUri(origin.url) })
         }
     }
-}
-
-/** Draws the small title of a part of the page, such as « Ingrédients ». */
-@Composable
-internal fun SectionLabel(text: String) {
-    Text(
-        text = text,
-        style = TiopTheme.type.label,
-        color = TiopTheme.inkMuted,
-        modifier = Modifier.semantics { heading() },
-    )
 }

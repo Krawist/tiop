@@ -18,6 +18,7 @@
     <string name="history_meta">%1$s · %2$s</string>
     <string name="history_month">Mois</string>
     <string name="history_month_of">Mois de %1$s</string>
+    <string name="history_nutrition">Voir la nutrition</string>
     <string name="history_remark_balanced">Belle semaine : tout est équilibré.</string>
     <string name="history_remark_empty">Enregistre tes repas : Tiop suivra ta semaine.</string>
     <string name="history_remark_no_green">Pas de légumes verts depuis %1$d jours.</string>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advice_excess">%1$s above your zone: %2$s.</string>
+    <string name="advice_excess_added_sugars">keep the sweets for another day</string>
+    <string name="advice_excess_carbohydrates">cut down the starch</string>
+    <string name="advice_excess_energy">take a smaller portion</string>
+    <string name="advice_excess_fat">use less oil</string>
+    <string name="advice_excess_fibre">drink enough water and vary tomorrow</string>
+    <string name="advice_excess_mineral">nothing to worry about for one meal, vary tomorrow</string>
+    <string name="advice_excess_protein">keep less meat or fish</string>
+    <string name="advice_excess_salt">salt less and avoid stock cubes</string>
+    <string name="advice_good">Everything is in your zones. Enjoy your meal!</string>
+    <string name="advice_low_detail">The essentials are there. %1$s a little low: %2$s.</string>
+    <string name="advice_missing">%1$s below your zone: %2$s.</string>
+    <string name="advice_missing_calcium">add milk, yoghurt or small fish</string>
+    <string name="advice_missing_carbohydrates">add rice, plantain or bread</string>
+    <string name="advice_missing_energy">add a starch or one more portion</string>
+    <string name="advice_missing_fat">add a dash of oil or peanuts</string>
+    <string name="advice_missing_fibre">add vegetables or beans</string>
+    <string name="advice_missing_iron">think of beans, green leaves or liver</string>
+    <string name="advice_missing_potassium">add banana, plantain or green vegetables</string>
+    <string name="advice_missing_protein">add fish, eggs or beans</string>
+    <string name="advice_missing_vitamin_c">finish with an orange or a mango</string>
+    <string name="dish_nutrition_missing">This dish is no longer in your recipes.</string>
+    <string name="dish_nutrition_title">Dish nutrition</string>
+    <string name="nutrition_back">Back</string>
+    <string name="nutrition_change">Change</string>
+    <string name="nutrition_compared">Compared to your needs of the day</string>
+    <string name="nutrition_details">Fibre, vitamins and minerals</string>
+    <string name="nutrition_essentials">The essentials</string>
+    <string name="nutrition_fewer_portions">Fewer portions</string>
+    <string name="nutrition_goal_sport_day">%1$s · sport day</string>
+    <string name="nutrition_limits">To limit</string>
+    <string name="nutrition_more_portions">More portions</string>
+    <string name="nutrition_portion">Your portion</string>
+    <plurals name="nutrition_portions">
+        <item quantity="one">For %1$s portion</item>
+        <item quantity="other">For %1$s portions</item>
+    </plurals>
+    <string name="nutrition_unknown">Nutrition unknown</string>
+    <string name="nutrition_unknown_hint">Add the ingredients to compute it</string>
+</resources>

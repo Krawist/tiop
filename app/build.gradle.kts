@@ -65,6 +65,7 @@ dependencies {
     implementation(projects.feature.recipes)
     implementation(projects.feature.places)
     implementation(projects.feature.history)
+    implementation(projects.feature.nutrition)
     implementation(projects.feature.settings)
 
     implementation(libs.androidx.core.ktx)

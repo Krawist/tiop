@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advice_excess">%1$s au-dessus de ta zone : %2$s.</string>
+    <string name="advice_excess_added_sugars">garde le sucré pour un autre jour</string>
+    <string name="advice_excess_carbohydrates">réduis le féculent</string>
+    <string name="advice_excess_energy">prends une portion plus petite</string>
+    <string name="advice_excess_fat">mets moins d\'huile</string>
+    <string name="advice_excess_fibre">bois assez d\'eau et varie demain</string>
+    <string name="advice_excess_mineral">rien d\'inquiétant pour un repas, varie demain</string>
+    <string name="advice_excess_protein">garde moins de viande ou de poisson</string>
+    <string name="advice_excess_salt">sale moins et évite les cubes</string>
+    <string name="advice_good">Tout est dans tes zones. Bon appétit !</string>
+    <string name="advice_low_detail">L\'essentiel est là. %1$s un peu juste : %2$s.</string>
+    <string name="advice_missing">%1$s en dessous de ta zone : %2$s.</string>
+    <string name="advice_missing_calcium">ajoute du lait, du yaourt ou des petits poissons</string>
+    <string name="advice_missing_carbohydrates">ajoute du riz, du plantain ou du pain</string>
+    <string name="advice_missing_energy">ajoute un féculent ou une portion de plus</string>
+    <string name="advice_missing_fat">ajoute un filet d\'huile ou des arachides</string>
+    <string name="advice_missing_fibre">ajoute des légumes ou des haricots</string>
+    <string name="advice_missing_iron">pense aux haricots, aux feuilles vertes ou au foie</string>
+    <string name="advice_missing_potassium">ajoute de la banane, du plantain ou des légumes verts</string>
+    <string name="advice_missing_protein">ajoute du poisson, des œufs ou des haricots</string>
+    <string name="advice_missing_vitamin_c">finis avec une orange ou une mangue</string>
+    <string name="dish_nutrition_missing">Ce plat n\'est plus dans tes recettes.</string>
+    <string name="dish_nutrition_title">Nutrition du plat</string>
+    <string name="nutrition_back">Retour</string>
+    <string name="nutrition_change">Changer</string>
+    <string name="nutrition_compared">Comparé à tes besoins du jour</string>
+    <string name="nutrition_details">Fibres, vitamines et minéraux</string>
+    <string name="nutrition_essentials">L\'essentiel</string>
+    <string name="nutrition_fewer_portions">Moins de portions</string>
+    <string name="nutrition_goal_sport_day">%1$s · jour de sport</string>
+    <string name="nutrition_limits">À limiter</string>
+    <string name="nutrition_more_portions">Plus de portions</string>
+    <string name="nutrition_portion">Ta portion</string>
+    <plurals name="nutrition_portions">
+        <item quantity="one">Pour %1$s portion</item>
+        <item quantity="other">Pour %1$s portions</item>
+    </plurals>
+    <string name="nutrition_unknown">Nutrition inconnue</string>
+    <string name="nutrition_unknown_hint">Ajoute les ingrédients pour la calculer</string>
+</resources>

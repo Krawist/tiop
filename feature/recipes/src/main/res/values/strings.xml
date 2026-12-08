@@ -30,6 +30,7 @@
     <string name="recipe_missing">Ce plat n\'est plus dans tes recettes.</string>
     <string name="recipe_more_people">Une personne de plus</string>
     <string name="recipe_photo_credit">Photo : %1$s</string>
+    <string name="recipe_portion_not_enough">Une portion ne couvre pas ta journée : complète avec un autre repas.</string>
     <string name="recipe_source">Voir la source</string>
     <string name="recipe_start">Commencer la cuisson</string>
     <string name="recipe_steps">Étapes</string>
