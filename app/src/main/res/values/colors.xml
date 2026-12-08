@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Ink, the face of the mascot on the icon. -->
+    <color name="tiop_ink">#FF2B2118</color>
     <!-- Flour, the background of the screens, shown by the window until the first screen is drawn. -->
     <color name="tiop_surface">#FFFAF6EF</color>
+    <!-- Terracotta, the identity colour: behind the icon and on the launch screen. -->
+    <color name="tiop_terracotta">#FFC4622D</color>
 </resources>

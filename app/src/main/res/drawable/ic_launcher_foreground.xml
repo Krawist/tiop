@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mascot of the logo artifact in flour, on the 120-unit grid, scaled into the 66 dp safe zone of the icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.55"
+        android:scaleY="0.55"
+        android:translateX="21"
+        android:translateY="21">
+        <path
+            android:pathData="M18,62 C4,62 4,82 18,82"
+            android:strokeColor="@color/tiop_surface"
+            android:strokeLineCap="round"
+            android:strokeWidth="7" />
+        <path
+            android:pathData="M102,62 C116,62 116,82 102,82"
+            android:strokeColor="@color/tiop_surface"
+            android:strokeLineCap="round"
+            android:strokeWidth="7" />
+        <path
+            android:fillColor="@color/tiop_surface"
+            android:pathData="M18,56 H102 V74 Q102,106 60,106 Q18,106 18,74 Z" />
+        <path
+            android:fillColor="@color/tiop_ink"
+            android:pathData="M17,50 H103 A5,5 0 0 1 103,60 H17 A5,5 0 0 1 17,50 Z" />
+        <path
+            android:fillColor="@color/tiop_surface"
+            android:pathData="M27,40 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 Z M63,40 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M33,40 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z M69,40 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z"
+            android:strokeColor="@color/tiop_ink"
+            android:strokeWidth="1.5" />
+        <path
+            android:fillColor="@color/tiop_ink"
+            android:pathData="M37.5,41 a4.5,4.5 0 1,0 9.0,0 a4.5,4.5 0 1,0 -9.0,0 Z M73.5,41 a4.5,4.5 0 1,0 9.0,0 a4.5,4.5 0 1,0 -9.0,0 Z" />
+        <path
+            android:pathData="M50,84 Q60,92 70,84"
+            android:strokeColor="@color/tiop_ink"
+            android:strokeLineCap="round"
+            android:strokeWidth="3.5" />
+    </group>
+</vector>

@@ -8,11 +8,12 @@
         <package android:name="com.google.android.apps.healthdata" />
     </queries>
 
-    <!-- No launcher icon yet: it comes with the logo ticket. -->
     <application
         android:name=".TiopApplication"
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Tiop">
 
@@ -20,6 +21,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
+            android:theme="@style/Theme.Tiop.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

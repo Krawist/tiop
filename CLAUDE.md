@@ -208,3 +208,7 @@ one depending on the other.
   (asleep). The eyes blink and drift each on its own, still under reduced motion (`TiopMotion.reduced`). Also
   `TiopGreeting` and `TiopSpeech`. The mascot is on « Bienvenue » and the placeholder screens. Left for TIO-23: the
   mood of the day from the week.
+- [x] **TIO-06** — adaptive icon (`mipmap-anydpi-v26/ic_launcher`): terracotta background, the mascot in flour and ink
+  from the logo artifact scaled into the safe zone, and a monochrome version for themed icons. Launch screen through
+  the SplashScreen API (`Theme.Tiop.Starting`, terracotta), kept while `MainUiState` is `Loading`. minSdk 29, so no
+  bitmap mipmaps are needed.
