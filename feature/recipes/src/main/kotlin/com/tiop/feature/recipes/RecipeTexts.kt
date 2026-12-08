@@ -26,7 +26,7 @@ internal fun recipeMeta(item: RecipeItem): String {
 
 /** Returns the name of the [source] of a recipe as the user reads it. */
 @Composable
-private fun sourceName(source: String): String = when (source) {
+internal fun sourceName(source: String): String = when (source) {
     "themealdb" -> "TheMealDB"
     "wikibooks" -> "Wikibooks"
     "user" -> stringResource(R.string.recipes_source_user)

@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="recipe_back">Back</string>
+    <string name="recipe_credit">Recipe: %1$s</string>
+    <string name="recipe_credit_licence">Recipe: %1$s · %2$s</string>
+    <string name="recipe_fewer_people">One person less</string>
+    <string name="recipe_for_people">For %1$d</string>
+    <string name="recipe_for_your_day">For your day · your portion</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <plurals name="recipe_keeps_days">
+        <item quantity="one">Keeps %1$d day</item>
+        <item quantity="other">Keeps %1$d days</item>
+    </plurals>
+    <string name="recipe_keeps_same_day">Eat it the same day</string>
+    <string name="recipe_missing">This dish is no longer in your recipes.</string>
+    <string name="recipe_more_people">One more person</string>
+    <string name="recipe_photo_credit">Photo: %1$s</string>
+    <string name="recipe_source">See the source</string>
+    <string name="recipe_start">Start cooking</string>
+    <string name="recipe_steps">Steps</string>
+    <string name="recipe_title">Recipe</string>
+    <string name="recipe_video">Video</string>
+    <string name="recipe_without">No %1$s</string>
     <string name="recipes_category_beef">Beef</string>
     <string name="recipes_category_breakfast">Breakfast</string>
     <string name="recipes_category_chicken">Chicken</string>

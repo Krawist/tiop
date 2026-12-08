@@ -4,6 +4,8 @@ import com.tiop.core.engine.catalogue.ExclusionRules
 import com.tiop.core.engine.catalogue.ExclusionRulesImpl
 import com.tiop.core.engine.meal.PortionRules
 import com.tiop.core.engine.meal.PortionRulesImpl
+import com.tiop.core.engine.normalize.LineScaler
+import com.tiop.core.engine.normalize.LineScalerImpl
 import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.DishNutrition
@@ -33,4 +35,7 @@ internal interface EngineModule {
 
     @Binds
     fun bindPortionRules(impl: PortionRulesImpl): PortionRules
+
+    @Binds
+    fun bindLineScaler(impl: LineScalerImpl): LineScaler
 }

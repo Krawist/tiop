@@ -104,13 +104,19 @@ internal fun parseLine(text: String): ParsedLine {
     val afterQuantity = quantityMatch?.let { spelled.substring(it.range.last + 1) } ?: spelled
     val unitMatch = UnitNames.firstOrNull { (name, _) -> startsWithWord(afterQuantity, name) }
     val afterUnit = unitMatch?.let { afterQuantity.substring(it.first.length) } ?: afterQuantity
-    val name = Linking.replace(afterUnit.trim(), "").substringBefore(',').trim()
+    val wording = Linking.replace(afterUnit.trim(), "")
+    val name = wording.substringBefore(',').trim()
     return ParsedLine(
         quantity = quantityMatch?.let(::quantityOf)
             // A unit without number is one of it, as in « pinch salt » or « handful parsley ».
             ?: unitMatch?.let { 1.0 }?.takeIf { name.isNotEmpty() },
         unit = unitMatch?.second?.takeIf { quantityMatch != null || name.isNotEmpty() },
+        unitWord = unitMatch?.let { afterQuantity.take(it.first.length) }?.takeIf {
+            quantityMatch != null ||
+                name.isNotEmpty()
+        },
         name = name.lowercase(),
+        wording = wording,
         preparation = when {
             Raw.containsMatchIn(text) -> Preparation.Raw
             Cooked.containsMatchIn(text) -> Preparation.Cooked

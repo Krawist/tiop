@@ -302,3 +302,13 @@ one depending on the other.
   Photos load with Coil 3.6.3 (`tiopImageLoader` in `:core:design`, set by `TiopApplication`), with
   `TIOP_USER_AGENT`: Wikimedia refuses OkHttp's own name. Left: the base cuisine chip, the Glass style on the phone,
   opening a dish (TIO-18, TIO-19).
+- [x] **TIO-18** — the recipe page (`detail/`, `RecipeRoute(dishId)`, beside the Recettes graph so the bar hides):
+  `TiopMediaGallery` (video first, then the photo, « Photo : source »), name, « time · Sans {group} · Se garde n
+  jours », « Pour ta journée · ta portion » (`TiopNutritionSummary` of one portion of the user against today's zones,
+  `PortionNutritionRules`), the ingredients for the people chosen (`TiopStepper`, the household at first; each line
+  scaled by people × the user's meal portion ÷ the recipe's servings, by `LineScaler` in `:core:engine`: the recipe's
+  unit, fractions a cook reads, grams rounded to 5), the steps (`TiopStepList`), « Recette : attribution · licence »
+  with « Voir la source » (`TiopTextLink`), then « Commencer la cuisson ». The dish id is read from the
+  `SavedStateHandle` by its key: `toRoute` needs Android classes the JVM tests lack. Checked on the S23. Left:
+  « Commencer la cuisson » and the cards' play button wait for the cooking mode (TIO-19); « Tout le détail » and the
+  mascot's advice come with TIO-38; « Adapter avec l'IA » is phase 2.

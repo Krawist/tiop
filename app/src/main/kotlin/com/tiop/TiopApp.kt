@@ -90,7 +90,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
         },
     )
     todayGraph(onOpenSettings = { navController.navigateToSettings() })
-    recipesGraph()
+    recipesGraph(navController = navController)
     placesGraph()
     historyGraph()
     settingsGraph(navController = navController)
