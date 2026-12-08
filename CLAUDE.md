@@ -268,3 +268,8 @@ one depending on the other.
   read by `AliasTable`. Unmatched names go to `IngredientCandidates` (up to ten foods sharing words), then to
   `IngredientMatcher` in `:core:ai` (Claude answers a number, 0 for none); its picks come back to `normalize` as
   name → ID, method `Model`, confidence 0.8. Not yet called with a real key.
+- [x] **TIO-14** — `RecipeMerger` in `:core:engine` (`merge/`): two recipes are the same dish when their name words
+  (no accents, case, order nor words like « easy » or « recipe ») are equal, or at most two letters apart for names of
+  six letters or more, and more than half of the smaller list of their five heaviest ingredients is shared. The most
+  complete recipe (matched lines, steps, photo, time) is kept, the others' origins follow its own. Pairs refused in the
+  build report are never merged, nor recipes whose source is `RecipeMerger.USER_SOURCE`.
