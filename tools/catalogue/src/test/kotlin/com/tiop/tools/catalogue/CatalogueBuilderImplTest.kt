@@ -41,6 +41,7 @@ internal class CatalogueBuilderImplTest {
                     ingredients = emptyList(),
                     picks = emptyMap(),
                     refused = emptyList(),
+                    dropped = emptySet(),
                     areas = setOf("Cameroonian"),
                 ),
                 skippedPages = { emptyList() },
@@ -69,6 +70,7 @@ internal class CatalogueBuilderImplTest {
                     ingredients = emptyList(),
                     picks = emptyMap(),
                     refused = emptyList(),
+                    dropped = emptySet(),
                     areas = setOf("Cameroonian"),
                 ),
                 skippedPages = { listOf("my-page") },
@@ -101,6 +103,7 @@ internal class CatalogueBuilderImplTest {
                     ingredients = emptyList(),
                     picks = emptyMap(),
                     refused = emptyList(),
+                    dropped = emptySet(),
                     areas = setOf("Cameroonian"),
                 ),
                 skippedPages = { emptyList() },
@@ -109,6 +112,37 @@ internal class CatalogueBuilderImplTest {
             // then
             result.catalogue.recipes.map { it.dish.id } shouldContainExactly listOf("my-source-my-external-id-1")
             result.report.leftOut shouldBe 2
+        }
+
+        @Test
+        fun `should leave out the recipes to drop`() = runTest {
+            // given
+            val source = mockk<RecipeSource> {
+                every { id } returns "my-source"
+                every { crawl() } returns flowOf(
+                    rawRecipe(lines = emptyList(), externalId = "my-external-id-1"),
+                    rawRecipe(lines = emptyList(), externalId = "my-external-id-2"),
+                )
+            }
+
+            // when
+            val result = builder.build(
+                version = 1,
+                sources = listOf(source),
+                inputs = BuildInputs(
+                    aliases = emptyList(),
+                    ingredients = emptyList(),
+                    picks = emptyMap(),
+                    refused = emptyList(),
+                    dropped = setOf("my-source-my-external-id-2"),
+                    areas = setOf("Cameroonian"),
+                ),
+                skippedPages = { emptyList() },
+            )
+
+            // then
+            result.catalogue.recipes.map { it.dish.id } shouldContainExactly listOf("my-source-my-external-id-1")
+            result.report.leftOut shouldBe 1
         }
 
         /** Returns a recipe of the [area], Cameroonian by default, with one ingredient per line of [lines]. */

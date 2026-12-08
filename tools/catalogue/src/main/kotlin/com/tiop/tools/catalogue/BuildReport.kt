@@ -7,7 +7,7 @@ import com.tiop.core.engine.normalize.LineMatch
  * What a build of the catalogue did, for a person to review.
  *
  * @property recipesBySource How many recipes each source gave, by source ID.
- * @property leftOut How many recipes were left out because their area is not kept.
+ * @property leftOut How many recipes were left out, of an area not kept or in the list of recipes to drop.
  * @property skippedPages Pages a source could not read, with why.
  * @property unmatched Lines no alias nor pick matched.
  * @property lowConfidence Lines matched through part of their name only.

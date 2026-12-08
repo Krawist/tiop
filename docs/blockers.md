@@ -108,8 +108,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   about 35 seconds, with the twelve dishes. « Poulet DG » opens on the phone (« Recette : Tiop », no « Voir la source »). A chicken now
   counts its edible part only (900 g for a whole one, 85 g for a piece), so its portion went from 1 559 to 1 327 kcal
   (catalogue version 3). Dishes with piment stay hidden for a user who keeps it out, as they should.
-  The Wikibooks Cookbook keeps its own Eru, Mbongo Tchobi and Sangah, with incomplete nutrition, beside these ones.
 
 - Catalogue of African dishes (2026-12-08): 391 recipes, 206 with complete nutrition. 332 of them had no servings, so
-  4 were assumed. Wikibooks keeps its own Eru, Mbongo Tchobi and Sangah, with incomplete nutrition, beside the Tiop
-  recipes. Most Wikibooks dishes have no kind, so « Autres plats » is the largest group of « Toutes les recettes ».
+  4 were assumed. The Wikibooks copies of Eru, Mbongo Tchobi (two pages) and Sangah are left
+  out through `tools/catalogue/dropped-recipes.json`: version 5 holds 387 recipes. Most Wikibooks dishes have no kind, so « Autres plats » is the largest group of « Toutes les recettes ».

@@ -16,6 +16,7 @@ private const val FOOD_TABLES = "core/data/src/main/assets/food"
 private const val CATALOGUE_DIR = "core/data/src/main/assets/catalogue"
 private const val PICKS = "tools/catalogue/picks.json"
 private const val REFUSED = "tools/catalogue/refused-merges.json"
+private const val DROPPED = "tools/catalogue/dropped-recipes.json"
 private const val REPORT = "docs/catalogue-report.md"
 private const val TIOP_RECIPES = "tools/catalogue/tiop-recipes.json"
 
@@ -25,9 +26,9 @@ private const val CRAWL_DIR = "tools/catalogue/build/crawl"
 /**
  * Builds the base catalogue: `./gradlew :tools:catalogue:run --args="<version> [--cached]"`. Crawls TheMealDB and the
  * Wikibooks Cookbook (or, with `--cached`, reads the last crawl), adds the Cameroonian recipes written for Tiop
- * (`tiop-recipes.json`), normalizes, keeps the African dishes ([AfricanAreas]) and merges them, then writes
- * `catalogue-v<version>.json` into the app's assets, in place of the older versions, and the review report into
- * `docs/`.
+ * (`tiop-recipes.json`), normalizes, keeps the African dishes ([AfricanAreas]) but those of `dropped-recipes.json`,
+ * merges them, then writes `catalogue-v<version>.json` into the app's assets, in place of the older versions, and the
+ * review report into `docs/`.
  */
 internal fun main(args: Array<String>) {
     val version = args.firstOrNull { it.all(Char::isDigit) }?.toInt() ?: 1
@@ -52,6 +53,9 @@ internal fun main(args: Array<String>) {
                 refused = File(REFUSED).takeIf { it.exists() }
                     ?.let { Json.decodeFromString<List<Set<String>>>(it.readText()) }
                     ?: emptyList(),
+                dropped = File(DROPPED).takeIf { it.exists() }
+                    ?.let { Json.decodeFromString<Set<String>>(it.readText()) }
+                    ?: emptySet(),
                 areas = AfricanAreas,
             ),
             skippedPages = { skipped },

@@ -39,7 +39,7 @@ internal class CatalogueBuilderImpl(
             source.id to recipes
         }
         val all = normalized.values.flatten()
-        val kept = all.filter { it.recipe.dish.area in inputs.areas }
+        val kept = all.filter { it.recipe.dish.area in inputs.areas && it.recipe.dish.id !in inputs.dropped }
         val merged = merger.merge(recipes = kept.map { it.recipe }, refused = inputs.refused)
         return BuildResult(
             catalogue = Catalogue(version = version, recipes = merged.recipes),

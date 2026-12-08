@@ -484,3 +484,5 @@ one depending on the other.
   one a meal or a leftover uses: deleting it would delete them). A chicken counts its edible part (900 g, 85 g a
   piece). Catalogue version 4: 391 recipes, 52 % with complete nutrition; on the S23, 1 578 dishes retired, the meal
   logged kept.
+  `tools/catalogue/dropped-recipes.json` (`BuildInputs.dropped`) lists dish IDs to leave out: the Wikibooks copies of
+  Eru, Mbongo Tchobi and Sangah. Catalogue version 5: 387 recipes.

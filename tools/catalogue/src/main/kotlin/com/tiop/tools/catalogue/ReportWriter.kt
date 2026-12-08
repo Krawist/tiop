@@ -19,7 +19,7 @@ internal fun reportMarkdown(report: BuildReport): String = buildString {
             "${it.key} ${it.value}"
         }}).",
     )
-    appendLine("- Left out, of an area not kept: ${report.leftOut}.")
+    appendLine("- Left out, of an area not kept or dropped: ${report.leftOut}.")
     appendLine("- Complete nutrition: $complete of ${report.total} (${percent(complete, report.total)} %).")
     appendLine("- Servings assumed: ${report.servingsAssumed.size}.")
     appendLine("- Skipped pages: ${report.skippedPages.size}.")

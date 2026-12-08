@@ -1,12 +1,12 @@
 # Catalogue build report
 
-- Recipes: 391 after merges (wikibooks 1203, themealdb 790, tiop 12).
-- Left out, of an area not kept: 1612.
-- Complete nutrition: 206 of 391 (52 %).
-- Servings assumed: 332.
+- Recipes: 387 after merges (wikibooks 1203, themealdb 790, tiop 12).
+- Left out, of an area not kept or dropped: 1616.
+- Complete nutrition: 206 of 387 (53 %).
+- Servings assumed: 330.
 - Skipped pages: 0.
 
-## Cameroonian dishes (22)
+## Cameroonian dishes (18)
 
 - Accra Cassava (Cameroonian Cassava Fritters) (nutrition incomplete)
 - Achu et sauce jaune
@@ -15,19 +15,15 @@
 - Corn chaff
 - Ekwang (Cameroonian Taro Leaf Stew) (nutrition incomplete)
 - Eru
-- Eru And Water Fufu (nutrition incomplete)
 - Koki
 - Kondrè
 - Kwacoco (Cameroonian Steamed Taro Bundles)
 - Mbanga soup
-- Mbong Tchobi (Cameroonian Spicy Black Stew) (nutrition incomplete)
-- Mbongo Tchobi (Cameroonian Black Stew) (nutrition incomplete)
 - Mbongo tchobi
 - Ndole (Cameroonian Bitter Leaf and Peanut Soup)
 - Okok
 - Poulet DG
 - Sanga
-- Sangah (Cameroonian Corn and Cassava Leaf) (nutrition incomplete)
 - Sauce d'arachide au poulet
 - Sese Plaintains (Cameroonian Plantain Stew)
 
@@ -38,7 +34,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - `wikibooks-cookbook-waakyne-ghanaian-rice-and-beans` ← `wikibooks-cookbook-waakye-ghanian-rice-and-beans`
 - `tiop-mbanga-soup` ← `wikibooks-cookbook-banga-soup`
 
-## Unmatched ingredients (146 lines, 117 names)
+## Unmatched ingredients (142 lines, 113 names)
 
 - 13 × «  »
 - 3 × « large »
@@ -61,11 +57,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « dried verbena leaves »
 - 1 × « plump »
 - 1 × « rougag »
-- 1 × « homi »
-- 1 × « njangsa seeds »
-- 1 × « cow skin »
 - 1 × « dried utazi leaves »
-- 1 × « njansan seeds »
 - 1 × « dried hibiscus   petals »
 - 1 × « whole pigeons »
 - 1 × « jar of grape leaves in brine »
@@ -158,11 +150,11 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « vine leaves »
 - 1 × « mulukhiyah »
 
-## Low-confidence matches (1520 lines, 755 names)
+## Low-confidence matches (1499 lines, 741 names)
 
-- 87 × « salt to taste » → `fao-13_015`
+- 86 × « salt to taste » → `fao-13_015`
 - 63 × « ground cumin » → `fao-13_009`
-- 42 × « large onion » → `fao-04_018`
+- 41 × « large onion » → `fao-04_018`
 - 31 × « ground cayenne pepper » → `fao-13_006`
 - 28 × « fresh parsley or cilantro »
 - 26 × « pepper to taste » → `fao-13_014`
@@ -178,10 +170,10 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 10 × « salt or to taste » → `fao-13_015`
 - 10 × « fresh coriander »
 - 8 × « fresh parsley » → `fao-04_045`
-- 8 × « medium-size onions » → `fao-04_018`
 - 8 × « ripe tomatoes » → `fao-04_021`
 - 8 × « to taste salt » → `fao-13_015`
 - 8 × « cubes maggi » → `fao-13_008`
+- 7 × « medium-size onions » → `fao-04_018`
 - 7 × « medium onions » → `fao-04_018`
 - 7 × « diced tomatoes » → `fao-04_021`
 - 7 × « small onion » → `fao-04_018`
@@ -217,7 +209,6 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 4 × « cumin powder » → `fao-13_009`
 - 3 × « fresh mint leaves »
 - 3 × « chopped parsley » → `fao-04_045`
-- 3 × « large tomatoes » → `fao-04_021`
 - 3 × « salt and pepper to taste » → `fao-13_014`
 - 3 × « water or broth »
 - 3 × « bouillon powder »
@@ -258,10 +249,8 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 2 × « freshly-squeezed lemon juice » → `fao-12_010`
 - 2 × « sugar to taste » → `fao-13_002`
 - 2 × « rose water »
+- 2 × « large tomatoes » → `fao-04_021`
 - 2 × « scotch bonnet chile pepper » → `fao-04_046`
-- 2 × « habanero chile pepper » → `fao-13_014`
-- 2 × « maggi cube » → `fao-13_008`
-- 2 × « medium-size garlic cloves » → `fao-04_015`
 - 2 × « ground garlic » → `fao-04_015`
 - 2 × « water or chicken broth »
 - 2 × « millet flour » → `fao-01_043`
@@ -310,6 +299,9 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 2 × « ugu leaves » → `fao-04_053`
 - 2 × « medium-sized yam » → `fao-02_019`
 - 2 × « butter or vegetable oil » → `fao-11_010`
+- 2 × « salt and black pepper » → `fao-13_014`
+- 2 × « diced sweet potatoes » → `fao-02_049`
+- 2 × « butter or margarine » → `fao-11_006`
 
 ## Skipped pages
 

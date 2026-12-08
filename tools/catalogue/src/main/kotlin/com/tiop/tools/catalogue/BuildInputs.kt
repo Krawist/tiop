@@ -10,6 +10,7 @@ import com.tiop.core.engine.normalize.AliasEntry
  * @property ingredients The foods of the composition table.
  * @property picks Ingredient names no alias knows, with the ingredient ID chosen for them.
  * @property refused Pairs of dish IDs never to merge, from a past report.
+ * @property dropped Dish IDs to leave out, such as a copy of a recipe written for Tiop.
  * @property areas The areas of the dishes to keep, such as « Cameroonian »; a dish of another or no area is left out.
  */
 internal data class BuildInputs(
@@ -17,5 +18,6 @@ internal data class BuildInputs(
     val ingredients: Collection<Ingredient>,
     val picks: Map<String, String>,
     val refused: Collection<Set<String>>,
+    val dropped: Set<String>,
     val areas: Set<String>,
 )
