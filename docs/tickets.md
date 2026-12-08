@@ -14,19 +14,433 @@ a screen uses only those components. Names, dishes, prices and figures in the mo
 
 ## Status
 
-TIO-01 (project skeleton, theme, the two styles, navigation) is written in `../ticket.md`. The tickets for the daily
-loop (database, catalogue and recipe sources, mascot, suggestion engine, meal logging, places) are kept as TIO-02 to
-TIO-29 and will be written next. This document starts with nutrition, TIO-30 to TIO-41, because its rules are settled.
-Where a nutrition ticket needs a daily-loop ticket that does not exist yet, it names it by subject (« the database
-ticket ») so the dependency is clear when the number is assigned.
+TIO-01 (project skeleton, theme, the two styles, navigation) is written in `../ticket.md`. Numbers are kept in blocks so
+tickets can be written in any order: TIO-02 to TIO-09 for the remaining foundations (database, mascot, logo and launch
+screen, AI providers), TIO-10 to TIO-19 for the recipe catalogue, TIO-20 to TIO-29 for the daily loop (suggestion
+engine, meal logging, leftovers, places) and TIO-30 to TIO-41 for nutrition. All of them are written; phase 2 and 3
+features are listed at the end, not numbered yet. Some tickets still name others by subject (« the database ticket »,
+« the recipe page ticket »); each subject is named in the ticket that holds it.
 
 ## Order of work
+
+The catalogue comes before nutrition and before the suggestion engine, because both need dishes with ingredients in
+grams. Its sources are TheMealDB and the Wikibooks Cookbook, both free: they build the base catalogue, then keep
+feeding discovery. YouTube channels, shared links and the user's own logs come later and go through the same
+normalization, so every source lands in the same shape.
+
+The base catalogue is built once, on the developer's machine, and ships in the app as a versioned asset. Normalizing a
+recipe (units to grams, ingredients matched to the food composition table) costs model calls; doing it once keeps it
+consistent and spares every user that cost. On the phone, the same adapters only serve discovery and updates.
 
 Nutrition is built from the inside out. The profile and the needs come first, because every status depends on them,
 and they are pure Kotlin with no screen. The composition data and the dish calculation come next; they need the
 database ticket. The components follow, then the screens that use them, in the order a user meets them: the settings
 that set the goal, the dish page, the daily summary, the nutrient sheet. Sending to Samsung Health comes last, once
 meals are logged and their figures are stable.
+
+## Phase 1 · Foundations
+
+### TIO-02 · Complete « Bienvenue » and « Toi »
+
+« Bienvenue » asks the three things Tiop cannot infer: « Ton prénom » (a `TiopTextField`), « Repas par jour » (1, 2
+or 3, a `TiopSegmentedControl`) and « Tu cuisines pour » (« 1 personne », « 2 », « Plus »). « C'est parti » saves
+them and opens Aujourd'hui; only the first name may stay empty.
+
+- Réglages gets the section « Toi » of the mockup: « Prénom », « Repas par jour », « Personnes » and « Cuisine de
+  base » (« Camerounaise » by default, the area the catalogue favours), above the row « Santé et nutrition » (TIO-36).
+- « Plus » opens a number entry; the household size is at least 1.
+- The base cuisine is a preference stored with the others; it only weighs the suggestion (TIO-24), it never hides a
+  recipe.
+
+Size: S. Dependencies: TIO-01. Mockups: « Bienvenue », « Réglages ».
+
+### TIO-03 · Store ingredients and dishes
+
+The database ticket. Room entities for the catalogue, with stable string IDs and a `userId` on every user-owned row
+(spec, « Data model »): `Ingredient` (name, category, nutrients per 100 g of edible part, each nullable, the
+`addedSugar` flag, density, average weight per piece, source and FAO code), `IngredientAlias` (name, language),
+`Dish` (name, prep time in minutes, keeps for N days, tags, area, category, bought or cooked, photo and video URLs,
+user-edited and user-removed flags), `DishIngredient` (grams per portion, preparation raw or cooked, or the raw text
+of an unmatched line), `DishStep` and `RecipeOrigin` (TIO-10).
+
+- Repositories for ingredients and dishes, with their fakes as test fixtures of `:core:data`.
+- Every schema change from now on ships with its migration; the schema JSON is committed.
+- A dish whose ingredients are all known has complete nutrition (TIO-33); the repository says so without computing it.
+
+Size: M. Dependencies: TIO-30.
+
+### TIO-04 · Draw the mascot and its moods
+
+`TiopMascot`, the cooking pot with chameleon traits, drawn in Compose from the logo artifact
+(https://claude.ai/artifact/6KrZyrx2r2FTHhVEwfky8h): body colour from the mood, eyes that move independently, the
+curled tail as a handle. One composable per mood of the logo artifact (pleased, eyebrow raised, asleep, focused,
+searching), selected by `Mood`.
+
+- `TiopGreeting` (« Bonjour {prénom} » in Outfit 28 sp, the date above) and `TiopSpeech` (mascot 44 dp and a bubble)
+  from the page « Composants ».
+- The mood of the day comes from the week (TIO-23): balanced is `Balanced`, a missing vegetable or protein `Alert`,
+  Sunday or nothing to do `Rest`, otherwise `Suggestion`. It sets the theme's accent (TIO-01).
+- Motion is short and stops when the system asks for reduced motion.
+
+Size: M. Dependencies: TIO-01. Mockups: page « Composants » (« Navigation, champs et mascotte »), « Suggestion du
+jour ».
+
+### TIO-05 · Animate the loaders
+
+The five waits of the board « Loaders », all built on `TiopMascot`: the AI thinking (eyes up, steam), photo
+recognition (eyes sweeping, colour changing), cooking (the lid lifting with the steam), recipe import (a handle that
+stirs) and the default wait (the pot breathes and blinks).
+
+- Each loader has a TalkBack label and stops animating under reduced motion.
+- A wait shorter than 300 ms shows no loader.
+
+Size: S. Dependencies: TIO-04. Mockup: « Loaders ».
+
+### TIO-06 · Add the logo, the app icon and the launch screen
+
+The adaptive icon (terracotta, the mascot's silhouette) and the monochrome icon from the logo artifact, and a launch
+screen through the SplashScreen API on terracotta, which hands over to « Bienvenue » or Aujourd'hui.
+
+Size: S. Dependencies: TIO-04.
+
+### TIO-07 · Route AI work to the best provider
+
+`:core:ai` holds one interface per capability (`DishRecognizer`, `RecipeNormalizer`, `VideoRecipeExtractor`,
+`SuggestionWriter`, `PantryDictation`); each implementation declares what it needs, and a router picks the best one the
+phone can run, in the order of the spec: a Claude key, then a Gemini key for YouTube videos only, then the on-device
+model, then nothing (structured sources and manual entry).
+
+- The Claude client calls the Messages API with structured outputs (a JSON schema in `output_config.format`); an answer
+  that must be one of a known set uses an `enum`.
+- Keys are kept in storage encrypted with the Android Keystore; the model ID is a setting, « claude-fable-5-2 » by
+  default.
+- Réglages gets the section « Intelligence artificielle »: « Claude » (model and « clé enregistrée » or « ajouter une
+  clé »), « Gemini » (« Vidéos YouTube ») and « IA du téléphone » (« En secours »). A key is entered once and never
+  shown again.
+- No call ever blocks a screen: every capability has a fallback without a model.
+
+Size: M. Dependencies: TIO-01. Mockup: « Réglages ».
+
+### TIO-08 · Keep foods out of the dishes
+
+The `Exclusion` table (ingredient and, optionally, preparation) and the section « Jamais dans mes plats » of Réglages:
+tomato chips with the excluded foods and a dashed « Ajouter » that opens a search of ingredients, then « Toujours » or
+« Seulement cru ».
+
+- An exclusion is a hard filter of the suggestion (TIO-24), of « Pour toi » and of discovery (TIO-16): « no raw
+  onion » still allows cooked onion, « no chili » removes it in every form.
+- A recipe page that contains an excluded food says so at the top; it is never hidden from « Toutes les recettes ».
+
+Size: S. Dependencies: TIO-03. Mockup: « Réglages ».
+
+### TIO-09 · Scan packaged foods
+
+Open Food Facts by barcode, for the packaged products the composition table lacks (cakes, yogurts, the Sunday snacks).
+The camera reads the barcode with ML Kit; the product's nutrients per 100 g become an `Ingredient` with the source
+« Open Food Facts ».
+
+- A product already scanned is not fetched again; a product unknown to Open Food Facts opens a manual entry.
+- Open Food Facts gives sugars, not added sugars: a scanned sweet product is flagged `addedSugar` when its category
+  says so (biscuits, cakes, sweetened drinks, desserts).
+
+Size: M. Dependencies: TIO-03, TIO-32.
+
+## Phase 1 · Recipe catalogue
+
+### TIO-10 · Define the recipe format and the source interface
+
+One shape for every recipe, whatever its source, and one interface for every source, in `:core:engine` (pure Kotlin).
+A `RecipeSource` lists, searches and fetches `RawRecipe`s; normalization (TIO-13) turns a `RawRecipe` into a
+`NormalizedRecipe`: name, servings, total time, ingredients as `Ingredient` IDs with grams per portion and preparation
+(raw or cooked), steps, area, category, tags, photo URL, video URL, and its `RecipeOrigin` (source, external ID, URL,
+licence, authors or attribution line, revision).
+
+- A recipe can have several origins after deduplication (TIO-14); the first one found is its primary origin.
+- An ingredient line that could not be matched stays in the recipe as text, flagged, so nothing is silently dropped;
+  the dish's nutrition then marks the affected nutrients unknown (TIO-33).
+- Every recipe keeps a link to its origin, shown as « Voir la source » on the recipe page, with the attribution its
+  licence requires.
+
+Size: S. Dependencies: the database ticket.
+
+### TIO-11 · Write the TheMealDB adapter
+
+A `RecipeSource` for TheMealDB, API v1 with the test key `1`. The key is a setting, so a supporter key can replace it
+if the app is ever distributed beyond friends, as TheMealDB asks for public store releases.
+
+- The full list comes from the search by first letter (`search.php?f=a` to `z`); areas and categories from
+  `list.php?a=list` and `list.php?c=list`; a single meal from `lookup.php?i=`.
+- `strIngredient1` to `strIngredient20` and `strMeasure1` to `strMeasure20` become raw ingredient lines; blank pairs
+  are skipped.
+- `strYoutube` becomes the video URL, `strMealThumb` the photo, `strSource` the origin URL when present (else the
+  TheMealDB page), `strArea` and `strCategory` the area and category.
+- Requests are throttled and retried; a failure on one meal never stops the crawl.
+
+Size: S. Dependencies: TIO-10.
+
+### TIO-12 · Write the Wikibooks Cookbook adapter
+
+A `RecipeSource` for the Wikibooks Cookbook through the MediaWiki API. It reads the recipe categories of
+« Cookbook:African Cuisine » (Cameroonian, Nigerian, Ghanaian, Senegalese and the others listed there) and, for the
+rest of the world, the category « Recipes with metric units », whose quantities are easier to convert.
+
+- Category members come from `list=categorymembers`, with continuation; each page's wikitext and revision ID from
+  `prop=revisions`.
+- The adapter splits the wikitext into the infobox (servings, time), the ingredient list and the procedure; the rest is
+  left out. Parsing the lines themselves is TIO-13's job.
+- The origin keeps the page URL and revision ID, and the licence CC BY-SA 4.0 with the attribution « Wikibooks
+  Cookbook contributors ».
+- A page whose sections cannot be found is reported and skipped, never guessed.
+
+Size: M. Dependencies: TIO-10.
+
+### TIO-13 · Normalize ingredients and quantities
+
+Turns raw ingredient lines into `Ingredient` IDs and grams per portion. Deterministic first, the model only for what
+is left.
+
+- A unit table converts mass and volume (g, kg, oz, lb, ml, l, cup, tbsp, tsp, pinch); volumes become grams through a
+  density per ingredient, with water as the default. Counts (« 2 onions », « 1 clove garlic ») use an average weight
+  per piece kept with the ingredient.
+- Matching to the food composition table (TIO-32) goes through an alias table first (English, French and local names:
+  « bitter leaf », « ndolé », « folong »). Lines still unmatched go to Claude with the line and five to ten candidate
+  FAO entries; the structured output restricts the answer to an `enum` of those candidates or « none ».
+- Every match keeps how it was made (alias, model, manual) and a confidence; low-confidence matches are listed in the
+  build report (TIO-15) for review.
+- Grams per portion are the recipe's total divided by its servings; a recipe without servings is assumed to serve 4 and
+  flagged.
+- Tests cover each unit, a count, a fraction (« 1 ½ cups »), a range (« 2–3 tomatoes », the middle is used), a line
+  with a preparation (« 1 onion, chopped ») and an unmatched line.
+
+Size: L. Dependencies: TIO-10, TIO-32, the AI providers ticket.
+
+### TIO-14 · Merge duplicate recipes
+
+The same dish from two sources becomes one recipe with two origins.
+
+- Two recipes are candidates when their normalized names are close (accents, case and words like « recipe » or
+  « easy » removed) and they share most of their main ingredients.
+- A merge keeps the recipe with the most complete data as primary and lists the other origins.
+- A merge can be undone from the build report, and the user's own recipes are never merged automatically.
+
+Size: M. Dependencies: TIO-13.
+
+### TIO-15 · Build and ship the base catalogue
+
+A Kotlin command-line tool in `tools/catalogue`, run on the developer's machine, that crawls TheMealDB and the Wikibooks
+Cookbook, normalizes and merges, and writes `catalogue-v<N>.json` into the app's assets with a review report.
+
+- The tool reads the Claude key from the environment, never from the repository, and caches model answers so a rerun
+  only pays for new lines.
+- The report lists unmatched lines, low-confidence matches, merges and skipped pages, and the share of recipes whose
+  nutrition is complete.
+- The app imports the asset at first launch and after an update that raises `N`. An update adds and corrects recipes
+  but never overwrites a recipe the user edited, and never brings back one the user removed.
+- The first version is accepted when the Cameroonian recipes of the Wikibooks Cookbook are all present and at least 80 %
+  of the catalogue has complete nutrition.
+
+Size: M. Dependencies: TIO-11, TIO-12, TIO-14.
+
+### TIO-16 · Discover recipes from the sources on the phone
+
+« Toutes les recettes » browses the catalogue by area and category, with search, and reaches beyond it through the
+same adapters: a search with no local result asks TheMealDB and the Wikibooks Cookbook, and « Découvrir » shows a
+random recipe from them.
+
+- A recipe fetched on the phone is normalized there: deterministic steps always, model matching only when a Claude key
+  is set. Without one, unmatched ingredients stay flagged and the recipe shows « Nutrition inconnue » until they are
+  fixed.
+- A discovered recipe is cached and joins the catalogue only when the user saves it or cooks it.
+- The weekly WorkManager job (on Wi-Fi, while charging) checks the sources for new recipes and offers them in
+  « Pour toi » only when they fit the user's exclusions and time.
+- Discovery works offline on the local catalogue and says so in one line when the sources cannot be reached.
+
+Size: M. Dependencies: TIO-13, TIO-15, the recipes screens ticket. Mockups: « Recettes · Toutes », « Recettes · Pour
+toi », « Fiche recette ».
+
+### TIO-17 · Build the recipes screens
+
+The recipes screens ticket. The tab « Recettes » with a `TiopTabSwitch` between « Pour toi » and « Toutes les
+recettes ».
+
+- « Pour toi » has three rows: « Sur un coup de tête » (one `TiopRecipeCard` with « Je cuisine » and
+  « Surprends-moi »), « En moins de 20 minutes » and « Avec ce que tu as » (from the pantry, TIO-27, with « Tout est
+  là » or « Il manque 1 ingrédient »). Recipes that break an exclusion (TIO-08) never appear.
+- « Toutes les recettes » has a `TiopSearchField`, a row of `TiopFilterChip`s (« Tout », « Rapide », the base cuisine,
+  « Sucré ») and sections by category with their count; the discovery of TIO-16 plugs into this screen.
+- Each row shows the time and the source (« Claudy », « Mes recettes », « TheMealDB »).
+
+Size: M. Dependencies: TIO-03, TIO-15. Mockups: « Recettes · Pour toi », « Recettes · Toutes ».
+
+### TIO-18 · Build the recipe page
+
+The recipe page ticket. `RecipeScreen`: a `TiopMediaGallery` (photos and the video, with the credit of each), the
+name, the time, the exclusions it respects (« Sans piment ») and how long it keeps, the nutrition summary of TIO-38,
+the ingredients with a `TiopStepper` for the number of portions, the steps, « Voir la source » with the attribution,
+and « Commencer la cuisson ».
+
+- The stepper starts from the automatic portion (TIO-20) and scales every quantity; quantities stay in the units a
+  cook reads (« 1 boîte », « ½ oignon ») when the recipe gave them, grams otherwise.
+- « Adapter avec l'IA » (« En 15 min », « Avec ce que j'ai », « Pour deux jours ») is phase 2: hidden until then.
+- « Voir la vidéo » opens the origin's video.
+
+Size: M. Dependencies: TIO-17. Mockup: « Fiche recette ».
+
+### TIO-19 · Build the cooking mode
+
+« Mode cuisson », opened by « Commencer la cuisson »: one step at a time, the screen kept on, `TiopProgressSegments`
+for the steps, the ingredients of the step, and a `TiopTimerRing` when the step names a duration.
+
+- « Précédent » and « Suivant » form a `TiopButtonPair`; the last step ends on « J'ai fini », which opens « Enregistrer
+  un repas » (TIO-21) with the dish and the portions already chosen.
+- A running timer keeps going in a notification when the screen is left, and rings at the end.
+
+Size: M. Dependencies: TIO-18. Mockup: « Mode cuisson ».
+
+## Phase 1 · Daily loop
+
+### TIO-20 · Log meals and track leftovers
+
+The meal logging ticket for the data. `MealLog` (dish, time, portion factor, cooked by whom, place and price when
+bought, photo, Health Connect client record ID and last send) and `Leftover` (dish and remaining portions), in Room,
+with their repository and fake.
+
+- Portions start from the dish's standard portion and scale with the meals per day, the household size and the number
+  of days a dish is cooked for; a sport day raises the default portion by a quarter. « Petite », « Normale » and
+  « Grosse » are factors 0.75, 1 and 1.5.
+- Cooking a dish that keeps for N days creates a leftover of the portions not eaten, at most N days of them; logging
+  that dish again eats one portion of the leftover first. A leftover past its keeping time is dropped.
+- These rules are pure Kotlin in `:core:engine`, covered by JVM tests.
+
+Size: M. Dependencies: TIO-03.
+
+### TIO-21 · Build « Enregistrer un repas »
+
+The meal logging ticket for the screen. One tap when Tiop can guess: « C'est du ndolé ? » with « Oui, ndolé », the
+likely alternative, and « Autre chose… » (a search of the catalogue, or a new dish by name). Then « Portion »
+(`TiopSegmentedControl`: « Petite », « Normale », « Grosse »), « D'où ça vient » (« Fait maison », « Acheté ») and
+« Enregistrer ».
+
+- The guess comes from the leftovers, today's accepted suggestion and the frequent dishes, in that order. The photo of
+  the mockup is phase 3 (photo recognition); until then the screen opens without it.
+- « Acheté » asks for the place and the price (TIO-28) on the same screen.
+- « Enregistrer » saves the meal, updates the leftovers and opens « Ton bilan du jour » (TIO-39).
+- A new dish created here has no ingredients: its nutrition is unknown until they are added.
+
+Size: M. Dependencies: TIO-20. Mockup: « Enregistrer un repas ».
+
+### TIO-22 · Build « Historique »
+
+The tab « Historique »: a `TiopTabSwitch` « Semaine » / « Mois », the week's line (« 4 repas sur 6 avec des
+légumes »), Tiop's remark on the week, and one row per day with its meals (« Cuisiné à la maison · reste 1 portion »,
+« Acheté · {lieu} », « Grignotage »).
+
+- Each meal row opens its dish nutrition page (TIO-38) with the logged portion; each day opens its daily summary
+  (TIO-39).
+- A meal can be edited or deleted from its row; deleting it gives its leftover portions back.
+
+Size: M. Dependencies: TIO-21. Mockup: « Historique ».
+
+### TIO-23 · Judge the week and learn the rhythm
+
+Pure Kotlin in `:core:engine`. Reads the meals of the last days and creates the state of the week: days since the last
+green vegetable, whether each main meal had protein, the leftovers, and the dishes eaten in the last three days. Reads
+the history per weekday and creates `RhythmStat` (probability of cooked, leftovers, bought, out), stored in Room and
+refreshed after each log.
+
+- The balance rules of the spec: green vegetables at least every three days, protein in every main meal, no dish twice
+  in three days. A dish counts as green or protein from its ingredients' categories, never from its name.
+- The week's state gives the mood of the day (TIO-04) and the rows of « Ta semaine » on Aujourd'hui.
+- Tests cover a balanced week, five days without vegetables, a Sunday of snacks and an empty history.
+
+Size: M. Dependencies: TIO-20.
+
+### TIO-24 · Suggest today's meal
+
+The suggestion engine, pure Kotlin. Reads the catalogue, the leftovers, the pantry, the places, the week's state, the
+rhythm and the time available, and creates one suggestion and three alternatives. Code decides; the AI only writes
+the sentence (`SuggestionWriter`, TIO-07), with a fixed sentence per pattern without a model.
+
+- A leftover still good is suggested first, with nothing to ask.
+- Exclusions (TIO-08) filter; the balance rules (TIO-23) score; recipes the pantry covers, the base cuisine and the
+  weekday's rhythm add to the score; a dish eaten in the last three days is out.
+- A suggestion is either a dish to cook (recipe, time, portions) or a dish to buy (place, price, distance), and the
+  alternatives keep the week balanced.
+- The same inputs always give the same suggestion; tests cover each rule.
+
+Size: L. Dependencies: TIO-23, TIO-15.
+
+### TIO-25 · Build « Aujourd'hui » and « Autre chose »
+
+Aujourd'hui: `TiopGreeting`, the `TiopSuggestionCard` of the day (name, meta, Tiop's sentence, « Ok, je cuisine » or
+« J'y vais », and « Autre chose »), then « Ta semaine »: a `TiopWeekStrip` and the rows « Légumes verts », « Protéines »
+and « Restes ».
+
+- « Ok, je cuisine » opens the recipe page with the portions; « J'y vais » opens the place and, with the Cauri link
+  (TIO-29), sends the estimated expense.
+- « Autre chose » opens a sheet with the three alternatives (each a `TiopRecipeRow` with its `TiopTag`) and « Ou
+  dis-moi ce que tu as », a `TiopAskField` that sends the text to the suggestion as extra pantry.
+- Once a meal is logged, the card becomes the summary of the day (TIO-39).
+- The colour of the screen follows the mood (TIO-04).
+
+Size: M. Dependencies: TIO-24. Mockups: « Suggestion du jour », « Suggestion à acheter », « Autre chose ».
+
+### TIO-26 · Ask in the morning, suggest before the meal
+
+Two notifications, scheduled with WorkManager. In the morning (7:45 by default), only when nothing is known for the
+day: « Il y a quelque chose à manger aujourd'hui ? » with « Oui » and « Non ». Before the meal break (13:30 by
+default, from the meal time learned in the history): the suggestion with « Ok » and « Autre chose ».
+
+- « Oui » opens « Question du matin »: « Des restes », « Quelqu'un cuisine », « Déjà acheté ». The answer is logged and
+  feeds the rhythm.
+- No morning question when a leftover covers the day or the weekday's rhythm is nearly certain.
+- Both times are settings; the notification permission is asked at the end of « Bienvenue ».
+
+Size: M. Dependencies: TIO-25. Mockup: « Question du matin ».
+
+### TIO-27 · Build the pantry
+
+« Ton frigo »: `PantryItem`s (an ingredient and a present flag, no quantity) as `TiopCheckbox` rows grouped by
+« Protéines », « Féculents » and « Légumes », and « Voir ce que je peux cuisiner », which opens « Avec ce que tu as »
+(TIO-17).
+
+- « Ouvre le frigo et dis ce que tu vois »: a microphone that records, then `PantryDictation` (TIO-07) turns the
+  transcript into ingredients of the table and ticks them. Without a model, the transcript is matched by alias only.
+- Cooking a recipe unticks what it used up; Tiop never guesses quantities.
+
+Size: M. Dependencies: TIO-03, TIO-07. Mockup: « Garde-manger ».
+
+### TIO-28 · Map the places to eat
+
+`Place` (name, position, hours, last price per dish) built from the meals: logging a bought meal proposes the current
+position and asks for the price, and the place's dishes and prices update each time. The tab « Carte » shows the
+places on a map of the neighbourhood with numbered pins, filter chips (« Ouvert », « Moins de 10 min »,
+« À essayer ») and a `TiopPlaceRow` list; « Fiche d'un lieu » shows the hours, the visits, « Y aller », « Noter un
+repas » and « Plats et prix ».
+
+- The position is asked only when the user logs a bought meal, with the foreground location permission.
+- Distances are walking times from the current position; « Y aller » opens the maps app.
+- The map uses OpenStreetMap tiles through MapLibre, so no API key is needed.
+
+Size: L. Dependencies: TIO-21. Mockups: « Carte », « Fiche d'un lieu ».
+
+### TIO-29 · Link Tiop and Cauri
+
+Both directions, local on the phone. « J'y vais » on a bought suggestion sends Cauri a pending expense (estimated
+amount, food category, place) through an explicit intent; Cauri's restaurant or Carrefour expenses reach Tiop through
+a content provider Cauri exports, and Tiop then asks « C'était quoi ? » instead of waiting for a log.
+
+- The link is a setting in Réglages, « Liens »: « Cauri · Connecté » when Cauri is installed and allowed.
+- Nothing is sent without the user's tap; an expense Cauri already linked to a meal is never asked twice.
+
+Size: M. Dependencies: TIO-25, a Cauri ticket for the provider. Mockup: « Suggestion à acheter », « Réglages ».
+
+## Later phases
+
+Not numbered yet, in the order of the spec: YouTube channels as a source (RSS, then Gemini) with « Sources de
+recettes »; import from a shared link (« Importer une recette »); AI recipe adaptation; the weekly plan and the
+shopping list (« Plan de la semaine », « Liste de courses »); collections; sharing to WhatsApp; photo meal recognition;
+sharing with friends.
 
 ## Phase 1 · Nutrition rules
 
@@ -83,7 +497,7 @@ part.
 - Ingredients from Open Food Facts and manual entries use the same columns and record their source.
 - The import runs in a WorkManager job and takes under ten seconds on a Galaxy S25.
 
-Size: M. Dependencies: the database ticket.
+Size: M. Dependencies: the database ticket. Needed by TIO-13 for ingredient matching.
 
 ### TIO-33 · Compute a dish's and a day's nutrition
 
