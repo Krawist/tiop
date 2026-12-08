@@ -1,5 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="places_text">Coming soon: the places where you eat.</string>
-    <string name="places_title">Map</string>
+    <string name="place_back">Back</string>
+    <string name="place_dishes">Dishes and prices</string>
+    <string name="place_go">Go there</string>
+    <string name="place_hours">Opening hours</string>
+    <string name="place_hours_error">Write the hours such as 7:00 - 22:00.</string>
+    <string name="place_hours_range">%1$s – %2$s</string>
+    <string name="place_hours_sheet">Opening hours (such as 7:00 - 22:00)</string>
+    <string name="place_hours_unknown">To note</string>
+    <string name="place_last_price">Last price noted on %1$s</string>
+    <string name="place_log_meal">Log a meal</string>
+    <string name="place_missing">This place is no longer on your map.</string>
+    <string name="place_note">Added to your map when you logged a meal bought here. The prices update each time.</string>
+    <string name="place_open_until">Open until %1$s</string>
+    <string name="place_opens_at">Closed · opens at %1$s</string>
+    <string name="place_title">Place</string>
+    <string name="place_walk">%1$d min on foot</string>
+    <plurals name="place_visits">
+        <item quantity="one">%1$d visit this month</item>
+        <item quantity="other">%1$d visits this month</item>
+    </plurals>
+    <string name="places_closed">closed</string>
+    <string name="places_dishes_price">%1$s · about %2$s</string>
+    <string name="places_empty">No place yet. Log a bought meal: its place will show here.</string>
+    <string name="places_filter_near">Under 10 min</string>
+    <string name="places_filter_open">Open</string>
+    <string name="places_map_attribution">© OpenStreetMap</string>
+    <string name="places_minutes">%1$d min</string>
+    <string name="places_open">open</string>
+    <string name="places_price">%1$s FCFA</string>
+    <string name="places_title">Where to eat</string>
+    <string name="places_to_try">To try</string>
 </resources>

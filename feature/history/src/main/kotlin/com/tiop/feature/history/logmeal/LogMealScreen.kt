@@ -46,7 +46,7 @@ import io.github.krawist.design.glass.GlassScreen
 internal fun LogMealRoute(onClose: () -> Unit, onSaved: () -> Unit, viewModel: LogMealViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(state.saved) { if (state.saved) onSaved() }
-    LogMealScreen(state = state, actions = viewModel, onClose = onClose)
+    LogMealScreen(state = state, actions = viewModel, placeActions = viewModel.place, onClose = onClose)
 }
 
 /**
@@ -57,6 +57,7 @@ internal fun LogMealRoute(onClose: () -> Unit, onSaved: () -> Unit, viewModel: L
 internal fun LogMealScreen(
     state: LogMealUiState,
     actions: LogMealActions,
+    placeActions: MealPlaceActions,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -77,7 +78,7 @@ internal fun LogMealScreen(
                 TiopLoader(kind = LoaderKind.Thinking)
             }
         } else {
-            MealForm(state = state, actions = actions, modifier = Modifier.weight(1f))
+            MealForm(state = state, actions = actions, placeActions = placeActions, modifier = Modifier.weight(1f))
             TiopPrimaryButton(
                 text = stringResource(R.string.log_meal_save),
                 onClick = actions::onSave,
@@ -90,7 +91,12 @@ internal fun LogMealScreen(
 
 /** Draws the question about the dish, the portion, where it comes from and its price when bought. */
 @Composable
-private fun MealForm(state: LogMealUiState, actions: LogMealActions, modifier: Modifier = Modifier) {
+private fun MealForm(
+    state: LogMealUiState,
+    actions: LogMealActions,
+    placeActions: MealPlaceActions,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(TiopSpacing.space4),
@@ -123,6 +129,7 @@ private fun MealForm(state: LogMealUiState, actions: LogMealActions, modifier: M
                 suffix = stringResource(R.string.log_meal_price_suffix),
                 keyboardType = KeyboardType.Number,
             )
+            PlaceSection(place = state.place, actions = placeActions)
         }
     }
 }
@@ -196,12 +203,21 @@ private fun LogMealScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     size = PortionSize.Normal,
                     bought = true,
                     price = "1500",
+                    place = MealPlace(
+                        located = true,
+                        locating = false,
+                        position = null,
+                        nearby = listOf(PlaceOption(id = "1", name = "Chez Mama Rose", minutes = 4)),
+                        chosenId = "1",
+                        newName = "",
+                    ),
                     searching = false,
                     query = "",
                     results = emptyList(),
                     saved = false,
                 ),
                 actions = PreviewLogMealActions,
+                placeActions = PreviewMealPlaceActions,
                 onClose = {},
             )
         }
@@ -225,4 +241,13 @@ private object PreviewLogMealActions : LogMealActions {
     override fun onPriceChange(text: String) = Unit
 
     override fun onSave() = Unit
+}
+
+/** Place actions that do nothing, for the previews. */
+private object PreviewMealPlaceActions : MealPlaceActions {
+    override fun onLocate() = Unit
+
+    override fun onPlaceChosen(placeId: String?) = Unit
+
+    override fun onPlaceNameChange(text: String) = Unit
 }

@@ -12,6 +12,7 @@ import com.tiop.core.data.database.dao.MealDao
 import com.tiop.core.data.database.dao.MorningAnswerDao
 import com.tiop.core.data.database.dao.NutritionProfileDao
 import com.tiop.core.data.database.dao.PantryDao
+import com.tiop.core.data.database.dao.PlaceDao
 import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
 import com.tiop.core.data.database.entity.DishStepEntity
@@ -24,6 +25,7 @@ import com.tiop.core.data.database.entity.MorningAnswerEntity
 import com.tiop.core.data.database.entity.NutrientZoneOverrideEntity
 import com.tiop.core.data.database.entity.NutritionProfileEntity
 import com.tiop.core.data.database.entity.PantryItemEntity
+import com.tiop.core.data.database.entity.PlaceEntity
 import com.tiop.core.data.database.entity.RecipeOriginEntity
 
 /** Local database of Tiop. Every new version comes with its migration; the schemas are in `schemas/`. */
@@ -42,8 +44,9 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         LeftoverEntity::class,
         MorningAnswerEntity::class,
         PantryItemEntity::class,
+        PlaceEntity::class,
     ],
-    version = 7,
+    version = 8,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -51,6 +54,7 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         AutoMigration(from = 4, to = 5),
         AutoMigration(from = 5, to = 6),
         AutoMigration(from = 6, to = 7),
+        AutoMigration(from = 7, to = 8),
     ],
 )
 @TypeConverters(DatabaseConverters::class)
@@ -70,4 +74,6 @@ internal abstract class TiopDatabase : RoomDatabase() {
     abstract fun morningAnswerDao(): MorningAnswerDao
 
     abstract fun pantryDao(): PantryDao
+
+    abstract fun placeDao(): PlaceDao
 }

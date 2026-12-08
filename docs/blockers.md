@@ -23,7 +23,6 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   log. It is computed from the meals when read instead, as the nutrient statuses are: no copy to keep in step after
   an edit or a deletion, and eight weeks of meals read in a few milliseconds. A table can come back if it ever gets
   slow.
-- **Map (TIO-19 and next).** MapLibre with OpenStreetMap tiles is the proposal: free, no key. To confirm.
 - **`TiopMotion` in the Kit.** It was copied from Griot. Moving it to the Kit would share it; it changes the Kit.
 - **FAO licence.** The WAFCT 2019 table is for non-commercial use, share-alike. To check before any public release.
 - **Page « Composants ».** New components are not in the catalogue artifact yet: `TiopSaveField`, `TiopEntrySheet`
@@ -61,6 +60,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   follows (`TiopFilterChip`). The dictation is the phone's own recognizer, not the « J'écoute… » card of the mockup.
   What is heard is matched by the alias table only (`PantryParser`); `PantryDictation` with a model comes once a key
   is set. The suggestion of the day does not count the pantry yet: `Suggester` would need one more dependency.
+- **Places (TIO-28).** A place is created only from a bought meal, so « À essayer » (a place not tried yet) has
+  nothing to show until something adds such places (TIO-16 discovery, or a « + » on the map). The hours are typed
+  on the place page (« 7:00 - 22:00 »), one range for every day. The map uses OpenStreetMap's own tile server, fine
+  for one user; many users would need a tile provider.
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 
@@ -73,3 +76,8 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 
 - TIO-15: the first launch after the update imports the catalogue (about 700 recipes) after the food table. Check
   the time it takes on the S23 and that the user's data stays.
+
+- TIO-28: on the S23, log a meal as « Acheté », touch « Ajouter le lieu où je suis », allow the position, name the
+  place and save; then « Carte » shows it on the map, and its page shows the price and « Y aller ». This saves a
+  real meal and a real place: do it with a real bought meal. On the emulator the position request never answered
+  until a 10-second limit was added.

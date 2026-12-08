@@ -17,6 +17,7 @@ dependencies {
     api(libs.androidx.datastore.preferences)
     implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.play.services.location)
     implementation(libs.kotlinx.coroutines.core)
     ksp(libs.androidx.hilt.compiler)
 

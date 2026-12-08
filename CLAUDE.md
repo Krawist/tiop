@@ -412,3 +412,15 @@ one depending on the other.
   found. « Avec ce que tu as » in « Pour toi » (`CookableReader`, `PantryRules.cookable`: two main ingredients or more
   and two thirds of them there, spices, oil, sugar and drinks left out), with « Ouvrir mon frigo ». « J'ai fini » of the
   cooking mode unticks what the dish used (`PantryRepository.useUp`). Checked on the emulator.
+- [x] **TIO-28** — the places to eat: `Place`, `GeoPoint`, `DishPrice` and `PlaceRules` in `:core:engine` (`place/`:
+  walking minutes as the crow flies ×1.3 at 80 m a minute, open now from the hours, the place within 150 m, the last
+  price of each dish); Room version 8 (`places`), `PlaceRepository`, `PlaceReader` (each place with its dishes, prices
+  and visits), `LocationReader` (fused location, 10 s at most) in `:core:data`. « Enregistrer un repas » asks « Où ? »
+  for a bought meal (`MealPlaceForm`: the position only when the user touches « Ajouter le lieu où je suis », the three
+  nearest places, or a new one named there). « Carte » (`:feature:places`): MapLibre 13.8.0 on OpenStreetMap tiles
+  (added to the Kit's catalog), Tiop's numbered pins drawn over it (`TiopPlacePin`, `TiopMapMe`), the chips « Ouvert »,
+  « Moins de 10 min », « À essayer », and `TiopPlaceRow`s. « Fiche d'un lieu » (`PlaceRoute`): small map, open until,
+  walk, visits of the month, « Y aller » (the maps app), « Noter un repas » (`navigateToLogMeal(placeId)`), the hours
+  (typed), « Plats et prix ». `tiopHttpClient` names Tiop to the tile and photo servers; `parseTime` in
+  `:core:engine` is shared with « Rappels ». `PlaceholderScreen` was removed. Not yet checked on the phone
+  (`docs/blockers.md`).

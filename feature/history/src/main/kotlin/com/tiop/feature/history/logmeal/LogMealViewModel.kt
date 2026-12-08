@@ -6,7 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.meal.MealEntry
 import com.tiop.core.data.meal.MealLogger
+import com.tiop.core.data.place.LocationReader
+import com.tiop.core.data.place.PlaceRepository
 import com.tiop.core.engine.meal.PortionSize
+import com.tiop.core.engine.place.PlaceRules
 import com.tiop.core.engine.text.searchKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -14,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -25,6 +29,7 @@ private const val STOP_TIMEOUT_MILLIS = 5_000L
 // Navigation keeps the arguments of [com.tiop.feature.history.LogMealRoute] under the names of its properties.
 private const val DISH_ID_KEY = "dishId"
 private const val COOKED_KEY = "cookedPortions"
+private const val PLACE_ID_KEY = "placeId"
 
 /**
  * « Enregistrer un repas »: asks whether the meal is the dish Tiop guesses (the one just cooked, a leftover, a
@@ -35,10 +40,23 @@ internal class LogMealViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     dishes: DishRepository,
     private val logger: MealLogger,
+    places: PlaceRepository,
+    location: LocationReader,
+    rules: PlaceRules,
 ) : ViewModel(),
     LogMealActions {
     private val cookedId = savedStateHandle.get<String>(DISH_ID_KEY)
     private val cookedPortions = savedStateHandle.get<Int>(COOKED_KEY)?.takeIf { it > 0 }
+    private val placeId = savedStateHandle.get<String>(PLACE_ID_KEY)
+
+    /** « Où ? », for a bought meal. */
+    val place = MealPlaceForm(
+        places = places,
+        location = location,
+        rules = rules,
+        scope = viewModelScope,
+        placeId = placeId,
+    )
 
     private val form = MutableStateFlow(
         LogMealUiState(
@@ -48,8 +66,10 @@ internal class LogMealViewModel @Inject constructor(
             other = null,
             chosen = null,
             size = PortionSize.Normal,
-            bought = false,
+            // A meal noted from the page of a place was bought there.
+            bought = placeId != null,
             price = "",
+            place = place.state.value,
             searching = false,
             query = "",
             results = emptyList(),
@@ -57,9 +77,10 @@ internal class LogMealViewModel @Inject constructor(
         ),
     )
 
-    val uiState: StateFlow<LogMealUiState> = combine(form, dishes.summaries) { state, summaries ->
+    val uiState: StateFlow<LogMealUiState> = combine(form, dishes.summaries, place.state) { state, summaries, where ->
         val key = searchKey(state.query.trim())
         state.copy(
+            place = where,
             results = if (state.searching && key.isNotEmpty()) {
                 summaries.asSequence()
                     .filter { searchKey(it.dish.name).contains(key) }
@@ -136,12 +157,14 @@ internal class LogMealViewModel @Inject constructor(
         val state = form.value
         state.chosen?.let { chosen ->
             viewModelScope.launch {
+                val boughtAt = if (state.bought) place.placeId() else null
                 logger.log(
                     MealEntry(
                         dishId = chosen.id,
                         size = state.size,
                         bought = state.bought,
                         priceFcfa = state.price.toIntOrNull(),
+                        placeId = boughtAt,
                         // The portions cooked count only for the dish just cooked.
                         cookedPortions = cookedPortions.takeIf { chosen.id == cookedId && !state.bought },
                     ),

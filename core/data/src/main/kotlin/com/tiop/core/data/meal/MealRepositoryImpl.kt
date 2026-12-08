@@ -18,6 +18,9 @@ internal class MealRepositoryImpl @Inject constructor(private val dao: MealDao) 
 
     override suspend fun getMeal(id: String): MealLog? = dao.get(userId = LOCAL_USER_ID, id = id)?.toMealLog()
 
+    override fun mealsAt(placeId: String): Flow<List<MealLog>> =
+        dao.observeAt(userId = LOCAL_USER_ID, placeId = placeId).map { meals -> meals.map { it.toMealLog() } }
+
     override suspend fun save(meal: MealLog) {
         dao.save(meal.toEntity())
     }

@@ -12,6 +12,9 @@ interface MealRepository {
     /** Returns the meal [id], or `null` when there is none. */
     suspend fun getMeal(id: String): MealLog?
 
+    /** The meals bought at the place [placeId], by time, again after each change. */
+    fun mealsAt(placeId: String): Flow<List<MealLog>>
+
     /** Saves the [meal], replacing the one of the same ID. */
     suspend fun save(meal: MealLog)
 

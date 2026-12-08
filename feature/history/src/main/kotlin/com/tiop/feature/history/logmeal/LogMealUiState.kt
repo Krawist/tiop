@@ -14,6 +14,7 @@ import com.tiop.core.engine.meal.PortionSize
  * @property size How big the portion was.
  * @property bought Whether the meal was bought.
  * @property price What it cost, as typed, in CFA francs.
+ * @property place Where it was bought.
  * @property searching Whether the search of « Autre chose… » is open.
  * @property query What the user searches there.
  * @property results The dishes found there, at most 30.
@@ -28,6 +29,7 @@ internal data class LogMealUiState(
     val size: PortionSize,
     val bought: Boolean,
     val price: String,
+    val place: MealPlace,
     val searching: Boolean,
     val query: String,
     val results: List<DishChoice>,

@@ -43,6 +43,13 @@
     <string name="log_meal_origin">Where it comes from</string>
     <string name="log_meal_other">Something else…</string>
     <string name="log_meal_other_title">Something else</string>
+    <string name="log_meal_place">Where?</string>
+    <string name="log_meal_place_locate">Add the place where I am</string>
+    <string name="log_meal_place_locating">Looking for where you are…</string>
+    <string name="log_meal_place_minutes">%1$s · %2$d min</string>
+    <string name="log_meal_place_name">Name of the place</string>
+    <string name="log_meal_place_new">New place</string>
+    <string name="log_meal_place_unknown">Position not found: the place cannot go on your map.</string>
     <string name="log_meal_portion">Portion</string>
     <string name="log_meal_price">Price</string>
     <string name="log_meal_price_suffix">FCFA</string>

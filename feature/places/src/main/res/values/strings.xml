@@ -1,5 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="places_text">Bientôt ici : les lieux où tu manges.</string>
-    <string name="places_title">Carte</string>
+    <string name="place_back">Retour</string>
+    <string name="place_dishes">Plats et prix</string>
+    <string name="place_go">Y aller</string>
+    <string name="place_hours">Horaires</string>
+    <string name="place_hours_error">Écris les heures comme 7:00 - 22:00.</string>
+    <string name="place_hours_range">%1$s – %2$s</string>
+    <string name="place_hours_sheet">Horaires (comme 7:00 - 22:00)</string>
+    <string name="place_hours_unknown">À noter</string>
+    <string name="place_last_price">Dernier prix noté le %1$s</string>
+    <string name="place_log_meal">Noter un repas</string>
+    <string name="place_missing">Ce lieu n\'est plus sur ta carte.</string>
+    <string name="place_note">Ajouté sur ta carte quand tu as noté un repas acheté ici. Les prix se mettent à jour à chaque fois.</string>
+    <string name="place_open_until">Ouvert jusqu\'à %1$s</string>
+    <string name="place_opens_at">Fermé · ouvre à %1$s</string>
+    <string name="place_title">Lieu</string>
+    <string name="place_walk">%1$d min à pied</string>
+    <plurals name="place_visits">
+        <item quantity="one">%1$d visite ce mois-ci</item>
+        <item quantity="other">%1$d visites ce mois-ci</item>
+    </plurals>
+    <string name="places_closed">fermé</string>
+    <string name="places_dishes_price">%1$s · environ %2$s</string>
+    <string name="places_empty">Aucun lieu pour l\'instant. Note un repas acheté : son lieu apparaîtra ici.</string>
+    <string name="places_filter_near">Moins de 10 min</string>
+    <string name="places_filter_open">Ouvert</string>
+    <string name="places_map_attribution">© OpenStreetMap</string>
+    <string name="places_minutes">%1$d min</string>
+    <string name="places_open">ouvert</string>
+    <string name="places_price">%1$s FCFA</string>
+    <string name="places_title">Où manger</string>
+    <string name="places_to_try">À essayer</string>
 </resources>

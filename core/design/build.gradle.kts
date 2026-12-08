@@ -16,5 +16,6 @@ dependencies {
     implementation(libs.coil.compose)
     // The notification permission, asked from the screens.
     implementation(libs.androidx.activity.compose)
-    implementation(libs.coil.network.okhttp)
+    // Its OkHttp is also the client of the map tiles (`tiopHttpClient`), so the features see it.
+    api(libs.coil.network.okhttp)
 }

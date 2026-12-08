@@ -5,9 +5,14 @@ import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.meal.FakeMealLogger
 import com.tiop.core.data.meal.MealEntry
 import com.tiop.core.data.meal.MealGuess
+import com.tiop.core.data.place.FakeLocationReader
+import com.tiop.core.data.place.FakePlaceRepository
 import com.tiop.core.engine.meal.PortionSize
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.place.GeoPoint
+import com.tiop.core.engine.place.Place
+import com.tiop.core.engine.place.PlaceRulesImpl
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.equality.shouldBeEqualToComparingFields
@@ -32,6 +37,8 @@ internal class LogMealViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val dishes = FakeDishRepository()
     private val logger = FakeMealLogger()
+    private val places = FakePlaceRepository()
+    private val location = FakeLocationReader()
 
     @BeforeEach
     fun setUp() {
@@ -144,6 +151,7 @@ internal class LogMealViewModelTest {
                 size = PortionSize.Large,
                 bought = false,
                 priceFcfa = null,
+                placeId = null,
                 cookedPortions = 3,
             )
             viewModel.uiState.value.saved.shouldBeTrue()
@@ -171,6 +179,60 @@ internal class LogMealViewModelTest {
     }
 
     /** Returns the view model of a meal of the dish [dishId] cooked in [cookedPortions] portions, if any. */
+    @Nested
+    inner class OnLocate {
+        @Test
+        fun `should pick the place the user stands at`() = runTest(dispatcher) {
+            // given
+            places.save(
+                Place(
+                    id = "my-place-id",
+                    name = "my-name",
+                    position = GeoPoint(latitude = 3.8480, longitude = 11.5021),
+                    opensAt = null,
+                    closesAt = null,
+                    toTry = false,
+                ),
+            )
+            location.position = GeoPoint(latitude = 3.8481, longitude = 11.5021)
+            val viewModel = viewModel(dishId = null, cookedPortions = 0)
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            viewModel.place.onLocate()
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.place.chosenId shouldBe "my-place-id"
+        }
+    }
+
+    @Nested
+    inner class OnSaveAtANewPlace {
+        @Test
+        fun `should create the place named where the user stands`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "my-name"))
+            location.position = GeoPoint(latitude = 3.8480, longitude = 11.5021)
+            val viewModel = viewModel(dishId = "my-dish-id", cookedPortions = 0)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            advanceUntilIdle()
+            viewModel.onBoughtSelected(true)
+            viewModel.place.onLocate()
+            advanceUntilIdle()
+            viewModel.place.onPlaceNameChange("Chez Mama Rose")
+
+            // when
+            viewModel.onSave()
+            advanceUntilIdle()
+
+            // then
+            val place = places.saved.value.values.single()
+            place.name shouldBe "Chez Mama Rose"
+            logger.logged.single().placeId shouldBe place.id
+        }
+    }
+
     private fun viewModel(dishId: String?, cookedPortions: Int) = LogMealViewModel(
         savedStateHandle = SavedStateHandle(
             listOfNotNull(
@@ -180,6 +242,9 @@ internal class LogMealViewModelTest {
         ),
         dishes = dishes,
         logger = logger,
+        places = places,
+        location = location,
+        rules = PlaceRulesImpl(),
     )
 
     /** Returns a recipe of the dish [id] named [name], without lines. */

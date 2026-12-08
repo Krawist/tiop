@@ -41,4 +41,7 @@ internal object DatabaseModule {
 
     @Provides
     fun providePantryDao(database: TiopDatabase) = database.pantryDao()
+
+    @Provides
+    fun providePlaceDao(database: TiopDatabase) = database.placeDao()
 }

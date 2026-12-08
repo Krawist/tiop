@@ -15,6 +15,10 @@ internal interface MealDao {
     @Query("SELECT * FROM meal_logs WHERE userId = :userId AND eatenAt >= :from AND eatenAt < :to ORDER BY eatenAt")
     fun observeBetween(userId: String, from: Instant, to: Instant): Flow<List<MealLogEntity>>
 
+    /** The meals of [userId] bought at the place [placeId], by time, again after each change. */
+    @Query("SELECT * FROM meal_logs WHERE userId = :userId AND placeId = :placeId ORDER BY eatenAt")
+    fun observeAt(userId: String, placeId: String): Flow<List<MealLogEntity>>
+
     /** Returns the meal [id] of [userId], or `null` when there is none. */
     @Query("SELECT * FROM meal_logs WHERE userId = :userId AND id = :id")
     suspend fun get(userId: String, id: String): MealLogEntity?

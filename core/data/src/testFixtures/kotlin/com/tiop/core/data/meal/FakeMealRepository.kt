@@ -17,6 +17,9 @@ class FakeMealRepository : MealRepository {
 
     override suspend fun getMeal(id: String): MealLog? = meals.value[id]
 
+    override fun mealsAt(placeId: String): Flow<List<MealLog>> =
+        meals.map { saved -> saved.values.filter { it.placeId == placeId }.sortedBy { it.eatenAt } }
+
     override suspend fun save(meal: MealLog) {
         meals.value += meal.id to meal
     }

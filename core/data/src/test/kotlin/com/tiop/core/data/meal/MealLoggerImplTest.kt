@@ -87,6 +87,7 @@ internal class MealLoggerImplTest {
                     size = PortionSize.Large,
                     bought = true,
                     priceFcfa = 2_500,
+                    placeId = null,
                     cookedPortions = null,
                 ),
             )
@@ -120,6 +121,7 @@ internal class MealLoggerImplTest {
                     size = PortionSize.Normal,
                     bought = false,
                     priceFcfa = null,
+                    placeId = null,
                     cookedPortions = null,
                 ),
             )
@@ -142,6 +144,7 @@ internal class MealLoggerImplTest {
                     size = PortionSize.Normal,
                     bought = false,
                     priceFcfa = null,
+                    placeId = null,
                     cookedPortions = 4,
                 ),
             )
@@ -166,6 +169,7 @@ internal class MealLoggerImplTest {
                     size = PortionSize.Normal,
                     bought = false,
                     priceFcfa = null,
+                    placeId = null,
                     cookedPortions = 1,
                 ),
             )
