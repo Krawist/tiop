@@ -48,7 +48,7 @@ internal class CatalogueBuilderImplTest {
             // then
             result.catalogue.version shouldBe 3
             result.catalogue.recipes.map { it.dish.id } shouldContainExactly listOf("my-source-my-external-id")
-            result.report.cameroonian shouldContainExactly listOf("my-name")
+            result.report.cameroonian.toList() shouldContainExactly listOf("my-source-my-external-id" to "my-name")
         }
 
         @Test

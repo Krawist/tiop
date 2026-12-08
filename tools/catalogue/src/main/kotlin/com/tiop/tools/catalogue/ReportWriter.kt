@@ -25,7 +25,9 @@ internal fun reportMarkdown(report: BuildReport): String = buildString {
     appendLine()
     appendLine("## Cameroonian dishes (${report.cameroonian.size})")
     appendLine()
-    report.cameroonian.sorted().forEach { appendLine("- $it") }
+    report.cameroonian.entries.sortedBy { it.value }.forEach { (id, name) ->
+        appendLine("- $name${if (id in report.completeIds) "" else " (nutrition incomplete)"}")
+    }
     appendLine()
     appendLine("## Merges (${report.merges.size})")
     appendLine()

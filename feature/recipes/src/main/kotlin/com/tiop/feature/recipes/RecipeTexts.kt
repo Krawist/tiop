@@ -29,6 +29,7 @@ internal fun recipeMeta(item: RecipeItem): String {
 internal fun sourceName(source: String): String = when (source) {
     "themealdb" -> "TheMealDB"
     "wikibooks" -> "Wikibooks"
+    "tiop" -> "Tiop"
     "user" -> stringResource(R.string.recipes_source_user)
     else -> source
 }

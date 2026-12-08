@@ -17,13 +17,15 @@ private const val CATALOGUE_DIR = "core/data/src/main/assets/catalogue"
 private const val PICKS = "tools/catalogue/picks.json"
 private const val REFUSED = "tools/catalogue/refused-merges.json"
 private const val REPORT = "docs/catalogue-report.md"
+private const val TIOP_RECIPES = "tools/catalogue/tiop-recipes.json"
 
 // What the sources gave, kept out of the repository; `--cached` builds from it without crawling again.
 private const val CRAWL_DIR = "tools/catalogue/build/crawl"
 
 /**
  * Builds the base catalogue: `./gradlew :tools:catalogue:run --args="<version> [--cached]"`. Crawls TheMealDB and the
- * Wikibooks Cookbook (or, with `--cached`, reads the last crawl), normalizes and merges, then writes
+ * Wikibooks Cookbook (or, with `--cached`, reads the last crawl), adds the Cameroonian recipes written for Tiop
+ * (`tiop-recipes.json`), normalizes and merges, then writes
  * `catalogue-v<version>.json` into the app's assets, in place of the older versions, and the review report into
  * `docs/`.
  */
@@ -38,7 +40,8 @@ internal fun main(args: Array<String>) {
             sources = listOf(
                 WikibooksCookbookSource(http = http, onSkip = { title, reason -> skipped += "$title: $reason" }),
                 TheMealDbSource(http = http),
-            ).map { CachedRecipeSource(source = it, file = File(CRAWL_DIR, "${it.id}.json"), reuse = reuse) },
+            ).map { CachedRecipeSource(source = it, file = File(CRAWL_DIR, "${it.id}.json"), reuse = reuse) } +
+                TiopKitchenSource(File(TIOP_RECIPES)),
             inputs = BuildInputs(
                 aliases = AliasTableImpl().load(),
                 ingredients = File(FOOD_TABLES).listFiles().orEmpty()

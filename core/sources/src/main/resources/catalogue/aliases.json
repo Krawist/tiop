@@ -268,6 +268,18 @@
    "canGrams": null
   },
   {
+   "ingredientId": "fao-02_041",
+   "names": [
+    "bobolo",
+    "bâton de manioc",
+    "chikwangue",
+    "miondo"
+   ],
+   "density": null,
+   "pieceGrams": 400,
+   "canGrams": null
+  },
+  {
    "ingredientId": "fao-02_019",
    "names": [
     "yam",
@@ -765,6 +777,17 @@
    "canGrams": null
   },
   {
+   "ingredientId": "fao-06_013",
+   "names": [
+    "njansang",
+    "djansang",
+    "akpi"
+   ],
+   "density": 0.5,
+   "pieceGrams": null,
+   "canGrams": null
+  },
+  {
    "ingredientId": "fao-06_002",
    "names": [
     "coconut",
@@ -841,6 +864,17 @@
     "ground pepper",
     "poivre",
     "poivre noir"
+   ],
+   "density": 0.5,
+   "pieceGrams": null,
+   "canGrams": null
+  },
+  {
+   "ingredientId": "fao-13_014",
+   "names": [
+    "white pepper",
+    "poivre blanc",
+    "poivre de penja"
    ],
    "density": 0.5,
    "pieceGrams": null,
@@ -1055,6 +1089,33 @@
    "canGrams": null
   },
   {
+   "ingredientId": "fao-04_008",
+   "names": [
+    "eru",
+    "okok",
+    "feuilles d'eru",
+    "feuilles d'okok",
+    "gnetum",
+    "okazi"
+   ],
+   "density": null,
+   "pieceGrams": null,
+   "canGrams": null
+  },
+  {
+   "ingredientId": "fao-04_023",
+   "names": [
+    "morelle",
+    "morelle noire",
+    "huckleberry",
+    "njama njama",
+    "zom"
+   ],
+   "density": null,
+   "pieceGrams": null,
+   "canGrams": null
+  },
+  {
    "ingredientId": "fao-04_009",
    "names": [
     "cocoyam leaves",
@@ -1119,6 +1180,55 @@
    ],
    "density": null,
    "pieceGrams": 60,
+   "canGrams": null
+  },
+  {
+   "ingredientId": "fao-05_040",
+   "names": [
+    "palm nuts",
+    "palm nut",
+    "palm fruit",
+    "noix de palme",
+    "palm nut cream",
+    "crème de noix de palme",
+    "jus de noix de palme",
+    "sauce graine"
+   ],
+   "density": 1.0,
+   "pieceGrams": null,
+   "canGrams": 400
+  },
+  {
+   "ingredientId": "fao-01_007",
+   "names": [
+    "fresh corn",
+    "maïs frais",
+    "épi de maïs"
+   ],
+   "density": 0.75,
+   "pieceGrams": 150,
+   "canGrams": null
+  },
+  {
+   "ingredientId": "fao-09_021",
+   "names": [
+    "carp",
+    "carpe"
+   ],
+   "density": null,
+   "pieceGrams": null,
+   "canGrams": null
+  },
+  {
+   "ingredientId": "fao-07_021",
+   "names": [
+    "tripe",
+    "beef tripe",
+    "tripes",
+    "tripes de bœuf"
+   ],
+   "density": null,
+   "pieceGrams": null,
    "canGrams": null
   },
   {
@@ -3213,6 +3323,16 @@
     "nigella seeds",
     "fenugreek",
     "asafoetida",
+    "mbongo",
+    "épices mbongo",
+    "pèbè",
+    "pebe",
+    "kanwa",
+    "sel gemme",
+    "feuilles de banane",
+    "banana leaves",
+    "rondelle",
+    "mbongo spice",
     "menthe",
     "basilic",
     "coriandre",

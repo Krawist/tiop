@@ -13,7 +13,7 @@ import com.tiop.core.engine.normalize.LineMatch
  * @property servingsAssumed Dishes whose source gave no servings, so 4 were assumed.
  * @property merges What was merged into what.
  * @property completeIds Dishes whose every line has an ingredient and grams, so their nutrition is complete.
- * @property cameroonian Names of the Cameroonian dishes of the catalogue.
+ * @property cameroonian The name of each Cameroonian dish of the catalogue, by dish ID.
  * @property total How many recipes the catalogue holds.
  */
 internal data class BuildReport(
@@ -24,6 +24,6 @@ internal data class BuildReport(
     val servingsAssumed: List<String>,
     val merges: List<RecipeMerge>,
     val completeIds: Set<String>,
-    val cameroonian: List<String>,
+    val cameroonian: Map<String, String>,
     val total: Int,
 )

@@ -128,7 +128,7 @@ internal fun RecipeIngredients(detail: RecipeDetail, onFewerPeople: (() -> Unit)
     }
 }
 
-/** Draws where the recipe comes from, with its licence and a link to its page. */
+/** Draws where the recipe comes from, with its licence and a link to its page when it has one. */
 @Composable
 internal fun RecipeSource(detail: RecipeDetail) {
     val uriHandler = LocalUriHandler.current
@@ -140,7 +140,12 @@ internal fun RecipeSource(detail: RecipeDetail) {
                 style = TiopTheme.type.caption,
                 color = TiopTheme.inkMuted,
             )
-            TiopTextLink(text = stringResource(R.string.recipe_source), onClick = { uriHandler.openUri(origin.url) })
+            // A recipe written for Tiop has no page of its own.
+            if (origin.url.isNotBlank()) {
+                TiopTextLink(text = stringResource(R.string.recipe_source), onClick = {
+                    uriHandler.openUri(origin.url)
+                })
+            }
         }
     }
 }

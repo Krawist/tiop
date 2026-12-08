@@ -1,0 +1,305 @@
+[
+  {
+    "id": "eru",
+    "name": "Eru",
+    "servings": 6,
+    "minutes": 90,
+    "category": "Beef",
+    "ingredients": [
+      "500 g d'eru",
+      "500 g de waterleaf",
+      "400 g de bœuf",
+      "150 g de poisson fumé",
+      "60 g de crevettes séchées",
+      "250 ml d'huile de palme",
+      "2 piments",
+      "2 cubes maggi",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Coupe le bœuf en morceaux et fais-le cuire 40 minutes dans un litre d'eau salée avec un cube.",
+      "Lave le waterleaf, coupe-le finement et lave l'eru, déjà coupé en fines lanières.",
+      "Ajoute le poisson fumé nettoyé et les crevettes séchées écrasées au bœuf, puis le waterleaf. Laisse cuire 10 minutes : il rend son eau.",
+      "Ajoute l'eru petit à petit en remuant, puis l'huile de palme, les piments et le second cube.",
+      "Laisse mijoter 20 minutes à feu doux en remuant souvent, jusqu'à ce que l'huile remonte. Goûte et sale.",
+      "Sers chaud avec du water fufu ou du gari."
+    ]
+  },
+  {
+    "id": "koki",
+    "name": "Koki",
+    "servings": 6,
+    "minutes": 180,
+    "category": "Vegetarian",
+    "ingredients": [
+      "500 g de niébé",
+      "200 ml d'huile de palme",
+      "200 g de feuilles de macabo",
+      "2 piments",
+      "1 cube maggi",
+      "1 cuillère à café de sel",
+      "8 feuilles de banane"
+    ],
+    "steps": [
+      "Fais tremper le niébé une nuit dans l'eau froide, puis frotte-le entre tes mains pour retirer les peaux.",
+      "Mixe le niébé avec les piments et un peu d'eau jusqu'à une pâte lisse et épaisse.",
+      "Chauffe l'huile de palme quelques minutes sans la faire fumer, laisse-la tiédir, puis verse-la dans la pâte en battant.",
+      "Ajoute les feuilles de macabo coupées finement, le cube écrasé et le sel, puis mélange bien.",
+      "Passe les feuilles de banane sur la flamme pour les assouplir, verse la pâte dessus et ferme bien les paquets.",
+      "Fais cuire à la vapeur 2 heures dans une marmite couverte, en ajoutant de l'eau si besoin.",
+      "Sers avec du plantain mûr ou du macabo bouilli."
+    ]
+  },
+  {
+    "id": "mbongo-tchobi",
+    "name": "Mbongo tchobi",
+    "servings": 4,
+    "minutes": 60,
+    "category": "Seafood",
+    "ingredients": [
+      "1 kg de carpe",
+      "2 cuillères à soupe d'épices mbongo",
+      "2 oignons",
+      "3 gousses d'ail",
+      "20 g de gingembre",
+      "2 tomates",
+      "50 ml d'huile végétale",
+      "1 cuillère à café de poivre de penja",
+      "2 cubes maggi",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Nettoie la carpe, coupe-la en tranches et sale-la légèrement.",
+      "Grille les épices mbongo à sec jusqu'à ce qu'elles noircissent, puis écrase-les.",
+      "Mixe les oignons, l'ail, le gingembre et les tomates avec les épices mbongo et le poivre : la pâte doit être noire.",
+      "Fais revenir cette pâte 10 minutes dans l'huile, puis ajoute un demi-litre d'eau et les cubes.",
+      "Pose les tranches de poisson dans la sauce et laisse cuire 20 minutes à feu doux sans remuer, pour que le poisson reste entier.",
+      "Sers avec du plantain ou du macabo bouilli."
+    ]
+  },
+  {
+    "id": "poulet-dg",
+    "name": "Poulet DG",
+    "servings": 6,
+    "minutes": 75,
+    "category": "Chicken",
+    "ingredients": [
+      "1 poulet",
+      "4 plantains mûrs",
+      "2 carottes",
+      "200 g de haricots verts",
+      "1 poivron vert",
+      "1 poivron rouge",
+      "2 oignons",
+      "3 tomates",
+      "3 gousses d'ail",
+      "20 g de gingembre",
+      "1 poireau",
+      "150 ml d'huile végétale",
+      "2 cubes maggi",
+      "1 cuillère à café de sel",
+      "1 cuillère à café de poivre"
+    ],
+    "steps": [
+      "Coupe le poulet en morceaux et frotte-le avec l'ail et le gingembre écrasés, le sel et le poivre.",
+      "Fais cuire le poulet 20 minutes dans un peu d'eau avec un cube, puis égoutte-le en gardant le bouillon.",
+      "Fais dorer les morceaux de poulet dans l'huile, puis réserve-les.",
+      "Coupe les plantains en rondelles en biais et fais-les frire dans la même huile jusqu'à ce qu'ils soient dorés.",
+      "Fais revenir les oignons, le poireau et les tomates coupés dans deux cuillères d'huile, puis ajoute les carottes en bâtonnets, les haricots verts et les poivrons en lanières.",
+      "Ajoute le bouillon, le second cube et le poulet, puis laisse cuire 10 minutes : les légumes doivent rester croquants.",
+      "Ajoute les plantains, mélange doucement et laisse 5 minutes sur le feu avant de servir."
+    ]
+  },
+  {
+    "id": "sanga",
+    "name": "Sanga",
+    "servings": 4,
+    "minutes": 60,
+    "category": "Vegetarian",
+    "ingredients": [
+      "600 g de maïs frais",
+      "500 g de morelle",
+      "1 boîte de crème de noix de palme",
+      "1 cuillère à soupe de sucre",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Égrène le maïs frais et écrase-le grossièrement au mortier ou au mixeur.",
+      "Lave la morelle, fais-la bouillir 10 minutes et égoutte-la en la pressant pour enlever l'amertume.",
+      "Délaye la crème de noix de palme dans un demi-litre d'eau et porte à ébullition.",
+      "Ajoute la morelle, puis le maïs en remuant, et laisse cuire 30 minutes à feu doux en remuant souvent.",
+      "Sale, sucre si tu aimes, et sers quand le sanga est épais."
+    ]
+  },
+  {
+    "id": "kondre",
+    "name": "Kondrè",
+    "servings": 6,
+    "minutes": 90,
+    "category": "Goat",
+    "ingredients": [
+      "1 kg de viande de chèvre",
+      "6 plantains verts",
+      "3 tomates",
+      "2 oignons",
+      "4 gousses d'ail",
+      "20 g de gingembre",
+      "1 poireau",
+      "20 g de persil",
+      "1 cuillère à soupe de pèbè",
+      "100 ml d'huile de palme",
+      "2 cubes maggi",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Coupe la viande en morceaux et fais-la cuire 40 minutes dans un litre d'eau avec un oignon, le sel et un cube.",
+      "Mixe les tomates, le second oignon, l'ail, le gingembre, le poireau, le persil et le pèbè.",
+      "Épluche les plantains verts et coupe chacun en trois morceaux.",
+      "Ajoute à la viande les plantains, la purée d'épices, l'huile de palme et le second cube, puis assez d'eau pour les couvrir.",
+      "Laisse mijoter 30 minutes à couvert, jusqu'à ce que les plantains soient tendres et la sauce épaisse."
+    ]
+  },
+  {
+    "id": "achu-sauce-jaune",
+    "name": "Achu et sauce jaune",
+    "servings": 6,
+    "minutes": 150,
+    "category": "Beef",
+    "ingredients": [
+      "1500 g de taro",
+      "300 g de bœuf",
+      "300 g de tripes",
+      "100 g de poisson fumé",
+      "200 ml d'huile de palme",
+      "1 cuillère à café de kanwa",
+      "1 cuillère à café de poivre blanc",
+      "2 cubes maggi",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Fais cuire le bœuf et les tripes coupés 1 heure dans un litre d'eau avec le sel et un cube. Ajoute le poisson fumé à la fin.",
+      "Lave le taro sans l'éplucher et fais-le bouillir 45 minutes, jusqu'à ce qu'un couteau y entre sans forcer.",
+      "Épluche le taro encore chaud et pile-le avec un peu d'eau de cuisson jusqu'à une pâte lisse et élastique.",
+      "Dissous le kanwa dans un verre d'eau tiède et laisse reposer, puis garde l'eau claire.",
+      "Verse l'huile de palme dans un grand bol, puis ajoute l'eau de kanwa petit à petit en remuant : la sauce devient jaune et épaisse.",
+      "Ajoute le bouillon de la viande, le poivre et le second cube en remuant, puis la viande et le poisson.",
+      "Sers l'achu en creusant un puits au milieu, la sauce jaune versée dedans."
+    ]
+  },
+  {
+    "id": "okok",
+    "name": "Okok",
+    "servings": 6,
+    "minutes": 60,
+    "category": "Vegetarian",
+    "ingredients": [
+      "500 g d'okok",
+      "300 g de pâte d'arachide",
+      "1 boîte de crème de noix de palme",
+      "1 cuillère à soupe de sucre",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Lave l'okok, déjà coupé en fines lanières, et pile-le un peu pour l'attendrir.",
+      "Délaye la crème de noix de palme dans un litre d'eau et porte à ébullition 15 minutes.",
+      "Ajoute la pâte d'arachide délayée dans un peu d'eau, puis l'okok, en remuant.",
+      "Laisse cuire 30 minutes à feu doux en remuant souvent, jusqu'à ce que la sauce épaississe.",
+      "Sale, sucre si tu aimes, et sers avec du bâton de manioc."
+    ]
+  },
+  {
+    "id": "corn-chaff",
+    "name": "Corn chaff",
+    "servings": 6,
+    "minutes": 150,
+    "category": "Vegetarian",
+    "ingredients": [
+      "500 g de maïs",
+      "300 g de haricots",
+      "100 ml d'huile de palme",
+      "2 oignons",
+      "3 tomates",
+      "1 piment",
+      "2 cubes maggi",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Fais tremper le maïs et les haricots une nuit dans l'eau froide.",
+      "Fais-les cuire ensemble 1 heure 30 dans beaucoup d'eau, jusqu'à ce que les grains soient tendres, puis égoutte en gardant un peu d'eau.",
+      "Fais revenir les oignons et les tomates coupés dans l'huile de palme avec le piment écrasé et les cubes, 10 minutes.",
+      "Ajoute le maïs et les haricots, un peu d'eau de cuisson et le sel, puis laisse mijoter 15 minutes en remuant."
+    ]
+  },
+  {
+    "id": "bobolo",
+    "name": "Bobolo",
+    "servings": 8,
+    "minutes": 180,
+    "category": "Side",
+    "ingredients": [
+      "2 kg de manioc",
+      "10 feuilles de banane"
+    ],
+    "steps": [
+      "Épluche le manioc, coupe-le en morceaux et fais-le tremper 3 jours dans l'eau, jusqu'à ce qu'il devienne mou.",
+      "Retire les fibres du milieu, puis écrase ou mixe le manioc en une pâte fine.",
+      "Mets la pâte dans un sac en tissu et presse-la sous un poids une nuit pour enlever l'eau.",
+      "Pétris la pâte, puis roule-la en bâtons serrés dans les feuilles de banane passées sur la flamme, attachés avec une ficelle.",
+      "Fais bouillir les bâtons 2 heures dans une grande marmite d'eau.",
+      "Laisse refroidir avant de servir. Le bobolo se garde plusieurs jours dans ses feuilles."
+    ]
+  },
+  {
+    "id": "sauce-arachide-poulet",
+    "name": "Sauce d'arachide au poulet",
+    "servings": 6,
+    "minutes": 75,
+    "category": "Chicken",
+    "ingredients": [
+      "1 kg de cuisses de poulet",
+      "400 g d'arachides",
+      "3 tomates",
+      "2 oignons",
+      "2 gousses d'ail",
+      "20 g de gingembre",
+      "1 piment",
+      "50 ml d'huile végétale",
+      "2 cubes maggi",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Grille les arachides à sec, retire les peaux, puis mixe-les avec un peu d'eau en une pâte lisse.",
+      "Frotte le poulet avec l'ail et le gingembre écrasés et le sel, puis fais-le dorer dans l'huile.",
+      "Ajoute les oignons et les tomates coupés, le piment et les cubes, et laisse cuire 10 minutes.",
+      "Délaye la pâte d'arachide dans un litre d'eau et verse-la sur le poulet.",
+      "Laisse mijoter 40 minutes à feu doux en remuant souvent pour que la sauce n'attache pas, jusqu'à ce que l'huile remonte.",
+      "Sers avec du riz, du plantain ou du macabo."
+    ]
+  },
+  {
+    "id": "mbanga-soup",
+    "name": "Mbanga soup",
+    "servings": 6,
+    "minutes": 75,
+    "category": "Seafood",
+    "ingredients": [
+      "2 boîtes de crème de noix de palme",
+      "600 g de poisson",
+      "100 g de poisson fumé",
+      "50 g de crevettes séchées",
+      "1 oignon",
+      "2 piments",
+      "2 cuillères à soupe de njansang",
+      "1 cuillère à soupe de pèbè",
+      "2 cubes maggi",
+      "1 cuillère à café de sel"
+    ],
+    "steps": [
+      "Délaye la crème de noix de palme dans un litre d'eau et fais-la bouillir 30 minutes, jusqu'à ce qu'elle épaississe et que l'huile remonte.",
+      "Écrase le njansang, le pèbè, les piments et l'oignon en une pâte.",
+      "Ajoute la pâte d'épices, les crevettes séchées écrasées, le poisson fumé et les cubes, puis laisse cuire 10 minutes.",
+      "Pose le poisson coupé en tranches dans la soupe et laisse cuire 15 minutes à feu doux sans remuer.",
+      "Goûte, sale et sers avec du plantain bouilli ou du water fufu."
+    ]
+  }
+]

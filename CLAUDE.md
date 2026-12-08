@@ -467,3 +467,10 @@ one depending on the other.
   with « Sur internet », « Tiop cherche sur internet… » or the offline line. « Pour toi »: « Nouveautés », the recipes
   discovered made in an hour or less. `DiscoveryWorker` fetches six random recipes a week on Wi-Fi while charging.
   Checked on the S23 (`docs/blockers.md`).
+- [x] **TIO-43** — twelve Cameroonian dishes written for Tiop in `tools/catalogue/tiop-recipes.json` (`TiopRecipe`,
+  French lines and steps): eru, koki, mbongo tchobi, poulet DG, sanga, kondrè, achu et sauce jaune, okok, corn chaff,
+  bobolo, sauce d'arachide au poulet, mbanga soup. `TiopKitchenSource` (source `tiop`, area « Cameroonian »,
+  attribution « Tiop », no URL: the recipe page hides « Voir la source ») is one more source of the catalogue tool.
+  New aliases for the local foods, with the closest food where the tables lack one (`docs/blockers.md`). Catalogue
+  version 2: 1 967 recipes, 930 with complete nutrition, every Tiop recipe complete; the report marks the Cameroonian
+  dishes whose nutrition is incomplete. To be reviewed by the user.

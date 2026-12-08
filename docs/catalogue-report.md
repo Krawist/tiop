@@ -1,28 +1,41 @@
 # Catalogue build report
 
-- Recipes: 1956 after merges (wikibooks 1203, themealdb 790).
-- Complete nutrition: 916 of 1956 (46 %).
+- Recipes: 1967 after merges (wikibooks 1203, themealdb 790, tiop 12).
+- Complete nutrition: 930 of 1967 (47 %).
 - Servings assumed: 1840.
-- Skipped pages: 45.
+- Skipped pages: 0.
 
-## Cameroonian dishes (10)
+## Cameroonian dishes (22)
 
-- Accra Cassava (Cameroonian Cassava Fritters)
+- Accra Cassava (Cameroonian Cassava Fritters) (nutrition incomplete)
+- Achu et sauce jaune
+- Bobolo
 - Cameroon Koki Corn
-- Ekwang (Cameroonian Taro Leaf Stew)
-- Eru And Water Fufu
+- Corn chaff
+- Ekwang (Cameroonian Taro Leaf Stew) (nutrition incomplete)
+- Eru
+- Eru And Water Fufu (nutrition incomplete)
+- Koki
+- Kondrè
 - Kwacoco (Cameroonian Steamed Taro Bundles)
-- Mbong Tchobi (Cameroonian Spicy Black Stew)
-- Mbongo Tchobi (Cameroonian Black Stew)
+- Mbanga soup
+- Mbong Tchobi (Cameroonian Spicy Black Stew) (nutrition incomplete)
+- Mbongo Tchobi (Cameroonian Black Stew) (nutrition incomplete)
+- Mbongo tchobi
 - Ndole (Cameroonian Bitter Leaf and Peanut Soup)
-- Sangah (Cameroonian Corn and Cassava Leaf)
+- Okok
+- Poulet DG
+- Sanga
+- Sangah (Cameroonian Corn and Cassava Leaf) (nutrition incomplete)
+- Sauce d'arachide au poulet
 - Sese Plaintains (Cameroonian Plantain Stew)
 
-## Merges (34)
+## Merges (35)
 
 Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 
 - `wikibooks-cookbook-waakyne-ghanaian-rice-and-beans` ← `wikibooks-cookbook-waakye-ghanian-rice-and-beans`
+- `tiop-mbanga-soup` ← `wikibooks-cookbook-banga-soup`
 - `wikibooks-cookbook-anzac-biscuits-i` ← `themealdb-53111`
 - `wikibooks-cookbook-apple-pie-i` ← `wikibooks-cookbook-apple-pie-ii`
 - `wikibooks-cookbook-banana-bread-ii` ← `wikibooks-cookbook-banana-bread-i`
@@ -57,7 +70,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - `themealdb-53296` ← `themealdb-53314`
 - `themealdb-53215` ← `themealdb-52963`
 
-## Unmatched ingredients (1738 lines, 706 names)
+## Unmatched ingredients (1727 lines, 695 names)
 
 - 734 × «  »
 - 56 × « n/a »
@@ -182,12 +195,9 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « rougag »
 - 1 × « homi »
 - 1 × « njangsa seeds »
-- 1 × « ground mbongo spice »
-- 1 × « eru leaf »
 - 1 × « cow skin »
 - 1 × « dried utazi leaves »
 - 1 × « njansan seeds »
-- 1 × « mbongo spice »
 - 1 × « dried hibiscus   petals »
 - 1 × « whole pigeons »
 - 1 × « jar of grape leaves in brine »
@@ -209,8 +219,11 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « dried millet stalk leaves »
 - 1 × « fresh animal blood »
 - 1 × « seitan »
+- 1 × « bags of frozen mixed vegetables »
+- 1 × « agushi seeds »
+- 1 × « bazeen dough »
 
-## Low-confidence matches (6749 lines, 3451 names)
+## Low-confidence matches (6750 lines, 3458 names)
 
 - 144 × « salt to taste » → `fao-13_015`
 - 119 × « white granulated sugar » → `fao-13_002`
@@ -282,7 +295,6 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 11 × « salt or to taste » → `fao-13_015`
 - 11 × « canola oil » → `fao-11_010`
 - 11 × « clear honey » → `fao-13_001`
-- 10 × « white pepper » → `fao-13_014`
 - 10 × « pita bread » → `fao-01_046`
 - 10 × « siccated coconut » → `fao-06_002`
 - 10 × « ripe tomatoes » → `fao-04_021`
@@ -314,6 +326,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 8 × « red cabbage » → `fao-04_005`
 - 8 × « raw king prawns » → `fao-09_059`
 - 8 × « sliced garlic clove » → `fao-04_015`
+- 8 × « cubes maggi » → `fao-13_008`
 - 7 × « salt and pepper to taste » → `fao-13_014`
 - 7 × « uncooked rice » → `fao-01_036`
 - 7 × « fresh cilantro »
@@ -361,52 +374,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 6 × « yellow pepper » → `fao-13_014`
 - 5 × « semolina flour » → `fao-01_043`
 - 5 × « fresh spinach » → `fao-04_057`
-- 5 × « banana leaves » → `fao-05_028`
+- 5 × « ground beef or lamb » → `fao-07_023`
 
 ## Skipped pages
 
-- Cookbook:Algerian White Chicken Vermicelli Soup (Chorba Beida): no ingredients or no procedure
-- Cookbook:Umm Ali (Egyptian Bread Pudding): no ingredients or no procedure
-- Cookbook:Kunafa Bil Ashta (Egyptian Clotted Cream Pastry): no ingredients or no procedure
-- Cookbook:Tibs (Ethiopian Sauteed Meat and Vegetables): no ingredients or no procedure
-- Cookbook:Maraq: no ingredients or no procedure
-- Cookbook:Chicken Omelet: no ingredients or no procedure
-- Cookbook:Mufete: no ingredients or no procedure
-- Cookbook:Edikang Ikong: no ingredients or no procedure
-- Cookbook:Achi Jollof: no ingredients or no procedure
-- Cookbook:Abak Atama Soup: no ingredients or no procedure
-- Cookbook:Ator mboro: no ingredients or no procedure
-- Cookbook:Egusi soup: no ingredients or no procedure
-- Cookbook:Asa iwa: no ingredients or no procedure
-- Cookbook:Nigerian Oha Soup (Ora Soup): no ingredients or no procedure
-- Cookbook:Nigerian Achicha Ede (Cocoyam Porridge): no ingredients or no procedure
-- Cookbook:Mmong ikong (water leaf soup): no ingredients or no procedure
-- Cookbook:Ikokore: no ingredients or no procedure
-- Cookbook:Nigerian Okra and Stew soup: no ingredients or no procedure
-- Cookbook:Nigerian suya: no ingredients or no procedure
-- Cookbook:Nigerian Oto mboro recipe: no ingredients or no procedure
-- Cookbook:Nigerian peper soup: no ingredients or no procedure
-- Cookbook:Obe Ata: no ingredients or no procedure
-- Cookbook:Ofada rice: no ingredients or no procedure
-- Cookbook:Ofada Stew: no ingredients or no procedure
-- Cookbook:Pupuru (Nigerian Cassava Swallow): no ingredients or no procedure
-- Cookbook:Thiebou Yapp: no ingredients or no procedure
-- Cookbook:Sombi: no ingredients or no procedure
-- Cookbook:Sabaayad: no ingredients or no procedure
-- Cookbook:Mieliepap (South African Maize Porridge): no ingredients or no procedure
-- Cookbook:Matoke and Beef Stew: no ingredients or no procedure
-- Cookbook:Katogo (Ugandan Mixed Breakfast Vegetables): no ingredients or no procedure
-- Cookbook:Nyama Yemombe (Zimbabwean Beef Stew): no ingredients or no procedure
-- Cookbook:Bife de tartaruga: no ingredients or no procedure
-- Cookbook:Bolinhos de mandioca com mel: no ingredients or no procedure
-- Cookbook:Mukhbaza: no ingredients or no procedure
-- Cookbook:Tagine: no ingredients or no procedure
-- Cookbook:Americanized Eggplant Parmesan: no ingredients or no procedure
-- Cookbook:Basic Polenta: no ingredients or no procedure
-- Cookbook:Chicken Broth II: no ingredients or no procedure
-- Cookbook:Cirdingis (Chechen Meat and Dumplings): no ingredients or no procedure
-- Cookbook:Mediterranean Grilled Tuna: no ingredients or no procedure
-- Cookbook:Perfect Three Course Dinner: no ingredients or no procedure
-- Cookbook:Puerto Rican Chicken Soup (Asopao): no ingredients or no procedure
-- Cookbook:Roasted Pork Shoulder (Pernil Asado): no ingredients or no procedure
-- Cookbook:Sourdough Starter: no ingredients or no procedure

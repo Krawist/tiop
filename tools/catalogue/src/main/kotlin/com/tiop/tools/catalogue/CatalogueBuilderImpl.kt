@@ -51,7 +51,10 @@ internal class CatalogueBuilderImpl(
                 servingsAssumed = all.filter(NormalizedRecipe::servingsAssumed).map { it.recipe.dish.id },
                 merges = merged.merges,
                 completeIds = merged.recipes.filter(::isComplete).map { it.dish.id }.toSet(),
-                cameroonian = merged.recipes.filter { it.dish.area == CAMEROONIAN }.map { it.dish.name },
+                cameroonian = merged.recipes.filter { it.dish.area == CAMEROONIAN }.associate {
+                    it.dish.id to
+                        it.dish.name
+                },
                 total = merged.recipes.size,
             ),
         )

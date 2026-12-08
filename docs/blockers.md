@@ -36,7 +36,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   Wikimedia for a thumbnail (`Special:FilePath/{file}?width=600`) in the crawl would save data.
 - **Chip of the base cuisine (TIO-17).** The ticket lists a chip for the base cuisine (« Camerounais »). It is left
   out for now: the app does not sort dishes by cuisine, and the catalogue gives an area to few of them. It can come
-  back with TIO-43.
+  back later: TIO-43 gave twelve dishes the area « Cameroonian », but the app still does not sort by cuisine.
 - **Lint and a « % » in a text (TIO-37).** `lintDebug` reports `goal_gain_muscle_effect` (« 10 % ») as a bad format
   string. The text is never formatted, so it shows well; `formatted="false"` on it would silence lint. Lint is not
   in the required checks.
@@ -100,3 +100,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   Most Wikibooks recipes have no time, and « Nouveautés » keeps only those made in an hour or less: it stays empty
   until the sources give recipes with a time. « Garder la recette » was not touched on the phone, to keep its
   catalogue as it is; the tests cover it. The offline line was not checked on the phone (no airplane mode).
+
+- TIO-43: the twelve Cameroonian recipes of `tools/catalogue/tiop-recipes.json` were written by Claude for Tiop and
+  wait for the user's review (quantities, steps, names). The tables lack three Cameroonian foods, so their nutrition
+  uses the closest food: eru and okok (Gnetum leaves) count as cassava leaves, morelle as amaranth leaves, njansang
+  as egusi; mbongo spices, pèbè and kanwa count as 0 g, like other spices. Catalogue version 2 imported on the S23 in
+  about 35 seconds, with the twelve dishes. Opening one on the phone was stopped when another app came to the front.
+  The Wikibooks Cookbook keeps its own Eru, Mbongo Tchobi and Sangah, with incomplete nutrition, beside these ones.
