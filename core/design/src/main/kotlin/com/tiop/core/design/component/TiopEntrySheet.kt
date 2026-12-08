@@ -3,18 +3,9 @@ package com.tiop.core.design.component
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import com.tiop.core.design.R
 import kotlinx.coroutines.launch
 
 /**
@@ -40,37 +31,20 @@ fun TiopEntrySheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
-    val focus = remember { FocusRequester() }
-    var text by remember { mutableStateOf(initial) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var saving by remember { mutableStateOf(false) }
-    val save: () -> Unit = {
-        scope.launch {
-            saving = true
-            error = onSave(text)
-            saving = false
-            if (error == null) {
-                sheetState.hide()
-                onDismiss()
-            }
-        }
-    }
     TiopBottomSheet(title = title, onDismiss = onDismiss, modifier = modifier, sheetState = sheetState) {
-        TiopTextField(
-            value = text,
-            onValueChange = {
-                text = it
-                error = null
-            },
+        TiopSaveField(
             label = title,
-            modifier = Modifier.focusRequester(focus),
+            initial = initial,
+            onSave = onSave,
+            onSaved = {
+                scope.launch {
+                    sheetState.hide()
+                    onDismiss()
+                }
+            },
             suffix = suffix,
-            error = error,
             keyboardType = keyboardType,
             secret = secret,
-            onDone = { if (!saving) save() },
         )
-        TiopPrimaryButton(text = stringResource(R.string.entry_save), onClick = save, enabled = !saving)
     }
-    LaunchedEffect(Unit) { focus.requestFocus() }
 }

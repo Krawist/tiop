@@ -26,11 +26,17 @@ internal interface SettingsActions {
     /** Checks the Claude key the user pasted and saves it once Anthropic accepts it. */
     suspend fun saveClaudeKey(text: String): KeyCheck
 
-    /** Saves the Claude model the user wrote; returns `false` for an empty one. */
-    fun saveClaudeModel(text: String): Boolean
+    /** Forgets the Claude key. */
+    fun clearClaudeKey()
+
+    /** Saves the Claude [model] the user chose. */
+    fun onClaudeModelSelected(model: String)
 
     /** Saves the Gemini key the user pasted when it looks like one. */
     suspend fun saveGeminiKey(text: String): KeyCheck
+
+    /** Forgets the Gemini key. */
+    fun clearGeminiKey()
 
     /** Returns at most a few ingredients whose name contains [text], to keep one out of the dishes. */
     suspend fun searchIngredients(text: String): List<Ingredient>

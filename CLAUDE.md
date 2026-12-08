@@ -220,7 +220,9 @@ one depending on the other.
   (`AiCapability` → `AiRoute`: Claude, Gemini for videos, else none) and `ClaudeClient.ask(instructions, prompt,
   answerType)`, on anthropic-java with structured outputs from a Kotlin class and server-side fallbacks
   (`fallbacksDefault`). The model is a preference, `claude-fable-5-2` by default. Réglages « Intelligence
-  artificielle »: Claude, Modèle Claude, Gemini, IA du téléphone (« Bientôt »). `TiopEntrySheet` now saves through a
+  artificielle »: three rows, Claude, Gemini and IA du téléphone, each with what it is used for under its name; each
+  opens a sheet with its hidden key field (`TiopSaveField`), « Supprimer la clé » once saved, and for Claude the list
+  of models (`ClaudeModel`, Fable 5.2 to Haiku 5.5). `TiopEntrySheet` now saves through a
   `suspend (String) -> String?` (the error, or `null` once saved) and can hide a secret. Each capability interface
   (`RecipeNormalizer`, `SuggestionWriter`…) comes with the ticket that uses it. Not yet called with a real key.
 - [x] **TIO-08** — `Exclusion` (ingredient, preparation or `null` for every form) in Room (`exclusions`, version 3),

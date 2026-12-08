@@ -184,8 +184,9 @@ private fun SettingsSheetContent(
             onDismiss = onDismiss,
         )
         SettingsSheet.Exclusion -> ExclusionSheet(actions = actions, onDismiss = onDismiss)
-        SettingsSheet.ClaudeKey, SettingsSheet.ClaudeModel, SettingsSheet.GeminiKey ->
-            AiSheet(sheet = sheet, model = uiState.ai?.claudeModel.orEmpty(), actions = actions, onDismiss = onDismiss)
+        SettingsSheet.Claude, SettingsSheet.Gemini, SettingsSheet.PhoneAi -> uiState.ai?.let {
+            AiSheet(sheet = sheet, ai = it, actions = actions, onDismiss = onDismiss)
+        }
     }
 }
 
@@ -304,9 +305,13 @@ private object PreviewActions : SettingsActions {
 
     override suspend fun saveClaudeKey(text: String) = KeyCheck.Accepted
 
-    override fun saveClaudeModel(text: String) = true
+    override fun clearClaudeKey() = Unit
+
+    override fun onClaudeModelSelected(model: String) = Unit
 
     override suspend fun saveGeminiKey(text: String) = KeyCheck.Accepted
+
+    override fun clearGeminiKey() = Unit
 
     override suspend fun searchIngredients(text: String) = emptyList<Ingredient>()
 

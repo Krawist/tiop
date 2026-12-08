@@ -23,11 +23,13 @@ import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 
 private val RowMinHeight = 48.dp
+private val SubtitleGap = 2.dp
 
 /**
  * One row of a [TiopCard]: its [label] on the left and its [value] on the right, separated from the next row by a
  * divider unless it is the [last] one.
  *
+ * @param subtitle A line under the [label] that says what the row is for; `null` for none.
  * @param value What the row is set to, such as « Classique »; `null` for none.
  * @param onClick What a touch on the row does; `null` when it cannot be touched.
  */
@@ -35,6 +37,7 @@ private val RowMinHeight = 48.dp
 fun TiopListRow(
     label: String,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     value: String? = null,
     last: Boolean = false,
     onClick: (() -> Unit)? = null,
@@ -52,7 +55,10 @@ fun TiopListRow(
             horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = label, style = type.row, color = palette.ink, modifier = Modifier.weight(1f))
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SubtitleGap)) {
+                Text(text = label, style = type.row, color = palette.ink)
+                subtitle?.let { Text(text = it, style = type.subtitle, color = TiopTheme.inkMuted) }
+            }
             value?.let {
                 Text(text = it, style = type.bodySmall, color = TiopTheme.inkMuted, textAlign = TextAlign.End)
             }

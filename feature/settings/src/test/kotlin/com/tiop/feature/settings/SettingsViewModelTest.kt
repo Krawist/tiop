@@ -14,6 +14,7 @@ import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -178,9 +179,9 @@ internal class SettingsViewModelTest {
     }
 
     @Nested
-    inner class SaveClaudeModel {
+    inner class OnClaudeModelSelected {
         @Test
-        fun `should save the model without its spaces`() = runTest {
+        fun `should save the chosen model`() = runTest {
             // given
             val viewModel = SettingsViewModel(
                 preferences = preferences,
@@ -191,16 +192,19 @@ internal class SettingsViewModelTest {
             )
 
             // when
-            val saved = viewModel.saveClaudeModel(" claude-sonnet-5-5 ")
+            viewModel.onClaudeModelSelected("claude-sonnet-5-5")
 
             // then
-            saved.shouldBeTrue()
             preferences.claudeModel.value shouldBe "claude-sonnet-5-5"
         }
+    }
 
+    @Nested
+    inner class ClearClaudeKey {
         @Test
-        fun `should refuse an empty model`() = runTest {
+        fun `should forget the key`() = runTest {
             // given
+            keys.saveClaudeKey("sk-ant-my-key")
             val viewModel = SettingsViewModel(
                 preferences = preferences,
                 profiles = profiles,
@@ -210,11 +214,10 @@ internal class SettingsViewModelTest {
             )
 
             // when
-            val saved = viewModel.saveClaudeModel("  ")
+            viewModel.clearClaudeKey()
 
             // then
-            saved.shouldBeFalse()
-            preferences.claudeModel.value shouldBe "claude-fable-5-2"
+            keys.savedClaudeKey.value.shouldBeNull()
         }
     }
 

@@ -95,13 +95,19 @@ internal class SettingsViewModel @Inject constructor(
 
     override suspend fun saveClaudeKey(text: String): KeyCheck = keys.saveClaudeKey(text)
 
-    override fun saveClaudeModel(text: String): Boolean {
-        val model = text.trim().takeIf { it.isNotEmpty() }
-        model?.let { viewModelScope.launch { preferences.setClaudeModel(it) } }
-        return model != null
+    override fun clearClaudeKey() {
+        viewModelScope.launch { keys.clearClaudeKey() }
+    }
+
+    override fun onClaudeModelSelected(model: String) {
+        viewModelScope.launch { preferences.setClaudeModel(model) }
     }
 
     override suspend fun saveGeminiKey(text: String): KeyCheck = keys.saveGeminiKey(text)
+
+    override fun clearGeminiKey() {
+        viewModelScope.launch { keys.clearGeminiKey() }
+    }
 
     override suspend fun searchIngredients(text: String): List<Ingredient> =
         text.trim().takeIf { it.isNotEmpty() }?.let { ingredients.search(text = it, limit = SEARCH_LIMIT) }.orEmpty()

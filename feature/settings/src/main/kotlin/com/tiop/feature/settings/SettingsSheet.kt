@@ -17,14 +17,14 @@ internal enum class SettingsSheet {
     /** The choice of the display style. */
     Style,
 
-    /** The entry of the Claude key. */
-    ClaudeKey,
+    /** Claude: its key and its model. */
+    Claude,
 
-    /** The entry of the Claude model. */
-    ClaudeModel,
+    /** Gemini: its key. */
+    Gemini,
 
-    /** The entry of the Gemini key. */
-    GeminiKey,
+    /** The phone's own model. */
+    PhoneAi,
 
     /** The search of a food to keep out of the dishes. */
     Exclusion,
