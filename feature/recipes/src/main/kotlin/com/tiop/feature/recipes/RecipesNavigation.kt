@@ -23,6 +23,9 @@ internal data object RecipesRoute
 @Serializable
 internal data class RecipeRoute(val dishId: String)
 
+/** Opens the page of the recipe of the dish [dishId]. */
+fun NavController.navigateToRecipe(dishId: String) = navigate(RecipeRoute(dishId = dishId))
+
 /**
  * The cooking mode of one recipe.
  *

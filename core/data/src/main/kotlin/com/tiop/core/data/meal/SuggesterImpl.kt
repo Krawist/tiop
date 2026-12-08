@@ -21,7 +21,7 @@ internal class SuggesterImpl @Inject constructor(
     private val preferences: UserPreferencesRepository,
     private val engine: SuggestionEngine,
 ) : Suggester {
-    override fun suggestions(date: LocalDate, minutes: Int?): Flow<Suggestions?> {
+    override fun suggestions(date: LocalDate, minutes: Int?, available: List<String>): Flow<Suggestions?> {
         val week = combine(review.state, review.rhythm) { state, rhythm -> state to rhythm }
         return combine(
             candidates.candidates,
@@ -40,6 +40,7 @@ internal class SuggesterImpl @Inject constructor(
                     rhythm = rhythm.firstOrNull { it.weekday == date.dayOfWeek },
                     minutes = minutes,
                     cuisine = cuisine,
+                    available = available,
                 ),
             )
         }

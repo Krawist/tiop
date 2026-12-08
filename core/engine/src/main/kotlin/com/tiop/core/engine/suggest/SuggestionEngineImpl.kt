@@ -2,6 +2,7 @@ package com.tiop.core.engine.suggest
 
 import com.tiop.core.engine.catalogue.ExclusionRules
 import com.tiop.core.engine.model.Cuisine
+import com.tiop.core.engine.text.searchKey
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -14,6 +15,10 @@ private const val PROTEIN_MISSING = 2
 private const val CUISINE = 1
 private const val QUICK_DAY = 2
 private const val NUTRITION_KNOWN = 1
+
+// Each line of a dish that uses a food the user has adds this much, up to three lines.
+private const val AVAILABLE_LINE = 2
+private const val AVAILABLE_LINES = 3
 
 // Green vegetables are due from the second day without.
 private const val GREENS_DUE_DAYS = 2
@@ -94,7 +99,16 @@ class SuggestionEngineImpl @Inject constructor(private val exclusions: Exclusion
             CUISINE.takeIf { inCuisine(area = dish.area, cuisine = input.cuisine) },
             QUICK_DAY.takeIf { busyDay(input) && (dish.prepMinutes ?: Int.MAX_VALUE) <= QUICK_MINUTES },
             NUTRITION_KNOWN.takeIf { candidate.nutritionKnown },
+            AVAILABLE_LINE * linesWithAvailable(candidate = candidate, available = input.available),
         ).sumOf { it ?: 0 }
+    }
+
+    /** Returns how many lines of the [candidate], up to three, use a food the user said they have. */
+    private fun linesWithAvailable(candidate: SuggestionCandidate, available: List<String>): Int {
+        val foods = available.map(::searchKey).filter { it.isNotBlank() }
+        return candidate.summary.ingredients
+            .count { line -> searchKey(line.text).let { text -> foods.any { it in text } } }
+            .coerceAtMost(AVAILABLE_LINES)
     }
 
     /** Returns why the [candidate] is suggested, the most pressing reason it answers first. */

@@ -358,3 +358,14 @@ one depending on the other.
   (`MealModule`, `WeekRulesModule`). `IngredientRepository.getAll` queries by chunks of 500 (999 values at most
   before Android 11). Left: the pantry (TIO-27) and the places (TIO-28) in the score; the sentence by a model
   (`SuggestionWriter`) once a key is set.
+- [x] **TIO-25** — « Aujourd'hui » in `:feature:today`: `TiopGreeting` with the mascot (52 dp) in the mood of the week
+  and Réglages; `TiopSuggestionCard` (soft colour of the mood in Classic, glass in Glass): the dish, « 20 min · À
+  cuisiner » or « Il en reste · À réchauffer », the fixed sentence of its `SuggestionReason`, « Ok, je cuisine » (the
+  recipe page, `navigateToRecipe`) or « Je mange les restes » (« Enregistrer un repas »), and « Autre chose »; once a
+  main meal is logged today, the card says so with « Enregistrer un autre repas » (the summary of the day is TIO-39).
+  « Ta semaine »: `TiopWeekStrip` (a day is balanced with a main meal of green and protein; today circled) and the
+  rows « Légumes verts » (leaf, plantain from two days, tomato from three), « Protéines », « Restes » (`TiopListRow`
+  now takes a `valueColor`). « Autre chose »: the three alternatives with their `TiopTag`, then `TiopAskField`
+  (typed or dictated with `RecognizerIntent`): « 25 min » limits the time, each food named raises the dishes using it
+  (`SuggestionInput.available`). Checked on the S23. Left: « J'y vais » for a dish to buy (TIO-28), the sentence by a
+  model.

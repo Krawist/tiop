@@ -146,6 +146,35 @@ internal class SuggestionEngineImplTest {
         }
 
         @Test
+        fun `should prefer a dish that uses the foods the user has`() {
+            // given
+            val withTuna = candidate(id = "my-dish-id-2", green = false, protein = false)
+            val input = input(
+                candidates = listOf(
+                    candidate(id = "my-dish-id-1", green = false, protein = false),
+                    withTuna.copy(
+                        summary = withTuna.summary.copy(
+                            ingredients = listOf(
+                                DishIngredient(
+                                    ingredientId = null,
+                                    gramsPerPortion = null,
+                                    preparation = null,
+                                    text = "1 can Tuna",
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ).copy(available = listOf("thon", "tuna"))
+
+            // when
+            val suggestions = engine.suggest(input).shouldNotBeNull()
+
+            // then
+            suggestions.main.dishId shouldBe "my-dish-id-2"
+        }
+
+        @Test
         fun `should give the same suggestion for the same input`() {
             // given
             val input =

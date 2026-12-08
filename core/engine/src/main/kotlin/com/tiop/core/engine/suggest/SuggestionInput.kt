@@ -18,6 +18,8 @@ import java.time.LocalDate
  * @property rhythm How the user usually eats on this day of the week; `null` before enough history.
  * @property minutes The time the user has to cook, in minutes; `null` when not said.
  * @property cuisine The user's base cuisine; `null` when not chosen.
+ * @property available Foods the user says they have, such as « thon » or « plantain », which raise the dishes that
+ *   use them; empty when they said nothing.
  */
 data class SuggestionInput(
     val date: LocalDate,
@@ -28,4 +30,5 @@ data class SuggestionInput(
     val rhythm: RhythmStat?,
     val minutes: Int?,
     val cuisine: Cuisine?,
+    val available: List<String> = emptyList(),
 )

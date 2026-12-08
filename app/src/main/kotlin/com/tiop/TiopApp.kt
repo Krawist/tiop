@@ -31,6 +31,7 @@ import com.tiop.feature.onboarding.onboardingGraph
 import com.tiop.feature.places.PlacesGraph
 import com.tiop.feature.places.placesGraph
 import com.tiop.feature.recipes.RecipesGraph
+import com.tiop.feature.recipes.navigateToRecipe
 import com.tiop.feature.recipes.recipesGraph
 import com.tiop.feature.settings.navigateToSettings
 import com.tiop.feature.settings.settingsGraph
@@ -90,7 +91,11 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
             }
         },
     )
-    todayGraph(onOpenSettings = { navController.navigateToSettings() })
+    todayGraph(
+        onOpenSettings = { navController.navigateToSettings() },
+        onCook = { navController.navigateToRecipe(it) },
+        onLogMeal = { navController.navigateToLogMeal() },
+    )
     recipesGraph(
         navController = navController,
         onCooked = { dishId, people -> navController.navigateToLogMeal(dishId = dishId, cookedPortions = people) },

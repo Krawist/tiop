@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,6 +36,8 @@ private val SubtitleGap = 2.dp
  *   none. An empty text keeps the column, so the labels of a list stay aligned.
  * @param subtitle A line under the [label] that says what the row is for; `null` for none.
  * @param value What the row is set to, such as « Classique »; `null` for none.
+ * @param valueColor The colour of the [value] when it tells a state, such as tomato for an alert; `null` for the
+ *   muted ink of a plain value.
  * @param onClick What a touch on the row does; `null` when it cannot be touched.
  */
 @Composable
@@ -44,6 +47,7 @@ fun TiopListRow(
     leading: String? = null,
     subtitle: String? = null,
     value: String? = null,
+    valueColor: Color? = null,
     last: Boolean = false,
     onClick: (() -> Unit)? = null,
 ) {
@@ -73,7 +77,18 @@ fun TiopListRow(
                 subtitle?.let { Text(text = it, style = type.subtitle, color = TiopTheme.inkMuted) }
             }
             value?.let {
-                Text(text = it, style = type.bodySmall, color = TiopTheme.inkMuted, textAlign = TextAlign.End)
+                Text(
+                    text = it,
+                    style = if (valueColor ==
+                        null
+                    ) {
+                        type.bodySmall
+                    } else {
+                        type.label.copy(fontSize = type.bodySmall.fontSize)
+                    },
+                    color = valueColor ?: TiopTheme.inkMuted,
+                    textAlign = TextAlign.End,
+                )
             }
         }
         if (!last) CardDivider()

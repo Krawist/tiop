@@ -1,6 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="today_ask_label">Or tell me what you have</string>
+    <string name="today_ask_placeholder">tuna, eggs, plantain, 25 min</string>
+    <string name="today_cook">Ok, I\'ll cook</string>
+    <string name="today_dictate">Dictate</string>
+    <string name="today_eat_leftover">I\'ll eat the leftovers</string>
+    <string name="today_greens">Green vegetables</string>
+    <string name="today_greens_days">%1$d days ago</string>
+    <string name="today_greens_none">Not yet</string>
+    <string name="today_greens_today">Today</string>
+    <string name="today_greens_yesterday">Yesterday</string>
+    <string name="today_leftover_line">%1$s · %2$s</string>
+    <string name="today_leftovers">Leftovers</string>
+    <string name="today_leftovers_none">None</string>
+    <string name="today_log_another">Log another meal</string>
+    <string name="today_logged_label">Your meal today</string>
+    <string name="today_logged_meta">Logged</string>
+    <string name="today_logged_text">Noted. Your summary of the day is coming soon.</string>
+    <string name="today_meta_cook">%1$s · To cook</string>
+    <string name="today_meta_leftover">Some left · To warm up</string>
+    <string name="today_minutes">%1$d min</string>
+    <string name="today_none_text">The catalogue is getting ready, or nothing fits. Tell me what you have.</string>
+    <string name="today_none_title">No idea for now</string>
+    <string name="today_other">Something else</string>
+    <string name="today_other_subtitle">Three ideas that keep your week balanced.</string>
+    <string name="today_other_title">Something else</string>
+    <plurals name="today_portions">
+        <item quantity="one">%1$s portion</item>
+        <item quantity="other">%1$s portions</item>
+    </plurals>
+    <string name="today_protein">Protein</string>
+    <plurals name="today_protein_missing">
+        <item quantity="one">Missing in %1$d meal</item>
+        <item quantity="other">Missing in %1$d meals</item>
+    </plurals>
+    <string name="today_protein_ok">Ok</string>
+    <string name="today_reason_greens">It has green vegetables: %1$d days without any.</string>
+    <string name="today_reason_greens_none">It has green vegetables, a good start.</string>
+    <string name="today_reason_leftover">There is some left, still good: nothing to cook today.</string>
+    <string name="today_reason_protein">Rich in protein, which was missing lately.</string>
+    <string name="today_reason_quick">Quick to make, for a busy day.</string>
+    <string name="today_reason_variety">A change from the last days.</string>
     <string name="today_settings">Settings</string>
-    <string name="today_text">Coming soon: what you eat today.</string>
+    <string name="today_suggestion_label">Today\'s idea</string>
+    <string name="today_tag_greens">Vegetables</string>
+    <string name="today_tag_leftover">Leftovers</string>
+    <string name="today_tag_protein">Protein</string>
+    <string name="today_tag_quick">Quick</string>
+    <string name="today_tag_variety">New</string>
     <string name="today_title">Today</string>
+    <string name="today_to_cook">To cook</string>
+    <string name="today_week">Your week</string>
+    <string name="today_week_description">Your week: %1$d balanced days</string>
 </resources>
