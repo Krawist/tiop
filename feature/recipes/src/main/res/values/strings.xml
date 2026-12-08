@@ -161,4 +161,17 @@
     <string name="recipes_tab_all">Toutes les recettes</string>
     <string name="recipes_tab_for_you">Pour toi</string>
     <string name="recipes_title">Recettes</string>
+    <plurals name="share_added">
+        <item quantity="one">%d chose ajoutée.</item>
+        <item quantity="other">%d choses ajoutées.</item>
+    </plurals>
+    <string name="share_collection">Partager</string>
+    <string name="share_collections">Collections</string>
+    <string name="share_import">Importer</string>
+    <string name="share_intro">Un ami t\'envoie ceci. Garde ce que tu veux.</string>
+    <string name="share_not_tiop">Ce fichier n\'est pas un partage de Tiop.</string>
+    <string name="share_places">Lieux à essayer</string>
+    <string name="share_recipe">Partager la recette</string>
+    <string name="share_recipes">Recettes</string>
+    <string name="share_title">Un partage</string>
 </resources>

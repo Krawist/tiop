@@ -10,6 +10,7 @@ import com.tiop.feature.recipes.detail.RecipeRoute
 import com.tiop.feature.recipes.importing.ImportRequest
 import com.tiop.feature.recipes.importing.ImportRoute as ImportScreenRoute
 import com.tiop.feature.recipes.pantry.PantryRoute
+import com.tiop.feature.recipes.sharing.ImportFileRoute as ImportFileScreenRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -47,6 +48,17 @@ internal data object PantryRoute
  */
 @Serializable
 internal data class ImportRoute(val link: String? = null, val imageUri: String? = null)
+
+/**
+ * « Un partage »: a Tiop file a friend sent.
+ *
+ * @property uri The content address of the file.
+ */
+@Serializable
+internal data class ImportFileRoute(val uri: String)
+
+/** Opens « Un partage » for the Tiop file at [uri], opened or shared from another app. */
+fun NavController.navigateToImportFile(uri: String) = navigate(ImportFileRoute(uri = uri))
 
 /** Opens « Importer une recette » for the [request], a link or a photo shared to Tiop or chosen in « Recettes ». */
 fun NavController.navigateToImport(request: ImportRequest) =
@@ -90,6 +102,7 @@ fun NavGraphBuilder.recipesGraph(
             onOpenSettings = onOpenSettings,
         )
     }
+    composable<ImportFileRoute> { ImportFileScreenRoute(onClose = { navController.popBackStack() }) }
     // « Voir ce que je peux cuisiner » goes back to « Pour toi », where « Avec ce que tu as » is.
     composable<PantryRoute> {
         PantryRoute(onBack = { navController.popBackStack() }, onSeeDishes = { navController.popBackStack() })

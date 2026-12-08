@@ -10,8 +10,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -24,12 +26,15 @@ import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopTabSwitch
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
+import com.tiop.core.design.share.sendTiopFile
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.feature.recipes.collections.CollectionChips
 import com.tiop.feature.recipes.collections.CollectionsViewModel
+import com.tiop.feature.recipes.sharing.ShareViewModel
 import io.github.krawist.design.glass.GlassScreen
+import kotlinx.coroutines.launch
 
 /** « Recettes » with its view model; [onOpenRecipe] and [onCook] receive the dish touched. */
 @Composable
@@ -37,7 +42,10 @@ internal fun RecipesRoute(
     links: RecipesLinks,
     viewModel: RecipesViewModel = hiltViewModel(),
     collections: CollectionsViewModel = hiltViewModel(),
+    share: ShareViewModel = hiltViewModel(),
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // « Découvrir » opens the recipe it found once.
     LaunchedEffect(state.opened) {
@@ -52,7 +60,19 @@ internal fun RecipesRoute(
         actions = viewModel,
         links = links,
         collection = chosen.selected?.dishIds,
-        collections = { CollectionChips(state = chosen, viewModel = collections) },
+        collections = {
+            CollectionChips(
+                state = chosen,
+                viewModel = collections,
+                onShare = { collection ->
+                    scope.launch {
+                        share.collectionFile(collection.id)?.let {
+                            context.sendTiopFile(text = it, name = collection.name)
+                        }
+                    }
+                },
+            )
+        },
     )
 }
 

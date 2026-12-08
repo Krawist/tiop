@@ -8,5 +8,6 @@ import com.tiop.feature.today.reminder.ReminderTarget
  *
  * @property reminder The screen a reminder or an import notification asks for; `null` for none.
  * @property shared What another app shared to import, a link or a photo; `null` for none.
+ * @property file The address of a Tiop file a friend sent, opened with Tiop; `null` for none.
  */
-internal data class AppOpening(val reminder: ReminderTarget?, val shared: ImportRequest?)
+internal data class AppOpening(val reminder: ReminderTarget?, val shared: ImportRequest?, val file: String?)

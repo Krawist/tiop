@@ -31,7 +31,7 @@ internal class MainViewModel @Inject constructor(
             MainUiState.Ready(onboardingCompleted = onboardingCompleted, style = style, mood = week.mood)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), MainUiState.Loading)
 
-    private val asked = MutableStateFlow(AppOpening(reminder = null, shared = null))
+    private val asked = MutableStateFlow(AppOpening(reminder = null, shared = null, file = null))
 
     /**
      * What a notification or another app asks to open, until its screen is open; kept here rather than in the
@@ -49,9 +49,14 @@ internal class MainViewModel @Inject constructor(
         asked.update { it.copy(shared = request) }
     }
 
+    /** Asks to open the Tiop file at [uri] a friend sent. */
+    fun onFile(uri: String) {
+        asked.update { it.copy(file = uri) }
+    }
+
     /** Forgets what was asked, once its screen is open. */
     fun onOpened() {
-        asked.value = AppOpening(reminder = null, shared = null)
+        asked.value = AppOpening(reminder = null, shared = null, file = null)
     }
 
     /** Remembers that the user went through « Bienvenue ». */

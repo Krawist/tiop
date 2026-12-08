@@ -17,14 +17,19 @@ import com.tiop.core.design.component.TiopEntrySheet
 import com.tiop.core.design.component.TiopFilterChip
 import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.theme.TiopSpacing
+import com.tiop.core.engine.model.RecipeCollection
 import com.tiop.feature.recipes.R
 
 /**
- * Draws the collections as chips, one to choose as a filter, then « Renommer » and « Supprimer la collection » for the
- * one chosen; nothing when the user has no collection.
+ * Draws the collections as chips, one to choose as a filter, then « Partager » ([onShare]), « Renommer » and
+ * « Supprimer la collection » for the one chosen; nothing when the user has no collection.
  */
 @Composable
-internal fun CollectionChips(state: CollectionsUiState, viewModel: CollectionsViewModel) {
+internal fun CollectionChips(
+    state: CollectionsUiState,
+    viewModel: CollectionsViewModel,
+    onShare: (RecipeCollection) -> Unit,
+) {
     var renaming by rememberSaveable { mutableStateOf(false) }
     if (state.collections.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
@@ -40,8 +45,9 @@ internal fun CollectionChips(state: CollectionsUiState, viewModel: CollectionsVi
                     )
                 }
             }
-            state.selected?.let {
+            state.selected?.let { selected ->
                 Row(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space4)) {
+                    TiopTextLink(text = stringResource(R.string.share_collection), onClick = { onShare(selected) })
                     TiopTextLink(text = stringResource(R.string.collections_rename), onClick = { renaming = true })
                     TiopTextLink(text = stringResource(R.string.collections_delete), onClick = viewModel::onDelete)
                 }

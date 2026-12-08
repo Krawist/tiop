@@ -566,3 +566,11 @@ one depending on the other.
   and the second one, none opens the search. The photo is kept with the meal (`MealEntry.photoUri`), which makes it an
   example. `LogMealTools` groups what the screen uses. Left: an on-device image embedding in place of the hash (a new
   library), the reference photos through the Files API, and a check with a real plate and a key.
+- [x] **TIO-52** — sharing with friends through a file: `SharedBundle` (recipes with their origins, collections,
+  places; nothing personal), `SharedCollection`, `SharedPlace` and `ShareCodec` in `:core:sources` (`share/`);
+  `SharedFiles` in `:core:data` (`share/`: `ofRecipe`, `ofCollection`, `ofPlaces`, `read`, `import`; an imported
+  place comes as « À essayer », a recipe already on the phone is left as it is). `sendTiopFile` in `:core:design`
+  (`share/`, a `FileProvider` on the cache folder `shared/`) sends it through the share sheet. Links: « Partager la
+  recette » on the recipe page, « Partager » on a chosen collection, « Partager mes lieux » on « Carte ». A JSON file
+  opened or shared to Tiop opens « Un partage » (`ImportFileRoute(uri)`, `sharedFileOf`, `AppOpening.file`): what it
+  holds, all ticked, then « Importer ». Checked on the S23: a file of a collection and a place opened, not imported.

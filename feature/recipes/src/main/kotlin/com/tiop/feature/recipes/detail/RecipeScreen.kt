@@ -11,10 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -30,6 +32,7 @@ import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
+import com.tiop.core.design.share.sendTiopFile
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.DishStep
@@ -43,7 +46,9 @@ import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.recipes.R
 import com.tiop.feature.recipes.adapt.AdaptSheet
 import com.tiop.feature.recipes.collections.CollectionSheet
+import com.tiop.feature.recipes.sharing.ShareViewModel
 import io.github.krawist.design.glass.GlassScreen
+import kotlinx.coroutines.launch
 
 // The source of a recipe the model adapted from another.
 private const val ADAPTED = "adapted"
@@ -61,8 +66,11 @@ internal fun RecipeRoute(
     onCook: (factor: Double, people: Int) -> Unit,
     onOpenRecipe: (String) -> Unit,
     viewModel: RecipeViewModel = hiltViewModel(),
+    share: ShareViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var adapting by rememberSaveable { mutableStateOf(false) }
     var collecting by rememberSaveable { mutableStateOf(false) }
     if (collecting) CollectionSheet(dishId = dishId, onDismiss = { collecting = false })
@@ -91,6 +99,16 @@ internal fun RecipeRoute(
             onKeep = viewModel::onKeep,
             onAdapt = { adapting = true },
             onCollect = { collecting = true },
+            onShare = {
+                scope.launch {
+                    share.recipeFile(dishId)?.let { text ->
+                        context.sendTiopFile(
+                            text = text,
+                            name = (state as? RecipeUiState.Shown)?.detail?.name ?: dishId,
+                        )
+                    }
+                }
+            },
         ),
     )
 }
@@ -163,6 +181,7 @@ private fun LazyListScope.recipeEnd(detail: RecipeDetail, actions: RecipeActions
         TiopTextLink(text = stringResource(R.string.collections_add), onClick = actions.onCollect)
     }
     item(key = "send") { SendMenuLink(detail = detail) }
+    item(key = "share") { TiopTextLink(text = stringResource(R.string.share_recipe), onClick = actions.onShare) }
     item(key = "adapt") { TiopSecondaryButton(text = stringResource(R.string.adapt_button), onClick = actions.onAdapt) }
     item(key = "start") { TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook) }
 }
@@ -221,6 +240,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                     onKeep = {},
                     onAdapt = {},
                     onCollect = {},
+                    onShare = {},
                 ),
             )
         }

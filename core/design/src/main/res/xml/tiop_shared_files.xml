@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The folder of the Tiop files the user sends, in the cache of the app. -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+</paths>

@@ -13,8 +13,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -27,8 +29,10 @@ import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopFilterChip
 import com.tiop.core.design.component.TiopPlaceRow
+import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
+import com.tiop.core.design.share.sendTiopFile
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -36,6 +40,7 @@ import com.tiop.core.engine.place.GeoPoint
 import com.tiop.feature.places.map.MapPin
 import com.tiop.feature.places.map.PlaceMap
 import io.github.krawist.design.glass.GlassScreen
+import kotlinx.coroutines.launch
 
 private val MapHeight = 240.dp
 
@@ -43,18 +48,28 @@ private val MapHeight = 240.dp
 @Composable
 internal fun PlacesRoute(onOpenPlace: (String) -> Unit, viewModel: PlacesViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    PlacesScreen(state = state, onFilter = viewModel::onFilter, onOpenPlace = onOpenPlace)
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val name = stringResource(R.string.places_share_name)
+    PlacesScreen(
+        state = state,
+        onFilter = viewModel::onFilter,
+        onOpenPlace = onOpenPlace,
+        onShare = { scope.launch { context.sendTiopFile(text = viewModel.placesFile(), name = name) } },
+    )
 }
 
 /**
  * « Où manger »: the map of the neighbourhood with the numbered places, the filter chips, then the places in the
- * same order, each giving its identifier to [onOpenPlace]. A loader while they load.
+ * same order, each giving its identifier to [onOpenPlace], and « Partager mes lieux » ([onShare]). A loader while they
+ * load.
  */
 @Composable
 internal fun PlacesScreen(
     state: PlacesUiState,
     onFilter: (PlaceFilter) -> Unit,
     onOpenPlace: (String) -> Unit,
+    onShare: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -110,6 +125,7 @@ internal fun PlacesScreen(
                         toTryLabel = stringResource(R.string.places_to_try).takeIf { place.toTry },
                     )
                 }
+                item(key = "share") { TiopTextLink(text = stringResource(R.string.places_share), onClick = onShare) }
             }
         }
     }
@@ -162,6 +178,7 @@ private fun PlacesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                 ),
                 onFilter = {},
                 onOpenPlace = {},
+                onShare = {},
             )
         }
     }

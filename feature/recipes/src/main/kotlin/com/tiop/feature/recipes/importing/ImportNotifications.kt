@@ -68,3 +68,19 @@ fun sharedImportOf(intent: Intent?): ImportRequest? = intent?.takeIf { it.action
         else -> null
     }
 }
+
+/**
+ * Returns the address of the Tiop file another app opened or shared with Tiop, from the [intent]; `null` when it is
+ * not a file.
+ */
+fun sharedFileOf(intent: Intent?): String? = intent?.let {
+    val json = it.type == "application/json" || it.type == "application/octet-stream"
+    when {
+        it.action == Intent.ACTION_VIEW -> it.data?.toString()
+        it.action == Intent.ACTION_SEND && json -> {
+            @Suppress("DEPRECATION")
+            it.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM)?.toString()
+        }
+        else -> null
+    }
+}

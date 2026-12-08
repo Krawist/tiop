@@ -13,6 +13,7 @@ import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.feature.recipes.importing.importedDishOf
+import com.tiop.feature.recipes.importing.sharedFileOf
 import com.tiop.feature.recipes.importing.sharedImportOf
 import com.tiop.feature.today.reminder.ReminderTarget
 import com.tiop.feature.today.reminder.dismissReminders
@@ -67,6 +68,7 @@ internal class MainActivity : ComponentActivity() {
             dismissReminders(this)
         }
         importedDishOf(intent)?.let { viewModel.onReminder(ReminderTarget.Recipe(it)) }
-        sharedImportOf(intent)?.let(viewModel::onShared)
+        // A Tiop file comes first: it is shared as a file, never as a link or a photo.
+        sharedFileOf(intent)?.let(viewModel::onFile) ?: sharedImportOf(intent)?.let(viewModel::onShared)
     }
 }

@@ -15,11 +15,11 @@
     <string name="place_open_until">Open until %1$s</string>
     <string name="place_opens_at">Closed · opens at %1$s</string>
     <string name="place_title">Place</string>
-    <string name="place_walk">%1$d min on foot</string>
     <plurals name="place_visits">
         <item quantity="one">%1$d visit this month</item>
         <item quantity="other">%1$d visits this month</item>
     </plurals>
+    <string name="place_walk">%1$d min on foot</string>
     <string name="places_closed">closed</string>
     <string name="places_dishes_price">%1$s · about %2$s</string>
     <string name="places_empty">No place yet. Log a bought meal: its place will show here.</string>
@@ -28,6 +28,8 @@
     <string name="places_map_attribution">© OpenStreetMap</string>
     <string name="places_minutes">%1$d min</string>
     <string name="places_open">open</string>
+    <string name="places_share">Share my places</string>
+    <string name="places_share_name">My places</string>
     <string name="places_title">Where to eat</string>
     <string name="places_to_try">To try</string>
 </resources>

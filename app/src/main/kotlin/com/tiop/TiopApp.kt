@@ -37,6 +37,7 @@ import com.tiop.feature.places.PlacesGraph
 import com.tiop.feature.places.placesGraph
 import com.tiop.feature.recipes.RecipesGraph
 import com.tiop.feature.recipes.navigateToImport
+import com.tiop.feature.recipes.navigateToImportFile
 import com.tiop.feature.recipes.navigateToRecipe
 import com.tiop.feature.recipes.recipesGraph
 import com.tiop.feature.settings.SettingsGraph
@@ -69,9 +70,10 @@ internal fun TiopApp(
         )
         // A reminder opens its screen once Tiop is set up; « Bienvenue » comes first otherwise.
         LaunchedEffect(opening) {
-            if (uiState.onboardingCompleted && (opening.reminder != null || opening.shared != null)) {
+            if (uiState.onboardingCompleted && opening != AppOpening(reminder = null, shared = null, file = null)) {
                 opening.reminder?.let { navController.openReminder(it) }
                 opening.shared?.let { navController.navigateToImport(it) }
+                opening.file?.let { navController.navigateToImportFile(it) }
                 onOpened()
             }
         }

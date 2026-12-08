@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.place.LocationReader
 import com.tiop.core.data.place.PlaceReader
 import com.tiop.core.data.place.PlaceSummary
+import com.tiop.core.data.share.SharedFiles
 import com.tiop.core.engine.place.GeoPoint
 import com.tiop.core.engine.place.PlaceRules
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -33,6 +34,7 @@ internal class PlacesViewModel @Inject constructor(
     location: LocationReader,
     private val rules: PlaceRules,
     private val clock: Clock,
+    private val files: SharedFiles,
 ) : ViewModel() {
     private val filters = MutableStateFlow(emptySet<PlaceFilter>())
     private val me = flow {
@@ -56,6 +58,9 @@ internal class PlacesViewModel @Inject constructor(
     )
 
     /** Turns the [filter] on, or off when it was on. */
+    /** Returns the text of the Tiop file of every place the user saved, for a friend. */
+    suspend fun placesFile(): String = files.ofPlaces()
+
     fun onFilter(filter: PlaceFilter) {
         filters.update { if (filter in it) it - filter else it + filter }
     }

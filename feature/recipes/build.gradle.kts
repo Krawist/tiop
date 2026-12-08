@@ -8,6 +8,7 @@ android {
 
 dependencies {
     implementation(projects.core.data)
+    implementation(projects.core.sources)
     implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.work.runtime)
     ksp(libs.androidx.hilt.compiler)
