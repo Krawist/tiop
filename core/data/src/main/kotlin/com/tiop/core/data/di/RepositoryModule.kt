@@ -12,6 +12,8 @@ import com.tiop.core.data.meal.MealLogger
 import com.tiop.core.data.meal.MealLoggerImpl
 import com.tiop.core.data.meal.MealRepository
 import com.tiop.core.data.meal.MealRepositoryImpl
+import com.tiop.core.data.meal.WeekReview
+import com.tiop.core.data.meal.WeekReviewImpl
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.data.nutrition.NutritionProfileRepositoryImpl
 import com.tiop.core.data.preferences.UserPreferencesRepository
@@ -28,6 +30,9 @@ import dagger.hilt.components.SingletonComponent
 internal interface RepositoryModule {
     @Binds
     fun bindMealRepository(impl: MealRepositoryImpl): MealRepository
+
+    @Binds
+    fun bindWeekReview(impl: WeekReviewImpl): WeekReview
 
     @Binds
     fun bindMealLogger(impl: MealLoggerImpl): MealLogger

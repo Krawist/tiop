@@ -14,6 +14,12 @@ import com.tiop.core.engine.nutrition.DishNutrition
 import com.tiop.core.engine.nutrition.DishNutritionImpl
 import com.tiop.core.engine.nutrition.NutrientStatuses
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
+import com.tiop.core.engine.week.BalanceRules
+import com.tiop.core.engine.week.BalanceRulesImpl
+import com.tiop.core.engine.week.RhythmRules
+import com.tiop.core.engine.week.RhythmRulesImpl
+import com.tiop.core.engine.week.WeekJudge
+import com.tiop.core.engine.week.WeekJudgeImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -43,4 +49,13 @@ internal interface EngineModule {
 
     @Binds
     fun bindStepIngredients(impl: StepIngredientsImpl): StepIngredients
+
+    @Binds
+    fun bindBalanceRules(impl: BalanceRulesImpl): BalanceRules
+
+    @Binds
+    fun bindWeekJudge(impl: WeekJudgeImpl): WeekJudge
+
+    @Binds
+    fun bindRhythmRules(impl: RhythmRulesImpl): RhythmRules
 }

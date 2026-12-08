@@ -19,6 +19,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   figure. It is 1 standard portion for three meals a day or more, a quarter more for each meal less (1.5 for one meal
   a day), then a quarter more on a sport day. Computing it from the day's energy target would be closer, but needs the
   dish's nutrition, which is often unknown.
+- **The rhythm is computed, not stored (TIO-23).** The ticket stores `RhythmStat` in Room and refreshes it after each
+  log. It is computed from the meals when read instead, as the nutrient statuses are: no copy to keep in step after
+  an edit or a deletion, and eight weeks of meals read in a few milliseconds. A table can come back if it ever gets
+  slow.
 - **Map (TIO-19 and next).** MapLibre with OpenStreetMap tiles is the proposal: free, no key. To confirm.
 - **`TiopMotion` in the Kit.** It was copied from Griot. Moving it to the Kit would share it; it changes the Kit.
 - **FAO licence.** The WAFCT 2019 table is for non-commercial use, share-alike. To check before any public release.

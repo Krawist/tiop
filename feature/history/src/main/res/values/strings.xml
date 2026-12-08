@@ -5,6 +5,7 @@
     <string name="history_cooked">Fait maison</string>
     <string name="history_delete">Supprimer ce repas</string>
     <string name="history_empty">Aucun repas pour l\'instant. Touche + pour en enregistrer un.</string>
+    <string name="history_greens">%1$d repas sur %2$d avec des légumes</string>
     <plurals name="history_left">
         <item quantity="one">reste %1$s portion</item>
         <item quantity="other">reste %1$s portions</item>
@@ -17,6 +18,15 @@
     <string name="history_meta">%1$s · %2$s</string>
     <string name="history_month">Mois</string>
     <string name="history_month_of">Mois de %1$s</string>
+    <string name="history_remark_balanced">Belle semaine : tout est équilibré.</string>
+    <string name="history_remark_empty">Enregistre tes repas : Tiop suivra ta semaine.</string>
+    <string name="history_remark_no_green">Pas de légumes verts depuis %1$d jours.</string>
+    <string name="history_remark_no_green_yet">Pas encore de légumes verts ces dernières semaines.</string>
+    <plurals name="history_remark_protein">
+        <item quantity="one">Il a manqué des protéines à %1$d repas.</item>
+        <item quantity="other">Il a manqué des protéines à %1$d repas.</item>
+    </plurals>
+    <string name="history_remark_repeated">%1$s, deux fois en trois jours.</string>
     <string name="history_removed_dish">Plat retiré</string>
     <string name="history_snack">Grignotage</string>
     <string name="history_title">Historique</string>

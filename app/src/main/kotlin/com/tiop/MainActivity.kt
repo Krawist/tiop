@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.theme.TiopTheme
+import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -24,8 +25,12 @@ internal class MainActivity : ComponentActivity() {
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             // A new style recomposes every screen at once, without restarting the activity.
-            val style = (uiState as? MainUiState.Ready)?.style ?: TiopStyle.Classic
-            TiopTheme(style = style, glassBlur = (application as TiopApplication).glassBlur) {
+            val ready = uiState as? MainUiState.Ready
+            TiopTheme(
+                style = ready?.style ?: TiopStyle.Classic,
+                mood = ready?.mood ?: Mood.Neutral,
+                glassBlur = (application as TiopApplication).glassBlur,
+            ) {
                 TiopApp(uiState = uiState, onOnboardingCompleted = viewModel::onOnboardingCompleted)
             }
         }

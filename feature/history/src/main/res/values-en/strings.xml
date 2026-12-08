@@ -5,6 +5,7 @@
     <string name="history_cooked">Homemade</string>
     <string name="history_delete">Delete this meal</string>
     <string name="history_empty">No meal yet. Touch + to log one.</string>
+    <string name="history_greens">%1$d of %2$d meals with vegetables</string>
     <plurals name="history_left">
         <item quantity="one">%1$s portion left</item>
         <item quantity="other">%1$s portions left</item>
@@ -17,6 +18,15 @@
     <string name="history_meta">%1$s · %2$s</string>
     <string name="history_month">Month</string>
     <string name="history_month_of">%1$s</string>
+    <string name="history_remark_balanced">A fine week: everything is balanced.</string>
+    <string name="history_remark_empty">Log your meals: Tiop will follow your week.</string>
+    <string name="history_remark_no_green">No green vegetables for %1$d days.</string>
+    <string name="history_remark_no_green_yet">No green vegetables in the last weeks yet.</string>
+    <plurals name="history_remark_protein">
+        <item quantity="one">%1$d meal lacked protein.</item>
+        <item quantity="other">%1$d meals lacked protein.</item>
+    </plurals>
+    <string name="history_remark_repeated">%1$s, twice in three days.</string>
     <string name="history_removed_dish">Removed dish</string>
     <string name="history_snack">Snack</string>
     <string name="history_title">History</string>

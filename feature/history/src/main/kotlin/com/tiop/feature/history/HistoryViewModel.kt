@@ -6,10 +6,12 @@ import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.meal.LeftoverRepository
 import com.tiop.core.data.meal.MealLogger
 import com.tiop.core.data.meal.MealRepository
+import com.tiop.core.data.meal.WeekReview
 import com.tiop.core.engine.meal.Leftover
 import com.tiop.core.engine.meal.MealLog
 import com.tiop.core.engine.meal.MealOrigin
 import com.tiop.core.engine.meal.PortionSize
+import com.tiop.core.engine.week.WeekRemark
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
 import java.time.DayOfWeek
@@ -35,6 +37,7 @@ internal class HistoryViewModel @Inject constructor(
     meals: MealRepository,
     dishes: DishRepository,
     leftovers: LeftoverRepository,
+    review: WeekReview,
     private val logger: MealLogger,
     private val clock: Clock,
 ) : ViewModel(),
@@ -50,15 +53,22 @@ internal class HistoryViewModel @Inject constructor(
         )
     }
 
+    private val shownMeals =
+        combine(period, periodMeals, dishes.dishes, leftovers.leftovers) { shown, found, known, left ->
+            Triple(shown, found, known.associate { it.id to it.name }) to left
+        }
+
     val uiState: StateFlow<HistoryUiState> =
-        combine(period, periodMeals, dishes.dishes, leftovers.leftovers, editing) { shown, found, known, left, edited ->
-            val names = known.associate { it.id to it.name }
+        combine(shownMeals, review.state, editing) { (meals, left), week, edited ->
+            val (shown, found, names) = meals
             HistoryUiState(
                 loading = false,
                 period = shown,
                 start = startOf(shown),
                 mealCount = found.size,
                 days = daysOf(meals = found, names = names, leftovers = left),
+                week = week,
+                repeatedDish = (week.remark as? WeekRemark.RepeatedDish)?.let { names[it.dishId] },
                 editing = edited,
             )
         }.stateIn(
@@ -70,6 +80,8 @@ internal class HistoryViewModel @Inject constructor(
                 start = startOf(HistoryPeriod.Week),
                 mealCount = 0,
                 days = emptyList(),
+                week = null,
+                repeatedDish = null,
                 editing = null,
             ),
         )

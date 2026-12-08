@@ -339,3 +339,12 @@ one depending on the other.
   its sheet: its portion, changed at once (`MealLogger.resize`), and « Supprimer ce repas » (`MealLogger.delete`, which
   gives a leftover meal's portions back). Checked on the S23 (empty). Left: the vegetables line, Tiop's remark and the
   day's coloured dot (TIO-23); opening the dish nutrition page (TIO-38) and the day's summary (TIO-39).
+- [x] **TIO-23** — `:core:engine` (`week/`): `BalanceRules` (green from leafy greens and vegetables, protein from
+  meat, fish, egg, legumes and dairy, from 30 g a portion, never from the name), `WeekJudge` (`WeekState`: days since
+  the last green vegetables, main meals without protein over seven days, dishes of the last three days, the week's
+  count with vegetables, the mood: Alert from three days without green, Suggestion for missing protein or a dish twice
+  in three days, Balanced, Neutral without meals; `WeekRemark` says why), `RhythmRules` (`RhythmStat` per weekday
+  over eight weeks: cooked, leftovers, bought, out). `WeekReview` in `:core:data` judges the logged meals from their
+  dishes' ingredients; the rhythm is computed when read, not stored (`docs/blockers.md`). The app's theme takes the
+  mood of the week (`MainUiState.Ready.mood`); « Historique » shows « n repas sur m avec des légumes » and the remark.
+  Left: the day's coloured dot in « Historique »; « Ta semaine » on Aujourd'hui (TIO-25).

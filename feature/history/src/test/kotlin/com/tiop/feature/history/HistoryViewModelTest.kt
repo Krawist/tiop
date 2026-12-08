@@ -4,6 +4,7 @@ import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.meal.FakeLeftoverRepository
 import com.tiop.core.data.meal.FakeMealLogger
 import com.tiop.core.data.meal.FakeMealRepository
+import com.tiop.core.data.meal.FakeWeekReview
 import com.tiop.core.engine.meal.Leftover
 import com.tiop.core.engine.meal.MealLog
 import com.tiop.core.engine.meal.MealOrigin
@@ -48,6 +49,7 @@ internal class HistoryViewModelTest {
             meals = meals,
             dishes = dishes,
             leftovers = leftovers,
+            review = FakeWeekReview(),
             logger = logger,
             clock = Clock.fixed(Instant.parse("2026-12-08T18:00:00Z"), ZoneOffset.UTC),
         )

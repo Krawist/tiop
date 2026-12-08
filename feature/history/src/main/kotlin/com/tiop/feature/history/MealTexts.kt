@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.tiop.core.engine.meal.MealOrigin
+import com.tiop.core.engine.week.WeekRemark
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -26,4 +27,18 @@ internal fun mealMeta(row: MealRow): String {
         val text = pluralStringResource(R.plurals.history_left, if (left <= 1.0) 1 else 2, portions)
         stringResource(R.string.history_meta, origin, text)
     } ?: origin
+}
+
+/** Returns what Tiop says of the week: its [remark], with the name of the [repeatedDish] it may name. */
+@Composable
+internal fun remarkText(remark: WeekRemark, repeatedDish: String?): String = when (remark) {
+    WeekRemark.Empty -> stringResource(R.string.history_remark_empty)
+    is WeekRemark.NoGreen -> remark.days?.let { stringResource(R.string.history_remark_no_green, it) }
+        ?: stringResource(R.string.history_remark_no_green_yet)
+    is WeekRemark.MissingProtein -> pluralStringResource(R.plurals.history_remark_protein, remark.meals, remark.meals)
+    is WeekRemark.RepeatedDish -> stringResource(
+        R.string.history_remark_repeated,
+        repeatedDish ?: stringResource(R.string.history_removed_dish),
+    )
+    WeekRemark.Balanced -> stringResource(R.string.history_remark_balanced)
 }

@@ -113,7 +113,10 @@ internal fun HistoryScreen(
     state.editing?.let { MealSheet(row = it, actions = actions) }
 }
 
-/** Draws the period with the mascot: « Semaine du 30 novembre » and how many meals it holds. */
+/**
+ * Draws the period with the mascot in the mood of the week: « Semaine du 30 novembre », how many meals had vegetables
+ * (or how many meals the month holds), and what Tiop says of the week.
+ */
 @Composable
 private fun PeriodSummary(state: HistoryUiState) {
     val locale = Locale.getDefault()
@@ -135,14 +138,26 @@ private fun PeriodSummary(state: HistoryUiState) {
         horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TiopMascot(mood = Mood.Neutral, size = TiopSpacing.space8 * 2, contentDescription = null)
+        val week = state.week
+        TiopMascot(mood = week?.mood ?: Mood.Neutral, size = TiopSpacing.space8 * 2, contentDescription = null)
         Column {
             Text(text = title, style = TiopTheme.type.label, color = LocalAccent.current.ink)
             Text(
-                text = pluralStringResource(R.plurals.history_meal_count, state.mealCount, state.mealCount),
+                text = if (state.period == HistoryPeriod.Week && week != null && week.mainMeals > 0) {
+                    stringResource(R.string.history_greens, week.mealsWithGreen, week.mainMeals)
+                } else {
+                    pluralStringResource(R.plurals.history_meal_count, state.mealCount, state.mealCount)
+                },
                 style = TiopTheme.type.body.copy(fontWeight = TiopTheme.type.label.fontWeight),
                 color = TiopTheme.palette.ink,
             )
+            week?.let {
+                Text(
+                    text = remarkText(remark = it.remark, repeatedDish = state.repeatedDish),
+                    style = TiopTheme.type.subtitle,
+                    color = TiopTheme.inkMuted,
+                )
+            }
         }
     }
 }
@@ -182,6 +197,8 @@ private fun HistoryScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                         start = LocalDate.parse("2026-11-30"),
                         mealCount = 0,
                         days = emptyList(),
+                        week = null,
+                        repeatedDish = null,
                         editing = null,
                     ),
                     actions = PreviewHistoryActions,
