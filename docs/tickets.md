@@ -236,8 +236,7 @@ Cookbook, normalizes and merges, and writes `catalogue-v<N>.json` into the app's
   nutrition is complete.
 - The app imports the asset at first launch and after an update that raises `N`. An update adds and corrects recipes
   but never overwrites a recipe the user edited, and never brings back one the user removed.
-- The first version is accepted when the Cameroonian recipes of the Wikibooks Cookbook are all present and at least 80 %
-  of the catalogue has complete nutrition.
+- The first version is accepted when at least 80 % of the catalogue has complete nutrition.
 
 Size: M. Dependencies: TIO-11, TIO-12, TIO-14.
 

@@ -12,8 +12,6 @@ import kotlinx.coroutines.flow.toList
 // A match through part of a name, such as « onion » for « onion powder », is shown for review.
 private const val SURE_CONFIDENCE = 0.8
 
-private const val CAMEROONIAN = "Cameroonian"
-
 /** Default implementation for [CatalogueBuilder]. */
 internal class CatalogueBuilderImpl(
     private val normalizer: RecipeNormalizer,
@@ -51,7 +49,6 @@ internal class CatalogueBuilderImpl(
                 servingsAssumed = all.filter(NormalizedRecipe::servingsAssumed).map { it.recipe.dish.id },
                 merges = merged.merges,
                 completeIds = merged.recipes.filter(::isComplete).map { it.dish.id }.toSet(),
-                cameroonian = merged.recipes.filter { it.dish.area == CAMEROONIAN }.map { it.dish.name },
                 total = merged.recipes.size,
             ),
         )

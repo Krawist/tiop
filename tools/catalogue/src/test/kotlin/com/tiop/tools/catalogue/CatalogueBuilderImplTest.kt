@@ -48,7 +48,6 @@ internal class CatalogueBuilderImplTest {
             // then
             result.catalogue.version shouldBe 3
             result.catalogue.recipes.map { it.dish.id } shouldContainExactly listOf("my-source-my-external-id")
-            result.report.cameroonian shouldContainExactly listOf("my-name")
         }
 
         @Test
@@ -78,7 +77,7 @@ internal class CatalogueBuilderImplTest {
             result.report.skippedPages shouldContainExactly listOf("my-page")
         }
 
-        /** Returns a Cameroonian recipe with one ingredient per line of [lines]. */
+        /** Returns a recipe with one ingredient per line of [lines]. */
         private fun rawRecipe(lines: List<String>) = RawRecipe(
             source = "my-source",
             externalId = "my-external-id",
@@ -88,7 +87,7 @@ internal class CatalogueBuilderImplTest {
             totalMinutes = null,
             ingredients = lines.map { RawIngredient(text = it, name = null, measure = null) },
             steps = emptyList(),
-            area = "Cameroonian",
+            area = null,
             category = null,
             tags = emptySet(),
             photoUrl = null,

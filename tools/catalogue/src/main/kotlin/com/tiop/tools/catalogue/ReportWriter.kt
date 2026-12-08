@@ -23,10 +23,6 @@ internal fun reportMarkdown(report: BuildReport): String = buildString {
     appendLine("- Servings assumed: ${report.servingsAssumed.size}.")
     appendLine("- Skipped pages: ${report.skippedPages.size}.")
     appendLine()
-    appendLine("## Cameroonian dishes (${report.cameroonian.size})")
-    appendLine()
-    report.cameroonian.sorted().forEach { appendLine("- $it") }
-    appendLine()
     appendLine("## Merges (${report.merges.size})")
     appendLine()
     appendLine("Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.")
