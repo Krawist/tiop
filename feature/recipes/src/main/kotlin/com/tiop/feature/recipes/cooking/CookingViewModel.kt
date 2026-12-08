@@ -4,14 +4,14 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.catalogue.DishRepository
+import com.tiop.core.data.pantry.PantryRepository
 import com.tiop.core.engine.model.Recipe
-import com.tiop.core.engine.normalize.LineScaler
-import com.tiop.core.engine.normalize.StepIngredients
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import javax.inject.Inject
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val TICK_MILLIS = 1_000L
@@ -36,8 +37,8 @@ private const val FACTOR_KEY = "lineFactor"
 internal class CookingViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     dishes: DishRepository,
-    private val scaler: LineScaler,
-    private val stepIngredients: StepIngredients,
+    private val cookingLines: CookingLines,
+    private val pantry: PantryRepository,
     private val alarm: CookingTimerAlarm,
     private val clock: Clock,
 ) : ViewModel() {
@@ -79,8 +80,8 @@ internal class CookingViewModel @Inject constructor(
             stepCount = recipe.steps.size,
             step = index,
             text = dishStep.text,
-            ingredients = stepIngredients.linesOf(step = dishStep.text, lines = lines).map { line ->
-                val scaled = scaler.scale(text = lines[line], factor = factor)
+            ingredients = cookingLines.stepIngredients.linesOf(step = dishStep.text, lines = lines).map { line ->
+                val scaled = cookingLines.scaler.scale(text = lines[line], factor = factor)
                 // « 1 can » and « tuna », from « Tuna, drained »: the name without its notes.
                 listOfNotNull(scaled.amount, scaled.name.substringBefore(',').lowercase()).joinToString(" ")
             },
@@ -142,9 +143,13 @@ internal class CookingViewModel @Inject constructor(
         alarm.hideCountdown()
     }
 
-    /** The user leaves the cooking mode: the timer stops. */
-    fun onLeave() {
+    /**
+     * The user leaves the cooking mode: the timer stops. When the dish is [cooked], what it used leaves « Ton frigo »,
+     * saved even as the screen closes.
+     */
+    fun onLeave(cooked: Boolean) {
         stopTimer()
+        if (cooked) viewModelScope.launch(NonCancellable) { pantry.useUp(dishId) }
     }
 
     /** Stops the timer and its alarm. */

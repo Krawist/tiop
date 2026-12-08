@@ -2,6 +2,7 @@ package com.tiop.feature.recipes
 
 import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.catalogue.FakeExclusionRepository
+import com.tiop.core.data.pantry.FakeCookableReader
 import com.tiop.core.engine.catalogue.ExclusionRulesImpl
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
@@ -16,6 +17,7 @@ import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -32,6 +34,7 @@ internal class RecipesViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val dishes = FakeDishRepository()
     private val exclusions = FakeExclusionRepository()
+    private val cookable = FakeCookableReader()
     private lateinit var viewModel: RecipesViewModel
 
     @BeforeEach
@@ -41,6 +44,7 @@ internal class RecipesViewModelTest {
             dishes = dishes,
             exclusions = exclusions,
             rules = ExclusionRulesImpl(),
+            cookable = cookable,
             clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
         )
     }
@@ -99,6 +103,24 @@ internal class RecipesViewModelTest {
 
             // then
             viewModel.uiState.value.sections.map { it.category } shouldContainExactly listOf("Chicken", "Dessert", null)
+        }
+
+        @Test
+        fun `should show the dishes the fridge makes, but those that break an exclusion`() = runTest(dispatcher) {
+            // given
+            val kept = recipe(id = "my-dish-id-1", name = "Ndolé", ingredientId = "my-ingredient-id-1")
+            val excluded = recipe(id = "my-dish-id-2", name = "Eru", ingredientId = "my-ingredient-id-2")
+            dishes.saveRecipe(kept)
+            dishes.saveRecipe(excluded)
+            exclusions.add(ingredientIds = listOf("my-ingredient-id-2"), preparation = null, group = "my-group")
+            cookable.dishes.value = dishes.summaries.first()
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.fromPantry.map { it.id } shouldContainExactly listOf("my-dish-id-1")
         }
     }
 

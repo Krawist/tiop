@@ -7,6 +7,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
 import com.tiop.feature.recipes.cooking.CookingRoute
 import com.tiop.feature.recipes.detail.RecipeRoute
+import com.tiop.feature.recipes.pantry.PantryRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -34,6 +35,9 @@ fun NavController.navigateToRecipe(dishId: String) = navigate(RecipeRoute(dishId
  * @property people How many people the dish is cooked for, in usual portions.
  */
 @Serializable
+internal data object PantryRoute
+
+@Serializable
 internal data class CookingRoute(val dishId: String, val lineFactor: Double, val people: Int)
 
 /**
@@ -53,8 +57,13 @@ fun NavGraphBuilder.recipesGraph(
             RecipesRoute(
                 onOpenRecipe = { navController.navigate(RecipeRoute(dishId = it)) },
                 onCook = { navController.navigate(RecipeRoute(dishId = it)) },
+                onOpenPantry = { navController.navigate(PantryRoute) },
             )
         }
+    }
+    // « Voir ce que je peux cuisiner » goes back to « Pour toi », where « Avec ce que tu as » is.
+    composable<PantryRoute> {
+        PantryRoute(onBack = { navController.popBackStack() }, onSeeDishes = { navController.popBackStack() })
     }
     composable<RecipeRoute> { entry ->
         val dishId = entry.toRoute<RecipeRoute>().dishId

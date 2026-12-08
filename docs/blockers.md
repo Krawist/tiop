@@ -57,6 +57,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   the same name is, rather than the sheet itself. The card of Aujourd'hui does not change with the morning answer
   yet; only the notifications and the rhythm use it. WorkManager may run a reminder a little late when the phone
   sleeps (Doze): on the emulator a job ready at its time waited minutes while the app was frozen in the background. The meal time is learned from a week of main meals, half an hour before their middle time.
+- **Pantry (TIO-27).** The ticket names `TiopCheckbox` rows; the mockup « Garde-manger » shows chips, which the page
+  follows (`TiopFilterChip`). The dictation is the phone's own recognizer, not the « J'écoute… » card of the mockup.
+  What is heard is matched by the alias table only (`PantryParser`); `PantryDictation` with a model comes once a key
+  is set. The suggestion of the day does not count the pantry yet: `Suggester` would need one more dependency.
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.ExclusionRepository
+import com.tiop.core.data.pantry.CookableReader
 import com.tiop.core.engine.catalogue.ExclusionRules
 import com.tiop.core.engine.model.DishSummary
 import com.tiop.core.engine.text.searchKey
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.update
 // « En moins de 20 minutes » and the chip « Rapide » keep the dishes made in this time or less.
 private const val QUICK_MINUTES = 20
 private const val QUICK_COUNT = 4
+private const val PANTRY_COUNT = 4
 
 // The kinds that make a dish sweet, as the sources write them.
 private val SweetWords = setOf("dessert", "desserts", "sweet", "sucré", "cake", "gâteau")
@@ -37,6 +39,7 @@ internal class RecipesViewModel @Inject constructor(
     dishes: DishRepository,
     exclusions: ExclusionRepository,
     rules: ExclusionRules,
+    cookable: CookableReader,
     private val clock: Clock,
 ) : ViewModel(),
     RecipesActions {
@@ -45,14 +48,21 @@ internal class RecipesViewModel @Inject constructor(
     private val filter = MutableStateFlow(RecipeFilter.All)
     private val surprises = MutableStateFlow(0)
 
-    private val allowed = combine(dishes.summaries, exclusions.exclusions) { summaries, excluded ->
-        summaries
-            .filter { !it.dish.bought && rules.brokenBy(ingredients = it.ingredients, exclusions = excluded).isEmpty() }
-            .map(::itemOf)
-    }
+    // The dishes shown, then those of « Avec ce que tu as » among them.
+    private val allowed =
+        combine(dishes.summaries, exclusions.exclusions, cookable.cookable(PANTRY_COUNT)) { summaries, excluded, made ->
+            val shown = summaries
+                .filter {
+                    !it.dish.bought &&
+                        rules.brokenBy(ingredients = it.ingredients, exclusions = excluded).isEmpty()
+                }
+                .map(::itemOf)
+            val ids = shown.map { it.id }.toSet()
+            shown to made.filter { it.dish.id in ids }.map(::itemOf)
+        }
 
     val uiState: StateFlow<RecipesUiState> = combine(allowed, tab, query, filter, surprises) {
-            items,
+            (items, fromPantry),
             shownTab,
             text,
             chip,
@@ -66,6 +76,7 @@ internal class RecipesViewModel @Inject constructor(
             tab = shownTab,
             pick = pick,
             quick = ofTheDay.filter { it != pick && it.isQuick() }.take(QUICK_COUNT),
+            fromPantry = fromPantry,
             query = text,
             filter = chip,
             sections = sectionsOf(items.filter { it.matches(query = text, filter = chip) }),
@@ -78,6 +89,7 @@ internal class RecipesViewModel @Inject constructor(
             tab = RecipesTab.ForYou,
             pick = null,
             quick = emptyList(),
+            fromPantry = emptyList(),
             query = "",
             filter = RecipeFilter.All,
             sections = emptyList(),

@@ -15,6 +15,35 @@
     <string name="cooking_timer_done">C\'est prêt !</string>
     <string name="cooking_timer_running">Le minuteur tourne</string>
     <string name="cooking_total">sur %1$s</string>
+    <string name="pantry_dictate">Dicter</string>
+    <plurals name="pantry_found">
+        <item quantity="one">%1$d aliment coché</item>
+        <item quantity="other">%1$d aliments cochés</item>
+    </plurals>
+    <string name="pantry_found_none">Tiop n\'a reconnu aucun aliment. Essaie avec d\'autres mots.</string>
+    <string name="pantry_group_other">Autres</string>
+    <string name="pantry_group_protein">Protéines</string>
+    <string name="pantry_group_starch">Féculents</string>
+    <string name="pantry_group_vegetable">Légumes</string>
+    <string name="pantry_heard">« %1$s »</string>
+    <string name="pantry_say">Ouvre le frigo et dis ce que tu vois.</string>
+    <string name="pantry_say_placeholder">œufs, thon, plantain, tomates…</string>
+    <string name="pantry_see_dishes">Voir ce que je peux cuisiner</string>
+    <string-array name="pantry_starter">
+        <item>Œufs</item>
+        <item>Thon</item>
+        <item>Poulet</item>
+        <item>Sardines</item>
+        <item>Plantain</item>
+        <item>Riz</item>
+        <item>Spaghettis</item>
+        <item>Pommes de terre</item>
+        <item>Épinards</item>
+        <item>Tomates</item>
+        <item>Oignons</item>
+        <item>Carottes</item>
+    </string-array>
+    <string name="pantry_title">Ton frigo</string>
     <string name="recipe_back">Retour</string>
     <string name="recipe_credit">Recette : %1$s</string>
     <string name="recipe_credit_licence">Recette : %1$s · %2$s</string>
@@ -60,6 +89,10 @@
     <string name="recipes_filter_sweet">Sucré</string>
     <string name="recipes_meta">%1$s · %2$s</string>
     <string name="recipes_minutes">%1$d min</string>
+    <string name="recipes_pantry_empty">Dis à Tiop ce qu\'il y a chez toi : il trouvera les plats que tu peux faire.</string>
+    <string name="recipes_pantry_open">Ouvrir mon frigo</string>
+    <string name="recipes_pantry_subtitle">Les plats que ton frigo permet.</string>
+    <string name="recipes_pantry_title">Avec ce que tu as</string>
     <string name="recipes_pick_tag">Sur un coup de tête</string>
     <string name="recipes_quick_subtitle">Pour les jours chargés</string>
     <string name="recipes_quick_title">En moins de 20 minutes</string>

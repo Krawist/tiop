@@ -404,3 +404,11 @@ one depending on the other.
   `MainActivity`. « Question du matin » (`morning/`). The notification permission is asked at the end of
   « Bienvenue » (`rememberNotificationRequest` in `:core:design`, shared with the cooking timer). Checked on the
   emulator `Tiop_API_36`: the prompt, « Question du matin », both notifications, « Non » and « Ok ».
+- [x] **TIO-27** — « Ton frigo » (`pantry/` in `:feature:recipes`, `PantryRoute`): `PantryItem` (an ingredient, the
+  user's label, present or not; Room version 7, `pantry_items`, `PantryRepository`), shown by `PantryGroup` (Protéines,
+  Féculents, Légumes, Autres) as `TiopFilterChip`s; an empty fridge starts with twelve usual foods unticked
+  (`pantry_starter`). « Ouvre le frigo et dis ce que tu vois »: typed or dictated (`rememberDictation`, now in
+  `:core:design`), read by `PantryParser` in `:core:engine` with the alias table (`PantryFinder`), which ticks each food
+  found. « Avec ce que tu as » in « Pour toi » (`CookableReader`, `PantryRules.cookable`: two main ingredients or more
+  and two thirds of them there, spices, oil, sugar and drinks left out), with « Ouvrir mon frigo ». « J'ai fini » of the
+  cooking mode unticks what the dish used (`PantryRepository.useUp`). Checked on the emulator.

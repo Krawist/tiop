@@ -2,6 +2,7 @@ package com.tiop.feature.recipes.cooking
 
 import androidx.lifecycle.SavedStateHandle
 import com.tiop.core.data.catalogue.FakeDishRepository
+import com.tiop.core.data.pantry.FakePantryRepository
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.DishStep
@@ -35,6 +36,7 @@ import org.junit.jupiter.api.Test
 internal class CookingViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val dishes = FakeDishRepository()
+    private val pantry = FakePantryRepository()
     private val alarm = FakeCookingTimerAlarm()
     private val clock = MovableClock(Instant.parse("2026-12-08T12:00:00Z"))
     private lateinit var viewModel: CookingViewModel
@@ -45,8 +47,8 @@ internal class CookingViewModelTest {
         viewModel = CookingViewModel(
             savedStateHandle = SavedStateHandle(mapOf("dishId" to "my-dish-id", "lineFactor" to 0.5)),
             dishes = dishes,
-            scaler = LineScalerImpl(),
-            stepIngredients = StepIngredientsImpl(),
+            cookingLines = CookingLines(scaler = LineScalerImpl(), stepIngredients = StepIngredientsImpl()),
+            pantry = pantry,
             alarm = alarm,
             clock = clock,
         )
@@ -55,6 +57,19 @@ internal class CookingViewModelTest {
     @AfterEach
     fun tearDown() {
         Dispatchers.resetMain()
+    }
+
+    @Nested
+    inner class OnLeave {
+        @Test
+        fun `should take what the dish used out of the fridge once cooked`() = runTest(dispatcher) {
+            // when
+            viewModel.onLeave(cooked = true)
+            runCurrent()
+
+            // then
+            pantry.usedUp shouldContainExactly listOf("my-dish-id")
+        }
     }
 
     @Nested

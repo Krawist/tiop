@@ -56,7 +56,7 @@ private val TimerButtonWidth = 200.dp
 internal fun CookingRoute(onLeave: () -> Unit, onFinished: () -> Unit, viewModel: CookingViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val leave = {
-        viewModel.onLeave()
+        viewModel.onLeave(cooked = false)
         onLeave()
     }
     BackHandler(onBack = leave)
@@ -72,7 +72,7 @@ internal fun CookingRoute(onLeave: () -> Unit, onFinished: () -> Unit, viewModel
             onPrevious = viewModel::onPrevious,
             onNext = viewModel::onNext,
             onFinished = {
-                viewModel.onLeave()
+                viewModel.onLeave(cooked = true)
                 onFinished()
             },
         ),

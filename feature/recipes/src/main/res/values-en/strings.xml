@@ -15,6 +15,35 @@
     <string name="cooking_timer_done">It\'s ready!</string>
     <string name="cooking_timer_running">The timer is running</string>
     <string name="cooking_total">of %1$s</string>
+    <string name="pantry_dictate">Dictate</string>
+    <plurals name="pantry_found">
+        <item quantity="one">%1$d food ticked</item>
+        <item quantity="other">%1$d foods ticked</item>
+    </plurals>
+    <string name="pantry_found_none">Tiop recognized no food. Try other words.</string>
+    <string name="pantry_group_other">Others</string>
+    <string name="pantry_group_protein">Protein</string>
+    <string name="pantry_group_starch">Starches</string>
+    <string name="pantry_group_vegetable">Vegetables</string>
+    <string name="pantry_heard">“%1$s”</string>
+    <string name="pantry_say">Open the fridge and say what you see.</string>
+    <string name="pantry_say_placeholder">eggs, tuna, plantain, tomatoes…</string>
+    <string name="pantry_see_dishes">See what I can cook</string>
+    <string-array name="pantry_starter">
+        <item>Eggs</item>
+        <item>Tuna</item>
+        <item>Chicken</item>
+        <item>Sardines</item>
+        <item>Plantain</item>
+        <item>Rice</item>
+        <item>Spaghetti</item>
+        <item>Potatoes</item>
+        <item>Spinach</item>
+        <item>Tomatoes</item>
+        <item>Onions</item>
+        <item>Carrots</item>
+    </string-array>
+    <string name="pantry_title">Your fridge</string>
     <string name="recipe_back">Back</string>
     <string name="recipe_credit">Recipe: %1$s</string>
     <string name="recipe_credit_licence">Recipe: %1$s · %2$s</string>
@@ -60,6 +89,10 @@
     <string name="recipes_filter_sweet">Sweet</string>
     <string name="recipes_meta">%1$s · %2$s</string>
     <string name="recipes_minutes">%1$d min</string>
+    <string name="recipes_pantry_empty">Tell Tiop what you have at home: it will find the dishes you can make.</string>
+    <string name="recipes_pantry_open">Open my fridge</string>
+    <string name="recipes_pantry_subtitle">The dishes your fridge makes.</string>
+    <string name="recipes_pantry_title">With what you have</string>
     <string name="recipes_pick_tag">On a whim</string>
     <string name="recipes_quick_subtitle">For busy days</string>
     <string name="recipes_quick_title">In under 20 minutes</string>

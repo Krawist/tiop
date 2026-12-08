@@ -33,10 +33,17 @@ import io.github.krawist.design.glass.GlassScreen
 internal fun RecipesRoute(
     onOpenRecipe: (String) -> Unit,
     onCook: (String) -> Unit,
+    onOpenPantry: () -> Unit,
     viewModel: RecipesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    RecipesScreen(state = state, actions = viewModel, onOpenRecipe = onOpenRecipe, onCook = onCook)
+    RecipesScreen(
+        state = state,
+        actions = viewModel,
+        onOpenRecipe = onOpenRecipe,
+        onCook = onCook,
+        onOpenPantry = onOpenPantry,
+    )
 }
 
 /** « Recettes »: « Pour toi » and « Toutes les recettes » behind a tab switch, above the floating bar. */
@@ -46,6 +53,7 @@ internal fun RecipesScreen(
     actions: RecipesActions,
     onOpenRecipe: (String) -> Unit,
     onCook: (String) -> Unit,
+    onOpenPantry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     if (state.loading) {
@@ -87,6 +95,7 @@ internal fun RecipesScreen(
                     actions = actions,
                     onOpenRecipe = onOpenRecipe,
                     onCook = onCook,
+                    onOpenPantry = onOpenPantry,
                 )
                 RecipesTab.All -> allRecipesContent(
                     state = state,
@@ -129,6 +138,7 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     tab = RecipesTab.ForYou,
                     pick = items[2],
                     quick = items.take(2),
+                    fromPantry = items.takeLast(2),
                     query = "",
                     filter = RecipeFilter.All,
                     sections = emptyList(),
@@ -136,6 +146,7 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                 actions = PreviewRecipesActions,
                 onOpenRecipe = {},
                 onCook = {},
+                onOpenPantry = {},
             )
         }
     }

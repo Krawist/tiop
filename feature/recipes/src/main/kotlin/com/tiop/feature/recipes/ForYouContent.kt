@@ -24,6 +24,7 @@ import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopRecipeCard
 import com.tiop.core.design.component.TiopRecipeMedia
 import com.tiop.core.design.component.TiopTag
+import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -33,12 +34,16 @@ private val PickMediaHeight = 168.dp
 private val PickMascotSize = 44.dp
 private const val GRID_COLUMNS = 2
 
-/** Adds « Pour toi » to the list: the dish picked on a whim, then the quick dishes in a grid of two columns. */
+/**
+ * Adds « Pour toi » to the list: the dish picked on a whim, the quick dishes, then « Avec ce que tu as », whose link
+ * [onOpenPantry] opens « Ton frigo ».
+ */
 internal fun LazyListScope.forYouContent(
     state: RecipesUiState,
     actions: RecipesActions,
     onOpenRecipe: (String) -> Unit,
     onCook: (String) -> Unit,
+    onOpenPantry: () -> Unit,
 ) {
     state.pick?.let { pick ->
         item(key = "pick") {
@@ -52,20 +57,50 @@ internal fun LazyListScope.forYouContent(
                 subtitle = stringResource(R.string.recipes_quick_subtitle),
             )
         }
-        state.quick.chunked(GRID_COLUMNS).forEach { pair ->
-            item(key = "quick-${pair.first().id}") {
-                Row(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
-                    pair.forEach { item ->
-                        TiopRecipeCard(
-                            recipe = recipeDisplay(item),
-                            onOpen = { onOpenRecipe(item.id) },
-                            onCook = { onCook(item.id) },
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    // A lone card keeps half the width, as in a full row.
-                    if (pair.size < GRID_COLUMNS) Spacer(modifier = Modifier.weight(1f))
+        recipeGrid(key = "quick", items = state.quick, onOpenRecipe = onOpenRecipe, onCook = onCook)
+    }
+    item(key = "pantry-title") {
+        SectionTitle(
+            title = stringResource(R.string.recipes_pantry_title),
+            subtitle = stringResource(R.string.recipes_pantry_subtitle),
+        )
+    }
+    if (state.fromPantry.isEmpty()) {
+        item(key = "pantry-empty") {
+            Text(
+                text = stringResource(R.string.recipes_pantry_empty),
+                style = TiopTheme.type.bodySmall,
+                color = TiopTheme.inkMuted,
+            )
+        }
+    } else {
+        recipeGrid(key = "pantry", items = state.fromPantry, onOpenRecipe = onOpenRecipe, onCook = onCook)
+    }
+    item(key = "pantry-open") {
+        TiopTextLink(text = stringResource(R.string.recipes_pantry_open), onClick = onOpenPantry)
+    }
+}
+
+/** Adds the [items] to the list as cards, two per row; [key] tells the grids of one list apart. */
+private fun LazyListScope.recipeGrid(
+    key: String,
+    items: List<RecipeItem>,
+    onOpenRecipe: (String) -> Unit,
+    onCook: (String) -> Unit,
+) {
+    items.chunked(GRID_COLUMNS).forEach { pair ->
+        item(key = "$key-${pair.first().id}") {
+            Row(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
+                pair.forEach { item ->
+                    TiopRecipeCard(
+                        recipe = recipeDisplay(item),
+                        onOpen = { onOpenRecipe(item.id) },
+                        onCook = { onCook(item.id) },
+                        modifier = Modifier.weight(1f),
+                    )
                 }
+                // A lone card keeps half the width, as in a full row.
+                if (pair.size < GRID_COLUMNS) Spacer(modifier = Modifier.weight(1f))
             }
         }
     }
