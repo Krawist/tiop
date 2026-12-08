@@ -164,3 +164,7 @@ one depending on the other.
   keyed by `userId` (`LOCAL_USER_ID`); `NutritionProfileRepository` and its fake. The goal preference of TIO-01 was
   removed: no screen could set it yet, so nothing had to be migrated. Room tests run on the JVM with the bundled
   SQLite driver; use `@Insert(onConflict = REPLACE)`, not `@Upsert`, which fails with that driver.
+- [x] **TIO-31** — `DailyNeeds` / `DailyNeedsImpl` in `:core:engine` (`nutrition/`): `targetEnergy` and `zones`. The
+  reference intakes of iron, calcium, vitamin C and potassium come from the US Dietary Reference Intakes (RDA or AI to
+  UL, NIH summary), adults only. Under Custom, overrides apply even to a partial profile. The mockups' fixture is a man
+  of 72 kg, 172 cm and 37 years (2 253 to 2 754 kcal on a sport day, shown rounded as 2 250 to 2 750).
