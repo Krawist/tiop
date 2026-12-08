@@ -1,0 +1,391 @@
+# Catalogue build report
+
+- Recipes: 913 after merges (wikibooks 129, themealdb 790).
+- Complete nutrition: 181 of 913 (19 %).
+- Servings assumed: 906.
+- Skipped pages: 52.
+
+## Cameroonian dishes (10)
+
+- Accra Cassava (Cameroonian Cassava Fritters)
+- Cameroon Koki Corn
+- Ekwang (Cameroonian Taro Leaf Stew)
+- Eru And Water Fufu
+- Kwacoco (Cameroonian Steamed Taro Bundles)
+- Mbong Tchobi (Cameroonian Spicy Black Stew)
+- Mbongo Tchobi (Cameroonian Black Stew)
+- Ndole (Cameroonian Bitter Leaf and Peanut Soup)
+- Sangah (Cameroonian Corn and Cassava Leaf)
+- Sese Plaintains (Cameroonian Plantain Stew)
+
+## Merges (6)
+
+Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
+
+- `wikibooks-cookbook-waakyne-ghanaian-rice-and-beans` ← `wikibooks-cookbook-waakye-ghanian-rice-and-beans`
+- `themealdb-53454` ← `themealdb-53458`
+- `themealdb-52795` ← `themealdb-53358`
+- `themealdb-53343` ← `themealdb-52926`
+- `themealdb-53296` ← `themealdb-53314`
+- `themealdb-53215` ← `themealdb-52963`
+
+## Unmatched ingredients (1471 lines, 565 names)
+
+- 73 × « soy sauce »
+- 39 × « cornstarch »
+- 25 × « almonds »
+- 25 × « bacon »
+- 23 × « lime »
+- 23 × « chorizo »
+- 23 × « breadcrumbs »
+- 21 × « mushrooms »
+- 20 × « berbere spice blend »
+- 19 × « raisins »
+- 19 × « mayonnaise »
+- 16 × « white wine »
+- 15 × « celery »
+- 14 × « lamb »
+- 13 × « mozzarella »
+- 12 × « walnuts »
+- 12 × « chickpeas »
+- 11 × « sesame seed »
+- 11 × « oyster sauce »
+- 11 × « chives »
+- 10 × « puff pastry »
+- 10 × « leek »
+- 10 × « feta »
+- 10 × « dark chocolate »
+- 10 × « parmesan »
+- 10 × « sweetcorn »
+- 9 × « black olives »
+- 9 × « bean sprouts »
+- 9 × « dry sherry »
+- 9 × « red wine »
+- 9 × « peas »
+- 9 × « dry white wine »
+- 8 × « salmon »
+- 8 × «  »
+- 8 × « hotsauce »
+- 8 × « beetroot »
+- 8 × « harissa spice »
+- 8 × « ham »
+- 7 × « semolina »
+- 7 × « lce de leche »
+- 7 × « raspberries »
+- 7 × « lard »
+- 7 × « pine nuts »
+- 7 × « brandy »
+- 6 × « golden syrup »
+- 6 × « almond extract »
+- 6 × « shortening »
+- 6 × « tamarind paste »
+- 6 × « black treacle »
+- 6 × « sirloin steak »
+- 6 × « marjoram »
+- 6 × « cocoa powder »
+- 6 × « shortcrust pastry »
+- 6 × « dried apricots »
+- 6 × « strawberries »
+- 6 × « squid »
+- 5 × « chopped celery »
+- 5 × « blackberries »
+- 5 × « maple syrup »
+- 5 × « rocket »
+- 5 × « challots »
+- 5 × « ground cardomom »
+- 5 × « broccoli »
+- 5 × « starch »
+- 5 × « pistachio »
+- 5 × « molasses »
+- 5 × « custard »
+- 5 × « lamb leg »
+- 4 × « ghee »
+- 4 × « mascarpone »
+- 4 × « pecan nuts »
+- 4 × « celeriac »
+- 4 × « swede »
+- 4 × « suet »
+- 4 × « caraway seed »
+- 4 × « prunes »
+- 4 × « dried fruit »
+- 4 × « sliced leek »
+- 4 × « chocolate chips »
+- 4 × « kale »
+- 4 × « passata »
+- 4 × « orange »
+- 4 × « clams »
+- 4 × « ground clove »
+- 4 × « mussels »
+- 4 × « all-purpose seasoning »
+- 4 × « galangal »
+- 4 × « sauerkraut »
+- 3 × « niter kibbeh »
+- 3 × « injera »
+- 3 × « cauliflower florets »
+- 3 × « broccoli florets »
+- 3 × « apricot »
+- 3 × « tapioca »
+- 3 × « tahini »
+- 3 × « raspberry jam »
+- 3 × « ricotta »
+- 3 × « filo pastry »
+- 3 × « chopped leek »
+- 3 × « chimichurri sauce »
+- 3 × « beer »
+- 3 × « breadfruit »
+- 3 × « radish »
+- 3 × « soya bean »
+- 3 × « cashew nuts »
+- 3 × « sake »
+- 3 × « cocoa »
+- 3 × « ground almonds »
+- 3 × « currants »
+- 3 × « asparagus »
+- 3 × « chopped courgettes »
+- 3 × « lamb shoulder »
+- 3 × « gruyère »
+- 3 × « capers »
+- 3 × « digestive biscuits »
+- 3 × « tofu »
+- 3 × « jam »
+- 3 × « mirin »
+- 3 × « lasagne sheets »
+- 3 × « oyster mushrooms »
+- 3 × « makrut lime leaves »
+- 3 × « shiitake mushrooms »
+- 3 × « frozen peas »
+- 3 × « lime leaves »
+- 3 × « pak choi »
+- 2 × « chile flakes »
+- 2 × « zucchini »
+- 2 × « celery stalk »
+- 2 × « leftover injera »
+- 2 × « yellow split peas »
+- 2 × « pul biber »
+- 2 × « ck sauce »
+- 2 × « kaffir lime leaves »
+- 2 × « callaloo »
+- 2 × « /1 3/4oz flaked almonds »
+- 2 × « figs »
+- 2 × « black pudding »
+- 2 × « medium squid »
+- 2 × « hummus »
+- 2 × « couscous »
+- 2 × « almond essence »
+- 2 × « brie »
+- 2 × « daikon radish »
+- 2 × « oxtail »
+- 2 × « marzipan »
+- 2 × « barbeque sauce »
+- 2 × « goose fat »
+- 2 × « chestnut mushroom »
+- 2 × « sesame seed burger buns »
+- 2 × « peppercorns »
+
+## Low-confidence matches (2879 lines, 1044 names)
+
+- 65 × « chopped onion » → `fao-04_018`
+- 63 × « to taste salt » → `fao-13_015`
+- 52 × « ground cumin » → `fao-13_009`
+- 45 × « minced garlic » → `fao-04_015`
+- 41 × « large onion » → `fao-04_018`
+- 36 × « chopped garlic » → `fao-04_015`
+- 36 × « to taste pepper » → `fao-13_014`
+- 36 × « fish sauce » → `fao-09_041`
+- 33 × « double cream » → `fao-10_009`
+- 26 × « egg yolks » → `fao-08_001`
+- 25 × « salt to taste » → `fao-13_015`
+- 24 × « ground ginger » → `fao-04_082`
+- 24 × « sesame seed oil » → `fao-11_010`
+- 23 × « extra virgin olive oil » → `fao-11_014`
+- 22 × « chopped parsley » → `fao-04_045`
+- 22 × « peeled crushed garlic » → `fao-04_015`
+- 22 × « greek yogurt » → `fao-10_005`
+- 22 × « icing sugar » → `fao-13_002`
+- 22 × « beaten egg » → `fao-08_001`
+- 21 × « self-raising flour » → `fao-01_043`
+- 20 × « melted butter » → `fao-11_001`
+- 20 × « crushed garlic » → `fao-04_015`
+- 19 × « fresh cilantro or parsley » → `fao-04_045`
+- 19 × « sour cream » → `fao-10_009`
+- 18 × « chopped red chilli » → `fao-04_046`
+- 18 × « sliced onion » → `fao-04_018`
+- 16 × « green beans » → `fao-03_022`
+- 16 × « cherry tomatoes » → `fao-04_021`
+- 16 × « chopped carrots » → `fao-04_006`
+- 15 × « kosher salt » → `fao-13_015`
+- 14 × « red wine vinegar » → `fao-13_003`
+- 14 × « rice noodles » → `fao-01_077`
+- 13 × « medium onion » → `fao-04_018`
+- 13 × « garlic powder » → `fao-04_015`
+- 13 × « ground cayenne pepper »
+- 13 × « rice vinegar » → `fao-13_003`
+- 13 × « chopped spring onions » → `fao-04_018`
+- 13 × « white wine vinegar » → `fao-13_003`
+- 13 × « finely chopped garlic » → `fao-04_015`
+- 13 × « beaten eggs » → `fao-08_001`
+- 13 × « muscovado sugar » → `fao-13_002`
+- 12 × « large onions » → `fao-04_018`
+- 12 × « ground black pepper » → `fao-13_014`
+- 12 × « grated ginger » → `fao-04_082`
+- 12 × « diced onion » → `fao-04_018`
+- 12 × « egg white » → `fao-08_001`
+- 12 × « cream cheese » → `fao-10_006`
+- 12 × « sliced red chilli » → `fao-04_046`
+- 11 × « pepper to taste » → `fao-13_014`
+- 11 × « fresh parsley or cilantro »
+- 11 × « large potatoes » → `fao-02_009`
+- 11 × « small onion » → `fao-04_018`
+- 10 × « orange blossom water »
+- 10 × « sliced red onions » → `fao-04_018`
+- 10 × « finely chopped onion » → `fao-04_018`
+- 10 × « chopped garlic clove » → `fao-04_015`
+- 9 × « medium carrots » → `fao-04_006`
+- 9 × « medium potatoes » → `fao-02_009`
+- 9 × « lamb mince » → `fao-07_023`
+- 9 × « chopped red pepper » → `fao-04_047`
+- 9 × « clear honey » → `fao-13_001`
+- 9 × « tomato ketchup » → `fao-04_021`
+- 9 × « sliced red pepper » → `fao-04_047`
+- 9 × « sliced spring onions » → `fao-04_018`
+- 9 × « kidney beans » → `fao-03_022`
+- 9 × « to taste black pepper » → `fao-13_014`
+- 9 × « pita bread » → `fao-01_046`
+- 9 × « thai red curry paste » → `fao-13_022`
+- 8 × « large tomato » → `fao-04_021`
+- 8 × « ground pork » → `fao-07_006`
+- 8 × « raw king prawns » → `fao-09_059`
+- 8 × « powdered sugar » → `fao-13_002`
+- 8 × « tomato sauce » → `fao-04_021`
+- 8 × « sliced garlic clove » → `fao-04_015`
+- 8 × « large carrots » → `fao-04_006`
+- 8 × « chicken stock cube » → `fao-13_008`
+- 8 × « cheddar cheese » → `fao-10_006`
+- 7 × « vegetable broth or water »
+- 7 × « medium onions » → `fao-04_018`
+- 7 × « siccated coconut » → `fao-06_002`
+- 7 × « black beans » → `fao-03_022`
+- 7 × « sliced cucumber » → `fao-04_032`
+- 7 × « rapeseed oil » → `fao-11_010`
+- 7 × « fresh thyme » → `fao-04_083`
+- 7 × « cannellini beans » → `fao-03_022`
+- 7 × « white cabbage » → `fao-04_005`
+- 7 × « chopped onions » → `fao-04_018`
+- 7 × « apple cider vinegar » → `fao-13_003`
+- 7 × « green olives » → `fao-04_023`
+- 7 × « vegetable stock cube » → `fao-13_008`
+- 7 × « sherry vinegar » → `fao-13_003`
+- 7 × « chopped shallots » → `fao-04_018`
+- 7 × « golden caster sugar » → `fao-13_002`
+- 6 × « chopped scallions » → `fao-04_018`
+- 6 × « chopped red onions » → `fao-04_018`
+- 6 × « beef brisket » → `fao-07_002`
+- 6 × « sliced carrots » → `fao-04_006`
+- 6 × « red cabbage » → `fao-04_005`
+- 6 × « minced pork » → `fao-07_006`
+- 6 × « balsamic vinegar » → `fao-13_003`
+- 6 × « white vinegar » → `fao-13_003`
+- 6 × « medium egg » → `fao-08_001`
+- 6 × « parmesan cheese » → `fao-10_006`
+- 6 × « yellow pepper » → `fao-13_014`
+- 6 × « whipping cream » → `fao-10_009`
+- 5 × « rose water »
+- 5 × « large tomatoes » → `fao-04_021`
+- 5 × « canola oil » → `fao-11_010`
+- 5 × « chopped plum tomatoes » → `fao-04_021`
+- 5 × « paella rice » → `fao-01_036`
+- 5 × « sweet chilli sauce » → `fao-04_046`
+- 5 × « sliced thinly spring onions » → `fao-04_018`
+- 5 × « butter beans » → `fao-03_022`
+- 5 × « palm sugar » → `fao-13_002`
+- 5 × « coconut cream » → `fao-10_009`
+- 5 × « small finely diced onion » → `fao-04_018`
+- 5 × « dried mint »
+- 5 × « strong white bread flour » → `fao-01_046`
+- 5 × « large chopped onion » → `fao-04_018`
+- 5 × « new potatoes » → `fao-02_009`
+- 5 × « ground nut oil » → `fao-11_010`
+- 4 × « ice cubes » → `fao-13_008`
+- 4 × « banana leaves » → `fao-05_028`
+- 4 × « medium-size onions » → `fao-04_018`
+- 4 × « turmeric powder »
+- 4 × « diced tomatoes » → `fao-04_021`
+- 4 × « chopped ginger » → `fao-04_082`
+- 4 × « chopped coriander »
+- 4 × « egg plants » → `fao-08_001`
+- 4 × « vanilla sugar » → `fao-13_002`
+- 4 × « dried white beans » → `fao-03_022`
+- 4 × « pork shoulder » → `fao-07_006`
+- 4 × « large aubergine » → `fao-04_012`
+- 4 × « salt cod » → `fao-09_048`
+- 4 × « medium eggs » → `fao-08_001`
+- 4 × « sliced green pepper » → `fao-04_049`
+- 4 × « diced tomato » → `fao-04_021`
+- 4 × « crusty bread » → `fao-01_046`
+- 4 × « chopped scotch bonnet » → `fao-04_046`
+- 4 × « single cream » → `fao-10_009`
+- 4 × « dark brown soft sugar » → `fao-13_002`
+- 4 × « celery salt » → `fao-13_015`
+- 4 × « finely chopped garlic clove » → `fao-04_015`
+- 4 × « large red chilli » → `fao-04_046`
+- 4 × « salted butter » → `fao-11_001`
+- 4 × « pork chops » → `fao-07_006`
+- 4 × « medium chopped onion » → `fao-04_018`
+- 4 × « chopped green chilli » → `fao-04_046`
+- 4 × « sliced bread » → `fao-01_046`
+- 4 × « broad beans » → `fao-03_022`
+
+## Skipped pages
+
+- Cookbook:Algerian White Chicken Vermicelli Soup (Chorba Beida): no ingredients or no procedure
+- Cookbook:Basbousa (Egyptian Semolina Cake): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Cabbage Rolls (Mahshi Malfoof): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Fish Tagine (Samak Tajine): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Grilled Pigeon (Fattah Meshaltet): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Lentil Soup: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Lentil Stew: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Meatballs (Kofta): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Milk Pudding (Mahalabiya): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Okra Stew: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Rice with Vermicelli: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Roast Lamb (Kharouf Mahshi): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Stuffed Eggplant (Mahshi Betinjan): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Stuffed Grape Leaves (Warak Enab Mahshi): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Sweet Rice Pudding (Roz Bil Laban): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Egyptian Tomato Salad: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Fattah (Egyptian Layered Bread Dish): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Ful Medames (Egyptian Fava Beans): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Hawawshi (Egyptian Meat Pies): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Kanafeh (Egyptian Sweet Cheese Pastry): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Koshari (Egyptian Rice with Pasta and Lentils): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3ABasbousa+%28Egyptian+Semolina+Cake%29%7CCookbook%3AEgyptian+Cabbage+Rolls+%28Mahshi+Malfoof%29%7CCookbook%3AEgyptian+Fish+Tagine+%28Samak+Tajine%29%7CCookbook%3AEgyptian+Grilled+Pigeon+%28Fattah+Meshaltet%29%7CCookbook%3AEgyptian+Lentil+Soup%7CCookbook%3AEgyptian+Lentil+Stew%7CCookbook%3AEgyptian+Meatballs+%28Kofta%29%7CCookbook%3AEgyptian+Milk+Pudding+%28Mahalabiya%29%7CCookbook%3AEgyptian+Okra+Stew%7CCookbook%3AEgyptian+Rice+with+Vermicelli%7CCookbook%3AEgyptian+Roast+Lamb+%28Kharouf+Mahshi%29%7CCookbook%3AEgyptian+Stuffed+Eggplant+%28Mahshi+Betinjan%29%7CCookbook%3AEgyptian+Stuffed+Grape+Leaves+%28Warak+Enab+Mahshi%29%7CCookbook%3AEgyptian+Sweet+Rice+Pudding+%28Roz+Bil+Laban%29%7CCookbook%3AEgyptian+Tomato+Salad%7CCookbook%3AFattah+%28Egyptian+Layered+Bread+Dish%29%7CCookbook%3AFul+Medames+%28Egyptian+Fava+Beans%29%7CCookbook%3AHawawshi+%28Egyptian+Meat+Pies%29%7CCookbook%3AKanafeh+%28Egyptian+Sweet+Cheese+Pastry%29%7CCookbook%3AKoshari+%28Egyptian+Rice+with+Pasta+and+Lentils%29
+- Cookbook:Kunafa Bil Ashta (Egyptian Clotted Cream Pastry): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AKunafa+Bil+Ashta+%28Egyptian+Clotted+Cream+Pastry%29%7CCookbook%3AMahshi+%28Egyptian+Stuffed+Vegetables%29%7CCookbook%3AMolokhia+%28Egyptian+Jute+Mallow+Soup%29%7CCookbook%3APuff+Pastry+with+Nuts+and+Whipped+Cream+%28Om+Ali%29%7CCookbook%3ARoz+bel+Laban+%28Egyptian+Rice+Pudding%29%7CCookbook%3ASayadeya+%28Egyptian+Fish+with+Rice%29%7CCookbook%3AUmm+Ali+%28Egyptian+Bread+Pudding%29
+- Cookbook:Mahshi (Egyptian Stuffed Vegetables): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AKunafa+Bil+Ashta+%28Egyptian+Clotted+Cream+Pastry%29%7CCookbook%3AMahshi+%28Egyptian+Stuffed+Vegetables%29%7CCookbook%3AMolokhia+%28Egyptian+Jute+Mallow+Soup%29%7CCookbook%3APuff+Pastry+with+Nuts+and+Whipped+Cream+%28Om+Ali%29%7CCookbook%3ARoz+bel+Laban+%28Egyptian+Rice+Pudding%29%7CCookbook%3ASayadeya+%28Egyptian+Fish+with+Rice%29%7CCookbook%3AUmm+Ali+%28Egyptian+Bread+Pudding%29
+- Cookbook:Molokhia (Egyptian Jute Mallow Soup): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AKunafa+Bil+Ashta+%28Egyptian+Clotted+Cream+Pastry%29%7CCookbook%3AMahshi+%28Egyptian+Stuffed+Vegetables%29%7CCookbook%3AMolokhia+%28Egyptian+Jute+Mallow+Soup%29%7CCookbook%3APuff+Pastry+with+Nuts+and+Whipped+Cream+%28Om+Ali%29%7CCookbook%3ARoz+bel+Laban+%28Egyptian+Rice+Pudding%29%7CCookbook%3ASayadeya+%28Egyptian+Fish+with+Rice%29%7CCookbook%3AUmm+Ali+%28Egyptian+Bread+Pudding%29
+- Cookbook:Puff Pastry with Nuts and Whipped Cream (Om Ali): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AKunafa+Bil+Ashta+%28Egyptian+Clotted+Cream+Pastry%29%7CCookbook%3AMahshi+%28Egyptian+Stuffed+Vegetables%29%7CCookbook%3AMolokhia+%28Egyptian+Jute+Mallow+Soup%29%7CCookbook%3APuff+Pastry+with+Nuts+and+Whipped+Cream+%28Om+Ali%29%7CCookbook%3ARoz+bel+Laban+%28Egyptian+Rice+Pudding%29%7CCookbook%3ASayadeya+%28Egyptian+Fish+with+Rice%29%7CCookbook%3AUmm+Ali+%28Egyptian+Bread+Pudding%29
+- Cookbook:Roz bel Laban (Egyptian Rice Pudding): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AKunafa+Bil+Ashta+%28Egyptian+Clotted+Cream+Pastry%29%7CCookbook%3AMahshi+%28Egyptian+Stuffed+Vegetables%29%7CCookbook%3AMolokhia+%28Egyptian+Jute+Mallow+Soup%29%7CCookbook%3APuff+Pastry+with+Nuts+and+Whipped+Cream+%28Om+Ali%29%7CCookbook%3ARoz+bel+Laban+%28Egyptian+Rice+Pudding%29%7CCookbook%3ASayadeya+%28Egyptian+Fish+with+Rice%29%7CCookbook%3AUmm+Ali+%28Egyptian+Bread+Pudding%29
+- Cookbook:Sayadeya (Egyptian Fish with Rice): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AKunafa+Bil+Ashta+%28Egyptian+Clotted+Cream+Pastry%29%7CCookbook%3AMahshi+%28Egyptian+Stuffed+Vegetables%29%7CCookbook%3AMolokhia+%28Egyptian+Jute+Mallow+Soup%29%7CCookbook%3APuff+Pastry+with+Nuts+and+Whipped+Cream+%28Om+Ali%29%7CCookbook%3ARoz+bel+Laban+%28Egyptian+Rice+Pudding%29%7CCookbook%3ASayadeya+%28Egyptian+Fish+with+Rice%29%7CCookbook%3AUmm+Ali+%28Egyptian+Bread+Pudding%29
+- Cookbook:Umm Ali (Egyptian Bread Pudding): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AKunafa+Bil+Ashta+%28Egyptian+Clotted+Cream+Pastry%29%7CCookbook%3AMahshi+%28Egyptian+Stuffed+Vegetables%29%7CCookbook%3AMolokhia+%28Egyptian+Jute+Mallow+Soup%29%7CCookbook%3APuff+Pastry+with+Nuts+and+Whipped+Cream+%28Om+Ali%29%7CCookbook%3ARoz+bel+Laban+%28Egyptian+Rice+Pudding%29%7CCookbook%3ASayadeya+%28Egyptian+Fish+with+Rice%29%7CCookbook%3AUmm+Ali+%28Egyptian+Bread+Pudding%29
+- Cookbook:Tibs (Ethiopian Sauteed Meat and Vegetables): no ingredients or no procedure
+- Cookbook:Maraq: no ingredients or no procedure
+- Cookbook:Chicken Omelet: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AChicken+Omelet%7CCookbook%3AGitheri%7CCookbook%3AIrio+%28Kenyan+Mashed+Potatoes+with+Veggies%29%7CCookbook%3AMufete%7CCookbook%3AMutura%7CCookbook%3AScribbled+Eggs%7CCookbook%3AKuku+Paka
+- Cookbook:Githeri: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AChicken+Omelet%7CCookbook%3AGitheri%7CCookbook%3AIrio+%28Kenyan+Mashed+Potatoes+with+Veggies%29%7CCookbook%3AMufete%7CCookbook%3AMutura%7CCookbook%3AScribbled+Eggs%7CCookbook%3AKuku+Paka
+- Cookbook:Irio (Kenyan Mashed Potatoes with Veggies): page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AChicken+Omelet%7CCookbook%3AGitheri%7CCookbook%3AIrio+%28Kenyan+Mashed+Potatoes+with+Veggies%29%7CCookbook%3AMufete%7CCookbook%3AMutura%7CCookbook%3AScribbled+Eggs%7CCookbook%3AKuku+Paka
+- Cookbook:Mufete: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AChicken+Omelet%7CCookbook%3AGitheri%7CCookbook%3AIrio+%28Kenyan+Mashed+Potatoes+with+Veggies%29%7CCookbook%3AMufete%7CCookbook%3AMutura%7CCookbook%3AScribbled+Eggs%7CCookbook%3AKuku+Paka
+- Cookbook:Mutura: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AChicken+Omelet%7CCookbook%3AGitheri%7CCookbook%3AIrio+%28Kenyan+Mashed+Potatoes+with+Veggies%29%7CCookbook%3AMufete%7CCookbook%3AMutura%7CCookbook%3AScribbled+Eggs%7CCookbook%3AKuku+Paka
+- Cookbook:Scribbled Eggs: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AChicken+Omelet%7CCookbook%3AGitheri%7CCookbook%3AIrio+%28Kenyan+Mashed+Potatoes+with+Veggies%29%7CCookbook%3AMufete%7CCookbook%3AMutura%7CCookbook%3AScribbled+Eggs%7CCookbook%3AKuku+Paka
+- Cookbook:Kuku Paka: page cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=Cookbook%3AChicken+Omelet%7CCookbook%3AGitheri%7CCookbook%3AIrio+%28Kenyan+Mashed+Potatoes+with+Veggies%29%7CCookbook%3AMufete%7CCookbook%3AMutura%7CCookbook%3AScribbled+Eggs%7CCookbook%3AKuku+Paka
+- Category:Liberian recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ALiberian+recipes&cmnamespace=102&cmlimit=max
+- Category:Libyan recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ALibyan+recipes&cmnamespace=102&cmlimit=max
+- Category:Malawian recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AMalawian+recipes&cmnamespace=102&cmlimit=max
+- Category:Moroccan recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AMoroccan+recipes&cmnamespace=102&cmlimit=max
+- Category:Nigerian recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ANigerian+recipes&cmnamespace=102&cmlimit=max
+- Category:North African recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ANorth+African+recipes&cmnamespace=102&cmlimit=max
+- Category:Rwandan recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ARwandan+recipes&cmnamespace=102&cmlimit=max
+- Category:Senegalese recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ASenegalese+recipes&cmnamespace=102&cmlimit=max
+- Category:Somali recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ASomali+recipes&cmnamespace=102&cmlimit=max
+- Category:South African recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ASouth+African+recipes&cmnamespace=102&cmlimit=max
+- Cookbook:Matoke and Beef Stew: no ingredients or no procedure
+- Cookbook:Katogo (Ugandan Mixed Breakfast Vegetables): no ingredients or no procedure
+- Category:Zimbabwean recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AZimbabwean+recipes&cmnamespace=102&cmlimit=max
+- Category:African recipes: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AAfrican+recipes&cmnamespace=102&cmlimit=max
+- Category:Recipes with metric units: category cannot be read: HTTP 429 for https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ARecipes+with+metric+units&cmnamespace=102&cmlimit=max

@@ -1,0 +1,27 @@
+# Blockers and decisions to review
+
+Points that need a decision, a key or a phone. Each says what is blocked and what was done meanwhile.
+
+## Decisions
+
+- **Claude key for the catalogue tool (TIO-13, TIO-15).** The tool matches ingredients through aliases only. The
+  model step exists in the app (`IngredientMatcher` in `:core:ai`), but the tool cannot use it: the Claude client
+  lives in an Android module. Proposal: move `ClaudeApi` and `AnthropicClaudeApi` to a pure JVM module (logging
+  through a function instead of `android.util.Log`), then let the tool ask Claude for the unmatched names with
+  `ANTHROPIC_API_KEY` and cache the answers in `tools/catalogue/picks.json`. Until then, `picks.json` can be written by
+  hand: it maps an ingredient name, as the report lists it, to an ingredient ID such as `fao-04_018`.
+- **English names of the USDA foods (TIO-15).** The USDA table, added on 2026-12-08 for the foods the FAO table lacks,
+  has no French names. They show in English where the user searches foods, such as « Jamais dans mes plats ». A
+  translation of the names most used (by the model once a key is set, then kept in the asset) would fix it.
+- **Structured output restricted to an enum (TIO-13).** The ticket asks for an `enum` of the candidates. The answer
+  class gives a fixed schema, so Claude answers a number instead, and a number outside the list counts as « none ».
+- **Map (TIO-19 and next).** MapLibre with OpenStreetMap tiles is the proposal: free, no key. To confirm.
+- **`TiopMotion` in the Kit.** It was copied from Griot. Moving it to the Kit would share it; it changes the Kit.
+- **FAO licence.** The WAFCT 2019 table is for non-commercial use, share-alike. To check before any public release.
+- **Page « Composants ».** New components are not in the catalogue artifact yet: `TiopSaveField`, `TiopEntrySheet`
+  (async save), `TiopSegmentedControl`, `TiopListRow(subtitle)`.
+
+## Phone checks waiting
+
+- TIO-15: the first launch after the update imports the catalogue (about 700 recipes) after the food table. Check
+  the time it takes on the S23 and that the user's data stays.

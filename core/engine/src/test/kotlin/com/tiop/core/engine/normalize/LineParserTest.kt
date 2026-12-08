@@ -32,6 +32,11 @@ internal class LineParserTest {
                 "1 can tuna => 1 => can => tuna",
                 "3 large onions, sliced => 3 => => large onions",
                 "½ pound stew beef, diced => 0.5 => lb => stew beef",
+                "handful parsley => 1 => handful => parsley",
+                "2 tblsp olive oil => 2 => tablespoon => olive oil",
+                "3 sprigs thyme => 3 => sprig => thyme",
+                "juice of 1/2 lemon => 0.5 => => lemon juice",
+                "zest of 1 lime => 1 => => lime zest",
             ],
         )
         fun `should read the quantity, the unit and the ingredient`(
@@ -67,6 +72,36 @@ internal class LineParserTest {
             // then
             line.optional.shouldBeTrue()
             line.name shouldBe "stockfish"
+        }
+
+        @Test
+        fun `should read oil for frying, whatever the place of the words`() {
+            // when
+            val line = parseLine("for frying vegetable oil")
+
+            // then
+            line.forFrying.shouldBeTrue()
+            line.name shouldBe "vegetable oil"
+        }
+
+        @Test
+        fun `should read what is only to serve as optional`() {
+            // when
+            val line = parseLine("to serve rice")
+
+            // then
+            line.optional.shouldBeTrue()
+            line.name shouldBe "rice"
+        }
+
+        @Test
+        fun `should not take an elided article for a litre`() {
+            // when
+            val line = parseLine("l'huile de palme")
+
+            // then
+            line.unit.shouldBeNull()
+            line.quantity.shouldBeNull()
         }
 
         @Test

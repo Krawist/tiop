@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 /** Default implementation for [UserPreferencesRepository], on DataStore. */
+// One value and one setter per preference.
+@Suppress("TooManyFunctions")
 @Singleton
 internal class UserPreferencesRepositoryImpl @Inject constructor(private val dataStore: DataStore<Preferences>) :
     UserPreferencesRepository {
@@ -33,7 +35,9 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
 
     override val claudeModel: Flow<String> = dataStore.data.map { it[ClaudeModel] ?: DEFAULT_CLAUDE_MODEL }
 
-    override val foodTableVersion: Flow<Int> = dataStore.data.map { it[FoodTableVersion] ?: 0 }
+    override fun foodTableVersion(table: String): Flow<Int> = dataStore.data.map { it[foodTableVersionKey(table)] ?: 0 }
+
+    override val catalogueVersion: Flow<Int> = dataStore.data.map { it[CatalogueVersion] ?: 0 }
 
     override val style: Flow<TiopStyle> = dataStore.data.map { it[Style].toEnumOr(TiopStyle.Classic) }
 
@@ -53,8 +57,12 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         dataStore.edit { it[HouseholdSize] = householdSize }
     }
 
-    override suspend fun setFoodTableVersion(version: Int) {
-        dataStore.edit { it[FoodTableVersion] = version }
+    override suspend fun setFoodTableVersion(table: String, version: Int) {
+        dataStore.edit { it[foodTableVersionKey(table)] = version }
+    }
+
+    override suspend fun setCatalogueVersion(version: Int) {
+        dataStore.edit { it[CatalogueVersion] = version }
     }
 
     override suspend fun setClaudeKey(encryptedKey: String?) {
@@ -89,9 +97,12 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         val Style = stringPreferencesKey("style")
         val BaseCuisine = stringPreferencesKey("base_cuisine")
         val ClaudeKey = stringPreferencesKey("claude_key")
-        val FoodTableVersion = intPreferencesKey("food_table_version")
+        val CatalogueVersion = intPreferencesKey("catalogue_version")
         val GeminiKey = stringPreferencesKey("gemini_key")
         val ClaudeModel = stringPreferencesKey("claude_model")
+
+        /** Returns the key of the version of the food composition [table] last imported. */
+        fun foodTableVersionKey(table: String) = intPreferencesKey("food_table_version_$table")
 
         // The most capable Claude model, as the specification asks.
         const val DEFAULT_CLAUDE_MODEL = "claude-fable-5-2"

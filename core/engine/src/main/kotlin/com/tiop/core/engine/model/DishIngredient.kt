@@ -1,5 +1,7 @@
 package com.tiop.core.engine.model
 
+import kotlinx.serialization.Serializable
+
 /**
  * One ingredient line of a dish.
  *
@@ -9,6 +11,7 @@ package com.tiop.core.engine.model
  * @property preparation Whether it is eaten raw or cooked; `null` when the recipe does not say.
  * @property text The line as the recipe wrote it, such as « 1 boîte de thon », shown to the cook.
  */
+@Serializable
 data class DishIngredient(
     val ingredientId: String?,
     val gramsPerPortion: Double?,

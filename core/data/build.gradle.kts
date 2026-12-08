@@ -2,7 +2,6 @@ plugins {
     alias(libs.plugins.krawist.android.library)
     alias(libs.plugins.krawist.android.hilt)
     alias(libs.plugins.krawist.android.room)
-    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -14,11 +13,11 @@ android {
 
 dependencies {
     api(projects.core.engine)
+    implementation(projects.core.sources)
     api(libs.androidx.datastore.preferences)
     implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.work.runtime)
     implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.kotlinx.serialization.json)
     ksp(libs.androidx.hilt.compiler)
 
     testFixturesImplementation(libs.kotlinx.coroutines.core)

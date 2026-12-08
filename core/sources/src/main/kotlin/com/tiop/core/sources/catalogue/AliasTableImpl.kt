@@ -16,7 +16,7 @@ class AliasTableImpl @Inject constructor() : AliasTable {
         }.bufferedReader().use { it.readText() }
         return Json.decodeFromString<AliasTableFile>(text).aliases.map { row ->
             AliasEntry(
-                ingredientId = row.code?.let { "fao-$it" },
+                ingredientId = row.ingredientId,
                 names = row.names,
                 densityGramsPerMl = row.density,
                 pieceGrams = row.pieceGrams,

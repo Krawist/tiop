@@ -2,7 +2,9 @@ package com.tiop.core.data.preferences
 
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 
 /** In-memory [UserPreferencesRepository] for tests, with the same defaults as the real one. */
 class FakeUserPreferencesRepository : UserPreferencesRepository {
@@ -18,7 +20,9 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
 
     override val claudeModel = MutableStateFlow("claude-fable-5-2")
 
-    override val foodTableVersion = MutableStateFlow(0)
+    /** The version of each food composition table imported, by table. */
+    val foodTableVersions = MutableStateFlow<Map<String, Int>>(emptyMap())
+    override val catalogueVersion = MutableStateFlow(0)
 
     override val style = MutableStateFlow(TiopStyle.Classic)
 
@@ -38,8 +42,14 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
         this.householdSize.value = householdSize
     }
 
-    override suspend fun setFoodTableVersion(version: Int) {
-        foodTableVersion.value = version
+    override fun foodTableVersion(table: String): Flow<Int> = foodTableVersions.map { it[table] ?: 0 }
+
+    override suspend fun setFoodTableVersion(table: String, version: Int) {
+        foodTableVersions.value += table to version
+    }
+
+    override suspend fun setCatalogueVersion(version: Int) {
+        catalogueVersion.value = version
     }
 
     override suspend fun setClaudeKey(encryptedKey: String?) {

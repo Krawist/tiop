@@ -123,7 +123,7 @@ def convert(source, target):
             'addedSugar': added,
         })
     with open(target, 'w', encoding='utf-8') as out:
-        json.dump({'version': VERSION, 'source': 'FAO/INFOODS WAFCT 2019', 'foods': foods}, out, ensure_ascii=False, indent=0)
+        json.dump({'version': VERSION, 'id': 'fao', 'source': 'FAO/INFOODS WAFCT 2019', 'foods': foods}, out, ensure_ascii=False, indent=0)
     print(f'{len(foods)} foods written to {target}')
 
 

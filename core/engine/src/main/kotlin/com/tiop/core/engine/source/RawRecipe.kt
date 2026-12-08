@@ -1,5 +1,7 @@
 package com.tiop.core.engine.source
 
+import kotlinx.serialization.Serializable
+
 /**
  * A recipe as a source gives it, before normalization turns it into a [com.tiop.core.engine.model.Recipe].
  *
@@ -20,6 +22,7 @@ package com.tiop.core.engine.source
  * @property attribution The line that credits its authors.
  * @property revision Version of the page it was read from; `null` when the source has none.
  */
+@Serializable
 data class RawRecipe(
     val source: String,
     val externalId: String,

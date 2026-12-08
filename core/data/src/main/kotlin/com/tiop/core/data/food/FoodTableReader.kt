@@ -1,7 +1,7 @@
 package com.tiop.core.data.food
 
-/** Reads the food composition table shipped with the app. */
+/** Reads the food composition tables shipped with the app. */
 internal interface FoodTableReader {
-    /** Returns the JSON text of the table. */
-    suspend fun read(): String
+    /** Returns the JSON text of each table. */
+    suspend fun read(): List<String>
 }

@@ -23,7 +23,7 @@ private val Units = listOf(
     MeasureUnit(listOf("cup", "cups", "tasse", "tasses", "verre", "verres"), UnitKind.Volume, 240.0),
     MeasureUnit(
         listOf(
-            "tablespoon", "tablespoons", "tbsp", "tbs", "tbsps",
+            "tablespoon", "tablespoons", "tbsp", "tbs", "tbsps", "tblsp", "tblsps", "tbls", "tblspn",
             "cuillère à soupe", "cuillères à soupe", "c. à soupe", "c. à s.", "càs", "cs",
         ),
         UnitKind.Volume,
@@ -38,10 +38,13 @@ private val Units = listOf(
         5.0,
     ),
     MeasureUnit(listOf("dash", "dashes", "trait", "traits"), UnitKind.Volume, 0.6),
+    MeasureUnit(listOf("splash", "splashes", "drizzle", "drizzles", "filet", "filets"), UnitKind.Volume, 10.0),
+    MeasureUnit(listOf("sprig", "sprigs", "brin", "brins"), UnitKind.Mass, 1.0),
+    MeasureUnit(listOf("knob", "knobs"), UnitKind.Mass, 15.0),
     MeasureUnit(
         listOf(
             "clove", "cloves", "gousse", "gousses", "piece", "pieces", "pièce", "pièces",
-            "unit", "units", "head", "heads",
+            "unit", "units", "head", "heads", "slice", "slices", "tranche", "tranches", "stick", "sticks",
         ),
         UnitKind.Piece,
         1.0,
@@ -67,7 +70,21 @@ private const val NUMBER = """(?:\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?)"""
 private val Quantity = Regex("""^($NUMBER)(?:\s*(?:-|–|—|to|à|or|ou)\s*($NUMBER))?\s*""", RegexOption.IGNORE_CASE)
 private val Linking = Regex("""^(?:of|de|du|des|d['’])\s*""", RegexOption.IGNORE_CASE)
 private val Note = Regex("""\(([^)]*)\)""")
-private val Optional = Regex("""\b(optional|facultatif|facultative|au goût|to taste)\b""", RegexOption.IGNORE_CASE)
+private val Optional = Regex(
+    """\b(optional|facultatif|facultative|au goût|to taste|to serve|for serving|garnish|pour servir|pour décorer)\b""",
+    RegexOption.IGNORE_CASE,
+)
+private val Frying = Regex("""\b(for frying|for deep frying|pour la friture|pour frire)\b""", RegexOption.IGNORE_CASE)
+
+// What TheMealDB puts before the ingredient, such as « for frying » in « for frying vegetable oil ».
+private val Lead = Regex(
+    """^(?:for (?:deep )?frying|for garnish|to garnish|garnish|to serve|for serving|chopped)\s+""",
+    RegexOption.IGNORE_CASE,
+)
+
+// « juice of 1 lemon » is read as « 1 lemon juice », and « zest of 1 lemon » as « 1 lemon zest ».
+private val JuiceOf = Regex("""^(?:zest and )?juice of\s+(.+)$""", RegexOption.IGNORE_CASE)
+private val ZestOf = Regex("""^zest of\s+(.+)$""", RegexOption.IGNORE_CASE)
 private val Cooked =
     Regex(
         """\b(cooked|boiled|fried|roasted|grilled|steamed|cuit|cuite|bouilli|frit|frite|grillé|grillée)\b""",
@@ -82,24 +99,17 @@ private val Raw = Regex("""\b(raw|cru|crue|crus|crues)\b""", RegexOption.IGNORE_
 internal fun parseLine(text: String): ParsedLine {
     val notes = Note.findAll(text).joinToString(" ") { it.groupValues[1] }
     val withoutNotes = Note.replace(text, " ")
-    val spelled = Fractions.entries.fold(withoutNotes) { line, (glyph, fraction) ->
-        // « 1½ » becomes « 1 1/2 »: a space keeps the whole number apart.
-        line.replace(Regex("""(\d)$glyph"""), "$1 $fraction").replace(glyph.toString(), fraction)
-    }.trim()
+    val spelled = spell(withoutNotes)
     val quantityMatch = Quantity.find(spelled)
-    val quantity = quantityMatch?.let { match ->
-        val low = number(match.groupValues[1])
-        val high = match.groupValues[2].takeIf { it.isNotEmpty() }?.let(::number)
-        if (high == null) low else (low + high) / 2
-    }
     val afterQuantity = quantityMatch?.let { spelled.substring(it.range.last + 1) } ?: spelled
     val unitMatch = UnitNames.firstOrNull { (name, _) -> startsWithWord(afterQuantity, name) }
     val afterUnit = unitMatch?.let { afterQuantity.substring(it.first.length) } ?: afterQuantity
-    val ingredient = Linking.replace(afterUnit.trim(), "")
-    val name = ingredient.substringBefore(',').trim()
+    val name = Linking.replace(afterUnit.trim(), "").substringBefore(',').trim()
     return ParsedLine(
-        quantity = quantity,
-        unit = unitMatch?.second?.takeIf { quantity != null },
+        quantity = quantityMatch?.let(::quantityOf)
+            // A unit without number is one of it, as in « pinch salt » or « handful parsley ».
+            ?: unitMatch?.let { 1.0 }?.takeIf { name.isNotEmpty() },
+        unit = unitMatch?.second?.takeIf { quantityMatch != null || name.isNotEmpty() },
         name = name.lowercase(),
         preparation = when {
             Raw.containsMatchIn(text) -> Preparation.Raw
@@ -107,7 +117,27 @@ internal fun parseLine(text: String): ParsedLine {
             else -> null
         },
         optional = Optional.containsMatchIn(notes) || Optional.containsMatchIn(withoutNotes),
+        forFrying = Frying.containsMatchIn(text),
     )
+}
+
+/**
+ * Returns the [line] written the way the parser reads it: fractions in digits, without words such as « for frying »
+ * before the ingredient, and « juice of 1 lemon » as « 1 lemon juice ».
+ */
+private fun spell(line: String): String = Fractions.entries.fold(line) { spelled, (glyph, fraction) ->
+    // « 1½ » becomes « 1 1/2 »: a space keeps the whole number apart.
+    spelled.replace(Regex("""(\d)$glyph"""), "$1 $fraction").replace(glyph.toString(), fraction)
+}.trim()
+    .let { Lead.replace(it, "") }
+    .let { JuiceOf.replace(it, "$1 juice") }
+    .let { ZestOf.replace(it, "$1 zest") }
+
+/** Returns the quantity of a [match] of [Quantity]: its number, or the middle of its range. */
+private fun quantityOf(match: MatchResult): Double {
+    val low = number(match.groupValues[1])
+    val high = match.groupValues[2].takeIf { it.isNotEmpty() }?.let(::number)
+    return if (high == null) low else (low + high) / 2
 }
 
 /** Returns the value of a number as recipes write it: « 1,5 », « 3/4 » or « 1 1/2 ». */
@@ -120,6 +150,9 @@ private fun number(text: String): Double = text.trim().split(Regex("""\s+""")).s
     }
 }
 
-/** Returns whether [text] starts with the word or words [word], followed by a space, a dot or nothing. */
-private fun startsWithWord(text: String, word: String): Boolean =
-    text.startsWith(word, ignoreCase = true) && text.getOrNull(word.length)?.let { !it.isLetter() } != false
+/**
+ * Returns whether [text] starts with the word or words [word], followed by a space, a dot or nothing: not by a letter
+ * nor an apostrophe, so « l'huile » is not one litre.
+ */
+private fun startsWithWord(text: String, word: String): Boolean = text.startsWith(word, ignoreCase = true) &&
+    text.getOrNull(word.length)?.let { !it.isLetter() && it != '\'' && it != '’' } != false

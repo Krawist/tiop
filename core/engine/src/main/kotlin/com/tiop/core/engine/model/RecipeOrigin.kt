@@ -1,5 +1,7 @@
 package com.tiop.core.engine.model
 
+import kotlinx.serialization.Serializable
+
 /**
  * Where a recipe comes from, shown as « Voir la source » with the attribution its licence requires.
  *
@@ -10,6 +12,7 @@ package com.tiop.core.engine.model
  * @property attribution The line that credits its authors, such as « Wikibooks Cookbook contributors ».
  * @property revision Version of the page it was read from; `null` when the source has none.
  */
+@Serializable
 data class RecipeOrigin(
     val source: String,
     val externalId: String,

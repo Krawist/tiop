@@ -7,6 +7,7 @@ import com.tiop.core.engine.model.IngredientAlias
 import com.tiop.core.engine.model.IngredientCategory
 import com.tiop.core.engine.model.IngredientSource
 import com.tiop.core.engine.model.Nutrient
+import com.tiop.core.sources.food.FoodTableParserImpl
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactly
@@ -33,6 +34,7 @@ internal class FoodTableImporterImplTest {
                         """"englishName":"Spinach, leaves, fresh, raw","category":"LeafyGreen",""" +
                         """"energyKcal":23.0,"protein":2.9,"iron":2.7,"salt":0.2}""",
                 ),
+                parser = FoodTableParserImpl(),
                 ingredients = ingredients,
                 preferences = preferences,
             )
@@ -71,6 +73,7 @@ internal class FoodTableImporterImplTest {
                 reader = FakeFoodTableReader(
                     """{"code":"13_001","name":"Sucre, blanc","englishName":"Sugar, white","category":"Sweet"}""",
                 ),
+                parser = FoodTableParserImpl(),
                 ingredients = ingredients,
                 preferences = preferences,
             )
@@ -79,17 +82,18 @@ internal class FoodTableImporterImplTest {
             importer.importIfNeeded()
 
             // then
-            preferences.foodTableVersion.value shouldBe 1
+            preferences.foodTableVersions.value["fao"] shouldBe 1
         }
 
         @Test
         fun `should not import a version already imported`() = runTest {
             // given
-            preferences.foodTableVersion.value = 1
+            preferences.foodTableVersions.value = mapOf("fao" to 1)
             val importer = FoodTableImporterImpl(
                 reader = FakeFoodTableReader(
                     """{"code":"13_001","name":"Sucre, blanc","englishName":"Sugar, white","category":"Sweet"}""",
                 ),
+                parser = FoodTableParserImpl(),
                 ingredients = ingredients,
                 preferences = preferences,
             )
@@ -109,6 +113,7 @@ internal class FoodTableImporterImplTest {
                 reader = FakeFoodTableReader(
                     """{"code":"14_001","name":"Sauce","englishName":"Sauce","category":"my-category"}""",
                 ),
+                parser = FoodTableParserImpl(),
                 ingredients = ingredients,
                 preferences = preferences,
             )

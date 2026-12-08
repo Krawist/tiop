@@ -19,6 +19,9 @@ private const val STANDARD_CAN_GRAMS = 400.0
 // A seasoning « to taste », without quantity, counts as a gram for the whole recipe.
 private const val TO_TASTE_GRAMS = 1.0
 
+// Oil « for frying », without quantity, counts what the food absorbs: two spoons for the whole recipe.
+private const val FRYING_GRAMS = 30.0
+
 // Most recipes keep a day; the catalogue and the user correct it per dish.
 private const val DEFAULT_KEEPS_DAYS = 1
 
@@ -40,7 +43,9 @@ class RecipeNormalizerImpl @Inject constructor() : RecipeNormalizer {
     ): NormalizedRecipe {
         val index = AliasIndex(aliases)
         val servings = raw.servings?.takeIf { it > 0 } ?: ASSUMED_SERVINGS
-        val lines = raw.ingredients.map {
+        // A line without a letter, such as « – », is a blank of the source.
+        val rawLines = raw.ingredients.filter { line -> line.text.any(Char::isLetter) }
+        val lines = rawLines.map {
             match(text = it.text, index = index, ingredients = ingredients, picks = picks, servings = servings)
         }
         val recipe = Recipe(
@@ -59,7 +64,7 @@ class RecipeNormalizerImpl @Inject constructor() : RecipeNormalizer {
                 userEdited = false,
                 userRemoved = false,
             ),
-            ingredients = lines.zip(raw.ingredients).map { (line, rawLine) ->
+            ingredients = lines.zip(rawLines).map { (line, rawLine) ->
                 DishIngredient(
                     ingredientId = line.ingredientId,
                     gramsPerPortion = line.gramsPerPortion,
@@ -118,6 +123,7 @@ class RecipeNormalizerImpl @Inject constructor() : RecipeNormalizer {
         }
         return LineMatch(
             text = text,
+            name = parsed.name,
             ingredientId = ingredient?.id,
             gramsPerPortion = grams,
             method = method,
@@ -137,6 +143,7 @@ class RecipeNormalizerImpl @Inject constructor() : RecipeNormalizer {
         val quantity = parsed.quantity
         return when {
             quantity == null && ingredient.category == IngredientCategory.Condiment -> TO_TASTE_GRAMS
+            quantity == null && parsed.forFrying -> FRYING_GRAMS
             quantity == null && parsed.optional -> 0.0
             quantity == null -> null
             else -> gramsOf(

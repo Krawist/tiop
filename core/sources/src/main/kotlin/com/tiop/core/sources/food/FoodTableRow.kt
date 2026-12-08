@@ -1,12 +1,12 @@
-package com.tiop.core.data.food
+package com.tiop.core.sources.food
 
 import kotlinx.serialization.Serializable
 
 /**
  * One food of the composition table, per 100 g of edible part; every amount is `null` when the table leaves it blank.
  *
- * @property code Its FAO code, such as « 04_057 ».
- * @property name Its French name.
+ * @property code Its code in the table, such as « 04_057 » for FAO or « 169251 » for USDA.
+ * @property name Its name shown, in French when the table has one.
  * @property englishName Its English name.
  * @property category Name of its [com.tiop.core.engine.model.IngredientCategory].
  * @property edible Part of the food as bought that is eaten, from 0 to 1.
@@ -20,8 +20,10 @@ import kotlinx.serialization.Serializable
  * @property potassium Potassium in milligrams.
  * @property vitaminC Vitamin C in milligrams.
  * @property salt Salt in grams, computed from sodium.
- * @property sugars Sugars in grams; only known for the added sugars.
+ * @property sugars Sugars in grams; FAO only gives them for the added sugars.
  * @property addedSugar Whether the food is itself an added sugar.
+ * @property density Grams in one millilitre, from the weight of a cup; `null` when the table has none.
+ * @property pieceGrams Weight of a medium piece in grams; `null` when the table has none.
  */
 @Serializable
 internal data class FoodTableRow(
@@ -42,4 +44,6 @@ internal data class FoodTableRow(
     val salt: Double? = null,
     val sugars: Double? = null,
     val addedSugar: Boolean = false,
+    val density: Double? = null,
+    val pieceGrams: Double? = null,
 )

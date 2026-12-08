@@ -5,6 +5,8 @@ import com.tiop.core.engine.model.TiopStyle
 import kotlinx.coroutines.flow.Flow
 
 /** Small user settings that are not business data. The Room database holds everything else. */
+// One value and one setter per preference.
+@Suppress("TooManyFunctions")
 interface UserPreferencesRepository {
     /** Whether the user went through « Bienvenue »; `false` until then. */
     val onboardingCompleted: Flow<Boolean>
@@ -33,11 +35,17 @@ interface UserPreferencesRepository {
     /** The Claude model Tiop asks, such as « claude-fable-5-2 »; a setting, so a cheaper one can replace it. */
     val claudeModel: Flow<String>
 
-    /** Version of the food composition table last imported; 0 until the first import. */
-    val foodTableVersion: Flow<Int>
+    /** Version of the food composition [table] (« fao », « usda ») last imported; 0 until its first import. */
+    fun foodTableVersion(table: String): Flow<Int>
 
-    /** Remembers that the food composition table of [version] is imported. */
-    suspend fun setFoodTableVersion(version: Int)
+    /** Remembers that the food composition [table] of [version] is imported. */
+    suspend fun setFoodTableVersion(table: String, version: Int)
+
+    /** Version of the base catalogue last imported; 0 until the first import. */
+    val catalogueVersion: Flow<Int>
+
+    /** Remembers that the base catalogue of [version] is imported. */
+    suspend fun setCatalogueVersion(version: Int)
 
     /** Remembers that the user went through « Bienvenue »: the app then opens on Aujourd'hui. */
     suspend fun setOnboardingCompleted()

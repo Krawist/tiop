@@ -7,6 +7,7 @@ import com.tiop.core.engine.source.RawIngredient
 import com.tiop.core.engine.source.RawRecipe
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
@@ -169,6 +170,42 @@ internal class RecipeNormalizerImplTest {
 
             // then
             normalized.recipe.ingredients.single().gramsPerPortion shouldBe 1.0
+        }
+
+        @Test
+        fun `should leave out a line without a letter`() {
+            // given
+            val raw = rawRecipe(servings = 4, lines = listOf("–"))
+
+            // when
+            val normalized = normalizer.normalize(raw = raw, aliases = emptyList(), ingredients = emptyMap())
+
+            // then
+            normalized.recipe.ingredients.shouldBeEmpty()
+        }
+
+        @Test
+        fun `should count two spoons of oil for frying`() {
+            // given
+            val raw = rawRecipe(servings = 2, lines = listOf("Oil, for frying"))
+
+            // when
+            val normalized = normalizer.normalize(
+                raw = raw,
+                aliases = listOf(
+                    AliasEntry(
+                        ingredientId = "my-ingredient-id",
+                        names = listOf("oil"),
+                        densityGramsPerMl = null,
+                        pieceGrams = null,
+                        canGrams = null,
+                    ),
+                ),
+                ingredients = mapOf("my-ingredient-id" to ingredient(id = "my-ingredient-id")),
+            )
+
+            // then
+            normalized.recipe.ingredients.single().gramsPerPortion shouldBe 15.0
         }
 
         @Test

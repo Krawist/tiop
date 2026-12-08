@@ -1,5 +1,7 @@
 package com.tiop.core.engine.model
 
+import kotlinx.serialization.Serializable
+
 /**
  * A dish of the catalogue: a recipe to cook or a dish to buy.
  *
@@ -17,6 +19,7 @@ package com.tiop.core.engine.model
  * @property userEdited Whether the user changed it: a catalogue update then never overwrites it.
  * @property userRemoved Whether the user removed it: it is hidden, and a catalogue update never brings it back.
  */
+@Serializable
 data class Dish(
     val id: String,
     val name: String,

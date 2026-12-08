@@ -273,3 +273,15 @@ one depending on the other.
   six letters or more, and more than half of the smaller list of their five heaviest ingredients is shared. The most
   complete recipe (matched lines, steps, photo, time) is kept, the others' origins follow its own. Pairs refused in the
   build report are never merged, nor recipes whose source is `RecipeMerger.USER_SOURCE`.
+- [ ] **TIO-15** — catalogue tool in `tools/catalogue` (`:tools:catalogue:run --args="<N> [--cached]"`): crawls
+  Wikibooks then TheMealDB (`--cached` reuses `tools/catalogue/build/crawl/`), normalizes, merges, writes
+  `core/data/src/main/assets/catalogue/catalogue-v<N>.json` (`Catalogue`, read and written by `CatalogueCodec` in
+  `:core:sources`) and `docs/catalogue-report.md`. `picks.json` (name → ingredient ID) and `refused-merges.json` are
+  optional inputs. The app imports it after the food tables (`CatalogueImporter`, preference `catalogueVersion`),
+  never over a dish the user edited or removed. Decided on 2026-12-08: a second food table, USDA FoodData Central SR
+  Legacy (public domain, `tools/usda/convert_sr_legacy.py`, 6 605 foods, English names, `usda-<fdcId>`), for the
+  foods FAO lacks; each table keeps its own imported version. The alias table now holds ingredient IDs (274 entries;
+  spices, extracts and stocks count as 0 g). The parser reads TheMealDB's habits (a unit without number is one,
+  « juice of 1 lemon », oil « for frying » is 30 g per recipe). `HttpGetter` waits on « 429 ». Left: a full crawl with
+  the new aliases (run it from `installDist`, so a build does not swap its classes), and the 80 % check; 17 % before
+  USDA. Blockers in `docs/blockers.md`.
