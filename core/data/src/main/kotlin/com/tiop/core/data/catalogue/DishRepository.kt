@@ -1,0 +1,26 @@
+package com.tiop.core.data.catalogue
+
+import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.Recipe
+import kotlinx.coroutines.flow.Flow
+
+/** The dishes of the user's catalogue, with what is needed to cook and credit them. */
+interface DishRepository {
+    /** The dishes the user did not remove, by name, again after each change. */
+    val dishes: Flow<List<Dish>>
+
+    /** Returns the recipe of the dish [id], or `null` when there is none. */
+    suspend fun getRecipe(id: String): Recipe?
+
+    /** Saves the [recipe], replacing the ingredients, steps and origins its dish had. */
+    suspend fun saveRecipe(recipe: Recipe)
+
+    /** Hides the dish [id]: it leaves the catalogue, and a catalogue update never brings it back. */
+    suspend fun remove(id: String)
+
+    /**
+     * Returns whether every ingredient line of the dish [id] is matched to an ingredient, which its nutrition needs to
+     * be complete.
+     */
+    suspend fun hasAllIngredients(id: String): Boolean
+}

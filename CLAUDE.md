@@ -194,3 +194,9 @@ one depending on the other.
   `SettingsActions`. `TiopEntrySheet` is the one sheet to type a value; the number sheet of « Santé et nutrition »
   uses it. New type `greeting` (Outfit 28). The mascot of the mockup comes with TIO-04. Réglages checked on the S23;
   « Bienvenue » only in previews, to keep the phone's data.
+- [x] **TIO-03** — `TiopDatabase` version 2 (auto-migration from 1): `ingredients` (one column per nutrient, `null` =
+  unknown), `ingredient_aliases`, `dishes`, `dish_ingredients`, `dish_steps`, `recipe_origins`. Engine models
+  `Ingredient`, `IngredientAlias`, `IngredientCategory`, `IngredientSource`, `Preparation`, `Dish`, `DishIngredient`,
+  `DishStep`, `RecipeOrigin` and `Recipe` (the normalized recipe of TIO-10). `IngredientRepository` and
+  `DishRepository` with their fakes. Saving updates rows in place (insert-ignore then update): a Room replace would
+  delete them and unlink their dishes and meals. Migration checked on the S23 with real data.

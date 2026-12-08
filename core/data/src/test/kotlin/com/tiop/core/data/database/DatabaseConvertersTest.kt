@@ -51,4 +51,28 @@ internal class DatabaseConvertersTest {
             days.shouldBeEmpty()
         }
     }
+
+    @Nested
+    inner class Tags {
+        @Test
+        fun `should read back the tags it wrote`() {
+            // given
+            val tags = setOf("Rapide", "Plat, du jour")
+
+            // when
+            val read = converters.textToTags(converters.tagsToText(tags))
+
+            // then
+            read shouldContainExactlyInAnyOrder tags
+        }
+
+        @Test
+        fun `should read an empty text as no tag`() {
+            // when
+            val tags = converters.textToTags("")
+
+            // then
+            tags.shouldBeEmpty()
+        }
+    }
 }

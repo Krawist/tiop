@@ -20,4 +20,10 @@ internal object DatabaseModule {
 
     @Provides
     fun provideNutritionProfileDao(database: TiopDatabase) = database.nutritionProfileDao()
+
+    @Provides
+    fun provideIngredientDao(database: TiopDatabase) = database.ingredientDao()
+
+    @Provides
+    fun provideDishDao(database: TiopDatabase) = database.dishDao()
 }

@@ -1,0 +1,230 @@
+package com.tiop.core.data.catalogue
+
+import com.tiop.core.data.database.TiopDatabase
+import com.tiop.core.data.database.inMemoryDatabase
+import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.DishIngredient
+import com.tiop.core.engine.model.DishStep
+import com.tiop.core.engine.model.Ingredient
+import com.tiop.core.engine.model.IngredientCategory
+import com.tiop.core.engine.model.IngredientSource
+import com.tiop.core.engine.model.Preparation
+import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.model.RecipeOrigin
+import io.kotest.matchers.booleans.shouldBeFalse
+import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.equality.shouldBeEqualToComparingFields
+import io.kotest.matchers.nulls.shouldNotBeNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Nested
+import org.junit.jupiter.api.Test
+
+internal class DishRepositoryImplTest {
+    private lateinit var database: TiopDatabase
+    private lateinit var repository: DishRepositoryImpl
+
+    @BeforeEach
+    fun setUp() {
+        database = inMemoryDatabase()
+        repository = DishRepositoryImpl(database.dishDao())
+    }
+
+    @AfterEach
+    fun tearDown() {
+        database.close()
+    }
+
+    @Nested
+    inner class SaveRecipe {
+        @Test
+        fun `should give back the recipe with its lines in order, its steps and its origins`() = runTest {
+            // given
+            IngredientRepositoryImpl(database.ingredientDao()).save(
+                listOf(
+                    Ingredient(
+                        id = "my-ingredient-id",
+                        name = "Thon",
+                        category = IngredientCategory.Fish,
+                        nutrients = emptyMap(),
+                        sugars = null,
+                        addedSugar = false,
+                        densityGramsPerMl = null,
+                        pieceGrams = null,
+                        source = IngredientSource.Fao,
+                        sourceCode = "my-source-code",
+                    ),
+                ),
+            )
+            val recipe = Recipe(
+                dish = Dish(
+                    id = "my-dish-id",
+                    name = "Spaghettis sautés au thon",
+                    servings = 2,
+                    prepMinutes = 20,
+                    keepsDays = 1,
+                    tags = setOf("Rapide", "Poisson"),
+                    area = "my-area",
+                    category = "my-category",
+                    bought = false,
+                    photoUrl = "my-photo-url",
+                    videoUrl = null,
+                    userEdited = false,
+                    userRemoved = false,
+                ),
+                ingredients = listOf(
+                    DishIngredient(
+                        ingredientId = "my-ingredient-id",
+                        gramsPerPortion = 80.0,
+                        preparation = Preparation.Cooked,
+                        text = "1 boîte de thon",
+                    ),
+                    DishIngredient(ingredientId = null, gramsPerPortion = null, preparation = null, text = "my-text"),
+                ),
+                steps = listOf(DishStep(text = "my-text-1", durationSeconds = 600)),
+                origins = listOf(
+                    RecipeOrigin(
+                        source = "themealdb",
+                        externalId = "my-external-id",
+                        url = "my-url",
+                        licence = null,
+                        attribution = "my-attribution",
+                        revision = null,
+                    ),
+                ),
+            )
+
+            // when
+            repository.saveRecipe(recipe)
+
+            // then
+            repository.getRecipe("my-dish-id").shouldNotBeNull() shouldBeEqualToComparingFields recipe
+        }
+
+        @Test
+        fun `should replace the steps the dish had`() = runTest {
+            // given
+            val recipe = Recipe(
+                dish = Dish(
+                    id = "my-dish-id",
+                    name = "Omelette",
+                    servings = 1,
+                    prepMinutes = 10,
+                    keepsDays = 0,
+                    tags = emptySet(),
+                    area = null,
+                    category = null,
+                    bought = false,
+                    photoUrl = null,
+                    videoUrl = null,
+                    userEdited = false,
+                    userRemoved = false,
+                ),
+                ingredients = emptyList(),
+                steps = listOf(DishStep(text = "my-text-1", durationSeconds = null)),
+                origins = emptyList(),
+            )
+            repository.saveRecipe(recipe)
+
+            // when
+            repository.saveRecipe(recipe.copy(steps = listOf(DishStep(text = "my-text-2", durationSeconds = null))))
+
+            // then
+            repository.getRecipe("my-dish-id").shouldNotBeNull().steps shouldContainExactly listOf(
+                DishStep(text = "my-text-2", durationSeconds = null),
+            )
+        }
+    }
+
+    @Nested
+    inner class Remove {
+        @Test
+        fun `should hide the dish from the catalogue`() = runTest {
+            // given
+            repository.saveRecipe(
+                Recipe(
+                    dish = Dish(
+                        id = "my-dish-id",
+                        name = "Ndolé",
+                        servings = 4,
+                        prepMinutes = 90,
+                        keepsDays = 2,
+                        tags = emptySet(),
+                        area = null,
+                        category = null,
+                        bought = false,
+                        photoUrl = null,
+                        videoUrl = null,
+                        userEdited = false,
+                        userRemoved = false,
+                    ),
+                    ingredients = emptyList(),
+                    steps = emptyList(),
+                    origins = emptyList(),
+                ),
+            )
+
+            // when
+            repository.remove("my-dish-id")
+
+            // then
+            repository.dishes.first().shouldBeEmpty()
+        }
+    }
+
+    @Nested
+    inner class HasAllIngredients {
+        @Test
+        fun `should say no when a line is not matched`() = runTest {
+            // given
+            repository.saveRecipe(
+                Recipe(
+                    dish = Dish(
+                        id = "my-dish-id",
+                        name = "Eru",
+                        servings = 4,
+                        prepMinutes = 75,
+                        keepsDays = 2,
+                        tags = emptySet(),
+                        area = null,
+                        category = null,
+                        bought = false,
+                        photoUrl = null,
+                        videoUrl = null,
+                        userEdited = false,
+                        userRemoved = false,
+                    ),
+                    ingredients = listOf(
+                        DishIngredient(
+                            ingredientId = null,
+                            gramsPerPortion = null,
+                            preparation = null,
+                            text = "my-text",
+                        ),
+                    ),
+                    steps = emptyList(),
+                    origins = emptyList(),
+                ),
+            )
+
+            // when
+            val complete = repository.hasAllIngredients("my-dish-id")
+
+            // then
+            complete.shouldBeFalse()
+        }
+
+        @Test
+        fun `should say yes for a dish without lines`() = runTest {
+            // when
+            val complete = repository.hasAllIngredients("my-dish-id")
+
+            // then
+            complete.shouldBeTrue()
+        }
+    }
+}

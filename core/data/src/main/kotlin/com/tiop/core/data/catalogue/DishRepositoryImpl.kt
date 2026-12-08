@@ -1,0 +1,128 @@
+package com.tiop.core.data.catalogue
+
+import com.tiop.core.data.database.LOCAL_USER_ID
+import com.tiop.core.data.database.dao.DishDao
+import com.tiop.core.data.database.entity.DishEntity
+import com.tiop.core.data.database.entity.DishIngredientEntity
+import com.tiop.core.data.database.entity.DishStepEntity
+import com.tiop.core.data.database.entity.RecipeOriginEntity
+import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.DishIngredient
+import com.tiop.core.engine.model.DishStep
+import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.model.RecipeOrigin
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+/** Default implementation for [DishRepository]. */
+@Singleton
+internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) : DishRepository {
+    override val dishes: Flow<List<Dish>> = dao.observeDishes(LOCAL_USER_ID).map { dishes ->
+        dishes.map { it.toDish() }
+    }
+
+    override suspend fun getRecipe(id: String): Recipe? = dao.get(id)?.let { dish ->
+        Recipe(
+            dish = dish.toDish(),
+            ingredients = dao.getIngredients(id).map {
+                DishIngredient(
+                    ingredientId = it.ingredientId,
+                    gramsPerPortion = it.gramsPerPortion,
+                    preparation = it.preparation,
+                    text = it.text,
+                )
+            },
+            steps = dao.getSteps(id).map { DishStep(text = it.text, durationSeconds = it.durationSeconds) },
+            origins = dao.getOrigins(id).map {
+                RecipeOrigin(
+                    source = it.source,
+                    externalId = it.externalId,
+                    url = it.url,
+                    licence = it.licence,
+                    attribution = it.attribution,
+                    revision = it.revision,
+                )
+            },
+        )
+    }
+
+    override suspend fun saveRecipe(recipe: Recipe) {
+        val dishId = recipe.dish.id
+        dao.saveRecipe(
+            dish = recipe.dish.toEntity(),
+            ingredients = recipe.ingredients.mapIndexed { position, line ->
+                DishIngredientEntity(
+                    dishId = dishId,
+                    position = position,
+                    ingredientId = line.ingredientId,
+                    gramsPerPortion = line.gramsPerPortion,
+                    preparation = line.preparation,
+                    text = line.text,
+                )
+            },
+            steps = recipe.steps.mapIndexed { position, step ->
+                DishStepEntity(
+                    dishId = dishId,
+                    position = position,
+                    text = step.text,
+                    durationSeconds = step.durationSeconds,
+                )
+            },
+            origins = recipe.origins.mapIndexed { position, origin ->
+                RecipeOriginEntity(
+                    dishId = dishId,
+                    position = position,
+                    source = origin.source,
+                    externalId = origin.externalId,
+                    url = origin.url,
+                    licence = origin.licence,
+                    attribution = origin.attribution,
+                    revision = origin.revision,
+                )
+            },
+        )
+    }
+
+    override suspend fun remove(id: String) {
+        dao.setRemoved(id = id, removed = true)
+    }
+
+    override suspend fun hasAllIngredients(id: String): Boolean = dao.countUnmatched(id) == 0
+}
+
+/** Reads this stored dish and creates its [Dish]. */
+private fun DishEntity.toDish() = Dish(
+    id = id,
+    name = name,
+    servings = servings,
+    prepMinutes = prepMinutes,
+    keepsDays = keepsDays,
+    tags = tags,
+    area = area,
+    category = category,
+    bought = bought,
+    photoUrl = photoUrl,
+    videoUrl = videoUrl,
+    userEdited = userEdited,
+    userRemoved = userRemoved,
+)
+
+/** Reads this dish and creates the row that stores it in the local user's catalogue. */
+private fun Dish.toEntity() = DishEntity(
+    id = id,
+    userId = LOCAL_USER_ID,
+    name = name,
+    servings = servings,
+    prepMinutes = prepMinutes,
+    keepsDays = keepsDays,
+    tags = tags,
+    area = area,
+    category = category,
+    bought = bought,
+    photoUrl = photoUrl,
+    videoUrl = videoUrl,
+    userEdited = userEdited,
+    userRemoved = userRemoved,
+)
