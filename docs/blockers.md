@@ -113,10 +113,11 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   4 were assumed. The Wikibooks copies of Eru, Mbongo Tchobi (two pages) and Sangah are left
   out through `tools/catalogue/dropped-recipes.json`: version 5 holds 387 recipes. Most Wikibooks dishes have no kind, so « Autres plats » is the largest group of « Toutes les recettes ».
 
-- TIO-29: Tiop's side is done; Cauri's side is not (`docs/cauri-link.md`, end). On the S23 the row « Cauri » reads
-  « Non autorisé »: Cauri's debug build is installed but does not declare `com.cauri.debug.permission.LINK` yet (CAU-59, on its
-  branch). Once
-  Cauri has it, install Tiop again so Android grants the permission. The dish to buy, « J'y vais » and « C'était
-  quoi ? » are covered by the tests only: the phone has no place with a price yet. `TiopPlaceBox` and `TiopNote` are
-  not on the page « Composants » yet: add them there. Walking minutes are not on the buy card yet (the mockup shows
-  « 8 min à pied »): they need the position, which the card does not wait for.
+- TIO-29: Tiop's side is done, and Cauri's is merged (CAU-59). On the S23 both apps are installed, Tiop holds
+  `com.cauri.debug.permission.LINK`, and « Cauri » reads « Connecté »: the read runs without error. It found no
+  expense: the latest food expense in Cauri (« Alimentation », a category Cauri counts as food by its name) is from
+  2026-11-16, older than the week read. The next food expense in Cauri reaches Tiop at the next read (daily or at
+  start). The dish to buy, « J'y vais » and « C'était quoi ? » are covered by the tests only: the phone has no place
+  with a price yet. `TiopPlaceBox` and `TiopNote` are not on the page « Composants » yet: add them there. Walking
+  minutes are not on the buy card yet (the mockup shows « 8 min à pied »): they need the position, which the card
+  does not wait for.
