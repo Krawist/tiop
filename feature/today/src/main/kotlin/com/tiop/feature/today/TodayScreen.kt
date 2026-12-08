@@ -105,8 +105,8 @@ private fun DayCard(state: TodayUiState, actions: TodayActions, navigation: Toda
                 meta = stringResource(R.string.today_logged_meta),
                 sentence = stringResource(R.string.today_logged_text),
             ),
-            primary = stringResource(R.string.today_log_another) to navigation.onLogMeal,
-            secondary = other,
+            primary = stringResource(R.string.today_day_summary) to { navigation.onOpenDay(state.date) },
+            secondary = stringResource(R.string.today_log_another) to navigation.onLogMeal,
         )
         suggestion != null -> TiopSuggestionCard(
             content = SuggestionCardContent(
@@ -161,7 +161,7 @@ private fun TodayScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopS
                     ask = "",
                 ),
                 actions = PreviewTodayActions,
-                navigation = TodayLinks(onOpenSettings = {}, onCook = {}, onLogMeal = {}),
+                navigation = TodayLinks(onOpenSettings = {}, onCook = {}, onLogMeal = {}, onOpenDay = {}),
             )
         }
     }

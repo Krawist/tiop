@@ -123,7 +123,9 @@ internal class HistoryViewModelTest {
             // given
             val meal = meal(id = "my-id", eatenAt = "2026-12-08T13:00:00Z")
             backgroundScope.launch { viewModel.uiState.collect() }
-            viewModel.onEdit(MealRow(meal = meal, dishName = "Ndolé", leftoverPortions = null))
+            viewModel.onEdit(
+                MealRow(meal = meal, date = LocalDate.parse("2026-12-08"), dishName = "Ndolé", leftoverPortions = null),
+            )
 
             // when
             viewModel.onDelete()
@@ -142,7 +144,9 @@ internal class HistoryViewModelTest {
             // given
             val meal = meal(id = "my-id", eatenAt = "2026-12-08T13:00:00Z")
             backgroundScope.launch { viewModel.uiState.collect() }
-            viewModel.onEdit(MealRow(meal = meal, dishName = "Ndolé", leftoverPortions = null))
+            viewModel.onEdit(
+                MealRow(meal = meal, date = LocalDate.parse("2026-12-08"), dishName = "Ndolé", leftoverPortions = null),
+            )
 
             // when
             viewModel.onResize(PortionSize.Small)

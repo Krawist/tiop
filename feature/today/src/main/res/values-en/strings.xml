@@ -3,6 +3,7 @@
     <string name="today_ask_label">Or tell me what you have</string>
     <string name="today_ask_placeholder">tuna, eggs, plantain, 25 min</string>
     <string name="today_cook">Ok, I\'ll cook</string>
+    <string name="today_day_summary">See my day summary</string>
     <string name="today_dictate">Dictate</string>
     <string name="today_eat_leftover">I\'ll eat the leftovers</string>
     <string name="today_greens">Green vegetables</string>
@@ -16,7 +17,7 @@
     <string name="today_log_another">Log another meal</string>
     <string name="today_logged_label">Your meal today</string>
     <string name="today_logged_meta">Logged</string>
-    <string name="today_logged_text">Noted. Your summary of the day is coming soon.</string>
+    <string name="today_logged_text">Noted. See what your day brought you.</string>
     <string name="today_meta_cook">%1$s · To cook</string>
     <string name="today_meta_leftover">Some left · To warm up</string>
     <string name="today_minutes">%1$d min</string>

@@ -21,6 +21,12 @@
     <string name="advice_missing_potassium">ajoute de la banane, du plantain ou des légumes verts</string>
     <string name="advice_missing_protein">ajoute du poisson, des œufs ou des haricots</string>
     <string name="advice_missing_vitamin_c">finis avec une orange ou une mangue</string>
+    <string name="day_summary_empty">Aucun repas enregistré ce jour-là.</string>
+    <string name="day_summary_meals">Tes repas</string>
+    <string name="day_summary_removed_dish">Plat supprimé</string>
+    <string name="day_summary_sent">Envoyé à Samsung Health à %1$s</string>
+    <string name="day_summary_title">Ton bilan du jour</string>
+    <string name="day_summary_unknown_hint">Un des repas n\'a pas d\'ingrédients connus</string>
     <string name="dish_nutrition_missing">Ce plat n\'est plus dans tes recettes.</string>
     <string name="dish_nutrition_title">Nutrition du plat</string>
     <string name="nutrition_back">Retour</string>
@@ -29,13 +35,14 @@
     <string name="nutrition_details">Fibres, vitamines et minéraux</string>
     <string name="nutrition_essentials">L\'essentiel</string>
     <string name="nutrition_fewer_portions">Moins de portions</string>
+    <string name="nutrition_for">Pour %1$s</string>
     <string name="nutrition_goal_sport_day">%1$s · jour de sport</string>
     <string name="nutrition_limits">À limiter</string>
     <string name="nutrition_more_portions">Plus de portions</string>
     <string name="nutrition_portion">Ta portion</string>
     <plurals name="nutrition_portions">
-        <item quantity="one">Pour %1$s portion</item>
-        <item quantity="other">Pour %1$s portions</item>
+        <item quantity="one">%1$s portion</item>
+        <item quantity="other">%1$s portions</item>
     </plurals>
     <string name="nutrition_unknown">Nutrition inconnue</string>
     <string name="nutrition_unknown_hint">Ajoute les ingrédients pour la calculer</string>

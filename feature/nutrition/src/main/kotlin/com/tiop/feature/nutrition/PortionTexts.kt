@@ -7,7 +7,7 @@ import java.text.NumberFormat
 
 private const val PORTION_DIGITS = 2
 
-/** Returns how many usual portions of the user are shown, such as « Pour 1,5 portion ». */
+/** Returns a number of usual portions of the user, such as « 1,5 portion ». */
 @Composable
 internal fun portionsText(portions: Double): String {
     val format = NumberFormat.getNumberInstance(LocalConfiguration.current.locales[0])

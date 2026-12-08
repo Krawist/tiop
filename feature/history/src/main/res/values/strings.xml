@@ -3,6 +3,7 @@
     <string name="history_add">Enregistrer un repas</string>
     <string name="history_bought">Acheté</string>
     <string name="history_cooked">Fait maison</string>
+    <string name="history_day_summary">Bilan de ce jour</string>
     <string name="history_delete">Supprimer ce repas</string>
     <string name="history_empty">Aucun repas pour l\'instant. Touche + pour en enregistrer un.</string>
     <string name="history_greens">%1$d repas sur %2$d avec des légumes</string>

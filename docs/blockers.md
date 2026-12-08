@@ -60,3 +60,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 
 - TIO-15: the first launch after the update imports the catalogue (about 700 recipes) after the food table. Check
   the time it takes on the S23 and that the user's data stays.
+
+- TIO-39: « Ton bilan du jour » with real meals. The phone has none logged, and no test meal is saved there. Log a
+  meal: « Enregistrer » opens the summary of today; the card of Aujourd'hui then opens it with « Voir mon bilan du
+  jour », and « Bilan de ce jour » on a meal of Historique opens its day.

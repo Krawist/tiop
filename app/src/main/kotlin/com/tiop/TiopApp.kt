@@ -26,6 +26,7 @@ import com.tiop.core.design.theme.TiopTheme
 import com.tiop.feature.history.HistoryGraph
 import com.tiop.feature.history.historyGraph
 import com.tiop.feature.history.navigateToLogMeal
+import com.tiop.feature.nutrition.navigateToDaySummary
 import com.tiop.feature.nutrition.navigateToDishNutrition
 import com.tiop.feature.nutrition.nutritionPages
 import com.tiop.feature.onboarding.OnboardingGraph
@@ -98,6 +99,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
         onOpenSettings = { navController.navigateToSettings() },
         onCook = { navController.navigateToRecipe(it) },
         onLogMeal = { navController.navigateToLogMeal() },
+        onOpenDay = { navController.navigateToDaySummary(it) },
     )
     recipesGraph(
         navController = navController,
@@ -108,6 +110,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
     historyGraph(
         navController = navController,
         onOpenNutrition = { dishId, portions -> navController.navigateToDishNutrition(dishId, portions) },
+        onOpenDay = { navController.navigateToDaySummary(it) },
     )
     settingsGraph(navController = navController)
     nutritionPages(navController = navController, onChangeGoal = { navController.navigateToHealthSettings() })

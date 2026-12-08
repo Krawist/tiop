@@ -107,11 +107,12 @@ internal class HistoryViewModel @Inject constructor(
             .map { meal ->
                 MealRow(
                     meal = meal,
+                    date = meal.eatenAt.atZone(clock.zone).toLocalDate(),
                     dishName = names[meal.dishId],
                     leftoverPortions = leftByDish[meal.dishId]?.takeIf { meal.id in lastCooked },
                 )
             }
-            .groupBy { it.meal.eatenAt.atZone(clock.zone).toLocalDate() }
+            .groupBy { it.date }
             .map { (date, rows) -> MealDay(date = date, meals = rows) }
     }
 

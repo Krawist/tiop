@@ -379,3 +379,9 @@ one depending on the other.
   the recipe page (which now says when one portion is not enough for the day) and « Voir la nutrition » on a meal of
   Historique, with its portion. New shared components: `TiopSection`, `TiopSectionLabel`, `nutrientFigure`,
   `goalName`. Checked on the S23.
+- [x] **TIO-39** — « Ton bilan du jour » (`DaySummaryRoute(date)` as an ISO date, `navigateToDaySummary`): the day,
+  the goal with « Changer » (`GoalCard`, shared with the dish page), « Envoyé à Samsung Health à HH:MM » once a meal
+  of the day was sent (TIO-41), « Tes repas » (each opens its dish page at its portion), then `NutritionSections`, or
+  « Nutrition inconnue » when one meal does not tell. Opened by « Enregistrer » of « Enregistrer un repas » (in its
+  place), « Voir mon bilan du jour » on the card of Aujourd'hui once a meal is logged, and « Bilan de ce jour » on a
+  meal of Historique (`MealRow.date`). Only previews so far: the phone has no meal logged (`docs/blockers.md`).

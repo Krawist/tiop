@@ -24,14 +24,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.data.nutrition.DishReport
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
-import com.tiop.core.design.component.TiopCard
-import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepper
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
-import com.tiop.core.design.nutrition.goalName
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Nutrient
@@ -41,8 +38,10 @@ import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.nutrition.NutritionAdvice
 import com.tiop.core.engine.nutrition.PortionNutrition
+import com.tiop.feature.nutrition.GoalCard
 import com.tiop.feature.nutrition.NutritionSections
 import com.tiop.feature.nutrition.R
+import com.tiop.feature.nutrition.UnknownNutrition
 import com.tiop.feature.nutrition.portionsText
 import io.github.krawist.design.glass.GlassScreen
 
@@ -110,7 +109,7 @@ internal fun DishNutritionScreen(
                         NutritionSections(nutrition = state.report.nutrition, advice = state.advice, onOpenNutrient = {
                         })
                     } else {
-                        UnknownNutrition()
+                        UnknownNutrition(hint = stringResource(R.string.nutrition_unknown_hint))
                     }
                 }
             }
@@ -121,7 +120,6 @@ internal fun DishNutritionScreen(
 /** Draws the name of the dish and the goal its figures are compared against, with « Changer ». */
 @Composable
 private fun DishHeader(report: DishReport, onChangeGoal: () -> Unit) {
-    val goal = goalName(report.goal)
     Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
         Text(
             text = report.name,
@@ -129,16 +127,7 @@ private fun DishHeader(report: DishReport, onChangeGoal: () -> Unit) {
             color = TiopTheme.palette.ink,
             modifier = Modifier.semantics { heading() },
         )
-        TiopCard {
-            TiopListRow(
-                label = stringResource(R.string.nutrition_compared),
-                subtitle = if (report.sportDay) stringResource(R.string.nutrition_goal_sport_day, goal) else goal,
-                value = stringResource(R.string.nutrition_change),
-                valueColor = TiopTheme.palette.terracottaStrong,
-                last = true,
-                onClick = onChangeGoal,
-            )
-        }
+        GoalCard(goal = report.goal, sportDay = report.sportDay, onChangeGoal = onChangeGoal)
     }
 }
 
@@ -152,23 +141,11 @@ private fun PortionsRow(state: DishNutritionUiState.Shown, actions: DishNutritio
     ) {
         TiopSectionLabel(text = stringResource(R.string.nutrition_portion))
         TiopStepper(
-            label = portionsText(state.portions),
+            label = stringResource(R.string.nutrition_for, portionsText(state.portions)),
             onDecrease = actions.onFewerPortions.takeIf { state.canLower },
             onIncrease = actions.onMorePortions.takeIf { state.canRaise },
             descriptions = stringResource(R.string.nutrition_fewer_portions) to
                 stringResource(R.string.nutrition_more_portions),
-        )
-    }
-}
-
-/** Draws « Nutrition inconnue », for a dish whose ingredients do not tell what it brings. */
-@Composable
-private fun UnknownNutrition() {
-    TiopCard {
-        TiopListRow(
-            label = stringResource(R.string.nutrition_unknown),
-            subtitle = stringResource(R.string.nutrition_unknown_hint),
-            last = true,
         )
     }
 }

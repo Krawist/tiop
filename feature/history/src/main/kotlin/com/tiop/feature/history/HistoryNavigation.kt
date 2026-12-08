@@ -5,6 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.tiop.feature.history.logmeal.LogMealRoute
+import java.time.LocalDate
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -29,19 +30,33 @@ fun NavController.navigateToLogMeal(dishId: String? = null, cookedPortions: Int 
 /**
  * « Historique », the tab of the meals of the past days, and « Enregistrer un repas », which [navController] opens and
  * leaves. The meal screen sits beside the tab, so the floating bar hides while it shows. [onOpenNutrition] opens the
- * nutrition of a meal eaten, with its dish and portion.
+ * nutrition of a meal eaten, with its dish and portion; [onOpenDay] opens the summary of a day, also once a meal is
+ * recorded, in place of « Enregistrer un repas ».
  */
 fun NavGraphBuilder.historyGraph(
     navController: NavController,
     onOpenNutrition: (dishId: String, portions: Double) -> Unit,
+    onOpenDay: (LocalDate) -> Unit,
 ) {
     navigation<HistoryGraph>(startDestination = HistoryRoute) {
         composable<HistoryRoute> {
-            HistoryRoute(onAddMeal = { navController.navigateToLogMeal() }, onOpenNutrition = onOpenNutrition)
+            HistoryRoute(
+                links = HistoryLinks(
+                    onAddMeal = { navController.navigateToLogMeal() },
+                    onOpenNutrition = onOpenNutrition,
+                    onOpenDay = onOpenDay,
+                ),
+            )
         }
     }
-    // « Ton bilan du jour » (TIO-39) will follow the meal recorded; until then the screen closes.
     composable<LogMealRoute> {
-        LogMealRoute(onClose = { navController.popBackStack() }, onSaved = { navController.popBackStack() })
+        LogMealRoute(
+            onClose = { navController.popBackStack() },
+            // A meal is recorded at the time it is saved, so its day is today.
+            onSaved = {
+                navController.popBackStack()
+                onOpenDay(LocalDate.now())
+            },
+        )
     }
 }

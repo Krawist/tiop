@@ -45,18 +45,11 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/**
- * « Historique » with its view model; [onAddMeal] opens « Enregistrer un repas », [onOpenNutrition] the nutrition of a
- * meal eaten.
- */
+/** « Historique » with its view model; [links] open what it leads to. */
 @Composable
-internal fun HistoryRoute(
-    onAddMeal: () -> Unit,
-    onOpenNutrition: (dishId: String, portions: Double) -> Unit,
-    viewModel: HistoryViewModel = hiltViewModel(),
-) {
+internal fun HistoryRoute(links: HistoryLinks, viewModel: HistoryViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    HistoryScreen(state = state, actions = viewModel, onAddMeal = onAddMeal, onOpenNutrition = onOpenNutrition)
+    HistoryScreen(state = state, actions = viewModel, links = links)
 }
 
 /** « Historique »: the week or the month, how many meals it holds, then its meals day by day. */
@@ -64,8 +57,7 @@ internal fun HistoryRoute(
 internal fun HistoryScreen(
     state: HistoryUiState,
     actions: HistoryActions,
-    onAddMeal: () -> Unit,
-    onOpenNutrition: (dishId: String, portions: Double) -> Unit,
+    links: HistoryLinks,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -93,7 +85,7 @@ internal fun HistoryScreen(
                 TiopIconButton(
                     icon = DesignR.drawable.ic_plus,
                     contentDescription = stringResource(R.string.history_add),
-                    onClick = onAddMeal,
+                    onClick = links.onAddMeal,
                 )
             }
         }
@@ -118,7 +110,7 @@ internal fun HistoryScreen(
             item(key = "meals") { MealList(days = state.days, onEdit = actions::onEdit) }
         }
     }
-    state.editing?.let { MealSheet(row = it, actions = actions, onOpenNutrition = onOpenNutrition) }
+    state.editing?.let { MealSheet(row = it, actions = actions, links = links) }
 }
 
 /**
@@ -210,8 +202,7 @@ private fun HistoryScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                         editing = null,
                     ),
                     actions = PreviewHistoryActions,
-                    onAddMeal = {},
-                    onOpenNutrition = { _, _ -> },
+                    links = HistoryLinks(onAddMeal = {}, onOpenNutrition = { _, _ -> }, onOpenDay = {}),
                 )
             }
         }

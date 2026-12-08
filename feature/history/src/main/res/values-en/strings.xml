@@ -3,6 +3,7 @@
     <string name="history_add">Log a meal</string>
     <string name="history_bought">Bought</string>
     <string name="history_cooked">Homemade</string>
+    <string name="history_day_summary">Summary of this day</string>
     <string name="history_delete">Delete this meal</string>
     <string name="history_empty">No meal yet. Touch + to log one.</string>
     <string name="history_greens">%1$d of %2$d meals with vegetables</string>
