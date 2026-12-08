@@ -22,6 +22,9 @@ interface NutritionProfileRepository {
     /** Saves a zone set by hand, replacing the one of the same nutrient. */
     suspend fun saveOverride(override: NutrientZoneOverride)
 
+    /** Replaces every zone set by hand with [overrides]; the nutrients without one get back their computed zone. */
+    suspend fun replaceOverrides(overrides: Collection<NutrientZoneOverride>)
+
     /** Gives the [nutrient] back its computed zone (« Auto »). */
     suspend fun deleteOverride(nutrient: Nutrient)
 }

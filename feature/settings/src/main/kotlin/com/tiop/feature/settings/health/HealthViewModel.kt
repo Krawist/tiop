@@ -3,6 +3,9 @@ package com.tiop.feature.settings.health
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.nutrition.NutritionProfileRepository
+import com.tiop.core.engine.model.Nutrient
+import com.tiop.core.engine.model.NutrientZoneOverride
+import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Sex
 import com.tiop.core.engine.nutrition.DailyNeeds
@@ -22,8 +25,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 internal class HealthViewModel @Inject constructor(
     private val profiles: NutritionProfileRepository,
-    needs: DailyNeeds,
-    clock: Clock,
+    private val needs: DailyNeeds,
+    private val clock: Clock,
 ) : ViewModel(),
     HealthActions {
     val uiState: StateFlow<HealthUiState?> = combine(profiles.profile, profiles.overrides) { profile, overrides ->
@@ -32,31 +35,55 @@ internal class HealthViewModel @Inject constructor(
             profile = profile,
             zones = needs.zones(profile = profile, date = today, overrides = overrides),
             basis = needs.basis(profile = profile, date = today),
+            adjusted = if (profile.goal == NutritionGoal.Custom) overrides.map { it.nutrient }.toSet() else emptySet(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
-    override fun saveWeight(text: String): Boolean =
-        saveNumber(text = text, range = WEIGHT_RANGE) { profile, weight -> profile.copy(weightKg = weight) }
+    override fun saveWeight(text: String): Boolean = parseNumber(text, WEIGHT_RANGE)
+        ?.also { weight -> updateProfile { it.copy(weightKg = weight) } } != null
 
-    override fun saveHeight(text: String): Boolean =
-        saveNumber(text = text, range = HEIGHT_RANGE) { profile, height -> profile.copy(heightCm = height) }
+    override fun saveHeight(text: String): Boolean = parseNumber(text, HEIGHT_RANGE)
+        ?.also { height -> updateProfile { it.copy(heightCm = height) } } != null
 
-    override fun saveAge(text: String): Boolean = saveNumber(text = text, range = AGE_RANGE) { profile, age ->
-        profile.copy(ageYears = age.toInt())
+    override fun saveAge(text: String): Boolean = parseNumber(text, AGE_RANGE)
+        ?.also { age -> updateProfile { it.copy(ageYears = age.toInt()) } } != null
+
+    override fun onGoalSelected(goal: NutritionGoal) {
+        viewModelScope.launch {
+            val profile = profiles.profile.first()
+            if (goal == NutritionGoal.Custom && profile.goal != NutritionGoal.Custom) {
+                val overrides = profiles.overrides.first()
+                profiles.replaceOverrides(
+                    startingOverrides(
+                        needs = needs,
+                        profile = profile,
+                        date = LocalDate.now(clock),
+                        overrides = overrides,
+                    ),
+                )
+            }
+            profiles.saveProfile(profile.copy(goal = goal))
+        }
     }
 
-    /**
-     * Reads a number in [text], with a comma or a point for decimals, and saves the profile [update] makes with it when
-     * it is within [range]. Returns whether it was saved.
-     */
-    private fun saveNumber(
-        text: String,
-        range: ClosedFloatingPointRange<Double>,
-        update: (NutritionProfile, Double) -> NutritionProfile,
-    ): Boolean {
-        val number = text.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it in range }
-        number?.let { value -> updateProfile { update(it, value) } }
-        return number != null
+    override fun saveZone(nutrient: Nutrient, minText: String, maxText: String): ZoneError? {
+        val min = parseBound(minText)
+        val max = parseBound(maxText)
+        val error = when {
+            min.isFailure || max.isFailure -> ZoneError.NotANumber
+            min.getOrNull() == null && max.getOrNull() == null -> ZoneError.Empty
+            (min.getOrNull() ?: 0.0) > (max.getOrNull() ?: Double.MAX_VALUE) -> ZoneError.MinAboveMax
+            else -> null
+        }
+        if (error == null) {
+            val zone = NutrientZoneOverride(nutrient = nutrient, min = min.getOrNull(), max = max.getOrNull())
+            viewModelScope.launch { profiles.saveOverride(zone) }
+        }
+        return error
+    }
+
+    override fun resetZone(nutrient: Nutrient) {
+        viewModelScope.launch { profiles.deleteOverride(nutrient) }
     }
 
     override fun onSexSelected(sex: Sex) {

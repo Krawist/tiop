@@ -48,6 +48,7 @@ import com.tiop.feature.settings.R
 import com.tiop.feature.settings.SettingsSection
 import com.tiop.feature.settings.dayName
 import com.tiop.feature.settings.decimalText
+import com.tiop.feature.settings.goalEffect
 import com.tiop.feature.settings.goalName
 import com.tiop.feature.settings.heightText
 import com.tiop.feature.settings.sexName
@@ -93,7 +94,12 @@ internal fun HealthScreen(
             onBack = onBack,
         )
         ProfileSection(profile = uiState.profile, onOpen = { sheet = it })
-        NeedsSection(zones = uiState.zones, onOpen = { sheet = HealthSheet.Need(it) })
+        NeedsSection(
+            zones = uiState.zones,
+            adjusted = uiState.adjusted,
+            custom = uiState.profile.goal == NutritionGoal.Custom,
+            onOpen = { sheet = HealthSheet.Need(it) },
+        )
         SettingsSection(title = stringResource(R.string.health_samsung)) {
             TiopHealthSyncRow(
                 checked = uiState.profile.sendToHealthConnect,
@@ -134,7 +140,11 @@ private fun ProfileSection(profile: NutritionProfile, onOpen: (HealthSheet) -> U
                 value = profile.sex?.let { sexName(it) } ?: unknown,
                 onClick = { onOpen(HealthSheet.Sex) },
             )
-            TiopListRow(label = stringResource(R.string.health_goal), value = goalName(profile.goal))
+            TiopListRow(
+                label = stringResource(R.string.health_goal),
+                value = goalName(profile.goal),
+                onClick = { onOpen(HealthSheet.Goal) },
+            )
             TiopListRow(
                 label = stringResource(R.string.health_sport),
                 value = sportDaysText(profile.sportDays),
@@ -145,23 +155,42 @@ private fun ProfileSection(profile: NutritionProfile, onOpen: (HealthSheet) -> U
     }
 }
 
-/** Draws « Tes besoins par jour » from today's [zones], each row opening its explanation with [onOpen]. */
+/**
+ * Draws « Tes besoins par jour » from today's [zones], each row opening its explanation with [onOpen]. The rows of the
+ * [adjusted] nutrients read « Ajusté »; under the [custom] goal, the caption says that a zone can be set.
+ */
 @Composable
-private fun NeedsSection(zones: Map<Nutrient, NutrientZone>, onOpen: (Nutrient) -> Unit) {
+private fun NeedsSection(
+    zones: Map<Nutrient, NutrientZone>,
+    adjusted: Set<Nutrient>,
+    custom: Boolean,
+    onOpen: (Nutrient) -> Unit,
+) {
     SettingsSection(title = stringResource(R.string.health_needs)) {
         if (ShownNeeds.all { it in zones }) {
             TiopCard {
                 ShownNeeds.forEach { nutrient ->
                     TiopListRow(
                         label = nutrientName(nutrient),
-                        value = zones[nutrient]?.let { zoneRange(zone = it, unit = unitOf(nutrient)) },
+                        value = zones[nutrient]?.let {
+                            val range = zoneRange(zone = it, unit = unitOf(nutrient))
+                            if (nutrient in
+                                adjusted
+                            ) {
+                                stringResource(R.string.health_need_adjusted_value, range)
+                            } else {
+                                range
+                            }
+                        },
                         last = nutrient == ShownNeeds.last(),
                         onClick = { onOpen(nutrient) },
                     )
                 }
             }
             Text(
-                text = stringResource(R.string.health_needs_caption),
+                text = stringResource(
+                    if (custom) R.string.health_needs_caption_custom else R.string.health_needs_caption,
+                ),
                 style = TiopTheme.type.subtitle,
                 color = TiopTheme.inkMuted,
             )
@@ -214,6 +243,7 @@ private fun HealthSheetContent(
             onSave = actions::saveAge,
             onDismiss = onDismiss,
         )
+        HealthSheet.Goal -> GoalSheet(goal = profile.goal, onSelect = actions::onGoalSelected, onDismiss = onDismiss)
         HealthSheet.Sex -> TiopSingleSelectSheet(
             title = stringResource(R.string.health_sex),
             subtitle = stringResource(R.string.health_sex_subtitle),
@@ -233,13 +263,29 @@ private fun HealthSheetContent(
         is HealthSheet.Need -> uiState.basis?.let {
             NeedSheet(
                 nutrient = sheet.nutrient,
-                zone = uiState.zones[sheet.nutrient],
                 basis = it,
-                goal = profile.goal,
+                uiState = uiState,
+                actions = actions,
                 onDismiss = onDismiss,
             )
         }
     }
+}
+
+/** Draws « Ton objectif », the choice of the goal, with the current [goal] ticked. */
+@Composable
+private fun GoalSheet(goal: NutritionGoal, onSelect: (NutritionGoal) -> Unit, onDismiss: () -> Unit) {
+    TiopSingleSelectSheet(
+        title = stringResource(R.string.goal_sheet_title),
+        subtitle = stringResource(R.string.goal_sheet_subtitle),
+        note = stringResource(R.string.goal_sheet_note),
+        options = NutritionGoal.entries.map {
+            SelectOption(value = it, title = goalName(it), subtitle = goalEffect(it))
+        },
+        selected = goal,
+        onSelect = onSelect,
+        onDismiss = onDismiss,
+    )
 }
 
 @Preview(heightDp = 1000)
@@ -274,6 +320,7 @@ private fun HealthScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                         proteinPerKgMin = 1.2,
                         proteinPerKgMax = 2.2,
                     ),
+                    adjusted = emptySet(),
                 ),
                 actions = PreviewActions,
                 onBack = {},
@@ -289,6 +336,12 @@ private object PreviewActions : HealthActions {
     override fun saveHeight(text: String) = true
 
     override fun saveAge(text: String) = true
+
+    override fun onGoalSelected(goal: NutritionGoal) = Unit
+
+    override fun saveZone(nutrient: Nutrient, minText: String, maxText: String): ZoneError? = null
+
+    override fun resetZone(nutrient: Nutrient) = Unit
 
     override fun onSexSelected(sex: Sex) = Unit
 

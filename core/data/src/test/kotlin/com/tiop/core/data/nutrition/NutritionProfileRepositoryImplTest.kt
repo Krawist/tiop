@@ -128,6 +128,42 @@ internal class NutritionProfileRepositoryImplTest {
     }
 
     @Nested
+    inner class ReplaceOverrides {
+        @Test
+        fun `should keep only the new overrides`() = runTest {
+            // given
+            repository.saveOverride(NutrientZoneOverride(nutrient = Nutrient.Protein, min = 100.0, max = 150.0))
+            repository.saveOverride(NutrientZoneOverride(nutrient = Nutrient.Fibre, min = 30.0, max = 60.0))
+
+            // when
+            repository.replaceOverrides(
+                listOf(
+                    NutrientZoneOverride(nutrient = Nutrient.Energy, min = 1_900.0, max = 2_300.0),
+                    NutrientZoneOverride(nutrient = Nutrient.Protein, min = 130.0, max = 170.0),
+                ),
+            )
+
+            // then
+            repository.overrides.first() shouldContainExactlyInAnyOrder listOf(
+                NutrientZoneOverride(nutrient = Nutrient.Energy, min = 1_900.0, max = 2_300.0),
+                NutrientZoneOverride(nutrient = Nutrient.Protein, min = 130.0, max = 170.0),
+            )
+        }
+
+        @Test
+        fun `should remove every override when given none`() = runTest {
+            // given
+            repository.saveOverride(NutrientZoneOverride(nutrient = Nutrient.Protein, min = 100.0, max = 150.0))
+
+            // when
+            repository.replaceOverrides(emptyList())
+
+            // then
+            repository.overrides.first().shouldBeEmpty()
+        }
+    }
+
+    @Nested
     inner class DeleteOverride {
         @Test
         fun `should give the nutrient back its computed zone`() = runTest {

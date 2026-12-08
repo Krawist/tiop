@@ -15,9 +15,16 @@
     <string name="day_wednesday">Mercredi</string>
     <string name="day_wednesday_short">mer</string>
     <string name="goal_custom">Sur mesure</string>
+    <string name="goal_custom_effect">Tu fixes toi-même la zone de chaque nutriment</string>
     <string name="goal_gain_muscle">Prendre du muscle</string>
+    <string name="goal_gain_muscle_effect">Énergie 10 % au-dessus, protéines 1,6 à 2,2 g/kg</string>
     <string name="goal_lose_fat">Perdre du gras</string>
+    <string name="goal_lose_fat_effect">Énergie 15 % sous ton maintien, protéines 1,8 à 2,4 g/kg</string>
     <string name="goal_maintain">Maintien</string>
+    <string name="goal_maintain_effect">Garder ton poids : énergie au maintien, protéines 1,2 à 2,2 g/kg</string>
+    <string name="goal_sheet_note">Changer d\'objectif recolore aussi l\'historique : les repas passés sont jugés avec le nouvel objectif.</string>
+    <string name="goal_sheet_subtitle">Il fixe tes zones, donc les couleurs de toute l\'app.</string>
+    <string name="goal_sheet_title">Ton objectif</string>
     <string name="health_age">Âge</string>
     <string name="health_age_error">Un âge entre %1$s et %2$s ans.</string>
     <string name="health_age_unit">ans</string>
@@ -27,6 +34,8 @@
     <string name="health_height_error">Une taille entre %1$s et %2$s cm.</string>
     <string name="health_height_unit">cm</string>
     <string name="health_height_value" translatable="false">%1$s m</string>
+    <string name="health_need_adjusted">Tu as fixé cette zone toi-même.</string>
+    <string name="health_need_adjusted_value">Ajusté · %1$s</string>
     <string name="health_need_carbohydrates">45 à 60 %% de tes %1$s kcal, à 4 kcal par gramme.</string>
     <string name="health_need_energy_gain_muscle">Pour prendre du muscle, Tiop vise 10 %% au-dessus, soit %1$s kcal, à 10 %% près.</string>
     <string name="health_need_energy_lose_fat">Pour perdre du gras, Tiop vise 15 %% en dessous, soit %1$s kcal, à 10 %% près.</string>
@@ -37,6 +46,7 @@
     <string name="health_need_protein">%1$s à %2$s g par kilo de poids, pour %3$s kg.</string>
     <string name="health_needs">Tes besoins par jour</string>
     <string name="health_needs_caption">Calculés selon ton objectif et ton profil. Touche un besoin pour voir le calcul.</string>
+    <string name="health_needs_caption_custom">Calculés selon ton objectif et ton profil. Touche un besoin pour voir le calcul ou fixer ta propre zone.</string>
     <string name="health_needs_missing_profile">Remplis ton poids, ta taille, ton âge et ton sexe : Tiop calculera tes besoins.</string>
     <string name="health_open_health_connect">Ouvrir Health Connect</string>
     <string name="health_profile">Ton profil</string>
@@ -52,6 +62,12 @@
     <string name="health_weight_error">Un poids entre %1$s et %2$s kg.</string>
     <string name="health_weight_unit">kg</string>
     <string name="health_weight_value" translatable="false">%1$s kg</string>
+    <string name="health_zone_error_empty">Donne au moins un minimum ou un maximum.</string>
+    <string name="health_zone_error_number">Écris des nombres, sans unité.</string>
+    <string name="health_zone_error_order">Le minimum dépasse le maximum.</string>
+    <string name="health_zone_max">Maximum</string>
+    <string name="health_zone_min">Minimum</string>
+    <string name="health_zone_reset">Revenir à Auto</string>
     <string name="settings_back">Retour</string>
     <string name="settings_display">Affichage</string>
     <string name="settings_health">Santé et nutrition</string>

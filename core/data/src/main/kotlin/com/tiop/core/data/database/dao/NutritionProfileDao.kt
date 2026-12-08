@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import com.tiop.core.data.database.entity.NutrientZoneOverrideEntity
 import com.tiop.core.data.database.entity.NutritionProfileEntity
 import com.tiop.core.engine.model.Nutrient
@@ -28,4 +29,14 @@ internal interface NutritionProfileDao {
 
     @Query("DELETE FROM nutrient_zone_overrides WHERE userId = :userId AND nutrient = :nutrient")
     suspend fun deleteOverride(userId: String, nutrient: Nutrient)
+
+    @Query("DELETE FROM nutrient_zone_overrides WHERE userId = :userId")
+    suspend fun deleteOverrides(userId: String)
+
+    /** Replaces all the zones [userId] set by hand with [overrides], in one go. */
+    @Transaction
+    suspend fun replaceOverrides(userId: String, overrides: Collection<NutrientZoneOverrideEntity>) {
+        deleteOverrides(userId)
+        overrides.forEach { saveOverride(it) }
+    }
 }

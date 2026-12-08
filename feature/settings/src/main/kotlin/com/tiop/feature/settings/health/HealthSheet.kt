@@ -13,6 +13,9 @@ internal sealed interface HealthSheet {
     /** The entry of the age. */
     data object Age : HealthSheet
 
+    /** The choice of the goal. */
+    data object Goal : HealthSheet
+
     /** The choice of the sex. */
     data object Sex : HealthSheet
 

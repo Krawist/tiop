@@ -28,14 +28,11 @@ internal class NutritionProfileRepositoryImpl @Inject constructor(private val da
     }
 
     override suspend fun saveOverride(override: NutrientZoneOverride) {
-        dao.saveOverride(
-            NutrientZoneOverrideEntity(
-                userId = LOCAL_USER_ID,
-                nutrient = override.nutrient,
-                min = override.min,
-                max = override.max,
-            ),
-        )
+        dao.saveOverride(override.toEntity())
+    }
+
+    override suspend fun replaceOverrides(overrides: Collection<NutrientZoneOverride>) {
+        dao.replaceOverrides(userId = LOCAL_USER_ID, overrides = overrides.map { it.toEntity() })
     }
 
     override suspend fun deleteOverride(nutrient: Nutrient) {
@@ -76,6 +73,14 @@ private fun NutritionProfile.toEntity() = NutritionProfileEntity(
     sportDays = sportDays,
     goal = goal,
     sendToHealthConnect = sendToHealthConnect,
+)
+
+/** Reads this zone set by hand and creates the row that stores it for the local user. */
+private fun NutrientZoneOverride.toEntity() = NutrientZoneOverrideEntity(
+    userId = LOCAL_USER_ID,
+    nutrient = nutrient,
+    min = min,
+    max = max,
 )
 
 /** Reads this stored zone and creates its [NutrientZoneOverride]. */

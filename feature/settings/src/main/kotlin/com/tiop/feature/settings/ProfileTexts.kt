@@ -24,6 +24,18 @@ internal fun goalName(goal: NutritionGoal): String = stringResource(
     },
 )
 
+/** Returns what the [goal] does to the zones, such as « Énergie 10 % au-dessus, protéines 1,6 à 2,2 g/kg ». */
+@Composable
+@ReadOnlyComposable
+internal fun goalEffect(goal: NutritionGoal): String = stringResource(
+    when (goal) {
+        NutritionGoal.LoseFat -> R.string.goal_lose_fat_effect
+        NutritionGoal.Maintain -> R.string.goal_maintain_effect
+        NutritionGoal.GainMuscle -> R.string.goal_gain_muscle_effect
+        NutritionGoal.Custom -> R.string.goal_custom_effect
+    },
+)
+
 /** Returns the name of the [sex], such as « Homme ». */
 @Composable
 @ReadOnlyComposable

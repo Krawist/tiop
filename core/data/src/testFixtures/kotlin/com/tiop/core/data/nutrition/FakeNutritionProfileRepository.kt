@@ -30,6 +30,10 @@ class FakeNutritionProfileRepository : NutritionProfileRepository {
         overrides.value = overrides.value.filterNot { it.nutrient == override.nutrient } + override
     }
 
+    override suspend fun replaceOverrides(overrides: Collection<NutrientZoneOverride>) {
+        this.overrides.value = overrides
+    }
+
     override suspend fun deleteOverride(nutrient: Nutrient) {
         overrides.value = overrides.value.filterNot { it.nutrient == nutrient }
     }

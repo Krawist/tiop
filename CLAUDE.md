@@ -177,3 +177,7 @@ one depending on the other.
   catalogue components: `TiopSecondaryButton`, `TiopTextField`, `TiopMultiSelectSheet` (with the box of
   `TiopSelectOption`), `TiopPrimaryButton(enabled)`; `nutrientName` and `unitOf` in `:core:design`. Engine rules are
   bound in `:core:data` (`EngineModule`) with a `Clock`. Checked on the S23. The « Dernier envoi » row waits for TIO-41.
+- [x] **TIO-37** — the goal row opens « Ton objectif » (`TiopSingleSelectSheet` with its new `note`). Choosing « Sur
+  mesure » replaces the overrides with today's zones that differ from Maintain (`startingOverrides`); leaving it keeps
+  them, unused. Under Custom, `NeedSheet` has min/max fields (`ZoneError`: not a number, empty, min above max) and
+  « Revenir à Auto »; the need rows read « Ajusté · range ». Checked on the S23.

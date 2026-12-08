@@ -15,9 +15,16 @@
     <string name="day_wednesday">Wednesday</string>
     <string name="day_wednesday_short">Wed</string>
     <string name="goal_custom">Custom</string>
+    <string name="goal_custom_effect">You set the zone of each nutrient yourself</string>
     <string name="goal_gain_muscle">Gain muscle</string>
+    <string name="goal_gain_muscle_effect">Energy 10 % higher, protein 1.6 to 2.2 g/kg</string>
     <string name="goal_lose_fat">Lose fat</string>
+    <string name="goal_lose_fat_effect">Energy 15 % below your maintenance, protein 1.8 to 2.4 g/kg</string>
     <string name="goal_maintain">Maintain</string>
+    <string name="goal_maintain_effect">Keep your weight: energy at maintenance, protein 1.2 to 2.2 g/kg</string>
+    <string name="goal_sheet_note">Changing the goal recolours the history too: past meals are judged with the new goal.</string>
+    <string name="goal_sheet_subtitle">It sets your zones, so the colours of the whole app.</string>
+    <string name="goal_sheet_title">Your goal</string>
     <string name="health_age">Age</string>
     <string name="health_age_error">An age between %1$s and %2$s years.</string>
     <string name="health_age_unit">years</string>
@@ -25,6 +32,8 @@
     <string name="health_goal">Goal</string>
     <string name="health_height">Height</string>
     <string name="health_height_error">A height between %1$s and %2$s cm.</string>
+    <string name="health_need_adjusted">You set this zone yourself.</string>
+    <string name="health_need_adjusted_value">Adjusted · %1$s</string>
     <string name="health_need_carbohydrates">45 to 60 %% of your %1$s kcal, at 4 kcal per gram.</string>
     <string name="health_need_energy_gain_muscle">To gain muscle, Tiop aims 10 %% higher, at %1$s kcal, give or take 10 %%.</string>
     <string name="health_need_energy_lose_fat">To lose fat, Tiop aims 15 %% lower, at %1$s kcal, give or take 10 %%.</string>
@@ -35,6 +44,7 @@
     <string name="health_need_protein">%1$s to %2$s g per kilo of body weight, for %3$s kg.</string>
     <string name="health_needs">Your daily needs</string>
     <string name="health_needs_caption">Computed from your goal and your profile. Touch a need to see how.</string>
+    <string name="health_needs_caption_custom">Computed from your goal and your profile. Touch a need to see how or to set your own zone.</string>
     <string name="health_needs_missing_profile">Fill in your weight, height, age and sex: Tiop will compute your needs.</string>
     <string name="health_open_health_connect">Open Health Connect</string>
     <string name="health_profile">Your profile</string>
@@ -47,6 +57,12 @@
     <string name="health_unknown">To fill in</string>
     <string name="health_weight">Weight</string>
     <string name="health_weight_error">A weight between %1$s and %2$s kg.</string>
+    <string name="health_zone_error_empty">Give at least a minimum or a maximum.</string>
+    <string name="health_zone_error_number">Write numbers, without a unit.</string>
+    <string name="health_zone_error_order">The minimum is above the maximum.</string>
+    <string name="health_zone_max">Maximum</string>
+    <string name="health_zone_min">Minimum</string>
+    <string name="health_zone_reset">Back to Auto</string>
     <string name="settings_back">Back</string>
     <string name="settings_display">Display</string>
     <string name="settings_health">Health and nutrition</string>
