@@ -242,3 +242,8 @@ one depending on the other.
   `factsOf(lines, ingredients, portions)` and `sum(facts)` for a day. An unmatched line, or one without grams, makes
   every nutrient unknown; a nutrient an ingredient lacks is unknown for the dish only. Added sugars are the sugars of
   the ingredients flagged `addedSugar`. A dish without lines has no facts (`null`).
+- [x] **TIO-11** — new pure-Kotlin module `:core:sources` (shared by the app and the catalogue tool): `HttpGetter`
+  (`HttpURLConnection`, requests spaced by 300 ms, two retries) and `TheMealDbSource` (API v1, key `1` by default):
+  crawl by first letter (a letter that fails is skipped), search, lookup, random. Ingredients and measures become
+  `RawIngredient`s, the instructions are split into steps without the « STEP n » headings. Format checked against
+  one live answer.
