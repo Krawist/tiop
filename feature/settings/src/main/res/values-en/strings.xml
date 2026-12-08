@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_back">Back</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_style">Display style</string>
+    <string name="settings_style_classic">Classic</string>
+    <string name="settings_style_classic_subtitle">Solid cards on a flour background</string>
+    <string name="settings_style_glass">Glass</string>
+    <string name="settings_style_glass_subtitle">Translucent surfaces on a coloured background</string>
+    <string name="settings_style_sheet_subtitle">Every screen changes at once.</string>
+    <string name="settings_title">Settings</string>
+</resources>

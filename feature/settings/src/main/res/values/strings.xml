@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_back">Retour</string>
+    <string name="settings_display">Affichage</string>
+    <string name="settings_style">Style d\'affichage</string>
+    <string name="settings_style_classic">Classique</string>
+    <string name="settings_style_classic_subtitle">Des cartes pleines sur fond farine</string>
+    <string name="settings_style_glass">Verre</string>
+    <string name="settings_style_glass_subtitle">Des surfaces translucides sur un fond coloré</string>
+    <string name="settings_style_sheet_subtitle">Tous les écrans changent tout de suite.</string>
+    <string name="settings_title">Réglages</string>
+</resources>

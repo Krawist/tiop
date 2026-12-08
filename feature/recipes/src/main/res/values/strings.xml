@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipes_text">Bientôt ici : les recettes faites pour toi.</string>
+    <string name="recipes_title">Recettes</string>
+</resources>

@@ -1,0 +1,39 @@
+package com.tiop.core.data.preferences
+
+import com.tiop.core.engine.model.NutritionGoal
+import com.tiop.core.engine.model.TiopStyle
+import kotlinx.coroutines.flow.MutableStateFlow
+
+/** In-memory [UserPreferencesRepository] for tests, with the same defaults as the real one. */
+class FakeUserPreferencesRepository : UserPreferencesRepository {
+    override val onboardingCompleted = MutableStateFlow(false)
+    override val firstName = MutableStateFlow<String?>(null)
+    override val mealsPerDay = MutableStateFlow(1)
+    override val householdSize = MutableStateFlow(1)
+    override val style = MutableStateFlow(TiopStyle.Classic)
+    override val nutritionGoal = MutableStateFlow(NutritionGoal.Maintain)
+
+    override suspend fun setOnboardingCompleted() {
+        onboardingCompleted.value = true
+    }
+
+    override suspend fun setFirstName(firstName: String) {
+        this.firstName.value = firstName
+    }
+
+    override suspend fun setMealsPerDay(mealsPerDay: Int) {
+        this.mealsPerDay.value = mealsPerDay
+    }
+
+    override suspend fun setHouseholdSize(householdSize: Int) {
+        this.householdSize.value = householdSize
+    }
+
+    override suspend fun setStyle(style: TiopStyle) {
+        this.style.value = style
+    }
+
+    override suspend fun setNutritionGoal(goal: NutritionGoal) {
+        nutritionGoal.value = goal
+    }
+}

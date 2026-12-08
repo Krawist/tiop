@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_start">Let\'s go</string>
+    <string name="onboarding_text">I tell you what to eat every day, from what you have and what you already ate.</string>
+    <string name="onboarding_title">Hi, I am Tiop</string>
+</resources>

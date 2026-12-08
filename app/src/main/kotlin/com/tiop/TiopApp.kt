@@ -1,0 +1,134 @@
+package com.tiop
+
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.tiop.core.design.R as DesignR
+import com.tiop.core.design.component.BottomBarTab
+import com.tiop.core.design.component.TiopBackdrop
+import com.tiop.core.design.component.TiopBottomBar
+import com.tiop.feature.history.HistoryGraph
+import com.tiop.feature.history.historyGraph
+import com.tiop.feature.onboarding.OnboardingGraph
+import com.tiop.feature.onboarding.onboardingGraph
+import com.tiop.feature.places.PlacesGraph
+import com.tiop.feature.places.placesGraph
+import com.tiop.feature.recipes.RecipesGraph
+import com.tiop.feature.recipes.recipesGraph
+import com.tiop.feature.settings.navigateToSettings
+import com.tiop.feature.settings.settingsGraph
+import com.tiop.feature.today.TodayGraph
+import com.tiop.feature.today.todayGraph
+import io.github.krawist.design.component.AnimatedPresence
+import io.github.krawist.design.glass.GlassScreen
+
+/**
+ * Root of the app: « Bienvenue » on first launch, then the four tabs under the floating bottom bar. Nothing is shown
+ * while the preferences load, for a few milliseconds: the window shows the flour background.
+ */
+@Composable
+internal fun TiopApp(uiState: MainUiState, onOnboardingCompleted: () -> Unit) {
+    if (uiState is MainUiState.Ready) {
+        TiopNavHost(onboardingCompleted = uiState.onboardingCompleted, onOnboardingCompleted = onOnboardingCompleted)
+    }
+}
+
+// The tabs of the bottom bar, in order, by the route of their graph.
+private val TabRoutes = listOf(TodayGraph, RecipesGraph, PlacesGraph, HistoryGraph)
+
+@Composable
+private fun TiopNavHost(
+    onboardingCompleted: Boolean,
+    onOnboardingCompleted: () -> Unit,
+    navController: NavHostController = rememberNavController(),
+) {
+    // Chosen once: a new start destination would rebuild the graph under the back stack when the onboarding completes.
+    val startDestination = remember { if (onboardingCompleted) TodayGraph else OnboardingGraph }
+    GlassScreen(
+        // Drawn once behind every screen, which are transparent: the backdrop of the Glass style, nothing in Classic.
+        background = { TiopBackdrop() },
+        overlay = { TabsOverlay(navController = navController) },
+    ) {
+        NavHost(
+            navController = navController,
+            startDestination = startDestination,
+            enterTransition = { fadeIn() },
+            exitTransition = { fadeOut() },
+        ) {
+            tiopGraphs(navController = navController, onOnboardingCompleted = onOnboardingCompleted)
+        }
+    }
+}
+
+// Every feature's graph; the features reach each other through these callbacks only.
+private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboardingCompleted: () -> Unit) {
+    onboardingGraph(
+        onCompleted = {
+            onOnboardingCompleted()
+            navController.navigate(TodayGraph) {
+                popUpTo(navController.graph.id) { inclusive = true }
+            }
+        },
+    )
+    todayGraph(onOpenSettings = { navController.navigateToSettings() })
+    recipesGraph()
+    placesGraph()
+    historyGraph()
+    settingsGraph(onBack = { navController.popBackStack() })
+}
+
+// The bottom bar, only on the tabs: it goes down on « Bienvenue » and on Réglages.
+@Composable
+private fun BoxScope.TabsOverlay(navController: NavHostController) {
+    val destination = navController.currentBackStackEntryAsState().value?.destination
+    val selectedTab = TabRoutes.indexOfFirst { route -> destination?.isIn(route) == true }
+    AnimatedPresence(
+        value = selectedTab.takeIf { it >= 0 },
+        enter = slideInVertically { it } + fadeIn(),
+        exit = slideOutVertically { it } + fadeOut(),
+        modifier = Modifier.align(Alignment.BottomCenter),
+    ) { tab ->
+        TiopBottomBar(
+            tabs = listOf(
+                BottomBarTab(icon = DesignR.drawable.ic_tab_today, label = stringResource(R.string.tab_today)),
+                BottomBarTab(icon = DesignR.drawable.ic_tab_recipes, label = stringResource(R.string.tab_recipes)),
+                BottomBarTab(icon = DesignR.drawable.ic_tab_places, label = stringResource(R.string.tab_places)),
+                BottomBarTab(icon = DesignR.drawable.ic_tab_history, label = stringResource(R.string.tab_history)),
+            ),
+            selectedTab = tab,
+            onTabSelected = { index -> navController.navigateToTab(TabRoutes[index]) },
+        )
+    }
+}
+
+/** Whether this destination belongs to the graph of [route]. */
+private fun NavDestination.isIn(route: Any) = hierarchy.any { it.hasRoute(route::class) }
+
+// Aujourd'hui stays at the bottom of the back stack: back from another tab returns to it, then leaves the app. Each tab
+// keeps its own state when the user switches between them. It pops up to Aujourd'hui's screen, not to its graph entry:
+// popping to the graph would remove the screen and leave nothing to go back to.
+private fun NavHostController.navigateToTab(route: Any) {
+    val todayScreen = (graph.findNode<TodayGraph>() as NavGraph).findStartDestination()
+    navigate(route) {
+        popUpTo(todayScreen.id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}

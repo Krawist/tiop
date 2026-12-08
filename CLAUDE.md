@@ -1,0 +1,156 @@
+# CLAUDE.md — Tiop
+
+Context for Claude Code. Read this file in full before any task, then the reference document relevant to the
+current ticket.
+
+## The product in short
+
+Tiop tells its user what to eat today, given what is left, what they already ate this week and how much time they
+have. The name is how "tchop" (to eat, in Camfranglais) is written in Cameroonian text messages. It is local-first,
+runs on the phone only, and is built first for one user who eats one meal a day in Yaoundé, then for friends.
+
+The code computes quantities and nutrition; the AI only chooses, extracts and phrases.
+
+## Reference documents
+
+The documents kept in Claude are the reference. The specification is in English; the mockups are in French, the app's
+default language.
+
+| Document                                              | Local copy        | Reference                                         |
+|-------------------------------------------------------|-------------------|---------------------------------------------------|
+| Product specification                                 | —                 | https://claude.ai/artifact/S9YZGhhmFBYfGqaeKebgZx |
+| Design system (tokens, voice, mascot, statuses)       | —                 | https://claude.ai/artifact/6H2jbzneQPmhSx9BseVsPV |
+| Screens (pages « Version actuelle » and « Essai glass ») | —              | https://claude.ai/artifact/9hAVQnihiptkBamtpzxKpA |
+| Components (page « Composants » of the screens canvas) | —                | https://claude.ai/artifact/9hAVQnihiptkBamtpzxKpA |
+| Logo, app icon and the mascot's moods                 | —                 | https://claude.ai/artifact/6KrZyrx2r2FTHhVEwfky8h |
+| Tickets                                               | `docs/tickets.md` | —                                                 |
+
+Mockups are artboards named by their title. Every screen exists twice: on the page « Version actuelle » (the Classic
+style) and on the page « Essai glass » (the Glass style); both must be built. Names, prices and dishes in the mockups
+are examples.
+
+The page « Composants » is the catalogue of graphic components: each has a code name (`TiopPrimaryButton`,
+`TiopNutrientRow`, `TiopSingleSelectSheet`…), its measurements in dp and sp, the tokens it uses, its Classic and Glass
+renders, and the rule for when to use it. A screen is built only from these components: when a mockup shows something
+the catalogue does not name, add it to the catalogue first instead of inventing it in the screen.
+
+## Decisions taken (do not question them unless asked)
+
+- **Same stack and conventions as Cauri.** Kit convention plugins and version catalog (`../Kit`), Hilt, Room,
+  DataStore, type-safe Navigation Compose, Kotlin sources in `src/main/kotlin`, type-safe project accessors.
+- **Local-first, no backend.** All data stays on the phone.
+- **Two visual styles, chosen by the user.** `Classic` (flat, opaque cards on the flour background) and `Glass`
+  (coloured backdrop, translucent blurred surfaces from the Kit). The style is a user preference, switchable at any time
+  in Réglages, and every screen must work in both. Glass falls back to the Kit's opaque tinted surfaces where blur is
+  not supported (`supportsGlassBlur()`), whatever the user chose.
+- **Colour follows the mascot's mood.** There is no single accent: the theme's `accent` points at leaf, plantain,
+  tomato or indigo depending on the state of the week. Terracotta is the fixed identity colour (icon, splash, the
+  mascot's body when no mood applies) and is never used for text.
+- **Material You dynamic colour is off.** The wallpaper never overrides the palette.
+- **Nutrition is shown as figures, each with a status.** `NutrientStatus { NotEnough, Good, Excess }` comes from the
+  nutrient's good zone (a minimum and a maximum), which depends on the user's profile and `NutritionGoal { LoseFat,
+  Maintain, GainMuscle, Custom }`. NotEnough is plantain with an arrow down, Good is leaf with a check, Excess is tomato
+  with an arrow up; the icon always goes with the colour. Statuses are computed when read, never stored, so changing
+  the goal recolours the history too.
+- **Samsung Health, send only.** Each logged meal is written to Health Connect as a `NutritionRecord` with a stable
+  client record ID; Tiop never reads Health Connect. Weight, height, age, goal and sport days live in Tiop's own
+  profile.
+- **User-facing texts** in `strings.xml`, French by default and English in `values-en`. Never hard-coded in a
+  composable (the Kit's detekt rule `HardcodedUiText` checks it; previews may hold example text).
+
+## Stack and conventions
+
+- Kotlin, Jetpack Compose, Material 3 under the Tiop theme. minSdk 29, compile 37, target 36, JDK 17. AGP 9.4 (Kotlin
+  built in: no `kotlin.android` plugin), Gradle 9.6, Kotlin 2.4.21, Compose 1.12, KSP 2.3. The versions come from the
+  Kit's catalog.
+- UDF architecture: `@HiltViewModel` + state in `StateFlow`, coroutines. Hilt (KSP), Room, DataStore and type-safe
+  Navigation Compose (`@Serializable` routes).
+- Navigation: each feature exposes its graph object (`TodayGraph`, `SettingsGraph`…) and a
+  `NavGraphBuilder.xxxGraph(...)` extension; `:app` (`TiopApp.kt`) wires them. Features never navigate to each other
+  directly: they take callbacks.
+- Gradle Kotlin DSL. The version catalog and the convention plugins come from the Kit, checked out next to this
+  repository (`../Kit`, see its README): `io.github.krawist.android.application`, `…android.library`,
+  `…android.compose`, `…android.feature` (library + compose + Hilt + navigation + `:core:design`), `…android.hilt`,
+  `…android.room` (schemas in `schemas/`), `io.github.krawist.jvm.library` (pure Kotlin). There is no
+  `gradle/libs.versions.toml` here: a new library goes in the Kit's catalog.
+- Kotlin sources in `src/main/kotlin` and `src/test/kotlin`. Type-safe module accessors:
+  `implementation(projects.core.design)`.
+- Pure business logic (day state, suggestion rules, nutrition) in Kotlin without Android, in `:core:engine`, covered
+  by JVM tests.
+- Repositories and services: an interface `Xxx` with its KDoc and a `@Singleton` implementation `XxxImpl` ("Default
+  implementation for [Xxx]."), bound with Hilt. Fakes of the repositories are test fixtures of `:core:data`.
+- Colours, type, radii and spacing come from `TiopTheme` (`palette`, `type`, `accent`, `inkMuted`,
+  `statusColors(status)`), `TiopRadius` and `TiopSpacing`, never raw values in screens.
+- Tests: JUnit 5 and Kotest assertions. Names start with `should`, one `@Nested inner class` per tested method,
+  `// given`, `// when`, `// then`, `@ParameterizedTest` for variations, fakes for repositories.
+  `shouldContainExactly` for collections where order matters and `shouldContainExactlyInAnyOrder` otherwise,
+  `shouldBeEqualToComparingFields` for objects, `shouldBe` only for primitive types.
+- A private method is named after what it does, not after its role in the larger process.
+- KDoc says what a method reads and what it creates, linking the types: « Reads the given [X] and creates one or more
+  [Y]… ».
+- Quality: `./gradlew ktlintCheck detekt testDebugUnitTest assembleDebug` must pass before a ticket is done.
+- Everything in English: code, identifiers, comments, KDoc, commits and documentation. Only user-facing French strings
+  stay in French. Commit messages start with the ticket: `TIO-01 · Initialise the project`.
+
+### Modules
+
+| Module                | Content                                                                          |
+|-----------------------|----------------------------------------------------------------------------------|
+| `:app`                | Application, `TiopApp`, navigation wiring, floating bottom bar, signing          |
+| `:core:design`        | `TiopTheme`, palette, type, radii, spacing, the two styles, backdrop, components |
+| `:core:data`          | DataStore `UserPreferencesRepository`; Room plugin wired, no database class yet  |
+| `:core:engine`        | Pure Kotlin: `TiopStyle`, `Mood`, `NutritionGoal`, `NutrientStatus`; rules later |
+| `:core:ai`            | Empty (AI providers by capability come later)                                    |
+| `:feature:onboarding` | « Bienvenue »                                                                    |
+| `:feature:today`      | « Aujourd'hui », with the button to Réglages                                     |
+| `:feature:recipes`    | « Recettes »                                                                     |
+| `:feature:places`     | « Carte »                                                                        |
+| `:feature:history`    | « Historique »                                                                   |
+| `:feature:settings`   | « Réglages »: the display style                                                  |
+
+The shared model types live in `:core:engine` so that `:core:data` stores them and `:core:design` colours them without
+one depending on the other.
+
+### Design tokens
+
+| Token                 | Value                             | Usage                                            |
+|-----------------------|-----------------------------------|--------------------------------------------------|
+| surface (flour)       | `#FAF6EF`                         | Background of the screens                        |
+| surfaceRaised         | `#FFFFFF`                         | Cards in the Classic style                       |
+| line                  | `#E6DDD0`                         | Dividers and quiet borders                       |
+| ink                   | `#2B2118`                         | Main text                                        |
+| inkMuted              | `#6B5D50`                         | Secondary text (`#5A4D41` on the Glass backdrop) |
+| terracotta            | `#C4622D`                         | Identity: icon, splash, mascot body. Never text  |
+| terracottaStrong      | `#A84F1E`                         | Primary buttons and links, white text on it      |
+| leaf / soft / ink     | `#3F9B4F` / `#E3F2E5` / `#2A6E37` | Mood « équilibré », status Good                  |
+| plantain / soft / ink | `#F2A33A` / `#FCEBD2` / `#8A5A10` | Mood « suggestion » (default), status NotEnough  |
+| tomato / soft / ink   | `#D9483B` / `#F9E0DD` / `#A8332A` | Mood « alerte », status Excess                   |
+| indigo / soft / ink   | `#4A55A2` / `#E4E6F4` / `#3B4588` | Mood « repos »                                   |
+
+- Outfit (titles, 600) and Inter (text) embedded as variable font resources (OFL, licences in
+  `core/design/licenses/`). The scale is `TiopType`, read through `TiopTheme.type`.
+- Radii: 8, 16 (default), 24 (suggestion card), pill (`CircleShape`). Spacing on a 4 dp base (`TiopSpacing.space4` is
+  the token `space-4`).
+- Glass: surfaces 42 % white with a 75 % white border, 24 dp blur (the Kit's `GlassSurface`); soft status backgrounds
+  become tints of their strong colour (plantain 26 %, leaf 20 %, tomato 18 %). The backdrop (`tiopBackdropShapes()`)
+  is plantain at the top left, terracotta on the right, leaf at the bottom left and indigo at the bottom right.
+- `TiopTheme` calls the Kit's `GlassTheme` in both styles: in Classic with opaque colours (white cards, `line` border)
+  and no blur, in Glass with the translucent colours. `TiopBackdrop()` draws the backdrop in Glass only.
+- `ThemeCatalog.kt` previews every token in both styles side by side; components preview both styles through
+  `@PreviewParameter(TiopStyles::class)`.
+
+## Progress
+
+- [ ] **TIO-01** — project skeleton: settings on the Kit (build logic, catalog, `design` and `detekt-rules`), app
+  `com.tiop` with `.debug` suffix, release signing from `keystore.properties`, CI workflow. `:core:engine` holds
+  `TiopStyle`, `Mood`, `NutritionGoal`, `NutrientStatus`. `UserPreferencesRepository` (onboarding done, first name,
+  meals per day, household size, style, nutrition goal) on DataStore, with its fake as a test fixture; Room plugin
+  wired in `:core:data` without a database class. `TiopTheme(style, mood, glassBlur)` with the palette, `LocalAccent`
+  from the mood, `statusColors(status)`, Outfit and Inter, `TiopRadius`, `TiopSpacing`, the backdrop and the theme
+  catalogue. Components from the catalogue: `TiopBottomBar`, `TiopTopBar`, `TiopIconButton`, `TiopPrimaryButton`,
+  `TiopCard`, `TiopListRow`, `TiopBottomSheet`, `TiopSingleSelectSheet`, `TiopSelectOption`, plus a temporary
+  `PlaceholderScreen`. « Bienvenue » on first launch, the four tabs behind the floating bar, Réglages from a button on
+  Aujourd'hui with « Style d'affichage » (« Classique », « Verre ») applied at once. ktlint, detekt, unit tests and
+  the debug build pass locally. Left: checking on a Galaxy S25 (first launch, tabs and back, style switch and restart,
+  fallback without blur), Tiop in the Kit's README, CI green once the repository is pushed, release signing once
+  `keystore.properties` exists.

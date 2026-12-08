@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Flour, the background of the screens, shown by the window until the first screen is drawn. -->
+    <color name="tiop_surface">#FFFAF6EF</color>
+</resources>

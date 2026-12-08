@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_start">C\'est parti</string>
+    <string name="onboarding_text">Je te dis quoi manger chaque jour, selon ce que tu as et ce que tu as déjà mangé.</string>
+    <string name="onboarding_title">Salut, moi c\'est Tiop</string>
+</resources>

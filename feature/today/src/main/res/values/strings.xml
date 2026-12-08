@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_settings">Réglages</string>
+    <string name="today_text">Bientôt ici : ce que tu manges aujourd\'hui.</string>
+    <string name="today_title">Aujourd\'hui</string>
+</resources>
