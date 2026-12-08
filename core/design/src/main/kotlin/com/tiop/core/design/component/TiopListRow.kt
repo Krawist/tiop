@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,12 +24,15 @@ import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 
 private val RowMinHeight = 48.dp
+private val LeadingWidth = 48.dp
 private val SubtitleGap = 2.dp
 
 /**
  * One row of a [TiopCard]: its [label] on the left and its [value] on the right, separated from the next row by a
  * divider unless it is the [last] one.
  *
+ * @param leading A short text in a narrow column before the [label], such as the day « Dim. 6 » of a meal; `null` for
+ *   none. An empty text keeps the column, so the labels of a list stay aligned.
  * @param subtitle A line under the [label] that says what the row is for; `null` for none.
  * @param value What the row is set to, such as « Classique »; `null` for none.
  * @param onClick What a touch on the row does; `null` when it cannot be touched.
@@ -37,6 +41,7 @@ private val SubtitleGap = 2.dp
 fun TiopListRow(
     label: String,
     modifier: Modifier = Modifier,
+    leading: String? = null,
     subtitle: String? = null,
     value: String? = null,
     last: Boolean = false,
@@ -55,6 +60,14 @@ fun TiopListRow(
             horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            leading?.let {
+                Text(
+                    text = it,
+                    style = type.subtitle,
+                    color = TiopTheme.inkMuted,
+                    modifier = Modifier.width(LeadingWidth),
+                )
+            }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SubtitleGap)) {
                 Text(text = label, style = type.row, color = palette.ink)
                 subtitle?.let { Text(text = it, style = type.subtitle, color = TiopTheme.inkMuted) }

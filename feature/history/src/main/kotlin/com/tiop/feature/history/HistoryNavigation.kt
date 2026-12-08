@@ -32,7 +32,7 @@ fun NavController.navigateToLogMeal(dishId: String? = null, cookedPortions: Int 
  */
 fun NavGraphBuilder.historyGraph(navController: NavController) {
     navigation<HistoryGraph>(startDestination = HistoryRoute) {
-        composable<HistoryRoute> { HistoryScreen() }
+        composable<HistoryRoute> { HistoryRoute(onAddMeal = { navController.navigateToLogMeal() }) }
     }
     // « Ton bilan du jour » (TIO-39) will follow the meal recorded; until then the screen closes.
     composable<LogMealRoute> {

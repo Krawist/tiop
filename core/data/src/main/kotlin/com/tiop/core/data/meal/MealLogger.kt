@@ -1,6 +1,7 @@
 package com.tiop.core.data.meal
 
 import com.tiop.core.engine.meal.MealLog
+import com.tiop.core.engine.meal.PortionSize
 
 /** Logs the user's meals: guesses what they eat, records it and keeps the leftovers up to date. */
 interface MealLogger {
@@ -18,4 +19,13 @@ interface MealLogger {
      * more people than the household eat leaves a leftover, for as many days as the dish keeps.
      */
     suspend fun log(entry: MealEntry): MealLog
+
+    /**
+     * Deletes the [meal]. A meal of a leftover gives its portions back to it; a leftover already gone comes back,
+     * good until the dish no longer keeps after the meal.
+     */
+    suspend fun delete(meal: MealLog)
+
+    /** Changes the portion of the [meal] to [size]; a meal of a leftover takes the difference from it. */
+    suspend fun resize(meal: MealLog, size: PortionSize)
 }

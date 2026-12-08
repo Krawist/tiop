@@ -2,9 +2,11 @@ package com.tiop.core.data.meal
 
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.preferences.UserPreferencesRepository
+import com.tiop.core.engine.meal.Leftover
 import com.tiop.core.engine.meal.MealLog
 import com.tiop.core.engine.meal.MealOrigin
 import com.tiop.core.engine.meal.PortionRules
+import com.tiop.core.engine.meal.PortionSize
 import com.tiop.core.engine.merge.RecipeMerger
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.Recipe
@@ -125,6 +127,33 @@ internal class MealLoggerImpl @Inject constructor(
             else -> Unit
         }
         return meal
+    }
+
+    override suspend fun delete(meal: MealLog) {
+        meals.delete(meal.id)
+        if (meal.origin == MealOrigin.Leftover) giveBack(meal = meal, portions = meal.portions)
+    }
+
+    override suspend fun resize(meal: MealLog, size: PortionSize) {
+        meals.save(meal.copy(portions = size.factor))
+        if (meal.origin == MealOrigin.Leftover) giveBack(meal = meal, portions = meal.portions - size.factor)
+    }
+
+    /**
+     * Gives [portions] of the dish of the [meal] back to its leftover, or takes them from it when negative; a leftover
+     * gone comes back, good until the dish no longer keeps after the meal.
+     */
+    private suspend fun giveBack(meal: MealLog, portions: Double) {
+        val current = leftovers.getLeftover(meal.dishId)
+        val keepsDays = dishes.getRecipe(meal.dishId)?.dish?.keepsDays ?: 0
+        val goodUntil = current?.goodUntil
+            ?: LocalDate.ofInstant(meal.eatenAt, clock.zone).plusDays(keepsDays.toLong())
+        val left = (current?.portions ?: 0.0) + portions
+        if (left > 0.0) {
+            leftovers.save(Leftover(dishId = meal.dishId, portions = left, goodUntil = goodUntil))
+        } else {
+            leftovers.remove(meal.dishId)
+        }
     }
 
     /**

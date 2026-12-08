@@ -175,6 +175,62 @@ internal class MealLoggerImplTest {
         }
     }
 
+    @Nested
+    inner class Delete {
+        @Test
+        fun `should give the portions of a leftover meal back`() = runTest {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
+            leftovers.save(Leftover(dishId = "my-dish-id", portions = 0.5, goodUntil = LocalDate.parse("2026-12-09")))
+            val meal = meal(id = "my-id", dishId = "my-dish-id").copy(origin = MealOrigin.Leftover, portions = 1.5)
+            meals.save(meal)
+
+            // when
+            logger.delete(meal)
+
+            // then
+            meals.meals.value.shouldBeEmpty()
+            leftovers.saved.value["my-dish-id"].shouldNotBeNull().portions shouldBe 2.0
+        }
+
+        @Test
+        fun `should bring back a leftover eaten to the end, good while the dish keeps`() = runTest {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
+            val meal = meal(id = "my-id", dishId = "my-dish-id").copy(origin = MealOrigin.Leftover)
+            meals.save(meal)
+
+            // when
+            logger.delete(meal)
+
+            // then
+            leftovers.saved.value["my-dish-id"].shouldNotBeNull() shouldBeEqualToComparingFields Leftover(
+                dishId = "my-dish-id",
+                portions = 1.0,
+                goodUntil = LocalDate.parse("2026-12-09"),
+            )
+        }
+    }
+
+    @Nested
+    inner class Resize {
+        @Test
+        fun `should take a bigger portion of a leftover meal from the leftover`() = runTest {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
+            leftovers.save(Leftover(dishId = "my-dish-id", portions = 1.0, goodUntil = LocalDate.parse("2026-12-09")))
+            val meal = meal(id = "my-id", dishId = "my-dish-id").copy(origin = MealOrigin.Leftover)
+            meals.save(meal)
+
+            // when
+            logger.resize(meal = meal, size = PortionSize.Large)
+
+            // then
+            meals.meals.value["my-id"].shouldNotBeNull().portions shouldBe 1.5
+            leftovers.saved.value["my-dish-id"].shouldNotBeNull().portions shouldBe 0.5
+        }
+    }
+
     /** Returns a meal of the dish [dishId], cooked at home yesterday. */
     private fun meal(id: String, dishId: String) = MealLog(
         id = id,

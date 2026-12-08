@@ -332,3 +332,10 @@ one depending on the other.
   (`TiopSegmentedControl`), the price when bought, « Enregistrer ». `searchKey` (no case, no accents) is in
   `:core:engine` (`text/`). Checked on the S23 without saving. Left: the photo (phase 3), the place (TIO-28),
   « Ton bilan du jour » after saving (TIO-39).
+- [x] **TIO-22** — « Historique » in `:feature:history`: « + » opens « Enregistrer un repas »; `TiopSegmentedControl`
+  « Semaine » (Monday to Sunday) / « Mois »; a card « Semaine du … » with the count of meals; the meals day by day in
+  one card (`TiopListRow` now takes a `leading` text, the day « Dim. 6 »), the line under each saying where it came
+  from, with « reste n portion(s) » on the last meal cooked at home of a dish with a leftover. Touching a meal opens
+  its sheet: its portion, changed at once (`MealLogger.resize`), and « Supprimer ce repas » (`MealLogger.delete`, which
+  gives a leftover meal's portions back). Checked on the S23 (empty). Left: the vegetables line, Tiop's remark and the
+  day's coloured dot (TIO-23); opening the dish nutrition page (TIO-38) and the day's summary (TIO-39).

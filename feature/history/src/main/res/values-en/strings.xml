@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="history_text">Coming soon: your meals of the past days.</string>
+    <string name="history_add">Log a meal</string>
+    <string name="history_bought">Bought</string>
+    <string name="history_cooked">Homemade</string>
+    <string name="history_delete">Delete this meal</string>
+    <string name="history_empty">No meal yet. Touch + to log one.</string>
+    <plurals name="history_left">
+        <item quantity="one">%1$s portion left</item>
+        <item quantity="other">%1$s portions left</item>
+    </plurals>
+    <string name="history_leftover">Leftovers</string>
+    <plurals name="history_meal_count">
+        <item quantity="one">%1$d meal</item>
+        <item quantity="other">%1$d meals</item>
+    </plurals>
+    <string name="history_meta">%1$s · %2$s</string>
+    <string name="history_month">Month</string>
+    <string name="history_month_of">%1$s</string>
+    <string name="history_removed_dish">Removed dish</string>
+    <string name="history_snack">Snack</string>
     <string name="history_title">History</string>
+    <string name="history_week">Week</string>
+    <string name="history_week_of">Week of %1$s</string>
     <string name="log_meal_bought">Bought</string>
     <string name="log_meal_close">Close</string>
     <string name="log_meal_create">Add « %1$s »</string>

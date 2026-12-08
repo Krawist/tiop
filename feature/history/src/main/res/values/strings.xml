@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="history_text">Bientôt ici : tes repas des jours passés.</string>
+    <string name="history_add">Enregistrer un repas</string>
+    <string name="history_bought">Acheté</string>
+    <string name="history_cooked">Fait maison</string>
+    <string name="history_delete">Supprimer ce repas</string>
+    <string name="history_empty">Aucun repas pour l\'instant. Touche + pour en enregistrer un.</string>
+    <plurals name="history_left">
+        <item quantity="one">reste %1$s portion</item>
+        <item quantity="other">reste %1$s portions</item>
+    </plurals>
+    <string name="history_leftover">Restes</string>
+    <plurals name="history_meal_count">
+        <item quantity="one">%1$d repas</item>
+        <item quantity="other">%1$d repas</item>
+    </plurals>
+    <string name="history_meta">%1$s · %2$s</string>
+    <string name="history_month">Mois</string>
+    <string name="history_month_of">Mois de %1$s</string>
+    <string name="history_removed_dish">Plat retiré</string>
+    <string name="history_snack">Grignotage</string>
     <string name="history_title">Historique</string>
+    <string name="history_week">Semaine</string>
+    <string name="history_week_of">Semaine du %1$s</string>
     <string name="log_meal_bought">Acheté</string>
     <string name="log_meal_close">Fermer</string>
     <string name="log_meal_create">Ajouter « %1$s »</string>
