@@ -253,3 +253,9 @@ one depending on the other.
   one is a recipe). `parseWikitextRecipe` reads the infobox (servings, time, image), the « Ingredients » list or table
   and the numbered « Procedure » (first method only), without wiki markup; a page without both is reported to
   `onSkip`. Origins keep the page, the revision, CC BY-SA 4.0 and « Wikibooks Cookbook contributors ». Checked live.
+- [x] **TIO-08 (fix)** — « Jamais dans mes plats » is a page of its own (`exclusions/`), opened from a row of « Toi »
+  that names the first two foods kept out. A search lists every variant of the food (up to 50); « Tous les « … » »
+  ticks them all, « Toujours » / « Cru seulement » sets the preparation, and « Exclure · n » keeps them out under the
+  food searched (`Exclusion.group`, column `groupName`, database version 4). Without a search, the page lists the
+  foods kept out by group and preparation, each removed in one touch. The chips of TIO-08 were removed. Checked on the
+  S23.

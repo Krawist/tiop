@@ -8,13 +8,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 class FakeExclusionRepository : ExclusionRepository {
     override val exclusions = MutableStateFlow<List<Exclusion>>(emptyList())
 
-    override suspend fun add(ingredientId: String, preparation: Preparation?) {
-        val exclusion = Exclusion(ingredientId = ingredientId, ingredientName = ingredientId, preparation = preparation)
-        if (exclusion !in exclusions.value) exclusions.value += exclusion
+    override suspend fun add(ingredientIds: Collection<String>, preparation: Preparation?, group: String) {
+        val added = ingredientIds.map {
+            Exclusion(ingredientId = it, ingredientName = it, preparation = preparation, group = group)
+        }
+        exclusions.value = exclusions.value.filterNot { old ->
+            added.any { it.ingredientId == old.ingredientId && it.preparation == old.preparation }
+        } + added
     }
 
-    override suspend fun remove(ingredientId: String, preparation: Preparation?) {
-        exclusions.value =
-            exclusions.value.filterNot { it.ingredientId == ingredientId && it.preparation == preparation }
+    override suspend fun remove(exclusions: Collection<Exclusion>) {
+        this.exclusions.value -= exclusions.toSet()
     }
 }

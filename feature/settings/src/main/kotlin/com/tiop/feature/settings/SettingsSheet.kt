@@ -25,7 +25,4 @@ internal enum class SettingsSheet {
 
     /** The phone's own model. */
     PhoneAi,
-
-    /** The search of a food to keep out of the dishes. */
-    Exclusion,
 }

@@ -15,23 +15,32 @@ import kotlinx.coroutines.flow.map
 internal class ExclusionRepositoryImpl @Inject constructor(private val dao: ExclusionDao) : ExclusionRepository {
     override val exclusions: Flow<List<Exclusion>> = dao.observeExclusions(LOCAL_USER_ID).map { rows ->
         rows.map {
-            Exclusion(ingredientId = it.ingredientId, ingredientName = it.ingredientName, preparation = it.preparation)
+            Exclusion(
+                ingredientId = it.ingredientId,
+                ingredientName = it.ingredientName,
+                preparation = it.preparation,
+                // A row saved before groups existed is its own group.
+                group = it.groupName.ifEmpty { it.ingredientName },
+            )
         }
     }
 
-    override suspend fun add(ingredientId: String, preparation: Preparation?) {
+    override suspend fun add(ingredientIds: Collection<String>, preparation: Preparation?, group: String) {
         dao.insert(
-            ExclusionEntity(
-                id = exclusionId(ingredientId, preparation),
-                userId = LOCAL_USER_ID,
-                ingredientId = ingredientId,
-                preparation = preparation,
-            ),
+            ingredientIds.map {
+                ExclusionEntity(
+                    id = exclusionId(it, preparation),
+                    userId = LOCAL_USER_ID,
+                    ingredientId = it,
+                    preparation = preparation,
+                    groupName = group,
+                )
+            },
         )
     }
 
-    override suspend fun remove(ingredientId: String, preparation: Preparation?) {
-        dao.delete(exclusionId(ingredientId, preparation))
+    override suspend fun remove(exclusions: Collection<Exclusion>) {
+        dao.delete(exclusions.map { exclusionId(it.ingredientId, it.preparation) })
     }
 }
 

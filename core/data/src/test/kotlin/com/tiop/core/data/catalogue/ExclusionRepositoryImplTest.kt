@@ -33,13 +33,13 @@ internal class ExclusionRepositoryImplTest {
     @Nested
     inner class Add {
         @Test
-        fun `should give back the exclusions with the names of their ingredients, by name`() = runTest {
+        fun `should give back the variants of a food under the group the user chose, by name`() = runTest {
             // given
             IngredientRepositoryImpl(database.ingredientDao()).save(
                 listOf(
                     Ingredient(
                         id = "my-id-1",
-                        name = "Piment",
+                        name = "Piment, frais, cru",
                         category = IngredientCategory.Condiment,
                         nutrients = emptyMap(),
                         sugars = null,
@@ -51,8 +51,8 @@ internal class ExclusionRepositoryImplTest {
                     ),
                     Ingredient(
                         id = "my-id-2",
-                        name = "Oignon",
-                        category = IngredientCategory.Vegetable,
+                        name = "Piment rouge, séché",
+                        category = IngredientCategory.Condiment,
                         nutrients = emptyMap(),
                         sugars = null,
                         addedSugar = false,
@@ -65,13 +65,22 @@ internal class ExclusionRepositoryImplTest {
             )
 
             // when
-            repository.add(ingredientId = "my-id-1", preparation = null)
-            repository.add(ingredientId = "my-id-2", preparation = Preparation.Raw)
+            repository.add(ingredientIds = listOf("my-id-2", "my-id-1"), preparation = null, group = "Piment")
 
             // then
             repository.exclusions.first() shouldContainExactly listOf(
-                Exclusion(ingredientId = "my-id-2", ingredientName = "Oignon", preparation = Preparation.Raw),
-                Exclusion(ingredientId = "my-id-1", ingredientName = "Piment", preparation = null),
+                Exclusion(
+                    ingredientId = "my-id-2",
+                    ingredientName = "Piment rouge, séché",
+                    preparation = null,
+                    group = "Piment",
+                ),
+                Exclusion(
+                    ingredientId = "my-id-1",
+                    ingredientName = "Piment, frais, cru",
+                    preparation = null,
+                    group = "Piment",
+                ),
             )
         }
     }
@@ -79,7 +88,7 @@ internal class ExclusionRepositoryImplTest {
     @Nested
     inner class Remove {
         @Test
-        fun `should remove only the exclusion of that preparation`() = runTest {
+        fun `should remove only the exclusions given`() = runTest {
             // given
             IngredientRepositoryImpl(database.ingredientDao()).save(
                 listOf(
@@ -97,15 +106,24 @@ internal class ExclusionRepositoryImplTest {
                     ),
                 ),
             )
-            repository.add(ingredientId = "my-id", preparation = Preparation.Raw)
-            repository.add(ingredientId = "my-id", preparation = null)
+            repository.add(ingredientIds = listOf("my-id"), preparation = Preparation.Raw, group = "Oignon")
+            repository.add(ingredientIds = listOf("my-id"), preparation = null, group = "Oignon")
 
             // when
-            repository.remove(ingredientId = "my-id", preparation = Preparation.Raw)
+            repository.remove(
+                listOf(
+                    Exclusion(
+                        ingredientId = "my-id",
+                        ingredientName = "Oignon",
+                        preparation = Preparation.Raw,
+                        group = "Oignon",
+                    ),
+                ),
+            )
 
             // then
             repository.exclusions.first() shouldContainExactly listOf(
-                Exclusion(ingredientId = "my-id", ingredientName = "Oignon", preparation = null),
+                Exclusion(ingredientId = "my-id", ingredientName = "Oignon", preparation = null, group = "Oignon"),
             )
         }
     }

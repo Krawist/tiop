@@ -5,13 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.tiop.core.ai.AiKeyRepository
 import com.tiop.core.ai.KeyCheck
 import com.tiop.core.data.catalogue.ExclusionRepository
-import com.tiop.core.data.catalogue.IngredientRepository
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import com.tiop.core.engine.model.Cuisine
-import com.tiop.core.engine.model.Exclusion
-import com.tiop.core.engine.model.Ingredient
-import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.TiopStyle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -29,8 +25,7 @@ internal class SettingsViewModel @Inject constructor(
     private val preferences: UserPreferencesRepository,
     profiles: NutritionProfileRepository,
     private val keys: AiKeyRepository,
-    private val ingredients: IngredientRepository,
-    private val exclusions: ExclusionRepository,
+    exclusions: ExclusionRepository,
 ) : ViewModel(),
     SettingsActions {
     val uiState: StateFlow<SettingsUiState> = combine(
@@ -109,19 +104,6 @@ internal class SettingsViewModel @Inject constructor(
         viewModelScope.launch { keys.clearGeminiKey() }
     }
 
-    override suspend fun searchIngredients(text: String): List<Ingredient> =
-        text.trim().takeIf { it.isNotEmpty() }?.let { ingredients.search(text = it, limit = SEARCH_LIMIT) }.orEmpty()
-
-    override fun addExclusion(ingredientId: String, preparation: Preparation?) {
-        viewModelScope.launch { exclusions.add(ingredientId = ingredientId, preparation = preparation) }
-    }
-
-    override fun removeExclusion(exclusion: Exclusion) {
-        viewModelScope.launch {
-            exclusions.remove(ingredientId = exclusion.ingredientId, preparation = exclusion.preparation)
-        }
-    }
-
     override fun onStyleSelected(style: TiopStyle) {
         viewModelScope.launch { preferences.setStyle(style) }
     }
@@ -131,8 +113,5 @@ internal class SettingsViewModel @Inject constructor(
         val HOUSEHOLD_RANGE = 1..20
 
         private const val STOP_TIMEOUT_MILLIS = 5_000L
-
-        // The search shows a short list: the user types more to find the one they mean.
-        private const val SEARCH_LIMIT = 8
     }
 }

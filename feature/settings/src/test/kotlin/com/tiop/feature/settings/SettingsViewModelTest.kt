@@ -3,17 +3,12 @@ package com.tiop.feature.settings
 import com.tiop.core.ai.FakeAiKeyRepository
 import com.tiop.core.ai.KeyCheck
 import com.tiop.core.data.catalogue.FakeExclusionRepository
-import com.tiop.core.data.catalogue.FakeIngredientRepository
 import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.model.Cuisine
-import com.tiop.core.engine.model.Exclusion
-import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.TiopStyle
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
-import io.kotest.matchers.collections.shouldBeEmpty
-import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +32,6 @@ internal class SettingsViewModelTest {
     private val preferences = FakeUserPreferencesRepository()
     private val profiles = FakeNutritionProfileRepository()
     private val keys = FakeAiKeyRepository()
-    private val ingredients = FakeIngredientRepository()
     private val exclusions = FakeExclusionRepository()
 
     @BeforeEach
@@ -61,7 +55,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -82,7 +75,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -103,7 +95,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -123,7 +114,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -145,7 +135,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -166,7 +155,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -187,7 +175,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -209,7 +196,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -231,7 +217,6 @@ internal class SettingsViewModelTest {
                 preferences = preferences,
                 profiles = profiles,
                 keys = keys,
-                ingredients = ingredients,
                 exclusions = exclusions,
             )
 
@@ -240,54 +225,6 @@ internal class SettingsViewModelTest {
 
             // then
             check shouldBe KeyCheck.Refused
-        }
-    }
-
-    @Nested
-    inner class AddExclusion {
-        @Test
-        fun `should keep the food out only raw`() = runTest {
-            // given
-            val viewModel = SettingsViewModel(
-                preferences = preferences,
-                profiles = profiles,
-                keys = keys,
-                ingredients = ingredients,
-                exclusions = exclusions,
-            )
-
-            // when
-            viewModel.addExclusion(ingredientId = "my-ingredient-id", preparation = Preparation.Raw)
-
-            // then
-            exclusions.exclusions.value shouldContainExactly listOf(
-                Exclusion(
-                    ingredientId = "my-ingredient-id",
-                    ingredientName = "my-ingredient-id",
-                    preparation = Preparation.Raw,
-                ),
-            )
-        }
-    }
-
-    @Nested
-    inner class SearchIngredients {
-        @Test
-        fun `should search nothing for an empty text`() = runTest {
-            // given
-            val viewModel = SettingsViewModel(
-                preferences = preferences,
-                profiles = profiles,
-                keys = keys,
-                ingredients = ingredients,
-                exclusions = exclusions,
-            )
-
-            // when
-            val found = viewModel.searchIngredients("  ")
-
-            // then
-            found.shouldBeEmpty()
         }
     }
 }

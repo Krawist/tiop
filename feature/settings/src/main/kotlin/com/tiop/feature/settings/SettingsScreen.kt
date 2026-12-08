@@ -32,12 +32,12 @@ import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.Exclusion
-import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.Sex
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.feature.settings.exclusions.exclusionsSummary
 import io.github.krawist.design.glass.GlassScreen
 import java.time.DayOfWeek
 
@@ -49,10 +49,17 @@ private val MealsPerDayChoices = 1..3
 internal fun SettingsRoute(
     onBack: () -> Unit,
     onOpenHealth: () -> Unit,
+    onOpenExclusions: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    SettingsScreen(uiState = uiState, actions = viewModel, onBack = onBack, onOpenHealth = onOpenHealth)
+    SettingsScreen(
+        uiState = uiState,
+        actions = viewModel,
+        onBack = onBack,
+        onOpenHealth = onOpenHealth,
+        onOpenExclusions = onOpenExclusions,
+    )
 }
 
 /**
@@ -65,6 +72,7 @@ internal fun SettingsScreen(
     actions: SettingsActions,
     onBack: () -> Unit,
     onOpenHealth: () -> Unit,
+    onOpenExclusions: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var sheet by rememberSaveable { mutableStateOf<SettingsSheet?>(null) }
@@ -81,7 +89,12 @@ internal fun SettingsScreen(
             backLabel = stringResource(R.string.settings_back),
             onBack = onBack,
         )
-        YouSection(uiState = uiState, onOpen = { sheet = it }, onOpenHealth = onOpenHealth)
+        YouSection(
+            uiState = uiState,
+            onOpen = { sheet = it },
+            onOpenHealth = onOpenHealth,
+            onOpenExclusions = onOpenExclusions,
+        )
         SettingsSection(title = stringResource(R.string.settings_display)) {
             TiopCard {
                 TiopListRow(
@@ -92,13 +105,6 @@ internal fun SettingsScreen(
                 )
             }
         }
-        uiState.exclusions?.let { exclusions ->
-            ExclusionSection(
-                exclusions = exclusions,
-                onRemove = actions::removeExclusion,
-                onAdd = { sheet = SettingsSheet.Exclusion },
-            )
-        }
         uiState.ai?.let { ai -> AiSection(ai = ai, onOpen = { sheet = it }) }
         LinksSection(profile = uiState.profile, onOpenHealth = onOpenHealth)
     }
@@ -107,7 +113,12 @@ internal fun SettingsScreen(
 
 /** Draws « Toi »: the rows the user sets about themselves, each opening its sheet with [onOpen]. */
 @Composable
-private fun YouSection(uiState: SettingsUiState, onOpen: (SettingsSheet) -> Unit, onOpenHealth: () -> Unit) {
+private fun YouSection(
+    uiState: SettingsUiState,
+    onOpen: (SettingsSheet) -> Unit,
+    onOpenHealth: () -> Unit,
+    onOpenExclusions: () -> Unit,
+) {
     SettingsSection(title = stringResource(R.string.settings_you)) {
         TiopCard {
             TiopListRow(
@@ -129,6 +140,11 @@ private fun YouSection(uiState: SettingsUiState, onOpen: (SettingsSheet) -> Unit
                 label = stringResource(R.string.settings_cuisine),
                 value = uiState.baseCuisine?.let { cuisineName(it) },
                 onClick = { onOpen(SettingsSheet.Cuisine) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.settings_exclusions),
+                value = uiState.exclusions?.let { exclusionsSummary(it) },
+                onClick = onOpenExclusions,
             )
             TiopListRow(
                 label = stringResource(R.string.settings_health),
@@ -183,7 +199,6 @@ private fun SettingsSheetContent(
             onSelect = actions::onStyleSelected,
             onDismiss = onDismiss,
         )
-        SettingsSheet.Exclusion -> ExclusionSheet(actions = actions, onDismiss = onDismiss)
         SettingsSheet.Claude, SettingsSheet.Gemini, SettingsSheet.PhoneAi -> uiState.ai?.let {
             AiSheet(sheet = sheet, ai = it, actions = actions, onDismiss = onDismiss)
         }
@@ -280,13 +295,24 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                     baseCuisine = Cuisine.Cameroonian,
                     ai = AiSettings(hasClaudeKey = true, claudeModel = "claude-fable-5-2", hasGeminiKey = false),
                     exclusions = listOf(
-                        Exclusion(ingredientId = "piment", ingredientName = "Piment", preparation = null),
-                        Exclusion(ingredientId = "oignon", ingredientName = "Oignon", preparation = Preparation.Raw),
+                        Exclusion(
+                            ingredientId = "piment",
+                            ingredientName = "Piment",
+                            preparation = null,
+                            group = "Piment",
+                        ),
+                        Exclusion(
+                            ingredientId = "oignon",
+                            ingredientName = "Oignon",
+                            preparation = Preparation.Raw,
+                            group = "Oignon",
+                        ),
                     ),
                 ),
                 actions = PreviewActions,
                 onBack = {},
                 onOpenHealth = {},
+                onOpenExclusions = {},
             )
         }
     }
@@ -312,12 +338,6 @@ private object PreviewActions : SettingsActions {
     override suspend fun saveGeminiKey(text: String) = KeyCheck.Accepted
 
     override fun clearGeminiKey() = Unit
-
-    override suspend fun searchIngredients(text: String) = emptyList<Ingredient>()
-
-    override fun addExclusion(ingredientId: String, preparation: Preparation?) = Unit
-
-    override fun removeExclusion(exclusion: Exclusion) = Unit
 
     override fun onStyleSelected(style: TiopStyle) = Unit
 }

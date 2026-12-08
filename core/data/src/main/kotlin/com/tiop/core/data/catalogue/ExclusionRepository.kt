@@ -9,9 +9,12 @@ interface ExclusionRepository {
     /** The exclusions, by the name of their ingredient, again after each change. */
     val exclusions: Flow<List<Exclusion>>
 
-    /** Excludes the ingredient [ingredientId], only in [preparation], or in every form when it is `null`. */
-    suspend fun add(ingredientId: String, preparation: Preparation?)
+    /**
+     * Excludes the ingredients [ingredientIds] under the food [group] the user chose, such as « Piment » for its
+     * fresh, dried and ground variants; only in [preparation], or in every form when it is `null`.
+     */
+    suspend fun add(ingredientIds: Collection<String>, preparation: Preparation?, group: String)
 
-    /** Removes the exclusion of [ingredientId] in [preparation]. */
-    suspend fun remove(ingredientId: String, preparation: Preparation?)
+    /** Lets the [exclusions] back into the dishes. */
+    suspend fun remove(exclusions: Collection<Exclusion>)
 }

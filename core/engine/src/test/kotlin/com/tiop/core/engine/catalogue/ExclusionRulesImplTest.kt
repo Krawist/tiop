@@ -52,8 +52,12 @@ internal class ExclusionRulesImplTest {
                 steps = emptyList(),
                 origins = emptyList(),
             )
-            val exclusion =
-                Exclusion(ingredientId = "my-ingredient-id", ingredientName = "Oignon", preparation = excluded)
+            val exclusion = Exclusion(
+                ingredientId = "my-ingredient-id",
+                ingredientName = "Oignon",
+                preparation = excluded,
+                group = "Oignon",
+            )
 
             // when
             val brokenBy = rules.brokenBy(recipe = recipe, exclusions = listOf(exclusion))
@@ -97,7 +101,12 @@ internal class ExclusionRulesImplTest {
             val brokenBy = rules.brokenBy(
                 recipe = recipe,
                 exclusions = listOf(
-                    Exclusion(ingredientId = "my-ingredient-id-2", ingredientName = "Piment", preparation = null),
+                    Exclusion(
+                        ingredientId = "my-ingredient-id-2",
+                        ingredientName = "Piment",
+                        preparation = null,
+                        group = "Piment",
+                    ),
                 ),
             )
 

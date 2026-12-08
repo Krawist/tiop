@@ -1,5 +1,6 @@
 package com.tiop.core.data.database.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -13,6 +14,7 @@ import com.tiop.core.engine.model.Preparation
  * @property userId Identifier of the user.
  * @property ingredientId The excluded ingredient.
  * @property preparation The only preparation excluded; `null` for every form.
+ * @property groupName The food the user chose, which gathers its variants; empty for the rows saved before it existed.
  */
 @Entity(
     tableName = "exclusions",
@@ -31,4 +33,5 @@ internal data class ExclusionEntity(
     val userId: String,
     val ingredientId: String,
     val preparation: Preparation?,
+    @ColumnInfo(defaultValue = "") val groupName: String,
 )

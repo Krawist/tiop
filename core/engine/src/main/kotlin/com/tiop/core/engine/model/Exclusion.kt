@@ -7,5 +7,11 @@ package com.tiop.core.engine.model
  * @property ingredientName Its name, shown in « Jamais dans mes plats ».
  * @property preparation The only preparation excluded, such as raw for « no raw onion »; `null` excludes it in every
  *   form, as « no chili » does.
+ * @property group The food the user chose, such as « Piment », which gathers its variants (fresh, dried, ground).
  */
-data class Exclusion(val ingredientId: String, val ingredientName: String, val preparation: Preparation?)
+data class Exclusion(
+    val ingredientId: String,
+    val ingredientName: String,
+    val preparation: Preparation?,
+    val group: String,
+)

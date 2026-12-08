@@ -31,8 +31,12 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         RecipeOriginEntity::class,
         ExclusionEntity::class,
     ],
-    version = 3,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    version = 4,
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
+    ],
 )
 @TypeConverters(DatabaseConverters::class)
 internal abstract class TiopDatabase : RoomDatabase() {

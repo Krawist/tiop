@@ -17,6 +17,24 @@
     <string name="day_tuesday_short">mar</string>
     <string name="day_wednesday">Mercredi</string>
     <string name="day_wednesday_short">mer</string>
+    <string name="exclusions_all">Tous les « %1$s »</string>
+    <string name="exclusions_always">Toujours</string>
+    <string name="exclusions_cooked_name">%1$s cuit</string>
+    <string name="exclusions_exclude">Exclure · %1$d</string>
+    <string name="exclusions_kept_out">Déjà écartés</string>
+    <string name="exclusions_none">Rien pour le moment. Cherche un aliment pour ne plus jamais le voir dans tes plats.</string>
+    <string name="exclusions_nothing_found">Aucun aliment ne porte ce nom.</string>
+    <string name="exclusions_raw_name">%1$s cru</string>
+    <string name="exclusions_raw_only">Cru seulement</string>
+    <string name="exclusions_remove">Retirer</string>
+    <string name="exclusions_search">Chercher un aliment</string>
+    <string name="exclusions_search_placeholder">Piment, oignon, arachide…</string>
+    <string name="exclusions_title">Jamais dans mes plats</string>
+    <plurals name="exclusions_variants">
+        <item quantity="one">%1$d variante</item>
+        <item quantity="many">%1$d variantes</item>
+        <item quantity="other">%1$d variantes</item>
+    </plurals>
     <string name="goal_custom">Sur mesure</string>
     <string name="goal_custom_effect">Tu fixes toi-même la zone de chaque nutriment</string>
     <string name="goal_gain_muscle">Prendre du muscle</string>
@@ -106,18 +124,8 @@
     <string name="settings_cuisine">Cuisine de base</string>
     <string name="settings_cuisine_subtitle">Tiop la propose plus souvent, sans cacher les autres.</string>
     <string name="settings_display">Affichage</string>
-    <string name="settings_exclusion_add">Ajouter</string>
-    <string name="settings_exclusion_always">%1$s, sous toutes ses formes</string>
-    <string name="settings_exclusion_cooked">%1$s cuit</string>
-    <string name="settings_exclusion_none_found">Aucun ingrédient ne porte ce nom. La table des aliments arrive bientôt.</string>
-    <string name="settings_exclusion_raw">%1$s cru</string>
-    <string name="settings_exclusion_raw_only">%1$s cru seulement : cuit, il reste permis</string>
-    <string name="settings_exclusion_remove">Retirer %1$s</string>
-    <string name="settings_exclusion_search">Ingrédient</string>
-    <string name="settings_exclusion_search_placeholder">Piment, oignon, arachide…</string>
-    <string name="settings_exclusion_sheet_subtitle">Tiop ne te le proposera jamais.</string>
-    <string name="settings_exclusion_sheet_title">Jamais dans mes plats</string>
     <string name="settings_exclusions">Jamais dans mes plats</string>
+    <string name="settings_exclusions_none">Aucun</string>
     <string name="settings_first_name">Prénom</string>
     <string name="settings_health">Santé et nutrition</string>
     <string name="settings_health_summary" translatable="false">%1$s · %2$s</string>
