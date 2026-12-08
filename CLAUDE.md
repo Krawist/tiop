@@ -238,3 +238,7 @@ one depending on the other.
   The table has no sugars: added sugars (sugar, honey, jam, sweetened condensed milk, sweets) count their available
   carbohydrates as sugars. `FoodTableImporter` imports it in `FoodTableImportWorker` (Hilt WorkManager, started by
   `TiopApplication`) when its version is higher than the one imported; about one second on the S23.
+- [x] **TIO-33** — `NutritionFacts` (every nutrient, `null` = unknown) and `DishNutrition` in `:core:engine`:
+  `factsOf(lines, ingredients, portions)` and `sum(facts)` for a day. An unmatched line, or one without grams, makes
+  every nutrient unknown; a nutrient an ingredient lacks is unknown for the dish only. Added sugars are the sugars of
+  the ingredients flagged `addedSugar`. A dish without lines has no facts (`null`).

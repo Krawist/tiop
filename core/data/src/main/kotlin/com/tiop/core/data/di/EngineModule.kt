@@ -4,6 +4,8 @@ import com.tiop.core.engine.catalogue.ExclusionRules
 import com.tiop.core.engine.catalogue.ExclusionRulesImpl
 import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
+import com.tiop.core.engine.nutrition.DishNutrition
+import com.tiop.core.engine.nutrition.DishNutritionImpl
 import com.tiop.core.engine.nutrition.NutrientStatuses
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
 import dagger.Binds
@@ -20,6 +22,9 @@ internal interface EngineModule {
 
     @Binds
     fun bindDailyNeeds(impl: DailyNeedsImpl): DailyNeeds
+
+    @Binds
+    fun bindDishNutrition(impl: DishNutritionImpl): DishNutrition
 
     @Binds
     fun bindNutrientStatuses(impl: NutrientStatusesImpl): NutrientStatuses
