@@ -6,6 +6,7 @@ import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.DishStep
 import com.tiop.core.engine.model.DishSummary
+import com.tiop.core.engine.model.DishTags
 import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.IngredientCategory
 import com.tiop.core.engine.model.IngredientSource
@@ -200,6 +201,43 @@ internal class DishRepositoryImplTest {
                 source = "my-source-1",
                 ingredients = kept.ingredients,
             )
+        }
+    }
+
+    @Nested
+    inner class Keep {
+        @Test
+        fun `should make a recipe discovered a dish of the catalogue`() = runTest {
+            // given
+            repository.saveRecipe(
+                Recipe(
+                    dish = Dish(
+                        id = "my-dish-id",
+                        name = "Teriyaki Chicken",
+                        servings = 4,
+                        prepMinutes = 30,
+                        keepsDays = 2,
+                        tags = setOf("my-tag", DishTags.DISCOVERED),
+                        area = null,
+                        category = null,
+                        bought = false,
+                        photoUrl = null,
+                        videoUrl = null,
+                        userEdited = false,
+                        userRemoved = false,
+                    ),
+                    ingredients = emptyList(),
+                    steps = emptyList(),
+                    origins = emptyList(),
+                ),
+            )
+
+            // when
+            repository.keep("my-dish-id")
+
+            // then
+            repository.summaries.first().single().dish.tags shouldContainExactly setOf("my-tag")
+            repository.discovered.first().shouldBeEmpty()
         }
     }
 

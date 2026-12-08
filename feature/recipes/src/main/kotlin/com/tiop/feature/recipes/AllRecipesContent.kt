@@ -15,10 +15,14 @@ import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopFilterChip
 import com.tiop.core.design.component.TiopRecipeRow
 import com.tiop.core.design.component.TiopSearchField
+import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 
-/** Adds « Toutes les recettes » to the list: the search, the filter chips, then the dishes found by kind. */
+/**
+ * Adds « Toutes les recettes » to the list: the search, the filter chips, then the dishes found by kind. Without a
+ * search, « Découvrir » fetches a random recipe of the sources; with one, the sources can be searched too.
+ */
 internal fun LazyListScope.allRecipesContent(
     state: RecipesUiState,
     actions: RecipesActions,
@@ -33,6 +37,9 @@ internal fun LazyListScope.allRecipesContent(
         )
     }
     item(key = "filters") { FilterRow(selected = state.filter, onSelect = actions::onFilterSelected) }
+    if (state.query.isBlank()) {
+        item(key = "discover") { DiscoverButton(status = state.online, onDiscover = actions::onDiscover) }
+    }
     if (state.sections.isEmpty()) {
         item(key = "empty") {
             Text(text = stringResource(R.string.recipes_empty), style = TiopTheme.type.body, color = TiopTheme.inkMuted)
@@ -41,6 +48,84 @@ internal fun LazyListScope.allRecipesContent(
     state.sections.forEach { section ->
         item(key = "section-${section.category}") {
             SectionCard(section = section, onOpenRecipe = onOpenRecipe, onCook = onCook)
+        }
+    }
+    if (state.query.isNotBlank()) {
+        onlineContent(
+            state = state,
+            actions = actions,
+            onOpenRecipe = onOpenRecipe,
+            onCook = onCook,
+        )
+    }
+}
+
+/** Draws « Découvrir », or what the discovery on the sources is doing once the user touched it. */
+@Composable
+private fun DiscoverButton(status: OnlineStatus?, onDiscover: () -> Unit) {
+    when (status) {
+        OnlineStatus.Searching -> OnlineLine(text = stringResource(R.string.recipes_online_searching))
+        OnlineStatus.Offline -> Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
+            OnlineLine(text = stringResource(R.string.recipes_offline))
+            TiopSecondaryButton(text = stringResource(R.string.recipes_discover), onClick = onDiscover)
+        }
+        else -> TiopSecondaryButton(text = stringResource(R.string.recipes_discover), onClick = onDiscover)
+    }
+}
+
+/** Adds the search on the sources to the list: its button, what it is doing, or the recipes it found. */
+private fun LazyListScope.onlineContent(
+    state: RecipesUiState,
+    actions: RecipesActions,
+    onOpenRecipe: (String) -> Unit,
+    onCook: (String) -> Unit,
+) {
+    when (state.online) {
+        null -> item(key = "online-search") {
+            TiopSecondaryButton(
+                text = stringResource(R.string.recipes_online_search, state.query.trim()),
+                onClick = actions::onSearchOnline,
+            )
+        }
+        OnlineStatus.Searching -> item(key = "online-searching") {
+            OnlineLine(text = stringResource(R.string.recipes_online_searching))
+        }
+        OnlineStatus.Offline -> item(key = "online-offline") {
+            OnlineLine(text = stringResource(R.string.recipes_offline))
+        }
+        OnlineStatus.Found -> item(key = "online-found") {
+            OnlineCard(items = state.onlineItems, onOpenRecipe = onOpenRecipe, onCook = onCook)
+        }
+    }
+}
+
+/** Draws one quiet line about the sources on the internet. */
+@Composable
+private fun OnlineLine(text: String) {
+    Text(text = text, style = TiopTheme.type.bodySmall, color = TiopTheme.inkMuted)
+}
+
+/** Draws the recipes the search on the sources found, or says it found none. */
+@Composable
+private fun OnlineCard(items: List<RecipeItem>, onOpenRecipe: (String) -> Unit, onCook: (String) -> Unit) {
+    if (items.isEmpty()) {
+        OnlineLine(text = stringResource(R.string.recipes_online_none))
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
+            SectionTitle(
+                title = stringResource(R.string.recipes_online_title),
+                subtitle = stringResource(R.string.recipes_online_subtitle),
+            )
+            TiopCard {
+                items.forEachIndexed { index, item ->
+                    TiopRecipeRow(
+                        recipe = recipeDisplay(item),
+                        onOpen = { onOpenRecipe(item.id) },
+                        onCook = { onCook(item.id) },
+                        last = index == items.lastIndex,
+                    )
+                }
+            }
         }
     }
 }

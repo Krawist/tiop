@@ -17,6 +17,7 @@ import com.tiop.core.design.component.GalleryItem
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopMediaGallery
+import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepper
 import com.tiop.core.design.component.TiopTextLink
@@ -141,5 +142,18 @@ internal fun RecipeSource(detail: RecipeDetail) {
             )
             TiopTextLink(text = stringResource(R.string.recipe_source), onClick = { uriHandler.openUri(origin.url) })
         }
+    }
+}
+
+/** Says the recipe was found on the internet, with « Garder la recette », which [onKeep] adds to the user's recipes. */
+@Composable
+internal fun DiscoveredNotice(onKeep: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
+        Text(
+            text = stringResource(R.string.recipe_discovered),
+            style = TiopTheme.type.bodySmall,
+            color = TiopTheme.inkMuted,
+        )
+        TiopSecondaryButton(text = stringResource(R.string.recipe_keep), onClick = onKeep)
     }
 }

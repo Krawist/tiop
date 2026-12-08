@@ -93,3 +93,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   no session, no calorie): Samsung Health does not share its data with Health Connect yet. In Samsung Health,
   Paramètres, Health Connect, let it write the steps, the exercise, the active calories and the weight; the next read
   (at start or daily) then brings them.
+
+- TIO-16: the catalogue of the phone already holds nearly every recipe of TheMealDB and of the Wikibooks Cookbook,
+  so « Découvrir » and the weekly job mostly find dishes already there; they are opened from the catalogue. A search
+  of the sources finds what the names of the catalogue miss (« kimchi » found three Wikibooks recipes on the S23).
+  Most Wikibooks recipes have no time, and « Nouveautés » keeps only those made in an hour or less: it stays empty
+  until the sources give recipes with a time. « Garder la recette » was not touched on the phone, to keep its
+  catalogue as it is; the tests cover it. The offline line was not checked on the phone (no airplane mode).

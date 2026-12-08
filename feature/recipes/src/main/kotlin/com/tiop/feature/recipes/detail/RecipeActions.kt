@@ -8,6 +8,7 @@ package com.tiop.feature.recipes.detail
  * @property onFewerPeople Cooks for one person less.
  * @property onMorePeople Cooks for one person more.
  * @property onCook Starts the cooking.
+ * @property onKeep Adds a recipe discovered to the user's recipes.
  */
 internal data class RecipeActions(
     val onBack: () -> Unit,
@@ -15,4 +16,5 @@ internal data class RecipeActions(
     val onFewerPeople: () -> Unit,
     val onMorePeople: () -> Unit,
     val onCook: () -> Unit,
+    val onKeep: () -> Unit,
 )

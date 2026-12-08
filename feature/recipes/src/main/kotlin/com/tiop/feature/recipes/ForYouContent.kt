@@ -35,8 +35,8 @@ private val PickMascotSize = 44.dp
 private const val GRID_COLUMNS = 2
 
 /**
- * Adds « Pour toi » to the list: the dish picked on a whim, the quick dishes, then « Avec ce que tu as », whose link
- * [onOpenPantry] opens « Ton frigo ».
+ * Adds « Pour toi » to the list: the dish picked on a whim, the quick dishes, the recipes discovered, then « Avec ce
+ * que tu as », whose link [onOpenPantry] opens « Ton frigo ».
  */
 internal fun LazyListScope.forYouContent(
     state: RecipesUiState,
@@ -58,6 +58,15 @@ internal fun LazyListScope.forYouContent(
             )
         }
         recipeGrid(key = "quick", items = state.quick, onOpenRecipe = onOpenRecipe, onCook = onCook)
+    }
+    if (state.news.isNotEmpty()) {
+        item(key = "news-title") {
+            SectionTitle(
+                title = stringResource(R.string.recipes_news_title),
+                subtitle = stringResource(R.string.recipes_news_subtitle),
+            )
+        }
+        recipeGrid(key = "news", items = state.news, onOpenRecipe = onOpenRecipe, onCook = onCook)
     }
     item(key = "pantry-title") {
         SectionTitle(

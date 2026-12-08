@@ -8,17 +8,21 @@ import com.tiop.core.data.nutrition.FakeNeedsReader
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.meal.PortionRulesImpl
 import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.DishTags
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.normalize.LineScalerImpl
 import com.tiop.core.engine.nutrition.DishNutritionImpl
 import com.tiop.core.engine.nutrition.NutrientStatusesImpl
 import com.tiop.core.engine.nutrition.PortionNutritionRulesImpl
+import io.kotest.matchers.booleans.shouldBeFalse
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -133,15 +137,34 @@ internal class RecipeViewModelTest {
         }
     }
 
-    /** Returns the recipe « my-dish-id » without lines, [userRemoved] or not. */
-    private fun recipe(userRemoved: Boolean) = Recipe(
+    @Nested
+    inner class OnKeep {
+        @Test
+        fun `should add the recipe discovered to the user's recipes`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(userRemoved = false, discovered = true))
+            backgroundScope.launch { viewModel.uiState.collect() }
+            advanceUntilIdle()
+
+            // when
+            viewModel.onKeep()
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.shouldBeInstanceOf<RecipeUiState.Shown>().detail.discovered.shouldBeFalse()
+            dishes.discovered.first().shouldBeEmpty()
+        }
+    }
+
+    /** Returns the recipe « my-dish-id » without lines, [userRemoved] or not, [discovered] on the sources or not. */
+    private fun recipe(userRemoved: Boolean, discovered: Boolean = false) = Recipe(
         dish = Dish(
             id = "my-dish-id",
             name = "my-name",
             servings = 4,
             prepMinutes = null,
             keepsDays = 1,
-            tags = emptySet(),
+            tags = if (discovered) setOf(DishTags.DISCOVERED) else emptySet(),
             area = null,
             category = null,
             bought = false,

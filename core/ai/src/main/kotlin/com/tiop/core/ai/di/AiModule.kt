@@ -8,8 +8,10 @@ import com.tiop.core.ai.ClaudeClient
 import com.tiop.core.ai.ClaudeClientImpl
 import com.tiop.core.ai.IngredientMatcher
 import com.tiop.core.ai.IngredientMatcherImpl
+import com.tiop.core.ai.LinePickerImpl
 import com.tiop.core.ai.claude.ClaudeApiFactory
 import com.tiop.core.ai.claude.ClaudeApiFactoryImpl
+import com.tiop.core.data.discover.LinePicker
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -29,6 +31,9 @@ internal interface AiModule {
 
     @Binds
     fun bindIngredientMatcher(impl: IngredientMatcherImpl): IngredientMatcher
+
+    @Binds
+    fun bindLinePicker(impl: LinePickerImpl): LinePicker
 
     @Binds
     fun bindClaudeApiFactory(impl: ClaudeApiFactoryImpl): ClaudeApiFactory

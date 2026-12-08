@@ -457,3 +457,13 @@ one depending on the other.
   serving, or above 500 g), and never fetches a product twice. An unknown product opens a form of the label; Open Food
   Facts unreachable offers « Réessayer » or « Le décrire ». The dish comes back through the saved state of the
   navigation entry (`LogMealLinks`). Checked on the S23 with a real package, back to the meal with 100 g.
+- [x] **TIO-16** — recipes from the sources on the phone: `RecipeDiscovery` in `:core:data` (`discover/`: `search`,
+  `discover`, `refresh`) asks TheMealDB and the Wikibooks Cookbook (`DiscoverySources`), normalizes with the alias
+  table, then `LinePicker` (bound in `:core:ai`: `IngredientMatcher` on the foods sharing words, only with a Claude key)
+  for the lines no alias knows, and keeps the recipe aside with the tag `DishTags.DISCOVERED`: out of
+  `DishRepository.summaries`, in `discovered`, until `DishRepository.keep` (« Garder la recette » or « Commencer la
+  cuisson » on the recipe page). A dish already on the phone is left as it is. « Toutes »: « Découvrir une recette »
+  (three tries for one that breaks no exclusion, then it opens) and « Chercher « … » sur internet » under a search,
+  with « Sur internet », « Tiop cherche sur internet… » or the offline line. « Pour toi »: « Nouveautés », the recipes
+  discovered made in an hour or less. `DiscoveryWorker` fetches six random recipes a week on Wi-Fi while charging.
+  Checked on the S23 (`docs/blockers.md`).

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +38,13 @@ internal fun RecipesRoute(
     viewModel: RecipesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    // « Découvrir » opens the recipe it found once.
+    LaunchedEffect(state.opened) {
+        state.opened?.let {
+            viewModel.onDiscoveredOpened()
+            onOpenRecipe(it)
+        }
+    }
     RecipesScreen(
         state = state,
         actions = viewModel,
@@ -139,9 +147,13 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     pick = items[2],
                     quick = items.take(2),
                     fromPantry = items.takeLast(2),
+                    news = items.take(1),
                     query = "",
                     filter = RecipeFilter.All,
                     sections = emptyList(),
+                    online = null,
+                    onlineItems = emptyList(),
+                    opened = null,
                 ),
                 actions = PreviewRecipesActions,
                 onOpenRecipe = {},
@@ -161,4 +173,10 @@ private object PreviewRecipesActions : RecipesActions {
     override fun onFilterSelected(selected: RecipeFilter) = Unit
 
     override fun onSurprise() = Unit
+
+    override fun onSearchOnline() = Unit
+
+    override fun onDiscover() = Unit
+
+    override fun onDiscoveredOpened() = Unit
 }

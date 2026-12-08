@@ -2,6 +2,7 @@ package com.tiop.feature.recipes.detail
 
 import com.tiop.core.data.catalogue.IngredientRepository
 import com.tiop.core.engine.meal.PortionRules
+import com.tiop.core.engine.model.DishTags
 import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.normalize.LineScaler
@@ -48,6 +49,7 @@ internal class RecipeRulesImpl @Inject constructor(
                 zones = needs.zones,
             ),
             origin = recipe.origins.firstOrNull(),
+            discovered = DishTags.DISCOVERED in recipe.dish.tags,
         )
     }
 }

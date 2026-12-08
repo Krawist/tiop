@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 private const val MIN_PEOPLE = 1
 private const val MAX_PEOPLE = 20
@@ -30,7 +31,7 @@ private const val DISH_ID_KEY = "dishId"
 @HiltViewModel
 internal class RecipeViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    dishes: DishRepository,
+    private val dishes: DishRepository,
     needs: NeedsReader,
     preferences: UserPreferencesRepository,
     exclusions: ExclusionRepository,
@@ -40,6 +41,7 @@ internal class RecipeViewModel @Inject constructor(
     // `toRoute`, which needs the Android classes that the JVM tests do not have.
     private val dishId = checkNotNull(savedStateHandle.get<String>(DISH_ID_KEY)) { "No dish to show" }
     private val chosenPeople = MutableStateFlow<Int?>(null)
+    private val keptNow = MutableStateFlow(false)
 
     private val loaded = flow {
         val recipe = dishes.getRecipe(dishId)?.takeUnless { it.dish.userRemoved }
@@ -60,11 +62,12 @@ internal class RecipeViewModel @Inject constructor(
 
     /** The recipe page; `null` while it loads. */
     val uiState: StateFlow<RecipeUiState?> =
-        combine(loaded, needs.needsToday, household, kept) {
+        combine(loaded, needs.needsToday, household, kept, keptNow) {
                 recipe,
                 today,
                 home,
                 groups,
+                keptByUser,
             ->
             recipe?.let { (dish, ingredients) ->
                 RecipeUiState.Shown(
@@ -73,7 +76,7 @@ internal class RecipeViewModel @Inject constructor(
                         ingredients = ingredients,
                         needs = today,
                         household = home,
-                    ).copy(kept = groups),
+                    ).let { it.copy(kept = groups, discovered = it.discovered && !keptByUser) },
                 )
             } ?: RecipeUiState.Missing
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
@@ -86,6 +89,12 @@ internal class RecipeViewModel @Inject constructor(
     /** Cooks for one person more, up to twenty. */
     fun onMorePeople() {
         chosenPeople.update { ((it ?: shownPeople()) + 1).coerceAtMost(MAX_PEOPLE) }
+    }
+
+    /** « Garder la recette », or the cooking started: a recipe discovered joins the user's recipes. */
+    fun onKeep() {
+        keptNow.value = true
+        viewModelScope.launch { dishes.keep(dishId) }
     }
 
     /** Returns how many people the page shows the quantities for, one before it is shown. */

@@ -56,7 +56,13 @@ internal fun RecipeRoute(
             onOpenNutrition = onOpenNutrition,
             onFewerPeople = viewModel::onFewerPeople,
             onMorePeople = viewModel::onMorePeople,
-            onCook = { (state as? RecipeUiState.Shown)?.let { onCook(it.detail.lineFactor, it.detail.people) } },
+            onCook = {
+                (state as? RecipeUiState.Shown)?.let {
+                    viewModel.onKeep()
+                    onCook(it.detail.lineFactor, it.detail.people)
+                }
+            },
+            onKeep = viewModel::onKeep,
         ),
     )
 }
@@ -111,6 +117,7 @@ internal fun RecipeScreen(state: RecipeUiState?, actions: RecipeActions, modifie
                     item(key = "steps") { TiopStepList(steps = detail.steps.map { it.text }) }
                 }
                 item(key = "source") { RecipeSource(detail = detail) }
+                if (detail.discovered) item(key = "keep") { DiscoveredNotice(onKeep = actions.onKeep) }
                 item(key = "start") {
                     TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook)
                 }
@@ -161,6 +168,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                             attribution = "TheMealDB",
                             revision = null,
                         ),
+                        discovered = true,
                     ),
                 ),
                 actions = RecipeActions(
@@ -169,6 +177,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                     onFewerPeople = {},
                     onMorePeople = {},
                     onCook = {},
+                    onKeep = {},
                 ),
             )
         }

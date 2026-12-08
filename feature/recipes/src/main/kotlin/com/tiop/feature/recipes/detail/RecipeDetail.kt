@@ -21,6 +21,7 @@ import com.tiop.core.engine.nutrition.PortionNutrition
  * @property steps The steps, in order, with the duration each names.
  * @property nutrition What one portion of the user brings.
  * @property origin Where the recipe comes from; `null` for a dish of the user without source.
+ * @property discovered Whether the recipe was discovered on the sources and is not one of the user's recipes yet.
  */
 internal data class RecipeDetail(
     val name: String,
@@ -35,4 +36,5 @@ internal data class RecipeDetail(
     val steps: List<DishStep>,
     val nutrition: PortionNutrition,
     val origin: RecipeOrigin?,
+    val discovered: Boolean,
 )

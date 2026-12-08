@@ -10,6 +10,7 @@ import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.DishStep
 import com.tiop.core.engine.model.DishSummary
+import com.tiop.core.engine.model.DishTags
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.model.RecipeOrigin
 import javax.inject.Inject
@@ -25,7 +26,13 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
         dishes.map { it.toDish() }
     }
 
-    override val summaries: Flow<List<DishSummary>> = combine(
+    override val summaries: Flow<List<DishSummary>>
+        get() = allSummaries.map { all -> all.filterNot { DishTags.DISCOVERED in it.dish.tags } }
+
+    override val discovered: Flow<List<DishSummary>>
+        get() = allSummaries.map { all -> all.filter { DishTags.DISCOVERED in it.dish.tags } }
+
+    private val allSummaries: Flow<List<DishSummary>> = combine(
         dao.observeDishes(LOCAL_USER_ID),
         dao.observeIngredientLines(LOCAL_USER_ID),
         dao.observePrimaryOrigins(LOCAL_USER_ID),
@@ -94,6 +101,12 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
                 )
             },
         )
+    }
+
+    override suspend fun keep(id: String) {
+        getRecipe(id)?.takeIf { DishTags.DISCOVERED in it.dish.tags }?.let { recipe ->
+            saveRecipe(recipe.copy(dish = recipe.dish.copy(tags = recipe.dish.tags - DishTags.DISCOVERED)))
+        }
     }
 
     override suspend fun remove(id: String) {

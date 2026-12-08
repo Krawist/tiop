@@ -2,6 +2,7 @@ package com.tiop.core.data.catalogue
 
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishSummary
+import com.tiop.core.engine.model.DishTags
 import com.tiop.core.engine.model.Recipe
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +16,7 @@ class FakeDishRepository : DishRepository {
     override val dishes: Flow<List<Dish>> =
         recipes.map { saved -> saved.values.map { it.dish }.filterNot { it.userRemoved }.sortedBy { it.name } }
 
-    override val summaries: Flow<List<DishSummary>> = recipes.map { saved ->
+    private val allSummaries: Flow<List<DishSummary>> = recipes.map { saved ->
         saved.values.filterNot { it.dish.userRemoved }.sortedBy { it.dish.name }.map { recipe ->
             DishSummary(
                 dish = recipe.dish,
@@ -25,10 +26,22 @@ class FakeDishRepository : DishRepository {
         }
     }
 
+    override val summaries: Flow<List<DishSummary>> =
+        allSummaries.map { all -> all.filterNot { DishTags.DISCOVERED in it.dish.tags } }
+
+    override val discovered: Flow<List<DishSummary>> =
+        allSummaries.map { all -> all.filter { DishTags.DISCOVERED in it.dish.tags } }
+
     override suspend fun getRecipe(id: String): Recipe? = recipes.value[id]
 
     override suspend fun saveRecipe(recipe: Recipe) {
         recipes.value += recipe.dish.id to recipe
+    }
+
+    override suspend fun keep(id: String) {
+        getRecipe(id)?.takeIf { DishTags.DISCOVERED in it.dish.tags }?.let { recipe ->
+            saveRecipe(recipe.copy(dish = recipe.dish.copy(tags = recipe.dish.tags - DishTags.DISCOVERED)))
+        }
     }
 
     override suspend fun remove(id: String) {
