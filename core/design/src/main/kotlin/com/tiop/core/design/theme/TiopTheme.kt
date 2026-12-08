@@ -1,5 +1,6 @@
 package com.tiop.core.design.theme
 
+import android.provider.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -8,6 +9,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.NutrientStatus
 import com.tiop.core.engine.model.TiopStyle
@@ -54,8 +56,17 @@ fun TiopTheme(
     }
     val glassColors = remember(palette, style) { palette.glassColors(style) }
     val accent = remember(palette, mood) { palette.accent(mood) }
+    val context = LocalContext.current
+    // « Supprimer les animations » sets the animator scale to 0: Tiop then moves nothing.
+    val motion = remember(context) {
+        TiopMotion(
+            reduced =
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f,
+        )
+    }
     CompositionLocalProvider(
         LocalTiopPalette provides palette,
+        LocalTiopMotion provides motion,
         LocalTiopStyle provides style,
         LocalAccent provides accent,
     ) {
@@ -86,6 +97,12 @@ object TiopTheme {
         @ReadOnlyComposable
         get() = LocalAccent.current
 
+    /** The durations, easings and transitions of every animation. */
+    val motion: TiopMotion
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalTiopMotion.current
+
     /** The type scale. */
     val type: TiopType
         @Composable
@@ -113,6 +130,8 @@ val LocalTiopStyle = staticCompositionLocalOf { TiopStyle.Classic }
 val LocalAccent = staticCompositionLocalOf { LightPalette.accent(Mood.Suggestion) }
 
 internal val LocalTiopPalette = staticCompositionLocalOf { LightPalette }
+
+internal val LocalTiopMotion = staticCompositionLocalOf { TiopMotion(reduced = false) }
 
 /**
  * Returns the colours of the glass surfaces for [style]: the opaque white cards with a [TiopPalette.line] border of

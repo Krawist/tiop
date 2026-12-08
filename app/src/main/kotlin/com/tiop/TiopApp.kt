@@ -1,15 +1,13 @@
 package com.tiop
 
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -24,6 +22,7 @@ import com.tiop.core.design.R as DesignR
 import com.tiop.core.design.component.BottomBarTab
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopBottomBar
+import com.tiop.core.design.theme.TiopTheme
 import com.tiop.feature.history.HistoryGraph
 import com.tiop.feature.history.historyGraph
 import com.tiop.feature.onboarding.OnboardingGraph
@@ -61,6 +60,7 @@ private fun TiopNavHost(
 ) {
     // Chosen once: a new start destination would rebuild the graph under the back stack when the onboarding completes.
     val startDestination = remember { if (onboardingCompleted) TodayGraph else OnboardingGraph }
+    val motion = TiopTheme.motion
     GlassScreen(
         // Drawn once behind every screen, which are transparent: the backdrop of the Glass style, nothing in Classic.
         background = { TiopBackdrop() },
@@ -69,8 +69,10 @@ private fun TiopNavHost(
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            enterTransition = { fadeIn() },
-            exitTransition = { fadeOut() },
+            enterTransition = { if (betweenTabs()) motion.tabEnter() else motion.screenEnter() },
+            exitTransition = { if (betweenTabs()) motion.tabExit() else motion.screenExit() },
+            popEnterTransition = { if (betweenTabs()) motion.tabEnter() else motion.screenPopEnter() },
+            popExitTransition = { if (betweenTabs()) motion.tabExit() else motion.screenPopExit() },
         ) {
             tiopGraphs(navController = navController, onOnboardingCompleted = onOnboardingCompleted)
         }
@@ -99,10 +101,11 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
 private fun BoxScope.TabsOverlay(navController: NavHostController) {
     val destination = navController.currentBackStackEntryAsState().value?.destination
     val selectedTab = TabRoutes.indexOfFirst { route -> destination?.isIn(route) == true }
+    val motion = TiopTheme.motion
     AnimatedPresence(
         value = selectedTab.takeIf { it >= 0 },
-        enter = slideInVertically { it } + fadeIn(),
-        exit = slideOutVertically { it } + fadeOut(),
+        enter = motion.barEnter(),
+        exit = motion.barExit(),
         modifier = Modifier.align(Alignment.BottomCenter),
     ) { tab ->
         TiopBottomBar(
@@ -117,6 +120,13 @@ private fun BoxScope.TabsOverlay(navController: NavHostController) {
         )
     }
 }
+
+// Whether the navigation goes from a tab to another: tabs fade, side by side, instead of sliding.
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs() =
+    initialState.destination.isTab() && targetState.destination.isTab()
+
+/** Whether this destination belongs to one of the tabs. */
+private fun NavDestination.isTab() = TabRoutes.any { isIn(it) }
 
 /** Whether this destination belongs to the graph of [route]. */
 private fun NavDestination.isIn(route: Any) = hierarchy.any { it.hasRoute(route::class) }
