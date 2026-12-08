@@ -30,17 +30,13 @@ private val ThumbnailRadius = 12.dp
 private val CookButtonSize = 40.dp
 
 /**
- * A dish in the full list of the catalogue, inside a [TiopCard]: a 72 dp row with its photo, its [title] and its
- * [meta], such as « 90 min · Se garde 2 jours », and a round button that starts the cooking. Touching the row opens the
- * dish with [onOpen]. A divider follows the row unless it is the [last] one.
- *
- * @param cookDescription What the cooking button does, read by TalkBack, such as « Cuisiner Ndolé ».
+ * A dish in the full list of the catalogue, inside a [TiopCard], as [recipe] describes it: a 72 dp row with its photo,
+ * its name, the line under it and a round button that starts the cooking. Touching the row opens the dish with
+ * [onOpen]. A divider follows the row unless it is the [last] one.
  */
 @Composable
 fun TiopRecipeRow(
-    title: String,
-    meta: String,
-    cookDescription: String,
+    recipe: RecipeDisplay,
     onOpen: () -> Unit,
     onCook: () -> Unit,
     modifier: Modifier = Modifier,
@@ -55,18 +51,22 @@ fun TiopRecipeRow(
         horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TiopRecipeMedia(shape = RoundedCornerShape(ThumbnailRadius), modifier = Modifier.size(ThumbnailSize))
+        TiopRecipeMedia(
+            photoUrl = recipe.photoUrl,
+            shape = RoundedCornerShape(ThumbnailRadius),
+            modifier = Modifier.size(ThumbnailSize),
+        )
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = title,
+                text = recipe.title,
                 style = TiopTheme.type.rowStrong,
                 color = TiopTheme.palette.ink,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(text = meta, style = TiopTheme.type.subtitle, color = TiopTheme.inkMuted, maxLines = 1)
+            Text(text = recipe.meta, style = TiopTheme.type.subtitle, color = TiopTheme.inkMuted, maxLines = 1)
         }
-        CookButton(size = CookButtonSize, contentDescription = cookDescription, onClick = onCook, border = true)
+        CookButton(size = CookButtonSize, contentDescription = recipe.cookDescription, onClick = onCook, border = true)
     }
     if (!last) CardDivider()
 }
@@ -78,16 +78,22 @@ private fun TiopRecipeRowPreview(@PreviewParameter(TiopStyles::class) style: Tio
         GlassScreen(fillMaxSize = false, background = { TiopBackdrop() }) {
             TiopCard(modifier = Modifier.padding(TiopSpacing.space4)) {
                 TiopRecipeRow(
-                    title = "Ndolé",
-                    meta = "90 min · Se garde 2 jours",
-                    cookDescription = "Cuisiner Ndolé",
+                    recipe = RecipeDisplay(
+                        title = "Ndolé",
+                        photoUrl = null,
+                        meta = "90 min · Se garde 2 jours",
+                        cookDescription = "Cuisiner Ndolé",
+                    ),
                     onOpen = {},
                     onCook = {},
                 )
                 TiopRecipeRow(
-                    title = "Eru",
-                    meta = "75 min · Wikibooks",
-                    cookDescription = "Cuisiner Eru",
+                    recipe = RecipeDisplay(
+                        title = "Eru",
+                        photoUrl = null,
+                        meta = "75 min · Wikibooks",
+                        cookDescription = "Cuisiner Eru",
+                    ),
                     onOpen = {},
                     onCook = {},
                     last = true,

@@ -77,6 +77,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)
+    // The application gives Coil the image loader of :core:design.
+    implementation(libs.coil.compose)
 
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(testFixtures(projects.core.data))

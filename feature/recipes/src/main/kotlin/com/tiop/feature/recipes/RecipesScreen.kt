@@ -109,9 +109,17 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
             minutes = 20,
             source = "themealdb",
             category = "Pasta",
+            photoUrl = null,
         ),
-        RecipeItem(id = "2", name = "Omelette, plantain et avocat", minutes = 15, source = "user", category = null),
-        RecipeItem(id = "3", name = "Ndolé", minutes = 90, source = "wikibooks", category = null),
+        RecipeItem(
+            id = "2",
+            name = "Omelette, plantain et avocat",
+            minutes = 15,
+            source = "user",
+            category = null,
+            photoUrl = null,
+        ),
+        RecipeItem(id = "3", name = "Ndolé", minutes = 90, source = "wikibooks", category = null, photoUrl = null),
     )
     TiopTheme(style = style) {
         GlassScreen(background = { TiopBackdrop() }) {

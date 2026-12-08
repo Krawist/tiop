@@ -1,5 +1,6 @@
 package com.tiop.core.sources.http
 
+import com.tiop.core.engine.source.TIOP_USER_AGENT
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
@@ -50,7 +51,7 @@ class HttpGetterImpl(private val spacingMillis: Long) : HttpGetter {
         try {
             connection.connectTimeout = TIMEOUT_MILLIS
             connection.readTimeout = TIMEOUT_MILLIS
-            connection.setRequestProperty("User-Agent", USER_AGENT)
+            connection.setRequestProperty("User-Agent", TIOP_USER_AGENT)
             val status = connection.responseCode
             if (status == TOO_MANY_REQUESTS) {
                 val seconds = connection.getHeaderField("Retry-After")?.toLongOrNull()
@@ -73,7 +74,6 @@ class HttpGetterImpl(private val spacingMillis: Long) : HttpGetter {
         const val TOO_MANY_REQUESTS = 429
         const val MILLIS_PER_SECOND = 1_000L
         const val TIMEOUT_MILLIS = 20_000
-        const val USER_AGENT = "Tiop/0.1 (personal recipe app)"
         val SUCCESS = 200..299
     }
 }

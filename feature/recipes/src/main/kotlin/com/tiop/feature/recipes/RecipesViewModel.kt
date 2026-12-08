@@ -108,6 +108,7 @@ private fun itemOf(summary: DishSummary) = RecipeItem(
     minutes = summary.dish.prepMinutes,
     source = summary.source,
     category = summary.dish.category,
+    photoUrl = summary.dish.photoUrl,
 )
 
 /** Returns whether the dish is made in [QUICK_MINUTES] or less; a dish of unknown time is not. */

@@ -79,9 +79,7 @@ private fun SectionCard(section: RecipeSection, onOpenRecipe: (String) -> Unit, 
         TiopCard {
             section.items.forEachIndexed { index, item ->
                 TiopRecipeRow(
-                    title = item.name,
-                    meta = recipeMeta(item),
-                    cookDescription = stringResource(R.string.recipes_cook_dish, item.name),
+                    recipe = recipeDisplay(item),
                     onOpen = { onOpenRecipe(item.id) },
                     onCook = { onCook(item.id) },
                     last = index == section.items.lastIndex,

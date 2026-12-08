@@ -30,17 +30,14 @@ private val CookButtonSize = 36.dp
 private val ThumbnailInset = 8.dp
 
 /**
- * A dish in a grid of two columns: its photo with a round button that starts the cooking, its [title] on two lines
- * and its [meta], such as « 20 min · TheMealDB ». Touching the card opens the dish with [onOpen].
+ * A dish in a grid of two columns, as [recipe] describes it: its photo with a round button that starts the cooking,
+ * its name on two lines and the line under it. Touching the card opens the dish with [onOpen].
  *
  * @param tag An optional label at the top left of the photo, such as « Tout est là ».
- * @param cookDescription What the cooking button does, read by TalkBack.
  */
 @Composable
 fun TiopRecipeCard(
-    title: String,
-    meta: String,
-    cookDescription: String,
+    recipe: RecipeDisplay,
     onOpen: () -> Unit,
     onCook: () -> Unit,
     modifier: Modifier = Modifier,
@@ -53,27 +50,28 @@ fun TiopRecipeCard(
     ) {
         Box(modifier = Modifier.fillMaxWidth().height(ThumbnailHeight)) {
             TiopRecipeMedia(
+                photoUrl = recipe.photoUrl,
                 shape = RoundedCornerShape(TiopRadius.medium),
                 modifier = Modifier.fillMaxWidth().height(ThumbnailHeight),
             )
             tag?.let { Box(modifier = Modifier.align(Alignment.TopStart).padding(ThumbnailInset)) { it() } }
             CookButton(
                 size = CookButtonSize,
-                contentDescription = cookDescription,
+                contentDescription = recipe.cookDescription,
                 onClick = onCook,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(ThumbnailInset),
             )
         }
         // Two fixed lines, so the cards of a row stay aligned whatever the length of their titles.
         Text(
-            text = title,
+            text = recipe.title,
             style = type.bodySmall.copy(fontWeight = type.label.fontWeight),
             color = TiopTheme.palette.ink,
             minLines = 2,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(text = meta, style = type.caption, color = TiopTheme.inkMuted, maxLines = 1)
+        Text(text = recipe.meta, style = type.caption, color = TiopTheme.inkMuted, maxLines = 1)
     }
 }
 
@@ -87,17 +85,23 @@ private fun TiopRecipeCardPreview(@PreviewParameter(TiopStyles::class) style: Ti
                 horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
             ) {
                 TiopRecipeCard(
-                    title = "Spaghettis sautés au thon",
-                    meta = "20 min · TheMealDB",
-                    cookDescription = "Cuisiner",
+                    recipe = RecipeDisplay(
+                        title = "Spaghettis sautés au thon",
+                        photoUrl = null,
+                        meta = "20 min · TheMealDB",
+                        cookDescription = "Cuisiner",
+                    ),
                     onOpen = {},
                     onCook = {},
                     modifier = Modifier.weight(1f),
                 )
                 TiopRecipeCard(
-                    title = "Purée et sardines",
-                    meta = "25 min · 5 sur 5",
-                    cookDescription = "Cuisiner",
+                    recipe = RecipeDisplay(
+                        title = "Purée et sardines",
+                        photoUrl = null,
+                        meta = "25 min · 5 sur 5",
+                        cookDescription = "Cuisiner",
+                    ),
                     onOpen = {},
                     onCook = {},
                     modifier = Modifier.weight(1f),

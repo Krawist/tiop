@@ -12,4 +12,7 @@ dependencies {
     api("io.github.krawist:design")
     // Moods, nutrient statuses and the display style, which the theme colours.
     api(projects.core.engine)
+    // Photos of the dishes, loaded from their URL.
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }

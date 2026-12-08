@@ -57,9 +57,7 @@ internal fun LazyListScope.forYouContent(
                 Row(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
                     pair.forEach { item ->
                         TiopRecipeCard(
-                            title = item.name,
-                            meta = recipeMeta(item),
-                            cookDescription = stringResource(R.string.recipes_cook_dish, item.name),
+                            recipe = recipeDisplay(item),
                             onOpen = { onOpenRecipe(item.id) },
                             onCook = { onCook(item.id) },
                             modifier = Modifier.weight(1f),
@@ -79,7 +77,11 @@ private fun PickCard(item: RecipeItem, onCook: () -> Unit, onSurprise: () -> Uni
     TiopCard {
         Box(modifier = Modifier.fillMaxWidth().height(PickMediaHeight)) {
             // The card clips its content to its own corners: the photo needs no shape of its own.
-            TiopRecipeMedia(shape = RectangleShape, modifier = Modifier.fillMaxWidth().height(PickMediaHeight))
+            TiopRecipeMedia(
+                photoUrl = item.photoUrl,
+                shape = RectangleShape,
+                modifier = Modifier.fillMaxWidth().height(PickMediaHeight),
+            )
             TiopTag(
                 text = stringResource(R.string.recipes_pick_tag),
                 tone = TagTone.Plantain,

@@ -299,4 +299,6 @@ one depending on the other.
   Dishes that break an exclusion or are bought never show. `DishRepository.summaries` gives each dish with its primary
   source and lines; `ExclusionRules.brokenBy` now takes the lines. New components: `TiopTag` (`TagTone`),
   `TiopRecipeMedia` (the photo's place until photos load). Checked on the S23 in Classic with the real catalogue.
-  Left: photos (Coil), the base cuisine chip, the Glass style on the phone, opening a dish (TIO-18, TIO-19).
+  Photos load with Coil 3.6.3 (`tiopImageLoader` in `:core:design`, set by `TiopApplication`), with
+  `TIOP_USER_AGENT`: Wikimedia refuses OkHttp's own name. Left: the base cuisine chip, the Glass style on the phone,
+  opening a dish (TIO-18, TIO-19).

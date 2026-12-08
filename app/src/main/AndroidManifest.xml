@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Tiop only writes meals to Health Connect: it never asks to read anything. -->
+    <!-- Photos of the dishes, and the sources and AI providers the user chooses. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION" />
 
     <queries>

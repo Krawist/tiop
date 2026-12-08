@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
 
@@ -13,11 +15,12 @@ import com.tiop.core.engine.model.TiopStyle
 private const val GLASS_MEDIA_ALPHA = 0.16f
 
 /**
- * The photo of a dish in the [shape]. Until photos are loaded, its place in the colour of the style: the line colour in
- * the Classic style, a terracotta tint in the Glass style.
+ * The photo of a dish at [photoUrl], cropped to fill the [shape]. While it loads, when it fails or without a photo,
+ * its place shows in the colour of the style: the line colour in the Classic style, a terracotta tint in the Glass
+ * style.
  */
 @Composable
-fun TiopRecipeMedia(shape: Shape, modifier: Modifier = Modifier) {
+fun TiopRecipeMedia(photoUrl: String?, shape: Shape, modifier: Modifier = Modifier) {
     val palette = TiopTheme.palette
     val color = if (TiopTheme.style ==
         TiopStyle.Glass
@@ -26,5 +29,14 @@ fun TiopRecipeMedia(shape: Shape, modifier: Modifier = Modifier) {
     } else {
         palette.line
     }
-    Box(modifier = modifier.clip(shape).background(color))
+    Box(modifier = modifier.clip(shape).background(color)) {
+        photoUrl?.let {
+            AsyncImage(
+                model = it,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize(),
+            )
+        }
+    }
 }

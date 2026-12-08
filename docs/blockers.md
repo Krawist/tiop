@@ -24,9 +24,9 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - **FAO licence.** The WAFCT 2019 table is for non-commercial use, share-alike. To check before any public release.
 - **Page « Composants ».** New components are not in the catalogue artifact yet: `TiopSaveField`, `TiopEntrySheet`
   (async save), `TiopSegmentedControl`, `TiopListRow(subtitle)`, `TiopRecipeMedia` (TIO-17).
-- **Photos of the dishes (TIO-17).** The cards and rows show the place of the photo only: loading the photos needs an
-  image library (Coil, in the Kit's catalog) and the INTERNET permission. Both change shared parts, so they wait for a
-  yes.
+- **Size of the Wikibooks photos (TIO-17).** Coil 3.6.3 loads the photos since 2026-12-08 (3.7 needs compileSdk 37.1
+  in the Kit). The Wikibooks photos are the original files, sometimes several megabytes for a 52 dp thumbnail. Asking
+  Wikimedia for a thumbnail (`Special:FilePath/{file}?width=600`) in the crawl would save data.
 - **Chip of the base cuisine (TIO-17).** The ticket lists a chip for the base cuisine (« Camerounais »). It is left
   out for now: the app does not sort dishes by cuisine, and the catalogue gives an area to few of them. It can come
   back with TIO-43.

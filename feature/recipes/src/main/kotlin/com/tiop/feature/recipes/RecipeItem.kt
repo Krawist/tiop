@@ -8,6 +8,7 @@ package com.tiop.feature.recipes
  * @property minutes Its total time in minutes; `null` when unknown.
  * @property source The source of its recipe, such as « themealdb » or « user »; `null` when it has none.
  * @property category Its kind as the source names it, such as « Dessert »; `null` when unknown.
+ * @property photoUrl Its photo; `null` for none.
  */
 internal data class RecipeItem(
     val id: String,
@@ -15,4 +16,5 @@ internal data class RecipeItem(
     val minutes: Int?,
     val source: String?,
     val category: String?,
+    val photoUrl: String?,
 )

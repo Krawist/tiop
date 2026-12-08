@@ -3,7 +3,11 @@ package com.tiop
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
 import com.tiop.core.data.food.FoodTableImport
+import com.tiop.core.design.image.tiopImageLoader
 import dagger.hilt.android.HiltAndroidApp
 import io.github.krawist.design.glass.supportsGlassBlur
 import javax.inject.Inject
@@ -11,7 +15,8 @@ import javax.inject.Inject
 @HiltAndroidApp
 internal class TiopApplication :
     Application(),
-    Configuration.Provider {
+    Configuration.Provider,
+    SingletonImageLoader.Factory {
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
 
@@ -21,6 +26,9 @@ internal class TiopApplication :
     // Workers get their dependencies from Hilt; WorkManager starts on demand with this configuration.
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
+
+    // The photos of the dishes load through Tiop's own loader, which names the app to the servers.
+    override fun newImageLoader(context: PlatformContext): ImageLoader = tiopImageLoader(context)
 
     override fun onCreate() {
         super.onCreate()
