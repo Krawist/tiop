@@ -284,7 +284,7 @@ one depending on the other.
   spices, extracts and stocks count as 0 g). The parser reads TheMealDB's habits (a unit without number is one,
   « juice of 1 lemon », oil « for frying » is 30 g per recipe). `HttpGetter` waits on « 429 ». Left: a full crawl with
   the new aliases (run it from `installDist`, so a build does not swap its classes), and the 80 % check; 17 % before
-  USDA. Blockers in `docs/blockers.md`. Accepted as done on 2026-12-08; more Cameroonian dishes come with TIO-43.
+  USDA. The full crawl of 2026-12-08 gives 1 956 recipes (Wikibooks 1 203, TheMealDB 790), 46 % with complete nutrition. Blockers in `docs/blockers.md`. Accepted as done on 2026-12-08; more Cameroonian dishes come with TIO-43.
 - [x] **TIO-20** — `MealLog`, `MealOrigin` (Cooked, Leftover, Bought, Snack), `PortionSize` (0.75, 1, 1.5) and
   `Leftover` in `:core:engine` (`meal/`); `PortionRules`: the meal portion is 1 for three meals a day, a quarter more
   per meal less, ×1.25 on a sport day (an assumption, see `docs/blockers.md`); portions to cook = portion × household
