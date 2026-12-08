@@ -8,10 +8,14 @@ import com.anthropic.errors.AnthropicServiceException
 import com.anthropic.errors.PermissionDeniedException
 import com.anthropic.errors.UnauthorizedException
 import com.anthropic.models.beta.AnthropicBeta
+import com.anthropic.models.beta.messages.BetaBase64ImageSource
+import com.anthropic.models.beta.messages.BetaContentBlockParam
 import com.anthropic.models.beta.messages.BetaStopReason
 import com.anthropic.models.beta.messages.MessageCreateParams
+import com.tiop.core.ai.ClaudeImage
 import com.tiop.core.ai.KeyCheck
 import java.time.Duration
+import java.util.Base64
 import kotlin.jvm.optionals.getOrNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -50,29 +54,56 @@ internal class AnthropicClaudeApi(key: String) :
     }
 
     override suspend fun <T : Any> ask(model: String, instructions: String, prompt: String, answerType: Class<T>): T? =
-        withContext(Dispatchers.IO) {
-            val params = MessageCreateParams.builder()
-                .model(model)
-                .maxTokens(MAX_TOKENS)
-                .system(instructions)
-                .addUserMessage(prompt)
-                .addBeta(AnthropicBeta.SERVER_SIDE_FALLBACK_2026_07_01)
-                .fallbacksDefault()
-                .outputConfig(answerType)
-                .build()
-            try {
-                val message = client.beta().messages().create(params)
-                if (message.stopReason().getOrNull() == BetaStopReason.REFUSAL) {
-                    Log.w(TAG, "The models declined to answer")
-                    null
-                } else {
-                    message.content().firstNotNullOfOrNull { it.text().getOrNull()?.text() }
-                }
-            } catch (e: AnthropicException) {
-                Log.w(TAG, "Claude cannot answer: ${e.javaClass.simpleName}")
+        answer(model = model, instructions = instructions, answerType = answerType) { addUserMessage(prompt) }
+
+    override suspend fun <T : Any> askAboutImage(
+        model: String,
+        instructions: String,
+        prompt: String,
+        image: ClaudeImage,
+        answerType: Class<T>,
+    ): T? = answer(model = model, instructions = instructions, answerType = answerType) {
+        val source = BetaBase64ImageSource.builder()
+            .data(Base64.getEncoder().encodeToString(image.bytes))
+            .mediaType(BetaBase64ImageSource.MediaType.of(image.mediaType))
+            .build()
+        addUserMessageOfContentBlockParams(
+            listOf(BetaContentBlockParam.ofImage(source), BetaContentBlockParam.ofText(prompt)),
+        )
+    }
+
+    /**
+     * Sends the [instructions] and the user message that [message] adds to the [model], and returns its answer read as
+     * [answerType]; `null` when every model declines or Anthropic cannot be reached.
+     */
+    private suspend fun <T : Any> answer(
+        model: String,
+        instructions: String,
+        answerType: Class<T>,
+        message: MessageCreateParams.Builder.() -> MessageCreateParams.Builder,
+    ): T? = withContext(Dispatchers.IO) {
+        val params = MessageCreateParams.builder()
+            .model(model)
+            .maxTokens(MAX_TOKENS)
+            .system(instructions)
+            .message()
+            .addBeta(AnthropicBeta.SERVER_SIDE_FALLBACK_2026_07_01)
+            .fallbacksDefault()
+            .outputConfig(answerType)
+            .build()
+        try {
+            val answer = client.beta().messages().create(params)
+            if (answer.stopReason().getOrNull() == BetaStopReason.REFUSAL) {
+                Log.w(TAG, "The models declined to answer")
                 null
+            } else {
+                answer.content().firstNotNullOfOrNull { it.text().getOrNull()?.text() }
             }
+        } catch (e: AnthropicException) {
+            Log.w(TAG, "Claude cannot answer: ${e.javaClass.simpleName}")
+            null
         }
+    }
 
     override fun close() {
         client.close()

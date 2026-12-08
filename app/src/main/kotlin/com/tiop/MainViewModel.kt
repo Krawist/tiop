@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.meal.WeekReview
 import com.tiop.core.data.preferences.UserPreferencesRepository
+import com.tiop.feature.recipes.importing.ImportRequest
 import com.tiop.feature.today.reminder.ReminderTarget
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
@@ -29,22 +31,27 @@ internal class MainViewModel @Inject constructor(
             MainUiState.Ready(onboardingCompleted = onboardingCompleted, style = style, mood = week.mood)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), MainUiState.Loading)
 
-    private val openedReminder = MutableStateFlow<ReminderTarget?>(null)
+    private val asked = MutableStateFlow(AppOpening(reminder = null, shared = null))
 
     /**
-     * Where a reminder notification asks to go, until its screen is open; kept here rather than in the activity, which
-     * Android may create again while the app starts.
+     * What a notification or another app asks to open, until its screen is open; kept here rather than in the
+     * activity, which Android may create again while the app starts.
      */
-    val reminderTarget: StateFlow<ReminderTarget?> = openedReminder.asStateFlow()
+    val opening: StateFlow<AppOpening> = asked.asStateFlow()
 
     /** Asks to open the screen of the reminder [target]. */
     fun onReminder(target: ReminderTarget) {
-        openedReminder.value = target
+        asked.update { it.copy(reminder = target) }
     }
 
-    /** Forgets the reminder target, once its screen is open. */
-    fun onReminderOpened() {
-        openedReminder.value = null
+    /** Asks to import what another app shared, the [request]. */
+    fun onShared(request: ImportRequest) {
+        asked.update { it.copy(shared = request) }
+    }
+
+    /** Forgets what was asked, once its screen is open. */
+    fun onOpened() {
+        asked.value = AppOpening(reminder = null, shared = null)
     }
 
     /** Remembers that the user went through « Bienvenue ». */

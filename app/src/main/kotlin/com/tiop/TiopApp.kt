@@ -36,6 +36,7 @@ import com.tiop.feature.onboarding.onboardingGraph
 import com.tiop.feature.places.PlacesGraph
 import com.tiop.feature.places.placesGraph
 import com.tiop.feature.recipes.RecipesGraph
+import com.tiop.feature.recipes.navigateToImport
 import com.tiop.feature.recipes.navigateToRecipe
 import com.tiop.feature.recipes.recipesGraph
 import com.tiop.feature.settings.SettingsGraph
@@ -56,8 +57,8 @@ import io.github.krawist.design.glass.GlassScreen
 internal fun TiopApp(
     uiState: MainUiState,
     onOnboardingCompleted: () -> Unit,
-    reminderTarget: ReminderTarget?,
-    onReminderOpened: () -> Unit,
+    opening: AppOpening,
+    onOpened: () -> Unit,
 ) {
     if (uiState is MainUiState.Ready) {
         val navController = rememberNavController()
@@ -67,10 +68,11 @@ internal fun TiopApp(
             navController = navController,
         )
         // A reminder opens its screen once Tiop is set up; « Bienvenue » comes first otherwise.
-        LaunchedEffect(reminderTarget) {
-            if (reminderTarget != null && uiState.onboardingCompleted) {
-                navController.openReminder(reminderTarget)
-                onReminderOpened()
+        LaunchedEffect(opening) {
+            if (uiState.onboardingCompleted && (opening.reminder != null || opening.shared != null)) {
+                opening.reminder?.let { navController.openReminder(it) }
+                opening.shared?.let { navController.navigateToImport(it) }
+                onOpened()
             }
         }
     }
@@ -139,6 +141,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
         navController = navController,
         onOpenNutrition = { navController.navigateToDishNutrition(it) },
         onCooked = { dishId, people -> navController.navigateToLogMeal(dishId = dishId, cookedPortions = people) },
+        onOpenSettings = { navController.navigate(SettingsGraph) },
     )
     placesGraph(navController = navController, onLogMeal = { navController.navigateToLogMeal(placeId = it) })
     historyGraph(

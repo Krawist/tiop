@@ -127,3 +127,8 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   link only; the reading by Gemini is covered by the tests only. The model is the Flash model of the highest version
   the key lists, « gemini-2.5-flash » when the list cannot be read. A channel of places (« Carte ») is not read yet:
   the places named in a video would need their position, which a video does not give.
+
+- TIO-45: without keys on the phone, only pages with schema.org data were imported for real; Claude for the other
+  pages and the photos, and Gemini for the videos, are covered by the tests only. The ticket names a photo « taken or
+  chosen »: only choosing one is built (the photo picker); taking one needs the camera through a file provider.
+  « Recettes » has no way to delete an imported recipe yet.

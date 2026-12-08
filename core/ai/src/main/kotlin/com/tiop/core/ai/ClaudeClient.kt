@@ -8,4 +8,15 @@ interface ClaudeClient {
      * Claude cannot be reached: the caller then does its work without a model.
      */
     suspend fun <T : Any> ask(instructions: String, prompt: String, answerType: Class<T>): T?
+
+    /**
+     * Sends [instructions], [prompt] and the [image] to Claude and returns its answer read as [answerType]. Returns
+     * `null` in the same cases as [ask].
+     */
+    suspend fun <T : Any> askAboutImage(
+        instructions: String,
+        prompt: String,
+        image: ClaudeImage,
+        answerType: Class<T>,
+    ): T?
 }

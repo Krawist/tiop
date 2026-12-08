@@ -6,6 +6,10 @@ import java.io.IOException
 import java.net.URLEncoder
 import java.time.Instant
 import java.time.OffsetDateTime
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 private const val FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id="
 private const val SITE_URL = "https://www.youtube.com/"
@@ -18,6 +22,9 @@ private val PageChannel = Regex(
     """<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"""" +
         """|"(?:channelId|externalId)":"(UC[\w-]{22})"""",
 )
+
+// The video ID in a watch page, a short link or a short: « watch?v=ID », « youtu.be/ID », « shorts/ID ».
+private val VideoId = Regex("""(?:youtube\.com/watch\?(?:.*&)?v=|youtu\.be/|youtube\.com/shorts/)([\w-]{11})""")
 
 private val Entry = Regex("""<entry>(.*?)</entry>""", RegexOption.DOT_MATCHES_ALL)
 
@@ -40,6 +47,26 @@ class YouTubeFeedImpl(private val http: HttpGetter) : YouTubeFeed {
                 null
             }
         }
+    }
+
+    override fun isVideoLink(link: String): Boolean = VideoId.containsMatchIn(link)
+
+    override suspend fun shared(link: String): SharedVideo? = VideoId.find(link)?.groupValues?.get(1)?.let { id ->
+        val url = "https://www.youtube.com/watch?v=$id"
+        val oEmbed = Json.parseToJsonElement(
+            http.get("${SITE_URL}oembed?format=json&url=" + URLEncoder.encode(url, Charsets.UTF_8)),
+        ).jsonObject
+        SharedVideo(
+            video = YouTubeVideo(
+                id = id,
+                channelId = "",
+                title = oEmbed["title"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                description = "",
+                publishedAt = Instant.EPOCH,
+                thumbnailUrl = oEmbed["thumbnail_url"]?.jsonPrimitive?.contentOrNull,
+            ),
+            channelName = oEmbed["author_name"]?.jsonPrimitive?.contentOrNull ?: "YouTube",
+        )
     }
 
     /** Returns the page of YouTube that [pasted] names, a link or a handle, or `null` when it names none. */

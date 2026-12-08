@@ -511,3 +511,14 @@ one depending on the other.
   « Recettes », « Sources de recettes » (`sources/`): channels with their role and new recipes, « Ajouter une
   chaîne », a sheet per channel (role, « Retirer la chaîne »), the switches and the last check. Checked on the S23:
   the page, the default channels, adding and removing a channel by its handle.
+- [x] **TIO-45** — « Importer une recette » (`importing/` in `:feature:recipes`, `ImportRoute(link, imageUri)`): a link or
+  a photo shared from another app (`ACTION_SEND` filters on `MainActivity`, `sharedImportOf`, `AppOpening` in
+  `MainViewModel`), or given in « Toutes les recettes » (`ImportLink`: a link, or a photo from the photo picker).
+  `RecipeImporter` in `:core:data` (`importing/`): a YouTube link goes to Gemini (`YouTubeFeed.shared` reads its title
+  and channel through oEmbed), a page is read from its schema.org JSON-LD (`PageReader` in `:core:sources`) or by
+  Claude (`RecipeReader`, `ClaudeRecipeReader` with `RecipeAnswer`), a photo by Claude (`ClaudeClient.askAboutImage`,
+  `ClaudeImage`); the recipe is normalized and kept as a recipe of the user (`userEdited`). `ImportOutcome`
+  (Imported, NotARecipe, NeedsKey, Unreachable), `ImportStep`. The import runs in `ImportWorker` (WorkManager), so it
+  goes on when the user leaves; `ImportNotifications` says when it is ready unless the screen shows it, and opens the
+  recipe (`importedDishOf`). Checked on the S23: a shared page imported in two seconds with its nutrition, and a
+  video without a Gemini key asking for one.

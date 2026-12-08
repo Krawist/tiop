@@ -12,6 +12,7 @@ android {
 
 dependencies {
     implementation(projects.core.data)
+    implementation(projects.core.sources)
     implementation(libs.anthropic.java)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)

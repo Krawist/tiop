@@ -18,16 +18,20 @@ import com.tiop.core.design.component.TiopSearchField
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
+import com.tiop.feature.recipes.importing.ImportLink
+import com.tiop.feature.recipes.importing.ImportRequest
 
 /**
  * Adds « Toutes les recettes » to the list: the search, the filter chips, then the dishes found by kind. Without a
- * search, « Découvrir » fetches a random recipe of the sources; with one, the sources can be searched too.
+ * search, « Découvrir » fetches a random recipe of the sources and « Importer une recette » [onImport]s a link or a
+ * photo; with one, the sources can be searched too.
  */
 internal fun LazyListScope.allRecipesContent(
     state: RecipesUiState,
     actions: RecipesActions,
     onOpenRecipe: (String) -> Unit,
     onCook: (String) -> Unit,
+    onImport: (ImportRequest) -> Unit,
 ) {
     item(key = "search") {
         TiopSearchField(
@@ -39,6 +43,7 @@ internal fun LazyListScope.allRecipesContent(
     item(key = "filters") { FilterRow(selected = state.filter, onSelect = actions::onFilterSelected) }
     if (state.query.isBlank()) {
         item(key = "discover") { DiscoverButton(status = state.online, onDiscover = actions::onDiscover) }
+        item(key = "import") { ImportLink(onImport = onImport) }
     }
     if (state.sections.isEmpty()) {
         item(key = "empty") {

@@ -12,6 +12,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.feature.recipes.importing.importedDishOf
+import com.tiop.feature.recipes.importing.sharedImportOf
+import com.tiop.feature.today.reminder.ReminderTarget
 import com.tiop.feature.today.reminder.dismissReminders
 import com.tiop.feature.today.reminder.reminderTargetOf
 import dagger.hilt.android.AndroidEntryPoint
@@ -30,7 +33,7 @@ internal class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-            val target by viewModel.reminderTarget.collectAsStateWithLifecycle()
+            val opening by viewModel.opening.collectAsStateWithLifecycle()
             // A new style recomposes every screen at once, without restarting the activity.
             val ready = uiState as? MainUiState.Ready
             TiopTheme(
@@ -41,8 +44,8 @@ internal class MainActivity : ComponentActivity() {
                 TiopApp(
                     uiState = uiState,
                     onOnboardingCompleted = viewModel::onOnboardingCompleted,
-                    reminderTarget = target,
-                    onReminderOpened = viewModel::onReminderOpened,
+                    opening = opening,
+                    onOpened = viewModel::onOpened,
                 )
             }
         }
@@ -54,11 +57,16 @@ internal class MainActivity : ComponentActivity() {
         openReminder(intent)
     }
 
-    /** Asks to open the screen of the reminder that sent the [intent], if any, and takes the reminders away. */
+    /**
+     * Asks to open what the [intent] asks for: the screen of a reminder, which takes the reminders away, the recipe of
+     * an import notification, or the import of what another app shared.
+     */
     private fun openReminder(intent: Intent) {
         reminderTargetOf(intent)?.let {
             viewModel.onReminder(it)
             dismissReminders(this)
         }
+        importedDishOf(intent)?.let { viewModel.onReminder(ReminderTarget.Recipe(it)) }
+        sharedImportOf(intent)?.let(viewModel::onShared)
     }
 }

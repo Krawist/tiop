@@ -22,4 +22,19 @@ internal class ClaudeClientImpl @Inject constructor(
                 answerType = answerType,
             )
         }
+
+    override suspend fun <T : Any> askAboutImage(
+        instructions: String,
+        prompt: String,
+        image: ClaudeImage,
+        answerType: Class<T>,
+    ): T? = keys.claudeKey()?.let { key ->
+        apis.create(key).askAboutImage(
+            model = preferences.claudeModel.first(),
+            instructions = instructions,
+            prompt = prompt,
+            image = image,
+            answerType = answerType,
+        )
+    }
 }

@@ -31,27 +31,16 @@ import io.github.krawist.design.glass.GlassScreen
 
 /** « Recettes » with its view model; [onOpenRecipe] and [onCook] receive the dish touched. */
 @Composable
-internal fun RecipesRoute(
-    onOpenRecipe: (String) -> Unit,
-    onCook: (String) -> Unit,
-    onOpenPantry: () -> Unit,
-    viewModel: RecipesViewModel = hiltViewModel(),
-) {
+internal fun RecipesRoute(links: RecipesLinks, viewModel: RecipesViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // « Découvrir » opens the recipe it found once.
     LaunchedEffect(state.opened) {
         state.opened?.let {
             viewModel.onDiscoveredOpened()
-            onOpenRecipe(it)
+            links.onOpenRecipe(it)
         }
     }
-    RecipesScreen(
-        state = state,
-        actions = viewModel,
-        onOpenRecipe = onOpenRecipe,
-        onCook = onCook,
-        onOpenPantry = onOpenPantry,
-    )
+    RecipesScreen(state = state, actions = viewModel, links = links)
 }
 
 /** « Recettes »: « Pour toi » and « Toutes les recettes » behind a tab switch, above the floating bar. */
@@ -59,9 +48,7 @@ internal fun RecipesRoute(
 internal fun RecipesScreen(
     state: RecipesUiState,
     actions: RecipesActions,
-    onOpenRecipe: (String) -> Unit,
-    onCook: (String) -> Unit,
-    onOpenPantry: () -> Unit,
+    links: RecipesLinks,
     modifier: Modifier = Modifier,
 ) {
     if (state.loading) {
@@ -101,15 +88,16 @@ internal fun RecipesScreen(
                 RecipesTab.ForYou -> forYouContent(
                     state = state,
                     actions = actions,
-                    onOpenRecipe = onOpenRecipe,
-                    onCook = onCook,
-                    onOpenPantry = onOpenPantry,
+                    onOpenRecipe = links.onOpenRecipe,
+                    onCook = links.onCook,
+                    onOpenPantry = links.onOpenPantry,
                 )
                 RecipesTab.All -> allRecipesContent(
                     state = state,
                     actions = actions,
-                    onOpenRecipe = onOpenRecipe,
-                    onCook = onCook,
+                    onOpenRecipe = links.onOpenRecipe,
+                    onCook = links.onCook,
+                    onImport = links.onImport,
                 )
             }
         }
@@ -156,9 +144,7 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     opened = null,
                 ),
                 actions = PreviewRecipesActions,
-                onOpenRecipe = {},
-                onCook = {},
-                onOpenPantry = {},
+                links = RecipesLinks(onOpenRecipe = {}, onCook = {}, onOpenPantry = {}, onImport = {}),
             )
         }
     }

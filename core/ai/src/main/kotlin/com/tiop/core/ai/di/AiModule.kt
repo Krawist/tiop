@@ -6,6 +6,7 @@ import com.tiop.core.ai.AiRouter
 import com.tiop.core.ai.AiRouterImpl
 import com.tiop.core.ai.ClaudeClient
 import com.tiop.core.ai.ClaudeClientImpl
+import com.tiop.core.ai.ClaudeRecipeReader
 import com.tiop.core.ai.IngredientMatcher
 import com.tiop.core.ai.IngredientMatcherImpl
 import com.tiop.core.ai.LinePickerImpl
@@ -18,6 +19,7 @@ import com.tiop.core.ai.gemini.GeminiClientImpl
 import com.tiop.core.ai.gemini.VideoRecipeExtractorImpl
 import com.tiop.core.data.discover.LinePicker
 import com.tiop.core.data.discover.VideoRecipeExtractor
+import com.tiop.core.data.importing.RecipeReader
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -40,6 +42,9 @@ internal interface AiModule {
 
     @Binds
     fun bindLinePicker(impl: LinePickerImpl): LinePicker
+
+    @Binds
+    fun bindRecipeReader(impl: ClaudeRecipeReader): RecipeReader
 
     @Binds
     fun bindGeminiApi(impl: GeminiApiImpl): GeminiApi

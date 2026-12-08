@@ -8,6 +8,7 @@ import com.tiop.core.engine.youtube.VideoRulesImpl
 import com.tiop.core.engine.youtube.YouTubeChannel
 import com.tiop.core.engine.youtube.YouTubeVideo
 import com.tiop.core.sources.youtube.FoundChannel
+import com.tiop.core.sources.youtube.SharedVideo
 import com.tiop.core.sources.youtube.YouTubeFeed
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
@@ -31,6 +32,10 @@ internal class YouTubeDiscoveryImplTest {
 
             override suspend fun find(text: String): FoundChannel? =
                 FoundChannel(id = "my-channel-id", name = "my-name").takeIf { text == "@my-handle" }
+
+            override fun isVideoLink(link: String): Boolean = false
+
+            override suspend fun shared(link: String): SharedVideo? = null
         },
         channels = channels,
         rules = VideoRulesImpl(),
