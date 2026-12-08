@@ -384,7 +384,7 @@ one depending on the other.
   of the day was sent (TIO-41), « Tes repas » (each opens its dish page at its portion), then `NutritionSections`, or
   « Nutrition inconnue » when one meal does not tell. Opened by « Enregistrer » of « Enregistrer un repas » (in its
   place), « Voir mon bilan du jour » on the card of Aujourd'hui once a meal is logged, and « Bilan de ce jour » on a
-  meal of Historique (`MealRow.date`). Only previews so far: the phone has no meal logged (`docs/blockers.md`).
+  meal of Historique (`MealRow.date`). Checked on the emulator with a meal logged.
 - [x] **TIO-40** — the nutrient sheets: touching a figure of a nutrition page (dish or day) opens
   `TiopNutrientInfoSheet` (`NutrientSheet`, `NutrientSheetHolder` in each view model): the figure « dans ta portion »
   or « ce jour-là », `zoneDetail` (the zone and what is missing or exceeding), « À quoi ça sert » (`purpose_*`, two
