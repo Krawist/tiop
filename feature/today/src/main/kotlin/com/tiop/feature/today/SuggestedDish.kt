@@ -10,7 +10,8 @@ import com.tiop.core.engine.suggest.SuggestionReason
  * @property name Its name.
  * @property kind What the user is asked to do.
  * @property reason Why it is suggested.
- * @property minutes Its total time; `null` when unknown or for a leftover.
+ * @property minutes Its total time; `null` when unknown, for a leftover or a dish to buy.
+ * @property buy Where to buy it; `null` unless it is a dish to buy.
  */
 internal data class SuggestedDish(
     val dishId: String,
@@ -18,4 +19,5 @@ internal data class SuggestedDish(
     val kind: SuggestionKind,
     val reason: SuggestionReason,
     val minutes: Int?,
+    val buy: BuyPlace?,
 )

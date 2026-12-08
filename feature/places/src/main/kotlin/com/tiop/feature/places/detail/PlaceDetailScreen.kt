@@ -1,7 +1,5 @@
 package com.tiop.feature.places.detail
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,15 +33,16 @@ import com.tiop.core.design.component.TiopEntrySheet
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopTopBar
+import com.tiop.core.design.component.priceText
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
+import com.tiop.core.design.place.openDirections
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.place.Place
 import com.tiop.feature.places.R
 import com.tiop.feature.places.map.MapPin
 import com.tiop.feature.places.map.PlaceMap
-import com.tiop.feature.places.priceText
 import java.time.format.DateTimeFormatter
 
 private val MapHeight = 140.dp
@@ -182,11 +181,7 @@ private fun PlaceActions(place: Place, onLogMeal: (placeId: String) -> Unit) {
     val context = LocalContext.current
     TiopButtonPair(
         primary = stringResource(R.string.place_go),
-        onPrimary = {
-            val position = "${place.position.latitude},${place.position.longitude}"
-            val uri = Uri.parse("geo:$position?q=$position(${Uri.encode(place.name)})")
-            context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-        },
+        onPrimary = { context.openDirections(place) },
         secondary = stringResource(R.string.place_log_meal),
         onSecondary = { onLogMeal(place.id) },
     )

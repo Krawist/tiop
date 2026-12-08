@@ -112,3 +112,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - Catalogue of African dishes (2026-12-08): 391 recipes, 206 with complete nutrition. 332 of them had no servings, so
   4 were assumed. The Wikibooks copies of Eru, Mbongo Tchobi (two pages) and Sangah are left
   out through `tools/catalogue/dropped-recipes.json`: version 5 holds 387 recipes. Most Wikibooks dishes have no kind, so « Autres plats » is the largest group of « Toutes les recettes ».
+
+- TIO-29: Tiop's side is done; Cauri's side is not (`docs/cauri-link.md`, end). On the S23 the row « Cauri » reads
+  « Non autorisé »: Cauri's debug build is installed but does not declare `com.cauri.permission.LINK` yet. Once
+  Cauri has it, install Tiop again so Android grants the permission. The dish to buy, « J'y vais » and « C'était
+  quoi ? » are covered by the tests only: the phone has no place with a price yet. `TiopPlaceBox` and `TiopNote` are
+  not on the page « Composants » yet: add them there. Walking minutes are not on the buy card yet (the mockup shows
+  « 8 min à pied »): they need the position, which the card does not wait for.

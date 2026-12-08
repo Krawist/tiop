@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.tiop.core.ai.AiKeyRepository
 import com.tiop.core.ai.KeyCheck
 import com.tiop.core.data.catalogue.ExclusionRepository
+import com.tiop.core.data.cauri.CauriLink
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import com.tiop.core.engine.model.Cuisine
@@ -26,6 +27,7 @@ internal class SettingsViewModel @Inject constructor(
     profiles: NutritionProfileRepository,
     private val keys: AiKeyRepository,
     exclusions: ExclusionRepository,
+    private val cauri: CauriLink,
 ) : ViewModel(),
     SettingsActions {
     val uiState: StateFlow<SettingsUiState> = combine(
@@ -39,20 +41,22 @@ internal class SettingsViewModel @Inject constructor(
                 baseCuisine = null,
                 ai = null,
                 exclusions = null,
+                cauri = null,
             )
         },
         combine(preferences.mealsPerDay, preferences.householdSize, preferences.baseCuisine, ::Triple),
         combine(keys.hasClaudeKey, preferences.claudeModel, keys.hasGeminiKey) { claude, model, gemini ->
             AiSettings(hasClaudeKey = claude, claudeModel = model, hasGeminiKey = gemini)
         },
-        exclusions.exclusions,
-    ) { state, (mealsPerDay, householdSize, baseCuisine), ai, excluded ->
+        combine(exclusions.exclusions, cauri.status) { excluded, link -> excluded to link },
+    ) { state, (mealsPerDay, householdSize, baseCuisine), ai, (excluded, link) ->
         state.copy(
             mealsPerDay = mealsPerDay,
             householdSize = householdSize,
             baseCuisine = baseCuisine,
             ai = ai,
             exclusions = excluded,
+            cauri = link,
         )
     }.stateIn(
         viewModelScope,
@@ -66,6 +70,7 @@ internal class SettingsViewModel @Inject constructor(
             baseCuisine = null,
             ai = null,
             exclusions = null,
+            cauri = null,
         ),
     )
 
@@ -113,5 +118,9 @@ internal class SettingsViewModel @Inject constructor(
         val HOUSEHOLD_RANGE = 1..20
 
         private const val STOP_TIMEOUT_MILLIS = 5_000L
+    }
+
+    override fun onCauriLinked(on: Boolean) {
+        viewModelScope.launch { cauri.setLinked(on) }
     }
 }

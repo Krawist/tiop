@@ -22,13 +22,15 @@ fun NavController.navigateToMorning() = navigate(MorningRoute)
 
 /**
  * « Aujourd'hui », the first tab, and « Question du matin » beside it, which [navController] leaves; [onCook] opens
- * the page of a dish to cook, [onLogMeal] « Enregistrer un repas » and [onOpenDay] « Ton bilan du jour ».
+ * the page of a dish to cook, [onLogMeal] « Enregistrer un repas », [onOpenDay] « Ton bilan du jour » and
+ * [onAnswerExpense] « Enregistrer un repas » for an expense of Cauri, with its price and its place when known.
  */
 fun NavGraphBuilder.todayGraph(
     navController: NavController,
     onCook: (String) -> Unit,
     onLogMeal: () -> Unit,
     onOpenDay: (LocalDate) -> Unit,
+    onAnswerExpense: (expenseId: String, priceFcfa: Int, placeId: String?) -> Unit,
 ) {
     navigation<TodayGraph>(startDestination = TodayRoute) {
         composable<TodayRoute> {
@@ -37,6 +39,7 @@ fun NavGraphBuilder.todayGraph(
                     onCook = onCook,
                     onLogMeal = onLogMeal,
                     onOpenDay = onOpenDay,
+                    onAnswer = { onAnswerExpense(it.expenseId, it.amountFcfa, it.placeId) },
                 ),
             )
         }

@@ -30,6 +30,8 @@ internal class MealWorker @AssistedInject constructor(
                 ok = when (meal.kind) {
                     SuggestionKind.Cook -> ReminderTarget.Recipe(meal.dishId)
                     SuggestionKind.Leftover -> ReminderTarget.LogMeal
+                    // « J'y vais » is on the card of « Aujourd'hui », with the place.
+                    SuggestionKind.Buy -> ReminderTarget.Today
                 },
             )
         }

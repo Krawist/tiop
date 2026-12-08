@@ -1,5 +1,6 @@
 package com.tiop.feature.settings
 
+import com.tiop.core.data.cauri.CauriStatus
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.Exclusion
 import com.tiop.core.engine.model.NutritionProfile
@@ -16,6 +17,7 @@ import com.tiop.core.engine.model.TiopStyle
  * @property baseCuisine The cooking the user eats most.
  * @property ai The keys and the model of the AI providers.
  * @property exclusions The foods the user never wants in a dish.
+ * @property cauri Where the link with Cauri stands.
  */
 internal data class SettingsUiState(
     val style: TiopStyle?,
@@ -26,4 +28,5 @@ internal data class SettingsUiState(
     val baseCuisine: Cuisine?,
     val ai: AiSettings?,
     val exclusions: List<Exclusion>?,
+    val cauri: CauriStatus?,
 )

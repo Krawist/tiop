@@ -8,9 +8,11 @@ import java.time.LocalDate
  * @property onCook Opens the page of the dish to cook.
  * @property onLogMeal Opens « Enregistrer un repas ».
  * @property onOpenDay Opens « Ton bilan du jour » of a day.
+ * @property onAnswer Opens « Enregistrer un repas » for an expense of Cauri: « C'était quoi ? ».
  */
 internal data class TodayLinks(
     val onCook: (String) -> Unit,
     val onLogMeal: () -> Unit,
     val onOpenDay: (LocalDate) -> Unit,
+    val onAnswer: (ExpenseQuestion) -> Unit,
 )

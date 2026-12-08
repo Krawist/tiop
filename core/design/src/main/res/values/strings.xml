@@ -67,6 +67,7 @@
     <string name="nutrient_zone_from">Bon dès %1$s</string>
     <string name="nutrient_zone_unknown">Remplis ton profil dans Santé et nutrition pour connaître ta zone</string>
     <string name="nutrient_zone_up_to">Bon jusqu\'à %1$s</string>
+    <string name="price_fcfa">%1$s FCFA</string>
     <string name="select_clear">Effacer</string>
     <string name="select_confirm">Valider · %1$d</string>
     <string name="unit_gram" translatable="false">g</string>

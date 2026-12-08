@@ -153,6 +153,7 @@ internal class LogMealViewModelTest {
                 priceFcfa = null,
                 placeId = null,
                 cookedPortions = 3,
+                expenseId = null,
             )
             viewModel.uiState.value.saved.shouldBeTrue()
         }
@@ -233,19 +234,46 @@ internal class LogMealViewModelTest {
         }
     }
 
-    private fun viewModel(dishId: String?, cookedPortions: Int) = LogMealViewModel(
-        savedStateHandle = SavedStateHandle(
-            listOfNotNull(
-                dishId?.let { "dishId" to it },
-                "cookedPortions" to cookedPortions,
-            ).toMap(),
-        ),
-        dishes = dishes,
-        logger = logger,
-        places = places,
-        location = location,
-        rules = PlaceRulesImpl(),
-    )
+    @Nested
+    inner class OnSaveForAnExpense {
+        @Test
+        fun `should record a meal bought at the price of the expense, answering it`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "my-name"))
+            val viewModel = viewModel(dishId = null, cookedPortions = 0, expenseId = "my-expense-id", priceFcfa = 2500)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            advanceUntilIdle()
+            viewModel.onChoose(DishChoice(id = "my-dish-id", name = "my-name"))
+
+            // when
+            viewModel.onSave()
+            advanceUntilIdle()
+
+            // then
+            val entry = logger.logged.single()
+            entry.bought shouldBe true
+            entry.priceFcfa shouldBe 2500
+            entry.expenseId shouldBe "my-expense-id"
+        }
+    }
+
+    /** Returns the view model of the screen opened with these arguments of its route. */
+    private fun viewModel(dishId: String?, cookedPortions: Int, expenseId: String? = null, priceFcfa: Int = 0) =
+        LogMealViewModel(
+            savedStateHandle = SavedStateHandle(
+                listOfNotNull(
+                    dishId?.let { "dishId" to it },
+                    "cookedPortions" to cookedPortions,
+                    expenseId?.let { "expenseId" to it },
+                    "priceFcfa" to priceFcfa,
+                ).toMap(),
+            ),
+            dishes = dishes,
+            logger = logger,
+            places = places,
+            location = location,
+            rules = PlaceRulesImpl(),
+        )
 
     /** Returns a recipe of the dish [id] named [name], without lines. */
     private fun recipe(id: String, name: String) = Recipe(

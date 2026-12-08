@@ -23,17 +23,18 @@ internal class SuggesterImpl @Inject constructor(
 ) : Suggester {
     override fun suggestions(date: LocalDate, minutes: Int?, available: List<String>): Flow<Suggestions?> {
         val week = combine(review.state, review.rhythm) { state, rhythm -> state to rhythm }
+        val dishes = combine(candidates.candidates, candidates.buyOptions) { found, options -> found to options }
         return combine(
-            candidates.candidates,
+            dishes,
             leftovers.leftovers,
             exclusions.exclusions,
             week,
             preferences.baseCuisine,
-        ) { dishes, left, excluded, (state, rhythm), cuisine ->
+        ) { (found, options), left, excluded, (state, rhythm), cuisine ->
             engine.suggest(
                 SuggestionInput(
                     date = date,
-                    candidates = dishes,
+                    candidates = found,
                     leftovers = left.filterNot { it.goodUntil.isBefore(date) },
                     exclusions = excluded,
                     week = state,
@@ -41,6 +42,7 @@ internal class SuggesterImpl @Inject constructor(
                     minutes = minutes,
                     cuisine = cuisine,
                     available = available,
+                    buyOptions = options,
                 ),
             )
         }

@@ -129,6 +129,11 @@
     <string name="settings_ai_phone_later">Bientôt</string>
     <string name="settings_ai_phone_use">Prend le relais sans clé ni réseau.</string>
     <string name="settings_back">Retour</string>
+    <string name="settings_cauri">Cauri</string>
+    <string name="settings_cauri_connected">Connecté</string>
+    <string name="settings_cauri_not_allowed">Non autorisé</string>
+    <string name="settings_cauri_not_installed">Pas installé</string>
+    <string name="settings_cauri_off">Désactivé</string>
     <string name="settings_cuisine">Cuisine de base</string>
     <string name="settings_cuisine_subtitle">Tiop la propose plus souvent, sans cacher les autres.</string>
     <string name="settings_display">Affichage</string>

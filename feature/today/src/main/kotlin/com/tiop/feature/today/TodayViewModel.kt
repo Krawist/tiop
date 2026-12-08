@@ -2,14 +2,17 @@ package com.tiop.feature.today
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.tiop.core.data.catalogue.DishRepository
-import com.tiop.core.data.meal.LeftoverRepository
+import com.tiop.core.data.cauri.CauriStatus
+import com.tiop.core.data.cauri.PendingExpense
 import com.tiop.core.data.meal.Suggester
 import com.tiop.core.data.meal.WeekReview
+import com.tiop.core.data.place.PlaceSummary
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import com.tiop.core.design.component.WeekDayState
+import com.tiop.core.engine.expense.FoodExpense
 import com.tiop.core.engine.meal.MealOrigin
 import com.tiop.core.engine.suggest.Suggestion
+import com.tiop.core.engine.text.searchKey
 import com.tiop.core.engine.week.JudgedMeal
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
@@ -25,6 +28,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val DAYS_PER_WEEK = 7L
@@ -42,8 +46,7 @@ internal class TodayViewModel @Inject constructor(
     preferences: UserPreferencesRepository,
     review: WeekReview,
     suggester: Suggester,
-    dishes: DishRepository,
-    leftovers: LeftoverRepository,
+    private val stores: TodayStores,
     private val clock: Clock,
 ) : ViewModel(),
     TodayActions {
@@ -56,11 +59,27 @@ internal class TodayViewModel @Inject constructor(
         suggester.suggestions(date = today, minutes = it.minutes, available = it.foods)
     }
 
-    private val known = combine(dishes.dishes, leftovers.leftovers) { found, left ->
+    private val known = combine(stores.dishes.dishes, stores.leftovers.leftovers, stores.places.summaries) {
+            found,
+            left,
+            places,
+        ->
         val names = found.associate { it.id to it.name }
-        names to left.filterNot { it.goodUntil.isBefore(today) }
-            .map { LeftoverLine(name = names[it.dishId].orEmpty(), portions = it.portions) }
+        Known(
+            names = names,
+            leftovers = left.filterNot { it.goodUntil.isBefore(today) }
+                .map { LeftoverLine(name = names[it.dishId].orEmpty(), portions = it.portions) },
+            places = places,
+        )
     }
+
+    // The oldest expense of Cauri to ask about, and whether « J'y vais » reaches Cauri.
+    private val cauri = combine(stores.expenses.toAsk, stores.cauri.status, known) { asked, status, found ->
+        asked.firstOrNull()?.let { questionOf(expense = it, places = found.places) } to
+            (status == CauriStatus.Connected)
+    }
+
+    private val choices = combine(chosen, sheet) { pick, open -> pick to open }
 
     private val week =
         combine(review.state, review.judgedMeals(DAYS_PER_WEEK), preferences.firstName) { state, meals, name ->
@@ -68,7 +87,7 @@ internal class TodayViewModel @Inject constructor(
         }
 
     val uiState: StateFlow<TodayUiState> =
-        combine(week, suggestions, known, chosen, sheet) { (state, meals, name), found, (names, left), pick, open ->
+        combine(week, suggestions, known, choices, cauri) { (state, meals, name), found, shown, (pick, open), link ->
             val all = listOfNotNull(found?.main) + found?.alternatives.orEmpty()
             val main = all.firstOrNull { it.dishId == pick } ?: found?.main
             TodayUiState(
@@ -77,15 +96,17 @@ internal class TodayViewModel @Inject constructor(
                 firstName = name,
                 week = state,
                 days = daysOf(meals),
-                leftovers = left,
+                leftovers = shown.leftovers,
                 eatenToday = meals.lastOrNull { it.date == today && it.origin != MealOrigin.Snack }
-                    ?.let { names[it.dishId] },
-                suggestion = main?.let { shownOf(suggestion = it, names = names) },
+                    ?.let { shown.names[it.dishId] },
+                suggestion = main?.let { shownOf(suggestion = it, known = shown) },
                 alternatives = all.filter {
                     it != main
-                }.take(ALTERNATIVES).map { shownOf(suggestion = it, names = names) },
+                }.take(ALTERNATIVES).map { shownOf(suggestion = it, known = shown) },
                 choosing = open.open,
                 ask = open.ask,
+                question = link.first,
+                cauriConnected = link.second,
             )
         }.stateIn(
             viewModelScope,
@@ -102,6 +123,8 @@ internal class TodayViewModel @Inject constructor(
                 alternatives = emptyList(),
                 choosing = false,
                 ask = "",
+                question = null,
+                cauriConnected = false,
             ),
         )
 
@@ -122,13 +145,32 @@ internal class TodayViewModel @Inject constructor(
         }
     }
 
-    /** Returns the [suggestion] as « Aujourd'hui » shows it, with the name of its dish from [names]. */
-    private fun shownOf(suggestion: Suggestion, names: Map<String, String>) = SuggestedDish(
+    /**
+     * Returns the [suggestion] as « Aujourd'hui » shows it, with the name of its dish and the place to buy it from what
+     * is [known].
+     */
+    private fun shownOf(suggestion: Suggestion, known: Known) = SuggestedDish(
         dishId = suggestion.dishId,
-        name = names[suggestion.dishId].orEmpty(),
+        name = known.names[suggestion.dishId].orEmpty(),
         kind = suggestion.kind,
         reason = suggestion.reason,
         minutes = suggestion.minutes,
+        buy = suggestion.buy?.let { option ->
+            known.places.firstOrNull { it.place.id == option.placeId }?.let {
+                BuyPlace(place = it.place, priceFcfa = option.priceFcfa, visits = it.visits.size)
+            }
+        },
+    )
+
+    /** Returns the « C'était quoi ? » of the [expense], with the place of [places] that bears its name, if any. */
+    private fun questionOf(expense: FoodExpense, places: Collection<PlaceSummary>) = ExpenseQuestion(
+        expenseId = expense.id,
+        amountFcfa = expense.amountFcfa,
+        spentAt = expense.spentAt,
+        merchant = expense.merchant,
+        placeId = expense.merchant?.let { merchant ->
+            places.firstOrNull { searchKey(it.place.name) == searchKey(merchant) }?.place?.id
+        },
     )
 
     override fun onChoosing(open: Boolean) {
@@ -155,6 +197,41 @@ internal class TodayViewModel @Inject constructor(
         chosen.value = null
         sheet.update { it.copy(open = false) }
     }
+
+    override fun onGo(dish: SuggestedDish) {
+        dish.buy?.let { buy ->
+            viewModelScope.launch {
+                stores.cauri.sendPendingExpense(
+                    PendingExpense(
+                        // The same all day for the dish, so a second tap replaces the first expense in Cauri.
+                        reference = "tiop-buy-$today-${dish.dishId}",
+                        amountFcfa = buy.priceFcfa,
+                        merchant = buy.place.name,
+                        latitude = buy.place.position.latitude,
+                        longitude = buy.place.position.longitude,
+                        note = dish.name,
+                    ),
+                )
+            }
+        }
+    }
+
+    override fun onNotAMeal(expenseId: String) {
+        viewModelScope.launch { stores.expenses.dismiss(expenseId) }
+    }
+
+    /**
+     * What the screen knows besides the suggestion.
+     *
+     * @property names The name of each dish, by dish ID.
+     * @property leftovers The leftovers still good.
+     * @property places The places to eat with what the user bought there.
+     */
+    private data class Known(
+        val names: Map<String, String>,
+        val leftovers: List<LeftoverLine>,
+        val places: List<PlaceSummary>,
+    )
 
     /**
      * What the user said they have.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The link with Cauri (docs/cauri-link.md): a permission of Cauri, granted to apps signed with the same key. -->
+    <uses-permission android:name="com.cauri.permission.LINK" />
+
+    <queries>
+        <package android:name="com.cauri" />
+        <package android:name="com.cauri.debug" />
+    </queries>
+</manifest>

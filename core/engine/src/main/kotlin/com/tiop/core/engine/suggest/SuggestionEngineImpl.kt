@@ -27,6 +27,12 @@ private const val GREENS_DUE_DAYS = 2
 private const val RARELY_COOKED = 0.3
 private const val QUICK_MINUTES = 30
 
+// A dish to buy comes first on a day to buy: a busy day, or a day the user buys at least this often. On other days,
+// cooking comes first.
+private const val OFTEN_BOUGHT = 0.5
+private const val BUY_DAY = 3
+private const val COOK_DAY_BUY = -1
+
 // The areas of the catalogue that count as West African.
 private val WestAfricanAreas = setOf(
     "beninese", "burkinabe", "cameroonian", "gambian", "ghanaian", "guinean", "ivorian", "liberian", "malian",
@@ -54,36 +60,59 @@ class SuggestionEngineImpl @Inject constructor(private val exclusions: Exclusion
         }
     }
 
-    /** Returns the dishes of the [input] that may be cooked today, the best first, as suggestions. */
-    private fun rank(input: SuggestionInput): List<Suggestion> = input.candidates
-        .asSequence()
-        .filter { candidate -> fits(candidate = candidate, input = input) }
-        .map { candidate -> candidate to scoreOf(candidate = candidate, input = input) }
-        .sortedWith(
-            compareByDescending<Pair<SuggestionCandidate, Int>> { it.second }
-                // Same score: an order of the day, the same all day, different the next day.
-                .thenBy { (candidate, _) -> (candidate.summary.dish.id + input.date).hashCode() }
-                .thenBy { (candidate, _) -> candidate.summary.dish.id },
-        )
-        .map { (candidate, _) ->
-            Suggestion(
-                dishId = candidate.summary.dish.id,
-                kind = SuggestionKind.Cook,
-                reason = reasonOf(candidate = candidate, input = input),
-                minutes = candidate.summary.dish.prepMinutes,
+    /** Returns the dishes of the [input] to cook or to buy today, the best first, as suggestions. */
+    private fun rank(input: SuggestionInput): List<Suggestion> {
+        val cooked = input.candidates
+            .filter { candidate -> !candidate.summary.dish.bought && fits(candidate = candidate, input = input) }
+            .map { candidate ->
+                val suggestion = Suggestion(
+                    dishId = candidate.summary.dish.id,
+                    kind = SuggestionKind.Cook,
+                    reason = reasonOf(candidate = candidate, input = input),
+                    minutes = candidate.summary.dish.prepMinutes,
+                )
+                Scored(suggestion = suggestion, score = scoreOf(candidate = candidate, input = input))
+            }
+        return (cooked + bought(input))
+            .sortedWith(
+                compareByDescending<Scored> { it.score }
+                    // Same score: an order of the day, the same all day, different the next day.
+                    .thenBy { (it.suggestion.dishId + input.date).hashCode() }
+                    .thenBy { it.suggestion.dishId },
             )
+            .map { it.suggestion }
+    }
+
+    /** Returns the dishes of the [input] the user can buy, one place for each, with their scores. */
+    private fun bought(input: SuggestionInput): List<Scored> {
+        val candidates = input.candidates.associateBy { it.summary.dish.id }
+        // A day to buy: little time, or a day the user often buys.
+        val buyDay = busyDay(input) || (input.rhythm?.bought ?: 0.0) >= OFTEN_BOUGHT
+        return input.buyOptions.distinctBy { it.dishId }.mapNotNull { option ->
+            candidates[option.dishId]?.takeIf { fits(candidate = it, input = input) }?.let { candidate ->
+                val reason = reasonOf(candidate = candidate, input = input)
+                val suggestion = Suggestion(
+                    dishId = option.dishId,
+                    kind = SuggestionKind.Buy,
+                    // Bought, a dish is ready at once: on a day to buy, that is why it is suggested.
+                    reason = if (buyDay && reason == SuggestionReason.Variety) SuggestionReason.Quick else reason,
+                    minutes = null,
+                    buy = option,
+                )
+                val bonus = if (buyDay) BUY_DAY else COOK_DAY_BUY
+                Scored(suggestion = suggestion, score = scoreOf(candidate = candidate, input = input) + bonus)
+            }
         }
-        .toList()
+    }
 
     /**
-     * Returns whether the [candidate] may be suggested: cooked rather than bought, no food kept out, not eaten in the
-     * last three days, and within the time the user has when it is known.
+     * Returns whether the [candidate] may be suggested: no food kept out, not eaten in the last three days, and within
+     * the time the user has when it is known.
      */
     private fun fits(candidate: SuggestionCandidate, input: SuggestionInput): Boolean {
         val dish = candidate.summary.dish
         val minutes = dish.prepMinutes
-        return !dish.bought &&
-            dish.id !in input.week.recentDishes &&
+        return dish.id !in input.week.recentDishes &&
             (input.minutes == null || minutes == null || minutes <= input.minutes) &&
             exclusions.brokenBy(ingredients = candidate.summary.ingredients, exclusions = input.exclusions).isEmpty()
     }
@@ -129,6 +158,14 @@ class SuggestionEngineImpl @Inject constructor(private val exclusions: Exclusion
     /** Returns whether the day leaves little time: little time said, or a day the user rarely cooks. */
     private fun busyDay(input: SuggestionInput): Boolean =
         input.minutes?.let { it <= QUICK_MINUTES } ?: ((input.rhythm?.cooked ?: 1.0) < RARELY_COOKED)
+
+    /**
+     * A suggestion with its score.
+     *
+     * @property suggestion The suggestion.
+     * @property score How well it suits the day: the higher, the better.
+     */
+    private data class Scored(val suggestion: Suggestion, val score: Int)
 
     /** Returns whether a dish of [area] is of the user's base [cuisine]. */
     private fun inCuisine(area: String?, cuisine: Cuisine?): Boolean {

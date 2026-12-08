@@ -37,4 +37,7 @@ internal interface SettingsActions {
 
     /** Saves the [style] the user chose; every screen follows at once. */
     fun onStyleSelected(style: TiopStyle)
+
+    /** Turns the link with Cauri [on] or off. */
+    fun onCauriLinked(on: Boolean)
 }

@@ -189,12 +189,74 @@ internal class SuggestionEngineImplTest {
         }
     }
 
+    @Nested
+    inner class SuggestToBuy {
+        @Test
+        fun `should suggest a dish to buy first when the user has little time`() {
+            // given
+            val input = input(
+                candidates = listOf(
+                    candidate(id = "my-dish-id-1", green = false, protein = true, minutes = 20),
+                    candidate(id = "my-dish-id-2", green = false, protein = true, bought = true),
+                ),
+                minutes = 20,
+                buyOptions = listOf(BuyOption(dishId = "my-dish-id-2", placeId = "my-place-id", priceFcfa = 1500)),
+            )
+
+            // when
+            val suggestions = engine.suggest(input).shouldNotBeNull()
+
+            // then
+            suggestions.main shouldBeEqualToComparingFields Suggestion(
+                dishId = "my-dish-id-2",
+                kind = SuggestionKind.Buy,
+                reason = SuggestionReason.Quick,
+                minutes = null,
+                buy = BuyOption(dishId = "my-dish-id-2", placeId = "my-place-id", priceFcfa = 1500),
+            )
+        }
+
+        @Test
+        fun `should suggest cooking first when the user has time`() {
+            // given
+            val input = input(
+                candidates = listOf(
+                    candidate(id = "my-dish-id-1", green = false, protein = true),
+                    candidate(id = "my-dish-id-2", green = false, protein = true, bought = true),
+                ),
+                buyOptions = listOf(BuyOption(dishId = "my-dish-id-2", placeId = "my-place-id", priceFcfa = 1500)),
+            )
+
+            // when
+            val suggestions = engine.suggest(input).shouldNotBeNull()
+
+            // then
+            suggestions.main.dishId shouldBe "my-dish-id-1"
+            suggestions.alternatives.map { it.kind } shouldContainExactly listOf(SuggestionKind.Buy)
+        }
+
+        @Test
+        fun `should never suggest cooking a dish that is bought`() {
+            // given
+            val input =
+                input(candidates = listOf(candidate(id = "my-dish-id", green = true, protein = true, bought = true)))
+
+            // when
+            val suggestions = engine.suggest(input)
+
+            // then
+            suggestions.shouldBeNull()
+        }
+    }
+
     /** Returns the input of 2026-12-08 for the [candidates], in a balanced week. */
     private fun input(
         candidates: List<SuggestionCandidate>,
         leftovers: List<Leftover> = emptyList(),
         exclusions: List<Exclusion> = emptyList(),
         week: WeekState = week(daysSinceGreen = 0, mealsWithoutProtein = 0, recent = emptySet()),
+        minutes: Int? = null,
+        buyOptions: List<BuyOption> = emptyList(),
     ) = SuggestionInput(
         date = LocalDate.parse("2026-12-08"),
         candidates = candidates,
@@ -202,8 +264,9 @@ internal class SuggestionEngineImplTest {
         exclusions = exclusions,
         week = week,
         rhythm = null,
-        minutes = null,
+        minutes = minutes,
         cuisine = null,
+        buyOptions = buyOptions,
     )
 
     /** Returns a week with green vegetables [daysSinceGreen] days ago and the [recent] dishes. */
@@ -217,8 +280,14 @@ internal class SuggestionEngineImplTest {
         remark = WeekRemark.Balanced,
     )
 
-    /** Returns a dish [id] to cook, of one line of « my-ingredient-id ». */
-    private fun candidate(id: String, green: Boolean, protein: Boolean, minutes: Int? = null) = SuggestionCandidate(
+    /** Returns a dish [id] to cook, or [bought], of one line of « my-ingredient-id ». */
+    private fun candidate(
+        id: String,
+        green: Boolean,
+        protein: Boolean,
+        minutes: Int? = null,
+        bought: Boolean = false,
+    ) = SuggestionCandidate(
         summary = DishSummary(
             dish = Dish(
                 id = id,
@@ -229,7 +298,7 @@ internal class SuggestionEngineImplTest {
                 tags = emptySet(),
                 area = null,
                 category = null,
-                bought = false,
+                bought = bought,
                 photoUrl = null,
                 videoUrl = null,
                 userEdited = false,

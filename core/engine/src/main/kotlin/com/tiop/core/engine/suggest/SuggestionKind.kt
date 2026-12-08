@@ -7,4 +7,7 @@ enum class SuggestionKind {
 
     /** Cook a recipe. */
     Cook,
+
+    /** Buy the dish at a place where the user bought it before. */
+    Buy,
 }

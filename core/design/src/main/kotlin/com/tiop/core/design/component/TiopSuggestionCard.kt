@@ -26,9 +26,9 @@ import io.github.krawist.design.glass.GlassSurface
 private val SuggestionPadding = 20.dp
 
 /**
- * The card of the day: the [content] (label, dish, meta and why), then the [primary] action above its [secondary]
- * alternative. Radius 24. Classic: the soft colour of the mood of the day. Glass: a glass surface, the mood colouring
- * the label only.
+ * The card of the day: the [content] (label, dish, meta, an optional [detail] such as a [TiopPlaceBox], and why),
+ * then the [primary] action above its [secondary] alternative. Radius 24. Classic: the soft colour of the mood of the
+ * day. Glass: a glass surface, the mood colouring the label only.
  */
 @Composable
 fun TiopSuggestionCard(
@@ -36,6 +36,7 @@ fun TiopSuggestionCard(
     primary: Pair<String, () -> Unit>,
     secondary: Pair<String, () -> Unit>,
     modifier: Modifier = Modifier,
+    detail: (@Composable () -> Unit)? = null,
 ) {
     val accent = LocalAccent.current
     val shape = RoundedCornerShape(TiopRadius.large)
@@ -52,6 +53,7 @@ fun TiopSuggestionCard(
                 modifier = Modifier.semantics { heading() },
             )
             Text(text = content.meta, style = TiopTheme.type.bodySmall, color = TiopTheme.inkMuted)
+            detail?.invoke()
             content.sentence?.let { Text(text = it, style = TiopTheme.type.bodySmall, color = TiopTheme.palette.ink) }
             Column(
                 modifier = Modifier.padding(top = TiopSpacing.space1),

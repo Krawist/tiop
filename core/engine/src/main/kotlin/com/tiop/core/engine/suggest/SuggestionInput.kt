@@ -20,6 +20,8 @@ import java.time.LocalDate
  * @property cuisine The user's base cuisine; `null` when not chosen.
  * @property available Foods the user says they have, such as « thon » or « plantain », which raise the dishes that
  *   use them; empty when they said nothing.
+ * @property buyOptions The dishes the user can buy now at places they know, the best for each dish first; their dishes
+ *   are among the [candidates].
  */
 data class SuggestionInput(
     val date: LocalDate,
@@ -31,4 +33,5 @@ data class SuggestionInput(
     val minutes: Int?,
     val cuisine: Cuisine?,
     val available: List<String> = emptyList(),
+    val buyOptions: List<BuyOption> = emptyList(),
 )

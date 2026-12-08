@@ -486,3 +486,15 @@ one depending on the other.
   logged kept.
   `tools/catalogue/dropped-recipes.json` (`BuildInputs.dropped`) lists dish IDs to leave out: the Wikibooks copies of
   Eru, Mbongo Tchobi and Sangah. Catalogue version 5: 387 recipes.
+- [ ] **TIO-29** — Tiop's side of the link with Cauri, on the contract `docs/cauri-link.md` (permission
+  `com.cauri.permission.LINK`, signature; broadcast `com.cauri.action.ADD_PENDING_EXPENSE`; provider
+  `<package>.food/expenses`). Dishes to buy: `BuyOption` and `SuggestionKind.Buy` in `:core:engine` (first on a busy day
+  or a day the user often buys, after cooking otherwise); `CandidateReader.buyOptions` gives the dishes of the places
+  open now, the cheapest first. « Aujourd'hui »: the card shows the place (`TiopPlaceBox`), « J'y vais » sends the
+  estimated expense to Cauri (`CauriLink`) and opens the maps app (`openDirections`, shared with the place page), and
+  `TiopNote` says so; « C'était quoi ? » asks about the restaurant expenses of the last three days
+  (`FoodExpenseRules`), « Le noter » opens « Enregistrer un repas » with the price and the place
+  (`navigateToAnswerExpense`, `MealEntry.expenseId`), « Pas un repas » forgets it. Room version 10 (`food_expenses`),
+  `CauriExpenses`, `CauriSyncWorker` daily and at start. Réglages « Liens »: « Cauri » (Connecté, Désactivé, Pas
+  installé, Non autorisé), touched to turn on or off. `priceText` moved to `:core:design`. Left: Cauri's side (its own
+  ticket), then checking both directions on the phone.

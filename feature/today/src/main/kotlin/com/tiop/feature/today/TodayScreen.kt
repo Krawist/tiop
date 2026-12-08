@@ -1,17 +1,23 @@
 package com.tiop.feature.today
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -20,15 +26,21 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SuggestionCardContent
 import com.tiop.core.design.component.TiopBackdrop
+import com.tiop.core.design.component.TiopButtonPair
+import com.tiop.core.design.component.TiopCard
+import com.tiop.core.design.component.TiopNote
+import com.tiop.core.design.component.TiopPlaceBox
 import com.tiop.core.design.component.TiopSuggestionCard
 import com.tiop.core.design.mascot.TiopGreeting
 import com.tiop.core.design.mascot.TiopMascot
+import com.tiop.core.design.place.openDirections
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.suggest.SuggestionKind
 import io.github.krawist.design.glass.GlassScreen
+import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -76,7 +88,21 @@ internal fun TodayScreen(
                 TiopMascot(mood = state.week?.mood ?: Mood.Neutral, size = HeaderMascotSize)
             }
         }
+        state.question?.let { question ->
+            item(key = "question") {
+                QuestionCard(
+                    question = question,
+                    today = state.date,
+                    onAnswer = { navigation.onAnswer(question) },
+                    onNotAMeal = { actions.onNotAMeal(question.expenseId) },
+                )
+            }
+        }
         if (!state.loading) item(key = "card") { DayCard(state = state, actions = actions, navigation = navigation) }
+        // What « J'y vais » does, said once, under the card of a dish to buy.
+        if (state.cauriConnected && state.eatenToday == null && state.suggestion?.kind == SuggestionKind.Buy) {
+            item(key = "buy-note") { TiopNote(text = stringResource(R.string.today_buy_note)) }
+        }
         item(key = "week") { WeekSection(state = state) }
     }
     if (state.choosing) AlternativesSheet(state = state, actions = actions)
@@ -89,6 +115,7 @@ internal fun TodayScreen(
 @Composable
 private fun DayCard(state: TodayUiState, actions: TodayActions, navigation: TodayLinks) {
     val suggestion = state.suggestion
+    val context = LocalContext.current
     val other = stringResource(R.string.today_other) to { actions.onChoosing(true) }
     when {
         state.eatenToday != null -> TiopSuggestionCard(
@@ -108,12 +135,18 @@ private fun DayCard(state: TodayUiState, actions: TodayActions, navigation: Toda
                 meta = suggestionMeta(suggestion),
                 sentence = reasonSentence(reason = suggestion.reason, daysSinceGreen = state.week?.daysSinceGreen),
             ),
-            primary = if (suggestion.kind == SuggestionKind.Leftover) {
-                stringResource(R.string.today_eat_leftover) to navigation.onLogMeal
-            } else {
-                stringResource(R.string.today_cook) to { navigation.onCook(suggestion.dishId) }
+            primary = when (suggestion.kind) {
+                SuggestionKind.Leftover -> stringResource(R.string.today_eat_leftover) to navigation.onLogMeal
+                SuggestionKind.Cook -> stringResource(R.string.today_cook) to { navigation.onCook(suggestion.dishId) }
+                SuggestionKind.Buy -> stringResource(R.string.today_go) to {
+                    actions.onGo(suggestion)
+                    suggestion.buy?.let { context.openDirections(it.place) }
+                }
             },
             secondary = other,
+            detail = suggestion.buy?.let { buy ->
+                { TiopPlaceBox(name = buy.place.name, detail = buyPlaceDetail(buy)) }
+            },
         )
         else -> TiopSuggestionCard(
             content = SuggestionCardContent(
@@ -125,6 +158,39 @@ private fun DayCard(state: TodayUiState, actions: TodayActions, navigation: Toda
             primary = stringResource(R.string.today_log_another) to navigation.onLogMeal,
             secondary = other,
         )
+    }
+}
+
+/**
+ * Draws « C'était quoi ? » for an expense of Cauri: « Le noter » opens the meal to log, « Pas un repas » forgets
+ * it.
+ */
+@Composable
+private fun QuestionCard(question: ExpenseQuestion, today: LocalDate, onAnswer: () -> Unit, onNotAMeal: () -> Unit) {
+    TiopCard {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(TiopSpacing.space4),
+            verticalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
+        ) {
+            Text(
+                text = stringResource(R.string.today_question_label),
+                style = TiopTheme.type.label,
+                color = TiopTheme.accent.ink,
+            )
+            Text(
+                text = stringResource(R.string.today_question_title),
+                style = TiopTheme.type.rowStrong,
+                color = TiopTheme.palette.ink,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(text = questionText(question, today), style = TiopTheme.type.bodySmall, color = TiopTheme.inkMuted)
+            TiopButtonPair(
+                primary = stringResource(R.string.today_question_answer),
+                onPrimary = onAnswer,
+                secondary = stringResource(R.string.today_question_not_meal),
+                onSecondary = onNotAMeal,
+            )
+        }
     }
 }
 
@@ -148,13 +214,22 @@ private fun TodayScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopS
                         kind = SuggestionKind.Cook,
                         reason = com.tiop.core.engine.suggest.SuggestionReason.Protein,
                         minutes = 20,
+                        buy = null,
                     ),
                     alternatives = emptyList(),
                     choosing = false,
                     ask = "",
+                    question = ExpenseQuestion(
+                        expenseId = "1",
+                        amountFcfa = 2500,
+                        spentAt = Instant.parse("2026-12-08T12:10:00Z"),
+                        merchant = "Chez Mama Rose",
+                        placeId = null,
+                    ),
+                    cauriConnected = true,
                 ),
                 actions = PreviewTodayActions,
-                navigation = TodayLinks(onCook = {}, onLogMeal = {}, onOpenDay = {}),
+                navigation = TodayLinks(onCook = {}, onLogMeal = {}, onOpenDay = {}, onAnswer = {}),
             )
         }
     }
@@ -169,4 +244,8 @@ private object PreviewTodayActions : TodayActions {
     override fun onAskChange(text: String) = Unit
 
     override fun onAskSubmit() = Unit
+
+    override fun onGo(dish: SuggestedDish) = Unit
+
+    override fun onNotAMeal(expenseId: String) = Unit
 }

@@ -1,6 +1,7 @@
 package com.tiop.core.data.meal
 
 import com.tiop.core.data.catalogue.FakeDishRepository
+import com.tiop.core.data.cauri.FakeCauriExpenses
 import com.tiop.core.data.health.FakeMealSender
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.meal.Leftover
@@ -28,11 +29,13 @@ internal class MealLoggerImplTest {
     private val dishes = FakeDishRepository()
     private val preferences = FakeUserPreferencesRepository()
     private val sender = FakeMealSender()
+    private val expenses = FakeCauriExpenses()
     private val logger = MealLoggerImpl(
         stores = MealStores(meals = meals, leftovers = leftovers, dishes = dishes),
         preferences = preferences,
         rules = PortionRulesImpl(),
         sender = sender,
+        expenses = expenses,
         clock = Clock.fixed(Instant.parse("2026-12-08T15:00:00Z"), ZoneOffset.UTC),
     )
 
@@ -91,6 +94,7 @@ internal class MealLoggerImplTest {
                     priceFcfa = 2_500,
                     placeId = null,
                     cookedPortions = null,
+                    expenseId = null,
                 ),
             )
 
@@ -111,6 +115,28 @@ internal class MealLoggerImplTest {
         }
 
         @Test
+        fun `should link the meal to the expense of Cauri it answers`() = runTest {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Poisson braisé"))
+
+            // when
+            val meal = logger.log(
+                MealEntry(
+                    dishId = "my-dish-id",
+                    size = PortionSize.Normal,
+                    bought = true,
+                    priceFcfa = 2_500,
+                    placeId = null,
+                    cookedPortions = null,
+                    expenseId = "my-expense-id",
+                ),
+            )
+
+            // then
+            expenses.answered shouldContainExactly listOf("my-expense-id" to meal.id)
+        }
+
+        @Test
         fun `should eat from the leftover of the dish`() = runTest {
             // given
             dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
@@ -125,6 +151,7 @@ internal class MealLoggerImplTest {
                     priceFcfa = null,
                     placeId = null,
                     cookedPortions = null,
+                    expenseId = null,
                 ),
             )
 
@@ -148,6 +175,7 @@ internal class MealLoggerImplTest {
                     priceFcfa = null,
                     placeId = null,
                     cookedPortions = 4,
+                    expenseId = null,
                 ),
             )
 
@@ -173,6 +201,7 @@ internal class MealLoggerImplTest {
                     priceFcfa = null,
                     placeId = null,
                     cookedPortions = 1,
+                    expenseId = null,
                 ),
             )
 
@@ -234,6 +263,7 @@ internal class MealLoggerImplTest {
                     priceFcfa = null,
                     placeId = null,
                     cookedPortions = null,
+                    expenseId = null,
                 ),
             )
 

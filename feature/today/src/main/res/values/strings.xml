@@ -14,10 +14,12 @@
     <string name="reminder_channel">Rappels</string>
     <string name="today_ask_label">Ou dis-moi ce que tu as</string>
     <string name="today_ask_placeholder">thon, œufs, plantain, 25 min</string>
+    <string name="today_buy_note">Si tu dis « J\'y vais », la dépense estimée arrive dans Cauri. Tu la valides ou tu corriges le montant plus tard.</string>
     <string name="today_cook">Ok, je cuisine</string>
     <string name="today_day_summary">Voir mon bilan du jour</string>
     <string name="today_dictate">Dicter</string>
     <string name="today_eat_leftover">Je mange les restes</string>
+    <string name="today_go">J\'y vais</string>
     <string name="today_greens">Légumes verts</string>
     <string name="today_greens_days">Il y a %1$d jours</string>
     <string name="today_greens_none">Pas encore</string>
@@ -30,7 +32,9 @@
     <string name="today_logged_label">Ton repas d\'aujourd\'hui</string>
     <string name="today_logged_meta">Enregistré</string>
     <string name="today_logged_text">C\'est noté. Regarde ce que ta journée t\'a apporté.</string>
+    <string name="today_meta_buy">À acheter · environ %1$s</string>
     <string name="today_meta_cook">%1$s · À cuisiner</string>
+    <string name="today_meta_join">%1$s · %2$s</string>
     <string name="today_meta_leftover">Il en reste · À réchauffer</string>
     <string name="today_minutes">%1$d min</string>
     <string name="today_none_text">Le catalogue se prépare, ou rien ne correspond. Dis-moi ce que tu as.</string>
@@ -38,6 +42,11 @@
     <string name="today_other">Autre chose</string>
     <string name="today_other_subtitle">Trois idées qui gardent ta semaine équilibrée.</string>
     <string name="today_other_title">Autre chose</string>
+    <string name="today_place_open_until">Ouvert jusqu\'à %1$s</string>
+    <plurals name="today_place_visits">
+        <item quantity="one">noté %d fois</item>
+        <item quantity="other">noté %d fois</item>
+    </plurals>
     <plurals name="today_portions">
         <item quantity="one">%1$s portion</item>
         <item quantity="other">%1$s portions</item>
@@ -48,6 +57,12 @@
         <item quantity="other">Manque à %1$d repas</item>
     </plurals>
     <string name="today_protein_ok">Ok</string>
+    <string name="today_question_answer">Le noter</string>
+    <string name="today_question_label">C\'était quoi ?</string>
+    <string name="today_question_not_meal">Pas un repas</string>
+    <string name="today_question_text">%1$s chez %2$s, %3$s.</string>
+    <string name="today_question_text_no_place">%1$s, %2$s.</string>
+    <string name="today_question_title">Dis à Tiop ce que tu as mangé</string>
     <string name="today_reason_greens">Il y a des légumes verts : ça fait %1$d jours sans vert.</string>
     <string name="today_reason_greens_none">Il y a des légumes verts, pour bien commencer.</string>
     <string name="today_reason_leftover">Il en reste, et c\'est encore bon : rien à cuisiner aujourd\'hui.</string>
@@ -61,7 +76,11 @@
     <string name="today_tag_quick">Rapide</string>
     <string name="today_tag_variety">Nouveau</string>
     <string name="today_title">Aujourd\'hui</string>
+    <string name="today_to_buy">À acheter</string>
     <string name="today_to_cook">À cuisiner</string>
     <string name="today_week">Ta semaine</string>
     <string name="today_week_description">Ta semaine : %1$d jours équilibrés</string>
+    <string name="today_when_day">%1$s à %2$s</string>
+    <string name="today_when_today">aujourd\'hui à %1$s</string>
+    <string name="today_when_yesterday">hier à %1$s</string>
 </resources>

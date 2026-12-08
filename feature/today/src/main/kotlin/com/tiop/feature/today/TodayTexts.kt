@@ -2,21 +2,63 @@ package com.tiop.feature.today
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.tiop.core.design.component.TagTone
+import com.tiop.core.design.component.priceText
 import com.tiop.core.engine.suggest.SuggestionKind
 import com.tiop.core.engine.suggest.SuggestionReason
 import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Returns the line under a suggested [dish]: its time and « À cuisiner », or that it is a leftover to warm up. */
+/**
+ * Returns the line under a suggested [dish]: its time and « À cuisiner », that it is a leftover to warm up, or that it
+ * is to buy for about its last price.
+ */
 @Composable
 internal fun suggestionMeta(dish: SuggestedDish): String = when (dish.kind) {
     SuggestionKind.Leftover -> stringResource(R.string.today_meta_leftover)
     SuggestionKind.Cook -> dish.minutes?.let {
         stringResource(R.string.today_meta_cook, stringResource(R.string.today_minutes, it))
     } ?: stringResource(R.string.today_to_cook)
+    SuggestionKind.Buy -> dish.buy?.let { stringResource(R.string.today_meta_buy, priceText(it.priceFcfa)) }
+        ?: stringResource(R.string.today_to_buy)
+}
+
+/**
+ * Returns what « C'était quoi ? » says of the expense of [question], such as « 2 500 FCFA chez Mama Rose, hier à
+ * 13:10. ».
+ */
+@Composable
+internal fun questionText(question: ExpenseQuestion, today: LocalDate): String {
+    val locale = LocalConfiguration.current.locales[0]
+    val spent = question.spentAt.atZone(ZoneId.systemDefault())
+    val time = spent.format(DateTimeFormatter.ofPattern("HH:mm", locale))
+    val day = spent.toLocalDate()
+    val whenText = when (day) {
+        today -> stringResource(R.string.today_when_today, time)
+        today.minusDays(1) -> stringResource(R.string.today_when_yesterday, time)
+        else -> stringResource(R.string.today_when_day, spent.format(DateTimeFormatter.ofPattern("EEEE", locale)), time)
+    }
+    val amount = priceText(question.amountFcfa)
+    return question.merchant?.let { stringResource(R.string.today_question_text, amount, it, whenText) }
+        ?: stringResource(R.string.today_question_text_no_place, amount, whenText)
+}
+
+/**
+ * Returns what « Aujourd'hui » says of the [buy] place under its name, such as « Ouvert jusqu'à 22:00 · noté 4 fois ».
+ */
+@Composable
+internal fun buyPlaceDetail(buy: BuyPlace): String {
+    val visits = pluralStringResource(R.plurals.today_place_visits, buy.visits, buy.visits)
+    return buy.place.closesAt?.let {
+        val hour = it.format(DateTimeFormatter.ofPattern("HH:mm", LocalConfiguration.current.locales[0]))
+        stringResource(R.string.today_meta_join, stringResource(R.string.today_place_open_until, hour), visits)
+    } ?: visits
 }
 
 /**

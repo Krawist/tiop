@@ -12,6 +12,7 @@ import com.tiop.core.engine.meal.PortionSize
  * @property placeId The place it was bought at; `null` when not bought or not given.
  * @property cookedPortions The usual portions cooked just now, from the cooking mode; `null` when the meal was not
  *   cooked in Tiop, such as a leftover or a dish logged afterwards.
+ * @property expenseId The expense of Cauri this meal answers « C'était quoi ? » for; `null` for none.
  */
 data class MealEntry(
     val dishId: String,
@@ -20,4 +21,5 @@ data class MealEntry(
     val priceFcfa: Int?,
     val placeId: String?,
     val cookedPortions: Int?,
+    val expenseId: String?,
 )

@@ -26,6 +26,7 @@ import com.tiop.core.design.component.TiopBottomBar
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.feature.history.HistoryGraph
 import com.tiop.feature.history.historyGraph
+import com.tiop.feature.history.navigateToAnswerExpense
 import com.tiop.feature.history.navigateToLogMeal
 import com.tiop.feature.nutrition.navigateToDaySummary
 import com.tiop.feature.nutrition.navigateToDishNutrition
@@ -130,6 +131,9 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
         onCook = { navController.navigateToRecipe(it) },
         onLogMeal = { navController.navigateToLogMeal() },
         onOpenDay = { navController.navigateToDaySummary(it) },
+        onAnswerExpense = { expenseId, priceFcfa, placeId ->
+            navController.navigateToAnswerExpense(expenseId = expenseId, priceFcfa = priceFcfa, placeId = placeId)
+        },
     )
     recipesGraph(
         navController = navController,

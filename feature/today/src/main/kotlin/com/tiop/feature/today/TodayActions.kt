@@ -13,4 +13,10 @@ internal interface TodayActions {
 
     /** Suggests again with what the user said they have: the foods named and the minutes, such as « 25 min ». */
     fun onAskSubmit()
+
+    /** « J'y vais » on the dish to buy [dish]: sends its estimated expense to Cauri when the link is on. */
+    fun onGo(dish: SuggestedDish)
+
+    /** « Pas un repas »: the expense [expenseId] of Cauri is not asked again. */
+    fun onNotAMeal(expenseId: String)
 }

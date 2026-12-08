@@ -7,6 +7,7 @@ import androidx.room.TypeConverters
 import com.tiop.core.data.database.dao.DayActivityDao
 import com.tiop.core.data.database.dao.DishDao
 import com.tiop.core.data.database.dao.ExclusionDao
+import com.tiop.core.data.database.dao.FoodExpenseDao
 import com.tiop.core.data.database.dao.IngredientDao
 import com.tiop.core.data.database.dao.LeftoverDao
 import com.tiop.core.data.database.dao.MealDao
@@ -19,6 +20,7 @@ import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
 import com.tiop.core.data.database.entity.DishStepEntity
 import com.tiop.core.data.database.entity.ExclusionEntity
+import com.tiop.core.data.database.entity.FoodExpenseEntity
 import com.tiop.core.data.database.entity.IngredientAliasEntity
 import com.tiop.core.data.database.entity.IngredientEntity
 import com.tiop.core.data.database.entity.LeftoverEntity
@@ -48,8 +50,9 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         PantryItemEntity::class,
         PlaceEntity::class,
         DayActivityEntity::class,
+        FoodExpenseEntity::class,
     ],
-    version = 9,
+    version = 10,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -59,9 +62,12 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8),
         AutoMigration(from = 8, to = 9),
+        AutoMigration(from = 9, to = 10),
     ],
 )
 @TypeConverters(DatabaseConverters::class)
+// One dao per group of tables: the count grows with the tables.
+@Suppress("TooManyFunctions")
 internal abstract class TiopDatabase : RoomDatabase() {
     abstract fun nutritionProfileDao(): NutritionProfileDao
 
@@ -82,4 +88,6 @@ internal abstract class TiopDatabase : RoomDatabase() {
     abstract fun placeDao(): PlaceDao
 
     abstract fun dayActivityDao(): DayActivityDao
+
+    abstract fun foodExpenseDao(): FoodExpenseDao
 }

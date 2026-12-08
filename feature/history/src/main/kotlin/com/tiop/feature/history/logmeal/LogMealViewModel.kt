@@ -30,6 +30,8 @@ private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val DISH_ID_KEY = "dishId"
 private const val COOKED_KEY = "cookedPortions"
 private const val PLACE_ID_KEY = "placeId"
+private const val EXPENSE_ID_KEY = "expenseId"
+private const val PRICE_KEY = "priceFcfa"
 
 /**
  * « Enregistrer un repas »: asks whether the meal is the dish Tiop guesses (the one just cooked, a leftover, a
@@ -48,6 +50,8 @@ internal class LogMealViewModel @Inject constructor(
     private val cookedId = savedStateHandle.get<String>(DISH_ID_KEY)
     private val cookedPortions = savedStateHandle.get<Int>(COOKED_KEY)?.takeIf { it > 0 }
     private val placeId = savedStateHandle.get<String>(PLACE_ID_KEY)
+    private val expenseId = savedStateHandle.get<String>(EXPENSE_ID_KEY)
+    private val expensePrice = savedStateHandle.get<Int>(PRICE_KEY)?.takeIf { it > 0 }
 
     /** « Où ? », for a bought meal. */
     val place = MealPlaceForm(
@@ -66,9 +70,9 @@ internal class LogMealViewModel @Inject constructor(
             other = null,
             chosen = null,
             size = PortionSize.Normal,
-            // A meal noted from the page of a place was bought there.
-            bought = placeId != null,
-            price = "",
+            // A meal noted from the page of a place, or for an expense of Cauri, was bought.
+            bought = placeId != null || expenseId != null,
+            price = expensePrice?.toString().orEmpty(),
             place = place.state.value,
             searching = false,
             query = "",
@@ -177,6 +181,7 @@ internal class LogMealViewModel @Inject constructor(
                         placeId = boughtAt,
                         // The portions cooked count only for the dish just cooked.
                         cookedPortions = cookedPortions.takeIf { chosen.id == cookedId && !state.bought },
+                        expenseId = expenseId,
                     ),
                 )
                 form.update { it.copy(saved = true) }

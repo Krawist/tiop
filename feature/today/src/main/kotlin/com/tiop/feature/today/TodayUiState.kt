@@ -18,6 +18,8 @@ import java.time.LocalDate
  * @property alternatives Up to three others.
  * @property choosing Whether the sheet « Autre chose » is open.
  * @property ask What the user tells Tiop they have, as typed.
+ * @property question The oldest expense of Cauri to ask « C'était quoi ? » about; `null` for none.
+ * @property cauriConnected Whether « J'y vais » sends the expense to Cauri.
  */
 internal data class TodayUiState(
     val loading: Boolean,
@@ -31,4 +33,6 @@ internal data class TodayUiState(
     val alternatives: List<SuggestedDish>,
     val choosing: Boolean,
     val ask: String,
+    val question: ExpenseQuestion?,
+    val cauriConnected: Boolean,
 )

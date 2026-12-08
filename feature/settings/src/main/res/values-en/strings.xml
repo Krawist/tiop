@@ -119,6 +119,11 @@
     <string name="settings_ai_phone_later">Soon</string>
     <string name="settings_ai_phone_use">Takes over without a key or network.</string>
     <string name="settings_back">Back</string>
+    <string name="settings_cauri">Cauri</string>
+    <string name="settings_cauri_connected">Connected</string>
+    <string name="settings_cauri_not_allowed">Not allowed</string>
+    <string name="settings_cauri_not_installed">Not installed</string>
+    <string name="settings_cauri_off">Off</string>
     <string name="settings_cuisine">Base cuisine</string>
     <string name="settings_cuisine_subtitle">Tiop suggests it more often, without hiding the others.</string>
     <string name="settings_display">Display</string>

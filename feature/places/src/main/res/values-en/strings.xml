@@ -28,7 +28,6 @@
     <string name="places_map_attribution">© OpenStreetMap</string>
     <string name="places_minutes">%1$d min</string>
     <string name="places_open">open</string>
-    <string name="places_price">%1$s FCFA</string>
     <string name="places_title">Where to eat</string>
     <string name="places_to_try">To try</string>
 </resources>

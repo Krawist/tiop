@@ -3,6 +3,8 @@ package com.tiop.feature.settings
 import com.tiop.core.ai.FakeAiKeyRepository
 import com.tiop.core.ai.KeyCheck
 import com.tiop.core.data.catalogue.FakeExclusionRepository
+import com.tiop.core.data.cauri.CauriStatus
+import com.tiop.core.data.cauri.FakeCauriLink
 import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
 import com.tiop.core.engine.model.Cuisine
@@ -33,6 +35,7 @@ internal class SettingsViewModelTest {
     private val profiles = FakeNutritionProfileRepository()
     private val keys = FakeAiKeyRepository()
     private val exclusions = FakeExclusionRepository()
+    private val cauri = FakeCauriLink()
 
     @BeforeEach
     fun setUp() {
@@ -56,6 +59,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -76,6 +80,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -96,6 +101,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -115,6 +121,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -136,6 +143,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -156,6 +164,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -176,6 +185,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -197,6 +207,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -218,6 +229,7 @@ internal class SettingsViewModelTest {
                 profiles = profiles,
                 keys = keys,
                 exclusions = exclusions,
+                cauri = cauri,
             )
 
             // when
@@ -225,6 +237,28 @@ internal class SettingsViewModelTest {
 
             // then
             check shouldBe KeyCheck.Refused
+        }
+    }
+
+    @Nested
+    inner class OnCauriLinked {
+        @Test
+        fun `should turn the link with Cauri off`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                exclusions = exclusions,
+                cauri = cauri,
+            )
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
+
+            // when
+            viewModel.onCauriLinked(false)
+
+            // then
+            viewModel.uiState.value.cauri shouldBe CauriStatus.Off
         }
     }
 }

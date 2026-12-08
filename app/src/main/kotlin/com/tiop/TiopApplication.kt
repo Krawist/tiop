@@ -7,6 +7,7 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import com.tiop.core.data.activity.ActivitySyncSchedule
+import com.tiop.core.data.cauri.CauriSyncSchedule
 import com.tiop.core.data.discover.DiscoverySchedule
 import com.tiop.core.data.food.FoodTableImport
 import com.tiop.core.design.image.tiopImageLoader
@@ -41,6 +42,7 @@ internal class TiopApplication :
         FoodTableImport.schedule(this)
         ActivitySyncSchedule.schedule(this)
         DiscoverySchedule.schedule(this)
+        CauriSyncSchedule.schedule(this)
         reminders.start()
     }
 }

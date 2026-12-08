@@ -1,5 +1,6 @@
 package com.tiop.core.data.meal
 
+import com.tiop.core.data.cauri.CauriExpenses
 import com.tiop.core.data.health.MealSender
 import com.tiop.core.data.preferences.UserPreferencesRepository
 import com.tiop.core.engine.meal.Leftover
@@ -32,6 +33,7 @@ internal class MealLoggerImpl @Inject constructor(
     private val preferences: UserPreferencesRepository,
     private val rules: PortionRules,
     private val sender: MealSender,
+    private val expenses: CauriExpenses,
     private val clock: Clock,
 ) : MealLogger {
     private val meals = stores.meals
@@ -115,6 +117,7 @@ internal class MealLoggerImpl @Inject constructor(
         )
         meals.save(meal)
         sender.send(meal.id)
+        entry.expenseId?.let { expenses.answer(id = it, mealId = meal.id) }
         when {
             origin == MealOrigin.Leftover && leftover != null -> rules.eat(
                 leftover = leftover,

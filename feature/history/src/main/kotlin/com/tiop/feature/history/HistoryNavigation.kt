@@ -23,10 +23,18 @@ internal data object HistoryRoute
  *
  * @property dishId The dish just cooked, which Tiop asks about first; `null` when the meal was not cooked in Tiop.
  * @property cookedPortions The usual portions cooked; 0 when the meal was not cooked in Tiop.
- * @property placeId The place the meal was bought at, when noted from its page; `null` otherwise.
+ * @property placeId The place the meal was bought at, when noted from its page or an expense; `null` otherwise.
+ * @property expenseId The expense of Cauri the meal answers « C'était quoi ? » for; `null` for none.
+ * @property priceFcfa What the meal cost, from that expense; 0 when unknown.
  */
 @Serializable
-internal data class LogMealRoute(val dishId: String? = null, val cookedPortions: Int = 0, val placeId: String? = null)
+internal data class LogMealRoute(
+    val dishId: String? = null,
+    val cookedPortions: Int = 0,
+    val placeId: String? = null,
+    val expenseId: String? = null,
+    val priceFcfa: Int = 0,
+)
 
 @Serializable
 internal data object ScanRoute
@@ -40,6 +48,13 @@ private const val SCANNED_DISH_KEY = "scannedDishId"
  */
 fun NavController.navigateToLogMeal(dishId: String? = null, cookedPortions: Int = 0, placeId: String? = null) =
     navigate(LogMealRoute(dishId = dishId, cookedPortions = cookedPortions, placeId = placeId))
+
+/**
+ * Opens « Enregistrer un repas » for the expense [expenseId] of Cauri, a meal bought for [priceFcfa] CFA francs, at the
+ * place [placeId] when Tiop knows it; the meal saved answers « C'était quoi ? ».
+ */
+fun NavController.navigateToAnswerExpense(expenseId: String, priceFcfa: Int, placeId: String?) =
+    navigate(LogMealRoute(placeId = placeId, expenseId = expenseId, priceFcfa = priceFcfa))
 
 /**
  * « Historique », the tab of the meals of the past days, and « Enregistrer un repas », which [navController] opens and

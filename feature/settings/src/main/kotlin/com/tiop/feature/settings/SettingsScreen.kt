@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.ai.KeyCheck
+import com.tiop.core.data.cauri.CauriStatus
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopBackdrop
@@ -113,7 +114,7 @@ internal fun SettingsScreen(
             }
         }
         uiState.ai?.let { ai -> AiSection(ai = ai, onOpen = { sheet = it }) }
-        LinksSection(profile = uiState.profile, onOpenHealth = links.onOpenHealth)
+        LinksSection(uiState = uiState, onCauriLinked = actions::onCauriLinked, onOpenHealth = links.onOpenHealth)
     }
     sheet?.let { SettingsSheetContent(sheet = it, uiState = uiState, actions = actions, onDismiss = { sheet = null }) }
 }
@@ -239,28 +240,6 @@ private fun cuisineName(cuisine: Cuisine): String = stringResource(
     },
 )
 
-/** Draws « Liens »: whether the meals are sent to Samsung Health, a row that opens « Santé et nutrition ». */
-@Composable
-private fun LinksSection(profile: NutritionProfile?, onOpenHealth: () -> Unit) {
-    TiopSection(title = stringResource(R.string.settings_links)) {
-        TiopCard {
-            TiopListRow(
-                label = stringResource(R.string.settings_samsung_health),
-                value = profile?.let {
-                    val state = if (it.sendToHealthConnect) {
-                        R.string.settings_samsung_health_on
-                    } else {
-                        R.string.settings_samsung_health_off
-                    }
-                    stringResource(state)
-                },
-                last = true,
-                onClick = onOpenHealth,
-            )
-        }
-    }
-}
-
 /** Returns the name the user reads for [style]. */
 @Composable
 private fun styleName(style: TiopStyle): String = when (style) {
@@ -315,6 +294,7 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                             group = "Oignon",
                         ),
                     ),
+                    cauri = CauriStatus.Connected,
                 ),
                 actions = PreviewActions,
                 links = SettingsLinks(onOpenHealth = {}, onOpenExclusions = {}, onOpenReminders = {}),
@@ -345,4 +325,6 @@ private object PreviewActions : SettingsActions {
     override fun clearGeminiKey() = Unit
 
     override fun onStyleSelected(style: TiopStyle) = Unit
+
+    override fun onCauriLinked(on: Boolean) = Unit
 }
