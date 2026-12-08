@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
+import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.theme.TiopSpacing
@@ -33,9 +34,9 @@ private const val SOMEONE = "someone"
 private const val BUY = "buy"
 private const val DISH = "dish:"
 
-/** « Plan de la semaine » with its view model; [onBack] leaves it. */
+/** « Plan de la semaine » with its view model; [onBack] leaves it and [onOpenShopping] opens « Courses ». */
 @Composable
-internal fun PlanRoute(onBack: () -> Unit, viewModel: PlanViewModel = hiltViewModel()) {
+internal fun PlanRoute(onBack: () -> Unit, onOpenShopping: () -> Unit, viewModel: PlanViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     Column(
         modifier = Modifier
@@ -63,6 +64,7 @@ internal fun PlanRoute(onBack: () -> Unit, viewModel: PlanViewModel = hiltViewMo
                     )
                 }
             }
+            TiopSecondaryButton(text = stringResource(R.string.plan_shopping), onClick = onOpenShopping)
             if (plan.saturdayCoversSunday) {
                 Text(
                     text = stringResource(R.string.plan_saturday),

@@ -30,4 +30,7 @@ internal object LaterDaoModule {
 
     @Provides
     fun providePlanDao(database: TiopDatabase) = database.planDao()
+
+    @Provides
+    fun provideShoppingDao(database: TiopDatabase) = database.shoppingDao()
 }

@@ -16,6 +16,7 @@ import com.tiop.core.data.database.dao.NutritionProfileDao
 import com.tiop.core.data.database.dao.PantryDao
 import com.tiop.core.data.database.dao.PlaceDao
 import com.tiop.core.data.database.dao.PlanDao
+import com.tiop.core.data.database.dao.ShoppingDao
 import com.tiop.core.data.database.dao.YouTubeDao
 import com.tiop.core.data.database.entity.DayActivityEntity
 import com.tiop.core.data.database.entity.DishEntity
@@ -34,6 +35,7 @@ import com.tiop.core.data.database.entity.PantryItemEntity
 import com.tiop.core.data.database.entity.PlaceEntity
 import com.tiop.core.data.database.entity.PlanChoiceEntity
 import com.tiop.core.data.database.entity.RecipeOriginEntity
+import com.tiop.core.data.database.entity.ShoppingMarkEntity
 import com.tiop.core.data.database.entity.YouTubeChannelEntity
 import com.tiop.core.data.database.entity.YouTubeVideoEntity
 
@@ -59,8 +61,9 @@ import com.tiop.core.data.database.entity.YouTubeVideoEntity
         YouTubeChannelEntity::class,
         YouTubeVideoEntity::class,
         PlanChoiceEntity::class,
+        ShoppingMarkEntity::class,
     ],
-    version = 12,
+    version = 13,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -73,6 +76,7 @@ import com.tiop.core.data.database.entity.YouTubeVideoEntity
         AutoMigration(from = 9, to = 10),
         AutoMigration(from = 10, to = 11),
         AutoMigration(from = 11, to = 12),
+        AutoMigration(from = 12, to = 13),
     ],
 )
 @TypeConverters(DatabaseConverters::class)
@@ -104,4 +108,6 @@ internal abstract class TiopDatabase : RoomDatabase() {
     abstract fun youTubeDao(): YouTubeDao
 
     abstract fun planDao(): PlanDao
+
+    abstract fun shoppingDao(): ShoppingDao
 }

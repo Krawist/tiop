@@ -43,10 +43,11 @@ internal class CauriLinkImpl @Inject constructor(
             .putExtra(EXTRA_AMOUNT, expense.amountFcfa.toLong())
             .putExtra(EXTRA_CATEGORY, CATEGORY_FOOD)
             .putExtra(EXTRA_MERCHANT, expense.merchant)
-            .putExtra(EXTRA_LATITUDE, expense.latitude)
-            .putExtra(EXTRA_LONGITUDE, expense.longitude)
             .putExtra(EXTRA_NOTE, expense.note)
             .putExtra(EXTRA_SOURCE, SOURCE_TIOP)
+        // The position is optional in the contract: a shop of no known place sends none.
+        expense.latitude?.let { intent.putExtra(EXTRA_LATITUDE, it) }
+        expense.longitude?.let { intent.putExtra(EXTRA_LONGITUDE, it) }
         context.sendBroadcast(intent)
         true
     } ?: false

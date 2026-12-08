@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.tiop.feature.today.morning.MorningRoute
 import com.tiop.feature.today.plan.PlanRoute
+import com.tiop.feature.today.shopping.ShoppingRoute as ShoppingScreenRoute
 import java.time.LocalDate
 import kotlinx.serialization.Serializable
 
@@ -20,6 +21,9 @@ internal data object MorningRoute
 
 @Serializable
 internal data object WeekPlanRoute
+
+@Serializable
+internal data object ShoppingRoute
 
 /** Opens « Question du matin ». */
 fun NavController.navigateToMorning() = navigate(MorningRoute)
@@ -50,5 +54,8 @@ fun NavGraphBuilder.todayGraph(
         }
     }
     composable<MorningRoute> { MorningRoute(onDone = { navController.popBackStack() }) }
-    composable<WeekPlanRoute> { PlanRoute(onBack = { navController.popBackStack() }) }
+    composable<WeekPlanRoute> {
+        PlanRoute(onBack = { navController.popBackStack() }, onOpenShopping = { navController.navigate(ShoppingRoute) })
+    }
+    composable<ShoppingRoute> { ShoppingScreenRoute(onBack = { navController.popBackStack() }) }
 }

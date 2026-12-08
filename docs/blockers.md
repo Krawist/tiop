@@ -135,3 +135,8 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 
 - TIO-46: without a Claude key, the adaptation itself is covered by the tests only. The changes are listed in the
   sheet, not marked line by line on the recipe page, which would need the original beside it.
+
+- TIO-48: the items carry the names of the food tables (« Ail, chair, cru », and English names for the USDA foods),
+  not the shop names; the aisles of Carrefour are not known, so the supermarket items are not sorted by aisle. The
+  prices are typed by the user: Tiop has no prices of the market. The weight of a piece comes from the food table,
+  which few foods have, so most items are in grams.

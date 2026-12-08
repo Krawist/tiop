@@ -537,3 +537,12 @@ one depending on the other.
   else cooks: the rhythm cannot tell a day eaten out from a day not logged. `WeekPlanReader` in `:core:data` (Room
   version 12, `plan_choices`), on `Suggester.input`. Each day to come opens a sheet: Tiop's proposal, « Quelqu'un
   cuisine », another dish, or buying it. Checked on the S23: the plan, a choice and back.
+- [x] **TIO-48** — « Courses » (`shopping/` in `:feature:today`, `ShoppingRoute`, from « Liste de courses » of the plan):
+  `ShoppingRules` in `:core:engine` (`shopping/`: `Shop` Market or Supermarket by category, `ShoppingNeed`) sums the
+  grams of each food over the dishes to cook from today on, for the user's portion, the household and the days each
+  covers, without the fridge; a food counted by the piece is bought whole. `ShoppingReader` in `:core:data` (Room
+  version 13, `shopping_marks`: ticked, price, items added by hand, per week; `ShoppingStores`): ticking puts the
+  food into « Ton frigo » and keeps it on the list as bought; « Envoyer à Cauri » sends each item ticked with a price
+  (`PendingExpense` now takes no position for a shop). The page: « Total prévu », « Déjà acheté », « Reste », an
+  item typed as usual (read by the pantry parser), the market then Carrefour with their totals, a sheet per item
+  (price, « Acheté », « Retirer »). Checked on the S23: the list of the plan.
