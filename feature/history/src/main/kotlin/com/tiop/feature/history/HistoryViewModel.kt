@@ -111,7 +111,7 @@ internal class HistoryViewModel @Inject constructor(
                     leftoverPortions = leftByDish[meal.dishId]?.takeIf { meal.id in lastCooked },
                 )
             }
-            .groupBy { LocalDate.ofInstant(it.meal.eatenAt, clock.zone) }
+            .groupBy { it.meal.eatenAt.atZone(clock.zone).toLocalDate() }
             .map { (date, rows) -> MealDay(date = date, meals = rows) }
     }
 
