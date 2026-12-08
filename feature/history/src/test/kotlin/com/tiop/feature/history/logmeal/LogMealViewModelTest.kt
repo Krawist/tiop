@@ -7,12 +7,16 @@ import com.tiop.core.data.meal.MealEntry
 import com.tiop.core.data.meal.MealGuess
 import com.tiop.core.data.place.FakeLocationReader
 import com.tiop.core.data.place.FakePlaceRepository
+import com.tiop.core.data.recognize.FakeMealPhotos
+import com.tiop.core.data.recognize.FakeMealRecognizer
 import com.tiop.core.engine.meal.PortionSize
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.place.GeoPoint
 import com.tiop.core.engine.place.Place
 import com.tiop.core.engine.place.PlaceRulesImpl
+import com.tiop.core.engine.recognize.GuessConfidence
+import com.tiop.core.engine.recognize.PhotoGuess
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.equality.shouldBeEqualToComparingFields
@@ -39,6 +43,7 @@ internal class LogMealViewModelTest {
     private val logger = FakeMealLogger()
     private val places = FakePlaceRepository()
     private val location = FakeLocationReader()
+    private val recognizer = FakeMealRecognizer()
 
     @BeforeEach
     fun setUp() {
@@ -154,6 +159,7 @@ internal class LogMealViewModelTest {
                 placeId = null,
                 cookedPortions = 3,
                 expenseId = null,
+                photoUri = null,
             )
             viewModel.uiState.value.saved.shouldBeTrue()
         }
@@ -257,6 +263,49 @@ internal class LogMealViewModelTest {
         }
     }
 
+    @Nested
+    inner class OnPhoto {
+        @Test
+        fun `should ask about the dish seen and offer the second one`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id-1", name = "Ndolé"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-2", name = "Eru"))
+            recognizer.guess = PhotoGuess(
+                dishId = "my-dish-id-1",
+                confidence = GuessConfidence.Medium,
+                alternativeId = "my-dish-id-2",
+            )
+            val viewModel = viewModel(dishId = null, cookedPortions = 0)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            advanceUntilIdle()
+
+            // when
+            viewModel.onPhoto(byteArrayOf(1))
+            advanceUntilIdle()
+
+            // then
+            val state = viewModel.uiState.value
+            state.guess shouldBe DishChoice(id = "my-dish-id-1", name = "Ndolé")
+            state.other shouldBe DishChoice(id = "my-dish-id-2", name = "Eru")
+            state.reason shouldBe GuessReason.Photo
+        }
+
+        @Test
+        fun `should open the search when no dish is seen`() = runTest(dispatcher) {
+            // given
+            val viewModel = viewModel(dishId = null, cookedPortions = 0)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            advanceUntilIdle()
+
+            // when
+            viewModel.onPhoto(byteArrayOf(1))
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.searching shouldBe true
+        }
+    }
+
     /** Returns the view model of the screen opened with these arguments of its route. */
     private fun viewModel(dishId: String?, cookedPortions: Int, expenseId: String? = null, priceFcfa: Int = 0) =
         LogMealViewModel(
@@ -270,9 +319,13 @@ internal class LogMealViewModelTest {
             ),
             dishes = dishes,
             logger = logger,
-            places = places,
-            location = location,
-            rules = PlaceRulesImpl(),
+            tools = LogMealTools(
+                places = places,
+                location = location,
+                rules = PlaceRulesImpl(),
+                recognizer = recognizer,
+                photos = FakeMealPhotos(),
+            ),
         )
 
     /** Returns a recipe of the dish [id] named [name], without lines. */

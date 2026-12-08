@@ -19,6 +19,8 @@ import com.tiop.core.engine.meal.PortionSize
  * @property query What the user searches there.
  * @property results The dishes found there, at most 30.
  * @property saved Whether the meal is recorded, which closes the screen.
+ * @property recognizing Whether Tiop is looking at the photo of the plate.
+ * @property photoTaken Whether the user took a photo of the plate, kept with the meal.
  */
 internal data class LogMealUiState(
     val loading: Boolean,
@@ -34,4 +36,6 @@ internal data class LogMealUiState(
     val query: String,
     val results: List<DishChoice>,
     val saved: Boolean,
+    val recognizing: Boolean,
+    val photoTaken: Boolean,
 )

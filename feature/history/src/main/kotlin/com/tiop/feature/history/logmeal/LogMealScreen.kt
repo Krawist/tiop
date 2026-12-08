@@ -183,6 +183,7 @@ private fun Question(state: LogMealUiState, actions: LogMealActions) {
         }
     }
     TiopTextLink(text = stringResource(R.string.log_meal_other), onClick = { actions.onSearching(true) })
+    PlatePhotoLink(recognizing = state.recognizing, taken = state.photoTaken, onPhoto = actions::onPhoto)
 }
 
 /** Returns the line that says why Tiop guesses the dish. */
@@ -192,6 +193,7 @@ private fun reasonText(reason: GuessReason): String = stringResource(
         GuessReason.Cooked -> R.string.log_meal_reason_cooked
         GuessReason.Leftover -> R.string.log_meal_reason_leftover
         GuessReason.Frequent -> R.string.log_meal_reason_frequent
+        GuessReason.Photo -> R.string.log_meal_reason_photo
     },
 )
 
@@ -231,6 +233,8 @@ private fun LogMealScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     query = "",
                     results = emptyList(),
                     saved = false,
+                    recognizing = false,
+                    photoTaken = false,
                 ),
                 actions = PreviewLogMealActions,
                 placeActions = PreviewMealPlaceActions,
@@ -257,6 +261,8 @@ private object PreviewLogMealActions : LogMealActions {
     override fun onPriceChange(text: String) = Unit
 
     override fun onSave() = Unit
+
+    override fun onPhoto(photo: ByteArray) = Unit
 }
 
 /** Place actions that do nothing, for the previews. */

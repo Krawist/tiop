@@ -558,3 +558,11 @@ one depending on the other.
   WhatsApp when installed, else the share sheet). « Envoyer à quelqu'un » on the recipe page (for the people shown)
   and « Envoyer le menu de mercredi » on the plan, for the next day to cook. Checked on the S23 up to the buttons;
   sending was not tried, so as not to open WhatsApp on the user's chats.
+- [ ] **TIO-51** — a meal from the photo of its plate: « Prendre une photo du plat » in « Enregistrer un repas »
+  (`PlatePhotoLink`: the camera, a JPEG). `MealRecognizer` in `:core:data` (`recognize/`): first the user's own
+  photos (`MealPhotos`: the photos kept in the app's files, a 64-bit difference hash; `PhotoRules` in `:core:engine`:
+  the same plate within 8 bits, one dish only), then Claude among the likely dishes (`DishPicker`, `ClaudeDishPicker`
+  with `DishPickAnswer`: a number of the list, the confidence and a second dish). High shows the dish, medium the dish
+  and the second one, none opens the search. The photo is kept with the meal (`MealEntry.photoUri`), which makes it an
+  example. `LogMealTools` groups what the screen uses. Left: an on-device image embedding in place of the hash (a new
+  library), the reference photos through the Files API, and a check with a real plate and a key.

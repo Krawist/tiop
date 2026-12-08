@@ -142,3 +142,9 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   which few foods have, so most items are in grams.
 
 - TIO-49: « Ajouter à une collection » is on the recipe page only; the long press on a recipe card is not built.
+
+- TIO-51: the local match uses a difference hash of the photo, which finds the same plate shot again but not the same
+  dish on another plate. The spec asks for an on-device image embedding: it needs a new library in the Kit (MediaPipe
+  Image Embedder and its model), so it waits for the user's go-ahead. Claude gets the photo and the names of the
+  candidates, without a reference photo per candidate (the Files API is not wired yet). No photo was taken on the
+  phone: the camera and a Claude key are the user's.

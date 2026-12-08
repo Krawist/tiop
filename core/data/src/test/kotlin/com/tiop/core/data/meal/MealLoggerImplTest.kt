@@ -95,6 +95,7 @@ internal class MealLoggerImplTest {
                     placeId = null,
                     cookedPortions = null,
                     expenseId = null,
+                    photoUri = null,
                 ),
             )
 
@@ -129,6 +130,7 @@ internal class MealLoggerImplTest {
                     placeId = null,
                     cookedPortions = null,
                     expenseId = "my-expense-id",
+                    photoUri = null,
                 ),
             )
 
@@ -152,6 +154,7 @@ internal class MealLoggerImplTest {
                     placeId = null,
                     cookedPortions = null,
                     expenseId = null,
+                    photoUri = null,
                 ),
             )
 
@@ -176,6 +179,7 @@ internal class MealLoggerImplTest {
                     placeId = null,
                     cookedPortions = 4,
                     expenseId = null,
+                    photoUri = null,
                 ),
             )
 
@@ -202,6 +206,7 @@ internal class MealLoggerImplTest {
                     placeId = null,
                     cookedPortions = 1,
                     expenseId = null,
+                    photoUri = null,
                 ),
             )
 
@@ -264,6 +269,7 @@ internal class MealLoggerImplTest {
                     placeId = null,
                     cookedPortions = null,
                     expenseId = null,
+                    photoUri = null,
                 ),
             )
 

@@ -43,6 +43,8 @@
     <string name="log_meal_origin">Where it comes from</string>
     <string name="log_meal_other">Something else…</string>
     <string name="log_meal_other_title">Something else</string>
+    <string name="log_meal_photo">Take a photo of the plate</string>
+    <string name="log_meal_photo_again">Take the photo again</string>
     <string name="log_meal_place">Where?</string>
     <string name="log_meal_place_locate">Add the place where I am</string>
     <string name="log_meal_place_locating">Looking for where you are…</string>
@@ -57,6 +59,8 @@
     <string name="log_meal_reason_cooked">You just cooked it.</string>
     <string name="log_meal_reason_frequent">You often eat it.</string>
     <string name="log_meal_reason_leftover">There is some left, still good.</string>
+    <string name="log_meal_reason_photo">I see it in your photo.</string>
+    <string name="log_meal_recognizing">Looking at your plate…</string>
     <string name="log_meal_save">Save</string>
     <string name="log_meal_search">Search a dish</string>
     <string name="log_meal_size_large">Large</string>

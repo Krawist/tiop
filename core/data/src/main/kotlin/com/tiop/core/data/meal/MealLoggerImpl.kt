@@ -110,7 +110,7 @@ internal class MealLoggerImpl @Inject constructor(
             cookedBy = null,
             placeId = entry.placeId.takeIf { entry.bought },
             priceFcfa = entry.priceFcfa.takeIf { entry.bought },
-            photoUri = null,
+            photoUri = entry.photoUri,
             // Stable, so a new send to Health Connect replaces this meal instead of adding it twice.
             healthRecordId = "tiop-meal-$id",
             healthSentAt = null,

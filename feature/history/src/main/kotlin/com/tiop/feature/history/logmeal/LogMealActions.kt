@@ -27,4 +27,7 @@ internal interface LogMealActions {
 
     /** Records the meal. */
     fun onSave()
+
+    /** Looks at the [photo] (a JPEG) of the plate to guess the dish, and keeps it with the meal. */
+    fun onPhoto(photo: ByteArray)
 }

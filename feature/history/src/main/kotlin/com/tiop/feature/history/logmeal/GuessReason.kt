@@ -10,4 +10,7 @@ internal enum class GuessReason {
 
     /** The user eats it often. */
     Frequent,
+
+    /** Tiop sees it in the photo of the plate. */
+    Photo,
 }

@@ -6,10 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.meal.MealEntry
 import com.tiop.core.data.meal.MealLogger
-import com.tiop.core.data.place.LocationReader
-import com.tiop.core.data.place.PlaceRepository
 import com.tiop.core.engine.meal.PortionSize
-import com.tiop.core.engine.place.PlaceRules
+import com.tiop.core.engine.recognize.GuessConfidence
 import com.tiop.core.engine.text.searchKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -42,9 +40,7 @@ internal class LogMealViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val dishes: DishRepository,
     private val logger: MealLogger,
-    places: PlaceRepository,
-    location: LocationReader,
-    rules: PlaceRules,
+    private val tools: LogMealTools,
 ) : ViewModel(),
     LogMealActions {
     private val cookedId = savedStateHandle.get<String>(DISH_ID_KEY)
@@ -53,11 +49,14 @@ internal class LogMealViewModel @Inject constructor(
     private val expenseId = savedStateHandle.get<String>(EXPENSE_ID_KEY)
     private val expensePrice = savedStateHandle.get<Int>(PRICE_KEY)?.takeIf { it > 0 }
 
+    // Where the photo of the plate is kept, saved with the meal.
+    private var photoUri: String? = null
+
     /** « Où ? », for a bought meal. */
     val place = MealPlaceForm(
-        places = places,
-        location = location,
-        rules = rules,
+        places = tools.places,
+        location = tools.location,
+        rules = tools.rules,
         scope = viewModelScope,
         placeId = placeId,
     )
@@ -78,6 +77,8 @@ internal class LogMealViewModel @Inject constructor(
             query = "",
             results = emptyList(),
             saved = false,
+            recognizing = false,
+            photoTaken = false,
         ),
     )
 
@@ -182,9 +183,37 @@ internal class LogMealViewModel @Inject constructor(
                         // The portions cooked count only for the dish just cooked.
                         cookedPortions = cookedPortions.takeIf { chosen.id == cookedId && !state.bought },
                         expenseId = expenseId,
+                        photoUri = photoUri,
                     ),
                 )
                 form.update { it.copy(saved = true) }
+            }
+        }
+    }
+
+    override fun onPhoto(photo: ByteArray) {
+        form.update { it.copy(recognizing = true) }
+        viewModelScope.launch {
+            photoUri = tools.photos.save(photo)
+            val seen = tools.recognizer.recognize(photo)
+            val choiceOf: suspend (String) -> DishChoice? = { id ->
+                dishes.getRecipe(id)?.dish?.let { DishChoice(id = it.id, name = it.name) }
+            }
+            val dish = seen.dishId?.let { choiceOf(it) }
+            val alternative = seen.alternativeId?.takeIf {
+                seen.confidence == GuessConfidence.Medium
+            }?.let { choiceOf(it) }
+            form.update {
+                it.copy(
+                    recognizing = false,
+                    photoTaken = true,
+                    guess = dish ?: it.guess,
+                    reason = if (dish != null) GuessReason.Photo else it.reason,
+                    other = alternative ?: it.other,
+                    chosen = dish ?: it.chosen,
+                    // Nothing recognised: the user names the dish.
+                    searching = dish == null,
+                )
             }
         }
     }
