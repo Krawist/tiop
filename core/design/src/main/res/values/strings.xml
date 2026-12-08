@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_sync_sent">Envoyé à Samsung Health à %1$s</string>
+    <string name="health_sync_subtitle">Par Health Connect. Tiop envoie, il ne lit rien.</string>
+    <string name="health_sync_title">Envoyer mes repas</string>
+    <string name="nutrient_amount" translatable="false">%1$s %2$s</string>
+    <string name="nutrient_info_margin">Estimation tirée des ingrédients et de ta portion. Compte une marge d\'environ 20 %.</string>
+    <string name="nutrient_info_need">Ton besoin</string>
+    <string name="nutrient_info_purpose">À quoi ça sert</string>
+    <string name="nutrient_info_sources">Où en trouver, par portion</string>
+    <string name="nutrient_range_between" translatable="false">%1$s–%2$s</string>
+    <string name="nutrient_range_from">dès %1$s</string>
+    <string name="nutrient_range_up_to">jusqu\'à %1$s</string>
+    <string name="nutrient_status_excess">Excès</string>
+    <string name="nutrient_status_good">Bon</string>
+    <string name="nutrient_status_not_enough">Pas assez</string>
+    <string name="nutrient_tile_footer" translatable="false">%1$s · %2$s</string>
+    <string name="nutrient_unknown" translatable="false">—</string>
+    <string name="nutrient_unknown_spoken">inconnu</string>
+    <string name="nutrient_zone_between">Bon entre %1$s et %2$s</string>
+    <string name="nutrient_zone_from">Bon dès %1$s</string>
+    <string name="nutrient_zone_up_to">Bon jusqu\'à %1$s</string>
+    <string name="unit_gram" translatable="false">g</string>
+    <string name="unit_kilocalorie" translatable="false">kcal</string>
+    <string name="unit_milligram" translatable="false">mg</string>
+    <plurals name="unit_gram_spoken">
+        <item quantity="one">%1$s gramme</item>
+        <item quantity="many">%1$s grammes</item>
+        <item quantity="other">%1$s grammes</item>
+    </plurals>
+    <plurals name="unit_kilocalorie_spoken">
+        <item quantity="one">%1$s kilocalorie</item>
+        <item quantity="many">%1$s kilocalories</item>
+        <item quantity="other">%1$s kilocalories</item>
+    </plurals>
+    <plurals name="unit_milligram_spoken">
+        <item quantity="one">%1$s milligramme</item>
+        <item quantity="many">%1$s milligrammes</item>
+        <item quantity="other">%1$s milligrammes</item>
+    </plurals>
+</resources>

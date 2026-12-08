@@ -32,6 +32,8 @@ import androidx.compose.ui.graphics.Color
  * @property glassBorder Hairline border of the surfaces of the Glass style (75 % white).
  * @property glassSelected Fill of a selected item on glass, such as the selected tab (70 % white).
  * @property shadow Colour of the soft shadows under floating surfaces.
+ * @property track Empty part of a bar in the Classic style.
+ * @property glassTrack Empty part of a bar in the Glass style (60 % white).
  */
 @Immutable
 data class TiopPalette(
@@ -61,6 +63,8 @@ data class TiopPalette(
     val glassBorder: Color,
     val glassSelected: Color,
     val shadow: Color,
+    val track: Color,
+    val glassTrack: Color,
 )
 
 internal val LightPalette = TiopPalette(
@@ -91,4 +95,7 @@ internal val LightPalette = TiopPalette(
     glassBorder = Color(0xBFFFFFFF),
     glassSelected = Color(0xB3FFFFFF),
     shadow = Color(0xFF2B2118),
+    // The bars of the mockups: a beige between flour and line.
+    track = Color(0xFFEFE7DA),
+    glassTrack = Color(0x99FFFFFF),
 )

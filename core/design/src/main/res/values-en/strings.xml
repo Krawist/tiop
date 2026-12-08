@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_sync_sent">Sent to Samsung Health at %1$s</string>
+    <string name="health_sync_subtitle">Through Health Connect. Tiop sends, it reads nothing.</string>
+    <string name="health_sync_title">Send my meals</string>
+    <string name="nutrient_info_margin">Estimated from the ingredients and your portion. Allow a margin of about 20 %.</string>
+    <string name="nutrient_info_need">Your need</string>
+    <string name="nutrient_info_purpose">What it is for</string>
+    <string name="nutrient_info_sources">Where to find it, per portion</string>
+    <string name="nutrient_range_from">from %1$s</string>
+    <string name="nutrient_range_up_to">up to %1$s</string>
+    <string name="nutrient_status_excess">Too much</string>
+    <string name="nutrient_status_good">Good</string>
+    <string name="nutrient_status_not_enough">Not enough</string>
+    <string name="nutrient_unknown_spoken">unknown</string>
+    <string name="nutrient_zone_between">Good between %1$s and %2$s</string>
+    <string name="nutrient_zone_from">Good from %1$s</string>
+    <string name="nutrient_zone_up_to">Good up to %1$s</string>
+    <plurals name="unit_gram_spoken">
+        <item quantity="one">%1$s gram</item>
+        <item quantity="other">%1$s grams</item>
+    </plurals>
+    <plurals name="unit_kilocalorie_spoken">
+        <item quantity="one">%1$s kilocalorie</item>
+        <item quantity="other">%1$s kilocalories</item>
+    </plurals>
+    <plurals name="unit_milligram_spoken">
+        <item quantity="one">%1$s milligram</item>
+        <item quantity="other">%1$s milligrams</item>
+    </plurals>
+</resources>

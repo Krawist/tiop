@@ -91,6 +91,18 @@ class TiopType internal constructor() {
     /** Label of the selected bottom bar tab. */
     val tabSelected = inter(size = 11, lineHeight = 14, weight = FontWeight.SemiBold)
 
+    /** A nutritional figure in a tile, such as « 2 280 » kcal. */
+    val figure = outfit(size = 24, lineHeight = 28)
+
+    /** The nutritional figure of a nutrient's sheet. */
+    val figureLarge = outfit(size = 32, lineHeight = 36)
+
+    /** Text of a status pill, label of a nutrition tile. */
+    val pill = inter(size = 12, lineHeight = 16, weight = FontWeight.Medium)
+
+    /** Value of a nutrient row, such as « 520 mg ». */
+    val rowValue = inter(size = 15, lineHeight = 22, weight = FontWeight.SemiBold)
+
     /** Text of the buttons. */
     val button = inter(size = 16, lineHeight = 20, weight = FontWeight.SemiBold)
 

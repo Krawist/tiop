@@ -151,6 +151,11 @@ one depending on the other.
   `TiopCard`, `TiopListRow`, `TiopBottomSheet`, `TiopSingleSelectSheet`, `TiopSelectOption`, plus a temporary
   `PlaceholderScreen`. « Bienvenue » on first launch, the four tabs behind the floating bar, Réglages from a button on
   Aujourd'hui with « Style d'affichage » (« Classique », « Verre ») applied at once. ktlint, detekt, unit tests and
-  the debug build pass locally. Left: checking on a Galaxy S25 (first launch, tabs and back, style switch and restart,
-  fallback without blur), Tiop in the Kit's README, CI green once the repository is pushed, release signing once
-  `keystore.properties` exists.
+  the debug build pass locally. Checked on a Galaxy S23: first launch, tabs and back, Réglages,
+  style switch and restart. Left: the fallback without blur (the S23 blurs), CI green once the repository is pushed,
+  release signing once `keystore.properties` exists.
+- [ ] **TIO-35** — nutrition components in `:core:design` (`nutrition/`): `TiopStatusPill`, `TiopNutrientBar`,
+  `TiopNutrientRow`, `TiopNutritionSummary`, `TiopNutrientInfoSheet`, `TiopHealthSyncRow` (with `TiopSwitch`), built on
+  `NutrientFigure`, `NutrientInfo` and `NutrientZone` (in `:core:engine`, ahead of TIO-30). The bar scale ends 20 % past
+  the maximum, or at 1.8 times the minimum without a maximum. `TiopBottomSheet` takes a `null` title when the content
+  draws its own header. Checks pass locally. Left: checking on a phone once a screen uses them.

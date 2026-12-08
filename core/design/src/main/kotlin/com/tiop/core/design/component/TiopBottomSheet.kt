@@ -37,11 +37,13 @@ private const val HANDLE_ALPHA = 0.2f
  * A choice or an entry that does not need a screen of its own: a sheet with rounded top corners, a handle, a [title]
  * and an optional [subtitle] above its [content]. Flour in the Classic style; in the Glass style, the coloured backdrop
  * shows behind its content.
+ *
+ * @param title Title of the sheet; `null` when the [content] draws its own header, as a nutrient's sheet does.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TiopBottomSheet(
-    title: String,
+    title: String?,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
@@ -74,14 +76,18 @@ fun TiopBottomSheet(
                         .size(width = HandleWidth, height = HandleHeight)
                         .background(palette.ink.copy(alpha = HANDLE_ALPHA), CircleShape),
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space1)) {
-                    Text(
-                        text = title,
-                        style = TiopTheme.type.sheetTitle,
-                        color = palette.ink,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    subtitle?.let { Text(text = it, style = TiopTheme.type.bodySmall, color = TiopTheme.inkMuted) }
+                title?.let { sheetTitle ->
+                    Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space1)) {
+                        Text(
+                            text = sheetTitle,
+                            style = TiopTheme.type.sheetTitle,
+                            color = palette.ink,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        subtitle?.let {
+                            Text(text = it, style = TiopTheme.type.bodySmall, color = TiopTheme.inkMuted)
+                        }
+                    }
                 }
                 content()
             }
