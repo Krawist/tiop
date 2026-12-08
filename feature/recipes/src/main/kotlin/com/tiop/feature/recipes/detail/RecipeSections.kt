@@ -150,12 +150,15 @@ internal fun RecipeSource(detail: RecipeDetail) {
     }
 }
 
-/** Says the recipe was found on the internet, with « Garder la recette », which [onKeep] adds to the user's recipes. */
+/**
+ * Says the recipe was found on the internet, or [adapted] by the model, with « Garder la recette », which [onKeep] adds
+ * to the user's recipes.
+ */
 @Composable
-internal fun DiscoveredNotice(onKeep: () -> Unit) {
+internal fun DiscoveredNotice(adapted: Boolean, onKeep: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
         Text(
-            text = stringResource(R.string.recipe_discovered),
+            text = stringResource(if (adapted) R.string.recipe_adapted else R.string.recipe_discovered),
             style = TiopTheme.type.bodySmall,
             color = TiopTheme.inkMuted,
         )

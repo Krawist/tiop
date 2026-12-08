@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="adapt_button">Adapter avec l\'IA</string>
+    <string name="adapt_changes">Ce qui change</string>
+    <string name="adapt_dictate">Dire ce que tu veux</string>
+    <string name="adapt_failed">Je n\'ai pas pu adapter la recette. Réessaie dans un moment.</string>
+    <string name="adapt_needs_key">Pour adapter une recette, ajoute une clé Claude dans Réglages, Intelligence artificielle.</string>
+    <string name="adapt_no_chili">Sans piment</string>
+    <string name="adapt_open">Voir la recette</string>
+    <string name="adapt_placeholder">Ce que tu veux changer…</string>
+    <string name="adapt_quick">En 20 minutes</string>
+    <string name="adapt_running">Je réécris la recette…</string>
+    <string name="adapt_title">Adapter avec l\'IA</string>
+    <string name="adapt_with_fridge">Avec ce que j\'ai</string>
     <string name="cooking_channel_countdown">Minuteur en cours</string>
     <string name="cooking_channel_ring">Fin du minuteur</string>
     <string name="cooking_close">Quitter la cuisson</string>
@@ -72,6 +84,7 @@
         <item>Carottes</item>
     </string-array>
     <string name="pantry_title">Ton frigo</string>
+    <string name="recipe_adapted">Adaptée par l\'IA : garde-la pour l\'ajouter à tes recettes.</string>
     <string name="recipe_back">Retour</string>
     <string name="recipe_credit">Recette : %1$s</string>
     <string name="recipe_credit_licence">Recette : %1$s · %2$s</string>

@@ -132,3 +132,6 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   pages and the photos, and Gemini for the videos, are covered by the tests only. The ticket names a photo « taken or
   chosen »: only choosing one is built (the photo picker); taking one needs the camera through a file provider.
   « Recettes » has no way to delete an imported recipe yet.
+
+- TIO-46: without a Claude key, the adaptation itself is covered by the tests only. The changes are listed in the
+  sheet, not marked line by line on the recipe page, which would need the original beside it.

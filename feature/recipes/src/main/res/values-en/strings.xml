@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="adapt_button">Adapt with AI</string>
+    <string name="adapt_changes">What changes</string>
+    <string name="adapt_dictate">Say what you want</string>
+    <string name="adapt_failed">I could not adapt the recipe. Try again in a moment.</string>
+    <string name="adapt_needs_key">To adapt a recipe, add a Claude key in Settings, Artificial intelligence.</string>
+    <string name="adapt_no_chili">No chili</string>
+    <string name="adapt_open">See the recipe</string>
+    <string name="adapt_placeholder">What you want to change…</string>
+    <string name="adapt_quick">In 20 minutes</string>
+    <string name="adapt_running">Rewriting the recipe…</string>
+    <string name="adapt_title">Adapt with AI</string>
+    <string name="adapt_with_fridge">With what I have</string>
     <string name="cooking_channel_countdown">Running timer</string>
     <string name="cooking_channel_ring">Timer end</string>
     <string name="cooking_close">Leave cooking</string>
@@ -72,6 +84,7 @@
         <item>Carrots</item>
     </string-array>
     <string name="pantry_title">Your fridge</string>
+    <string name="recipe_adapted">Adapted by AI: keep it to add it to your recipes.</string>
     <string name="recipe_back">Back</string>
     <string name="recipe_credit">Recipe: %1$s</string>
     <string name="recipe_credit_licence">Recipe: %1$s · %2$s</string>

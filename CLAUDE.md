@@ -522,3 +522,10 @@ one depending on the other.
   goes on when the user leaves; `ImportNotifications` says when it is ready unless the screen shows it, and opens the
   recipe (`importedDishOf`). Checked on the S23: a shared page imported in two seconds with its nutrition, and a
   video without a Gemini key asking for one.
+- [x] **TIO-46** — « Adapter avec l'IA » on the recipe page (`adapt/` in `:feature:recipes`: `AdaptSheet` with
+  `AdaptViewModel`): the chips « Sans piment », « En 20 minutes », « Avec ce que j'ai », or a wish typed or said.
+  `RecipeAdaptation` in `:core:data` (`adapt/`) gives Claude (`RecipeAdapter`, `ClaudeRecipeAdapter` with
+  `AdaptAnswer`) the recipe, the wish, the foods kept out and the fridge; the answer is normalized (nutrition by the
+  code) and kept aside as a discovered recipe (source `adapted`, credited to the original), so its page offers
+  « Garder la recette » with « Adaptée par l'IA ». The sheet lists « Ce qui change » and « Voir la recette ». The
+  Gemini bindings moved to `GeminiModule`. Checked on the S23 up to the missing key.

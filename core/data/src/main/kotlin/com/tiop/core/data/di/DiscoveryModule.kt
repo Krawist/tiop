@@ -1,5 +1,7 @@
 package com.tiop.core.data.di
 
+import com.tiop.core.data.adapt.RecipeAdaptation
+import com.tiop.core.data.adapt.RecipeAdaptationImpl
 import com.tiop.core.data.discover.DiscoverySources
 import com.tiop.core.data.discover.DiscoverySourcesImpl
 import com.tiop.core.data.discover.RecipeDiscovery
@@ -24,6 +26,9 @@ import dagger.hilt.components.SingletonComponent
 internal interface DiscoveryModule {
     @Binds
     fun bindRecipeDiscovery(impl: RecipeDiscoveryImpl): RecipeDiscovery
+
+    @Binds
+    fun bindRecipeAdaptation(impl: RecipeAdaptationImpl): RecipeAdaptation
 
     @Binds
     fun bindIngredientCandidates(impl: IngredientCandidatesImpl): IngredientCandidates

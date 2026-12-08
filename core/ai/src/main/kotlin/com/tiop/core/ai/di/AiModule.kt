@@ -6,19 +6,15 @@ import com.tiop.core.ai.AiRouter
 import com.tiop.core.ai.AiRouterImpl
 import com.tiop.core.ai.ClaudeClient
 import com.tiop.core.ai.ClaudeClientImpl
+import com.tiop.core.ai.ClaudeRecipeAdapter
 import com.tiop.core.ai.ClaudeRecipeReader
 import com.tiop.core.ai.IngredientMatcher
 import com.tiop.core.ai.IngredientMatcherImpl
 import com.tiop.core.ai.LinePickerImpl
 import com.tiop.core.ai.claude.ClaudeApiFactory
 import com.tiop.core.ai.claude.ClaudeApiFactoryImpl
-import com.tiop.core.ai.gemini.GeminiApi
-import com.tiop.core.ai.gemini.GeminiApiImpl
-import com.tiop.core.ai.gemini.GeminiClient
-import com.tiop.core.ai.gemini.GeminiClientImpl
-import com.tiop.core.ai.gemini.VideoRecipeExtractorImpl
+import com.tiop.core.data.adapt.RecipeAdapter
 import com.tiop.core.data.discover.LinePicker
-import com.tiop.core.data.discover.VideoRecipeExtractor
 import com.tiop.core.data.importing.RecipeReader
 import dagger.Binds
 import dagger.Module
@@ -44,16 +40,10 @@ internal interface AiModule {
     fun bindLinePicker(impl: LinePickerImpl): LinePicker
 
     @Binds
+    fun bindRecipeAdapter(impl: ClaudeRecipeAdapter): RecipeAdapter
+
+    @Binds
     fun bindRecipeReader(impl: ClaudeRecipeReader): RecipeReader
-
-    @Binds
-    fun bindGeminiApi(impl: GeminiApiImpl): GeminiApi
-
-    @Binds
-    fun bindGeminiClient(impl: GeminiClientImpl): GeminiClient
-
-    @Binds
-    fun bindVideoRecipeExtractor(impl: VideoRecipeExtractorImpl): VideoRecipeExtractor
 
     @Binds
     fun bindClaudeApiFactory(impl: ClaudeApiFactoryImpl): ClaudeApiFactory

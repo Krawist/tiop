@@ -6,9 +6,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -19,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopPrimaryButton
+import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepList
 import com.tiop.core.design.component.TiopTopBar
@@ -35,20 +40,36 @@ import com.tiop.core.engine.model.TiopStyle
 import com.tiop.core.engine.normalize.ScaledLine
 import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.recipes.R
+import com.tiop.feature.recipes.adapt.AdaptSheet
 import io.github.krawist.design.glass.GlassScreen
 
+// The source of a recipe the model adapted from another.
+private const val ADAPTED = "adapted"
+
 /**
- * The page of one recipe with its view model; [onOpenNutrition] opens the nutrition of one portion of the user, and
- * [onCook] starts the cooking of the dish with the factor of its quantities and the people it is for.
+ * The page of one recipe with its view model; [onOpenNutrition] opens the nutrition of one portion of the user,
+ * [onCook] starts the cooking of the dish with the factor of its quantities and the people it is for, and
+ * [onOpenRecipe] opens a recipe adapted from it.
  */
 @Composable
 internal fun RecipeRoute(
     onBack: () -> Unit,
     onOpenNutrition: () -> Unit,
     onCook: (factor: Double, people: Int) -> Unit,
+    onOpenRecipe: (String) -> Unit,
     viewModel: RecipeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var adapting by rememberSaveable { mutableStateOf(false) }
+    if (adapting) {
+        AdaptSheet(
+            onOpenRecipe = {
+                adapting = false
+                onOpenRecipe(it)
+            },
+            onDismiss = { adapting = false },
+        )
+    }
     RecipeScreen(
         state = state,
         actions = RecipeActions(
@@ -63,6 +84,7 @@ internal fun RecipeRoute(
                 }
             },
             onKeep = viewModel::onKeep,
+            onAdapt = { adapting = true },
         ),
     )
 }
@@ -116,14 +138,23 @@ internal fun RecipeScreen(state: RecipeUiState?, actions: RecipeActions, modifie
                     item(key = "steps-title") { TiopSectionLabel(text = stringResource(R.string.recipe_steps)) }
                     item(key = "steps") { TiopStepList(steps = detail.steps.map { it.text }) }
                 }
-                item(key = "source") { RecipeSource(detail = detail) }
-                if (detail.discovered) item(key = "keep") { DiscoveredNotice(onKeep = actions.onKeep) }
-                item(key = "start") {
-                    TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook)
-                }
+                recipeEnd(detail = detail, actions = actions)
             }
         }
     }
+}
+
+/**
+ * Adds the end of the page of the recipe of [detail]: its source, the notice of a recipe not kept yet, « Adapter avec
+ * l'IA », then « Commencer la cuisson ».
+ */
+private fun LazyListScope.recipeEnd(detail: RecipeDetail, actions: RecipeActions) {
+    item(key = "source") { RecipeSource(detail = detail) }
+    if (detail.discovered) {
+        item(key = "keep") { DiscoveredNotice(adapted = detail.origin?.source == ADAPTED, onKeep = actions.onKeep) }
+    }
+    item(key = "adapt") { TiopSecondaryButton(text = stringResource(R.string.adapt_button), onClick = actions.onAdapt) }
+    item(key = "start") { TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook) }
 }
 
 // The figures of the mockup, for the preview.
@@ -178,6 +209,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                     onMorePeople = {},
                     onCook = {},
                     onKeep = {},
+                    onAdapt = {},
                 ),
             )
         }

@@ -102,6 +102,7 @@ fun NavGraphBuilder.recipesGraph(
             onCook = { factor, people ->
                 navController.navigate(CookingRoute(dishId = dishId, lineFactor = factor, people = people))
             },
+            onOpenRecipe = { navController.navigate(RecipeRoute(dishId = it)) },
         )
     }
     // « J'ai fini » leaves the cooking mode for « Enregistrer un repas », which the app opens.
