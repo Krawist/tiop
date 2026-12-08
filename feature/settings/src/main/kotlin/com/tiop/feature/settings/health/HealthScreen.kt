@@ -80,6 +80,15 @@ internal fun HealthScreen(
 ) {
     var sheet by remember { mutableStateOf<HealthSheet?>(null) }
     val context = LocalContext.current
+    // A line under the switch after a change: why sending did not start, or what stopping it keeps.
+    var healthNote by remember { mutableStateOf<Int?>(null) }
+    val requestHealthConnect = rememberHealthConnectRequest { granted ->
+        when (granted) {
+            true -> actions.onSendToHealthConnectChanged(true)
+            false -> healthNote = R.string.health_permission_refused
+            null -> healthNote = R.string.health_connect_missing
+        }
+    }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -103,8 +112,14 @@ internal fun HealthScreen(
         SettingsSection(title = stringResource(R.string.health_samsung)) {
             TiopHealthSyncRow(
                 checked = uiState.profile.sendToHealthConnect,
-                onCheckedChange = actions::onSendToHealthConnectChanged,
+                onCheckedChange = { send ->
+                    healthNote = if (send) null else R.string.health_sending_stopped
+                    if (send) requestHealthConnect() else actions.onSendToHealthConnectChanged(false)
+                },
             )
+            healthNote?.let {
+                Text(text = stringResource(it), style = TiopTheme.type.subtitle, color = TiopTheme.inkMuted)
+            }
             TiopSecondaryButton(
                 text = stringResource(R.string.health_open_health_connect),
                 onClick = { openHealthConnect(context) },

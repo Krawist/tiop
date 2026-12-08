@@ -181,3 +181,7 @@ one depending on the other.
   mesure » replaces the overrides with today's zones that differ from Maintain (`startingOverrides`); leaving it keeps
   them, unused. Under Custom, `NeedSheet` has min/max fields (`ZoneError`: not a number, empty, min above max) and
   « Revenir à Auto »; the need rows read « Ajusté · range ». Checked on the S23.
+- [ ] **TIO-41** (first part) — Tiop declares `WRITE_NUTRITION` only, with `HealthRationaleActivity` for Health
+  Connect's rationale and the Android 14 permission usage alias. Turning on « Envoyer mes repas » asks the permission
+  (`rememberHealthConnectRequest`); a refusal or a missing Health Connect leaves it off with a line. `connect-client`
+  1.1.0 was added to the Kit's catalog. Left: sending the meals, once they are logged.

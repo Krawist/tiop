@@ -29,6 +29,7 @@
     <string name="health_age_error">An age between %1$s and %2$s years.</string>
     <string name="health_age_unit">years</string>
     <string name="health_age_value">%1$d years</string>
+    <string name="health_connect_missing">Health Connect is not available on this phone. Install or update it from the Play Store.</string>
     <string name="health_goal">Goal</string>
     <string name="health_height">Height</string>
     <string name="health_height_error">A height between %1$s and %2$s cm.</string>
@@ -47,8 +48,14 @@
     <string name="health_needs_caption_custom">Computed from your goal and your profile. Touch a need to see how or to set your own zone.</string>
     <string name="health_needs_missing_profile">Fill in your weight, height, age and sex: Tiop will compute your needs.</string>
     <string name="health_open_health_connect">Open Health Connect</string>
+    <string name="health_permission_refused">Without your permission, Tiop cannot send anything to Health Connect.</string>
     <string name="health_profile">Your profile</string>
+    <string name="health_rationale_read">Tiop reads nothing from Health Connect. Your weight, goal and sport days stay in Tiop, on your phone.</string>
+    <string name="health_rationale_sent">Tiop sends Health Connect each meal you log: the name of the dish, the time and its nutrition values. Samsung Health then shows them in its food tracker.</string>
+    <string name="health_rationale_stop">You can stop sending at any time in Settings, « Health and nutrition ». The meals already sent stay in Health Connect.</string>
+    <string name="health_rationale_title">Tiop and Health Connect</string>
     <string name="health_save">Save</string>
+    <string name="health_sending_stopped">Tiop no longer sends your meals. The ones already sent stay in Health Connect.</string>
     <string name="health_sex">Sex</string>
     <string name="health_sex_subtitle">Your energy and mineral needs depend on it.</string>
     <string name="health_sport">Sport</string>

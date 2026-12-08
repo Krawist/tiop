@@ -8,6 +8,7 @@ android {
 
 dependencies {
     implementation(projects.core.data)
+    implementation(libs.androidx.health.connect.client)
 
     testImplementation(testFixtures(projects.core.data))
 }
