@@ -39,11 +39,17 @@ internal class HealthReaderImpl @Inject constructor(
         }
         val sessions = HealthPermissions.readSessions.takeIf { it in granted }?.let { sessionEndsByDay(from, to) }
         return generateSequence(from) { it.plusDays(1) }.takeWhile { !it.isAfter(to) }.map { day ->
+            val dayCalories = calories?.get(day)
+            val daySteps = steps?.get(day)
             DayActivity(
                 date = day,
-                activeCalories = calories?.let { it[day] ?: 0.0 },
-                sessionEnds = sessions?.let { it[day].orEmpty() },
-                steps = steps?.let { it[day] ?: 0L },
+                activeCalories = dayCalories,
+                // A day Samsung Health shared nothing of says nothing: it is not a day without sport. A day it shared
+                // calories or steps of, without a session, is one.
+                sessionEnds = sessions?.let { byDay ->
+                    byDay[day] ?: emptyList<Instant>().takeIf { dayCalories != null || daySteps != null }
+                },
+                steps = daySteps,
             )
         }.toList()
     }

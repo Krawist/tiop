@@ -15,7 +15,7 @@ interface ActivityReader {
 
     /**
      * The days of the week the last four weeks of sessions show, when they differ from the usual sport days; `null`
-     * when they agree or nothing was read. Again after each change.
+     * when they agree or no session was seen. Again after each change.
      */
     val seenSportDays: Flow<Set<DayOfWeek>?>
 }

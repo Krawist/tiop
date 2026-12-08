@@ -86,6 +86,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   real meal and a real place: do it with a real bought meal. On the emulator the position request never answered
   until a 10-second limit was added.
 
-- TIO-42: the link was turned on with the TIO-41 build, which asked to write only. Turn « Lier à Samsung Health » off
-  and on: Health Connect asks the four reads. Then the weight row reads « … · Samsung Health » once a newer weight is
-  read, and a day with active calories explains the energy with them (« Tes besoins par jour », Énergie).
+- TIO-42: the four reads are allowed on the S23, but Health Connect holds nothing of the last 30 days (no step,
+  no session, no calorie): Samsung Health does not share its data with Health Connect yet. In Samsung Health,
+  Paramètres, Health Connect, let it write the steps, the exercise, the active calories and the weight; the next read
+  (at start or daily) then brings them.

@@ -28,13 +28,13 @@ class ActivityRulesImpl @Inject constructor() : ActivityRules {
     }
 
     override fun seenSportDays(activities: Collection<DayActivity>, usual: Set<DayOfWeek>): Set<DayOfWeek>? {
-        val read = activities.filter { it.sessionEnds != null }
-        val seen = read
+        val seen = activities
             .filter { it.sessionEnds.orEmpty().isNotEmpty() }
             .groupingBy { it.date.dayOfWeek }
             .eachCount()
             .filterValues { it >= HABIT_WEEKS }
             .keys
-        return seen.takeIf { read.isNotEmpty() && it != usual }
+        // No session at all is no habit to offer: Samsung Health may simply not record the sport.
+        return seen.takeIf { it.isNotEmpty() && it != usual }
     }
 }

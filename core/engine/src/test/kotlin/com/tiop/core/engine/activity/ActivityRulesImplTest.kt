@@ -144,6 +144,31 @@ internal class ActivityRulesImplTest {
         }
 
         @Test
+        fun `should offer nothing when no session was seen in four weeks`() {
+            // given
+            val activities = listOf(
+                DayActivity(
+                    date = LocalDate.parse("2026-11-16"),
+                    activeCalories = 0.0,
+                    sessionEnds = emptyList(),
+                    steps = 0,
+                ),
+                DayActivity(
+                    date = LocalDate.parse("2026-11-23"),
+                    activeCalories = 0.0,
+                    sessionEnds = emptyList(),
+                    steps = 0,
+                ),
+            )
+
+            // when
+            val seen = rules.seenSportDays(activities = activities, usual = setOf(DayOfWeek.MONDAY))
+
+            // then
+            seen.shouldBeNull()
+        }
+
+        @Test
         fun `should offer nothing when no session was read`() {
             // given
             val activities = listOf(

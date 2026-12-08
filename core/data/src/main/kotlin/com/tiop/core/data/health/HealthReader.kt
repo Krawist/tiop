@@ -7,7 +7,8 @@ import java.time.LocalDate
 interface HealthReader {
     /**
      * Returns the activity of each day from [from] to [to] included: active calories, sessions and steps, each
-     * `null` when the user did not allow it. Throws when Health Connect cannot be reached.
+     * `null` when the user did not allow it or Samsung Health shared nothing of it that day. Throws when Health
+     * Connect cannot be reached.
      */
     suspend fun activities(from: LocalDate, to: LocalDate): List<DayActivity>
 

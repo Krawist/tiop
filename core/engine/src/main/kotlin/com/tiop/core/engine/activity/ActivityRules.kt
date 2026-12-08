@@ -22,7 +22,7 @@ interface ActivityRules {
 
     /**
      * Reads the [activities] of the last four weeks and returns the days of the week with a session in at least two of
-     * them, when they differ from the [usual] sport days; `null` when they agree or nothing was read.
+     * them, when they differ from the [usual] sport days; `null` when they agree or no session was seen.
      */
     fun seenSportDays(activities: Collection<DayActivity>, usual: Set<DayOfWeek>): Set<DayOfWeek>?
 }
