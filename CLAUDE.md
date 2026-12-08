@@ -200,3 +200,6 @@ one depending on the other.
   `DishStep`, `RecipeOrigin` and `Recipe` (the normalized recipe of TIO-10). `IngredientRepository` and
   `DishRepository` with their fakes. Saving updates rows in place (insert-ignore then update): a Room replace would
   delete them and unlink their dishes and meals. Migration checked on the S23 with real data.
+- [x] **TIO-10** — `RecipeSource` (`crawl` as a `Flow`, `search`, `fetch`, `random`), `RawRecipe` and `RawIngredient` in
+  `:core:engine` (`source/`); the normalized shape is `Recipe` (TIO-03), and an unmatched line keeps its text with no
+  ingredient. `:core:engine` now exposes kotlinx-coroutines for `Flow`.
