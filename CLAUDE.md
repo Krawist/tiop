@@ -529,3 +529,11 @@ one depending on the other.
   code) and kept aside as a discovered recipe (source `adapted`, credited to the original), so its page offers
   « Garder la recette » with « Adaptée par l'IA ». The sheet lists « Ce qui change » and « Voir la recette ». The
   Gemini bindings moved to `GeminiModule`. Checked on the S23 up to the missing key.
+- [x] **TIO-47** — « Plan de la semaine » (`plan/` in `:feature:today`, `WeekPlanRoute`, a link under « Ta semaine »):
+  `WeekPlanner` in `:core:engine` (`plan/`: `PlanInput`, `PlannedDay`, `PlanKind`, `PlanChoice`) runs the daily
+  suggestion day after day, Monday to Sunday: what was eaten on a day logged, the user's choice, the leftovers still
+  good, else the suggestion of the day without the dishes of the days before; a dish that keeps is cooked for two days
+  before a day the user rarely cooks (« Le samedi en double couvre ton dimanche »). Only the user says that someone
+  else cooks: the rhythm cannot tell a day eaten out from a day not logged. `WeekPlanReader` in `:core:data` (Room
+  version 12, `plan_choices`), on `Suggester.input`. Each day to come opens a sheet: Tiop's proposal, « Quelqu'un
+  cuisine », another dish, or buying it. Checked on the S23: the plan, a choice and back.

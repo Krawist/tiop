@@ -27,4 +27,7 @@ internal object LaterDaoModule {
 
     @Provides
     fun provideYouTubeDao(database: TiopDatabase) = database.youTubeDao()
+
+    @Provides
+    fun providePlanDao(database: TiopDatabase) = database.planDao()
 }

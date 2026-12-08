@@ -1,9 +1,11 @@
 package com.tiop.core.data.meal
 
+import com.tiop.core.engine.suggest.SuggestionInput
 import com.tiop.core.engine.suggest.Suggestions
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 
 /** A [Suggester] that gives the [suggested] suggestions and remembers what it was asked, for other modules' tests. */
@@ -23,4 +25,9 @@ class FakeSuggester : Suggester {
             askedAvailable = available
             it
         }
+
+    /** What [input] gives, whatever the day; nothing until a test sets it. */
+    val inputs = MutableStateFlow<SuggestionInput?>(null)
+
+    override fun input(date: LocalDate): Flow<SuggestionInput> = inputs.filterNotNull()
 }

@@ -11,6 +11,20 @@
     <string name="morning_title">Is there something to eat today?</string>
     <string name="morning_what">If yes, what is it?</string>
     <string name="morning_yes">Yes</string>
+    <string name="plan_back">Back</string>
+    <string name="plan_choice_buy">Buy %1$s</string>
+    <string name="plan_choice_tiop">Tiop\'s proposal</string>
+    <string name="plan_cook_days">%1$s, for %2$d days</string>
+    <string name="plan_intro">A proposal, not a program: I adjust it every day from what you log.</string>
+    <string name="plan_leftover">Leftover %1$s</string>
+    <string name="plan_minutes">%1$d min</string>
+    <string name="plan_saturday">Cooking double on Saturday covers your Sunday: a real meal, besides the snacking.</string>
+    <string name="plan_someone">Someone cooks</string>
+    <string name="plan_tag_buy">To buy</string>
+    <string name="plan_tag_cook">To cook</string>
+    <string name="plan_tag_eaten">Eaten</string>
+    <string name="plan_tag_leftover">Leftovers</string>
+    <string name="plan_title">Week plan</string>
     <string name="reminder_channel">Reminders</string>
     <string name="today_ask_label">Or tell me what you have</string>
     <string name="today_ask_placeholder">tuna, eggs, plantain, 25 min</string>
@@ -47,6 +61,7 @@
         <item quantity="one">logged %d time</item>
         <item quantity="other">logged %d times</item>
     </plurals>
+    <string name="today_plan">Week plan</string>
     <plurals name="today_portions">
         <item quantity="one">%1$s portion</item>
         <item quantity="other">%1$s portions</item>

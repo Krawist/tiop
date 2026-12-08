@@ -11,6 +11,20 @@
     <string name="morning_title">Il y a quelque chose à manger aujourd\'hui ?</string>
     <string name="morning_what">Si oui, c\'est quoi ?</string>
     <string name="morning_yes">Oui</string>
+    <string name="plan_back">Retour</string>
+    <string name="plan_choice_buy">Acheter %1$s</string>
+    <string name="plan_choice_tiop">La proposition de Tiop</string>
+    <string name="plan_cook_days">%1$s, pour %2$d jours</string>
+    <string name="plan_intro">Une proposition, pas un programme : je la réajuste chaque jour selon ce que tu notes.</string>
+    <string name="plan_leftover">Restes de %1$s</string>
+    <string name="plan_minutes">%1$d min</string>
+    <string name="plan_saturday">Le samedi en double couvre ton dimanche : un vrai repas, en plus du grignotage.</string>
+    <string name="plan_someone">Quelqu\'un cuisine</string>
+    <string name="plan_tag_buy">À acheter</string>
+    <string name="plan_tag_cook">À cuisiner</string>
+    <string name="plan_tag_eaten">Mangé</string>
+    <string name="plan_tag_leftover">Restes</string>
+    <string name="plan_title">Plan de la semaine</string>
     <string name="reminder_channel">Rappels</string>
     <string name="today_ask_label">Ou dis-moi ce que tu as</string>
     <string name="today_ask_placeholder">thon, œufs, plantain, 25 min</string>
@@ -47,6 +61,7 @@
         <item quantity="one">noté %d fois</item>
         <item quantity="other">noté %d fois</item>
     </plurals>
+    <string name="today_plan">Plan de la semaine</string>
     <plurals name="today_portions">
         <item quantity="one">%1$s portion</item>
         <item quantity="other">%1$s portions</item>

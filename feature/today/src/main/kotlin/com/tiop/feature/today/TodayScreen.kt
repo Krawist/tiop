@@ -31,6 +31,7 @@ import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopNote
 import com.tiop.core.design.component.TiopPlaceBox
 import com.tiop.core.design.component.TiopSuggestionCard
+import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.mascot.TiopGreeting
 import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.place.openDirections
@@ -104,6 +105,7 @@ internal fun TodayScreen(
             item(key = "buy-note") { TiopNote(text = stringResource(R.string.today_buy_note)) }
         }
         item(key = "week") { WeekSection(state = state) }
+        item(key = "plan") { TiopTextLink(text = stringResource(R.string.today_plan), onClick = navigation.onOpenPlan) }
     }
     if (state.choosing) AlternativesSheet(state = state, actions = actions)
 }
@@ -229,7 +231,7 @@ private fun TodayScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopS
                     cauriConnected = true,
                 ),
                 actions = PreviewTodayActions,
-                navigation = TodayLinks(onCook = {}, onLogMeal = {}, onOpenDay = {}, onAnswer = {}),
+                navigation = TodayLinks(onCook = {}, onLogMeal = {}, onOpenDay = {}, onAnswer = {}, onOpenPlan = {}),
             )
         }
     }
