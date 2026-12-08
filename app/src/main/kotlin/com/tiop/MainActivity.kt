@@ -21,11 +21,12 @@ internal class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Read once: an activity created again, such as after turning the phone, keeps the target in its view model.
-        if (savedInstanceState == null) openReminder(intent)
         // The launch screen stays until the preferences are read, so the first screen appears whole.
         installSplashScreen().setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading }
         super.onCreate(savedInstanceState)
+        // Read once, after super.onCreate (the view model needs the activity created): an activity created again,
+        // such as after turning the phone, keeps the target in its view model.
+        if (savedInstanceState == null) openReminder(intent)
         enableEdgeToEdge()
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()

@@ -456,4 +456,4 @@ one depending on the other.
   added sugars); `PackagedFoods` in `:core:data` keeps the ingredient and a bought dish of one serving (100 g without a
   serving, or above 500 g), and never fetches a product twice. An unknown product opens a form of the label; Open Food
   Facts unreachable offers « Réessayer » or « Le décrire ». The dish comes back through the saved state of the
-  navigation entry (`LogMealLinks`). Scanned on the S23; the return to the meal waits for a new scan.
+  navigation entry (`LogMealLinks`). Checked on the S23 with a real package, back to the meal with 100 g.

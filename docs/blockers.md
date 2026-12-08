@@ -93,8 +93,3 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
   no session, no calorie): Samsung Health does not share its data with Health Connect yet. In Samsung Health,
   Paramètres, Health Connect, let it write the steps, the exercise, the active calories and the weight; the next read
   (at start or daily) then brings them.
-
-- TIO-09: scanned on the S23 (« Broli » found on Open Food Facts), but the product did not come back to « Enregistrer
-  un repas » and its serving was 1 kg; both are fixed and wait for a new scan. Also check a reminder opened while the
-  app is closed (`adb shell am start -n com.tiop.debug/com.tiop.MainActivity --es com.tiop.reminder.target log_meal`
-  after a force stop): it opens « Enregistrer un repas ».
