@@ -37,7 +37,7 @@ internal class WeekReviewImpl @Inject constructor(
             val balances = logged.map { it.dishId }.distinct().associateWith { balanceOf(it) }
             logged.map { meal ->
                 JudgedMeal(
-                    date = LocalDate.ofInstant(meal.eatenAt, clock.zone),
+                    date = meal.eatenAt.atZone(clock.zone).toLocalDate(),
                     dishId = meal.dishId,
                     origin = meal.origin,
                     balance = balances.getValue(meal.dishId),
