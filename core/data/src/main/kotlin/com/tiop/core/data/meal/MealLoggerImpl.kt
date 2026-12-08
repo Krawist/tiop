@@ -147,7 +147,7 @@ internal class MealLoggerImpl @Inject constructor(
         val current = leftovers.getLeftover(meal.dishId)
         val keepsDays = dishes.getRecipe(meal.dishId)?.dish?.keepsDays ?: 0
         val goodUntil = current?.goodUntil
-            ?: LocalDate.ofInstant(meal.eatenAt, clock.zone).plusDays(keepsDays.toLong())
+            ?: meal.eatenAt.atZone(clock.zone).toLocalDate().plusDays(keepsDays.toLong())
         val left = (current?.portions ?: 0.0) + portions
         if (left > 0.0) {
             leftovers.save(Leftover(dishId = meal.dishId, portions = left, goodUntil = goodUntil))
