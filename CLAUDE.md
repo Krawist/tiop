@@ -348,3 +348,13 @@ one depending on the other.
   dishes' ingredients; the rhythm is computed when read, not stored (`docs/blockers.md`). The app's theme takes the
   mood of the week (`MainUiState.Ready.mood`); « Historique » shows « n repas sur m avec des légumes » and the remark.
   Left: the day's coloured dot in « Historique »; « Ta semaine » on Aujourd'hui (TIO-25).
+- [x] **TIO-24** — `SuggestionEngine` in `:core:engine` (`suggest/`): a leftover still good first (the first to
+  spoil); otherwise the dishes to cook, without those bought, breaking an exclusion, eaten in the last three days or
+  longer than the time said, scored: green vegetables due (from two days without) 4, protein 2 and 2 more when it was
+  missing, the base cuisine 1, a quick dish (30 min) on a busy day (little time said, or cooked < 30 % on this weekday)
+  2, nutrition known 1; ties by a hash of dish and date (the same all day). One suggestion and three alternatives,
+  each with a `SuggestionReason` (Leftover, Greens, Protein, Quick, Variety) that picks its sentence.
+  `CandidateReader` (each dish's balance and whether its nutrition is complete) and `Suggester` in `:core:data`
+  (`MealModule`, `WeekRulesModule`). `IngredientRepository.getAll` queries by chunks of 500 (999 values at most
+  before Android 11). Left: the pantry (TIO-27) and the places (TIO-28) in the score; the sentence by a model
+  (`SuggestionWriter`) once a key is set.

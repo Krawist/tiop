@@ -1,0 +1,128 @@
+package com.tiop.core.engine.suggest
+
+import com.tiop.core.engine.catalogue.ExclusionRules
+import com.tiop.core.engine.model.Cuisine
+import javax.inject.Inject
+import javax.inject.Singleton
+
+private const val ALTERNATIVES = 3
+
+// The weights of the score: what the week needs first, then what makes the day easy.
+private const val GREENS_DUE = 4
+private const val PROTEIN = 2
+private const val PROTEIN_MISSING = 2
+private const val CUISINE = 1
+private const val QUICK_DAY = 2
+private const val NUTRITION_KNOWN = 1
+
+// Green vegetables are due from the second day without.
+private const val GREENS_DUE_DAYS = 2
+
+// A day the user cooks less than this often counts as a busy day, which a quick dish suits.
+private const val RARELY_COOKED = 0.3
+private const val QUICK_MINUTES = 30
+
+// The areas of the catalogue that count as West African.
+private val WestAfricanAreas = setOf(
+    "beninese", "burkinabe", "cameroonian", "gambian", "ghanaian", "guinean", "ivorian", "liberian", "malian",
+    "nigerian", "nigerien", "senegalese", "sierra leonean", "togolese",
+)
+
+/** Default implementation for [SuggestionEngine]. */
+@Singleton
+class SuggestionEngineImpl @Inject constructor(private val exclusions: ExclusionRules) : SuggestionEngine {
+    override fun suggest(input: SuggestionInput): Suggestions? {
+        val leftover = input.leftovers.minByOrNull { it.goodUntil }
+        val ranked = rank(input)
+        val leftoverSuggestion = leftover?.let {
+            Suggestion(
+                dishId = it.dishId,
+                kind = SuggestionKind.Leftover,
+                reason = SuggestionReason.Leftover,
+                minutes = null,
+            )
+        }
+        val cooked = ranked.filter { it.dishId != leftover?.dishId }
+        val main = leftoverSuggestion ?: cooked.firstOrNull()
+        return main?.let {
+            Suggestions(main = it, alternatives = cooked.filter { other -> other != it }.take(ALTERNATIVES))
+        }
+    }
+
+    /** Returns the dishes of the [input] that may be cooked today, the best first, as suggestions. */
+    private fun rank(input: SuggestionInput): List<Suggestion> = input.candidates
+        .asSequence()
+        .filter { candidate -> fits(candidate = candidate, input = input) }
+        .map { candidate -> candidate to scoreOf(candidate = candidate, input = input) }
+        .sortedWith(
+            compareByDescending<Pair<SuggestionCandidate, Int>> { it.second }
+                // Same score: an order of the day, the same all day, different the next day.
+                .thenBy { (candidate, _) -> (candidate.summary.dish.id + input.date).hashCode() }
+                .thenBy { (candidate, _) -> candidate.summary.dish.id },
+        )
+        .map { (candidate, _) ->
+            Suggestion(
+                dishId = candidate.summary.dish.id,
+                kind = SuggestionKind.Cook,
+                reason = reasonOf(candidate = candidate, input = input),
+                minutes = candidate.summary.dish.prepMinutes,
+            )
+        }
+        .toList()
+
+    /**
+     * Returns whether the [candidate] may be suggested: cooked rather than bought, no food kept out, not eaten in the
+     * last three days, and within the time the user has when it is known.
+     */
+    private fun fits(candidate: SuggestionCandidate, input: SuggestionInput): Boolean {
+        val dish = candidate.summary.dish
+        val minutes = dish.prepMinutes
+        return !dish.bought &&
+            dish.id !in input.week.recentDishes &&
+            (input.minutes == null || minutes == null || minutes <= input.minutes) &&
+            exclusions.brokenBy(ingredients = candidate.summary.ingredients, exclusions = input.exclusions).isEmpty()
+    }
+
+    /** Returns the score of the [candidate] for the [input]: the higher, the better it suits the day. */
+    private fun scoreOf(candidate: SuggestionCandidate, input: SuggestionInput): Int {
+        val dish = candidate.summary.dish
+        val balance = candidate.balance
+        return listOf(
+            GREENS_DUE.takeIf { balance.green && greensDue(input) },
+            PROTEIN.takeIf { balance.protein },
+            PROTEIN_MISSING.takeIf { balance.protein && input.week.mealsWithoutProtein > 0 },
+            CUISINE.takeIf { inCuisine(area = dish.area, cuisine = input.cuisine) },
+            QUICK_DAY.takeIf { busyDay(input) && (dish.prepMinutes ?: Int.MAX_VALUE) <= QUICK_MINUTES },
+            NUTRITION_KNOWN.takeIf { candidate.nutritionKnown },
+        ).sumOf { it ?: 0 }
+    }
+
+    /** Returns why the [candidate] is suggested, the most pressing reason it answers first. */
+    private fun reasonOf(candidate: SuggestionCandidate, input: SuggestionInput): SuggestionReason = when {
+        candidate.balance.green && greensDue(input) -> SuggestionReason.Greens
+        candidate.balance.protein && input.week.mealsWithoutProtein > 0 -> SuggestionReason.Protein
+        busyDay(
+            input,
+        ) &&
+            (candidate.summary.dish.prepMinutes ?: Int.MAX_VALUE) <= QUICK_MINUTES -> SuggestionReason.Quick
+        else -> SuggestionReason.Variety
+    }
+
+    /** Returns whether green vegetables are due: none logged, or none for two days. */
+    private fun greensDue(input: SuggestionInput): Boolean =
+        input.week.daysSinceGreen?.let { it >= GREENS_DUE_DAYS } ?: true
+
+    /** Returns whether the day leaves little time: little time said, or a day the user rarely cooks. */
+    private fun busyDay(input: SuggestionInput): Boolean =
+        input.minutes?.let { it <= QUICK_MINUTES } ?: ((input.rhythm?.cooked ?: 1.0) < RARELY_COOKED)
+
+    /** Returns whether a dish of [area] is of the user's base [cuisine]. */
+    private fun inCuisine(area: String?, cuisine: Cuisine?): Boolean {
+        val key = area?.lowercase()
+        return when (cuisine) {
+            Cuisine.Cameroonian -> key == "cameroonian"
+            Cuisine.WestAfrican -> key in WestAfricanAreas
+            Cuisine.International, null -> false
+        }
+    }
+}

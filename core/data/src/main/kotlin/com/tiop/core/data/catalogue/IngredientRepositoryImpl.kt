@@ -30,14 +30,19 @@ internal class IngredientRepositoryImpl @Inject constructor(private val dao: Ing
 
     override suspend fun get(id: String): Ingredient? = dao.get(id)?.toIngredient()
 
+    // In chunks: SQLite before Android 11 takes at most 999 values in one query.
     override suspend fun getAll(ids: Collection<String>): Collection<Ingredient> =
-        dao.getAll(ids).map { it.toIngredient() }
+        ids.distinct().chunked(QUERY_CHUNK).flatMap { chunk -> dao.getAll(chunk).map { it.toIngredient() } }
 
     override suspend fun search(text: String, limit: Int): List<Ingredient> =
         dao.search(text = text.trim(), limit = limit).map { it.toIngredient() }
 
     override suspend fun findByAlias(name: String): Collection<Ingredient> =
         dao.findByAlias(name.trim().lowercase()).map { it.toIngredient() }
+
+    private companion object {
+        const val QUERY_CHUNK = 500
+    }
 }
 
 /** Reads this ingredient and creates the row that stores it, one column per nutrient. */
