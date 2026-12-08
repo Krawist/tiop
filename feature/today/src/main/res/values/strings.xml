@@ -19,6 +19,7 @@
     <string name="plan_leftover">Restes de %1$s</string>
     <string name="plan_minutes">%1$d min</string>
     <string name="plan_saturday">Le samedi en double couvre ton dimanche : un vrai repas, en plus du grignotage.</string>
+    <string name="plan_send_menu">Envoyer le menu de %1$s</string>
     <string name="plan_shopping">Liste de courses</string>
     <string name="plan_someone">Quelqu\'un cuisine</string>
     <string name="plan_tag_buy">À acheter</string>

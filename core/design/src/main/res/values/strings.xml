@@ -20,6 +20,15 @@
     <string name="mascot_neutral">Tiop, la marmite</string>
     <string name="mascot_rest">Tiop dort : c\'est un jour de repos</string>
     <string name="mascot_suggestion">Tiop lève les yeux : il cherche une idée</string>
+    <string name="menu_days">Pour %1$d jours.</string>
+    <string name="menu_link">La recette : %1$s</string>
+    <plurals name="menu_people">
+        <item quantity="one">%d personne</item>
+        <item quantity="other">%d personnes</item>
+    </plurals>
+    <string name="menu_shopping">Les courses :</string>
+    <string name="menu_steps">La préparation :</string>
+    <string name="menu_title">%1$s, pour %2$s</string>
     <string name="need_added_sugars">Moins de 10 %% de tes %1$s kcal, à 4 kcal par gramme.</string>
     <string name="need_adjusted">Tu as fixé cette zone toi-même.</string>
     <string name="need_carbohydrates">45 à 60 %% de tes %1$s kcal, à 4 kcal par gramme.</string>

@@ -19,6 +19,7 @@
     <string name="plan_leftover">Leftover %1$s</string>
     <string name="plan_minutes">%1$d min</string>
     <string name="plan_saturday">Cooking double on Saturday covers your Sunday: a real meal, besides the snacking.</string>
+    <string name="plan_send_menu">Send the menu of %1$s</string>
     <string name="plan_shopping">Shopping list</string>
     <string name="plan_someone">Someone cooks</string>
     <string name="plan_tag_buy">To buy</string>

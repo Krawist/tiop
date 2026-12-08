@@ -552,3 +552,9 @@ one depending on the other.
   filters of « Toutes les recettes » (a collection chosen keeps its dishes; « Renommer », « Supprimer la
   collection ») and `CollectionSheet` from « Ajouter à une collection » on the recipe page (tick the collections, or
   « Nouvelle collection »). `allRecipesContent` now takes `RecipesLinks`. Checked on the S23: create, filter, delete.
+- [x] **TIO-50** — a menu to send when someone else cooks: `Menu` in `:core:engine` (`share/`), `MenuReader` in
+  `:core:data` (the lines scaled for the household and the days, as on the recipe page), `menuText` and `sendMenu`
+  in `:core:design` (`share/`: the dish and the people, the days, « Les courses », « La préparation », the link;
+  WhatsApp when installed, else the share sheet). « Envoyer à quelqu'un » on the recipe page (for the people shown)
+  and « Envoyer le menu de mercredi » on the plan, for the next day to cook. Checked on the S23 up to the buttons;
+  sending was not tried, so as not to open WhatsApp on the user's chats.

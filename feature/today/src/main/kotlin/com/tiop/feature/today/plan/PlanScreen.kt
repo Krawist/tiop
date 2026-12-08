@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -21,6 +22,8 @@ import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
+import com.tiop.core.design.share.menuText
+import com.tiop.core.design.share.sendMenu
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.plan.PlanChoice
@@ -65,6 +68,16 @@ internal fun PlanRoute(onBack: () -> Unit, onOpenShopping: () -> Unit, viewModel
                 }
             }
             TiopSecondaryButton(text = stringResource(R.string.plan_shopping), onClick = onOpenShopping)
+            plan.nextMenu?.let { menu ->
+                val context = LocalContext.current
+                val text = menuText(menu)
+                val locale = LocalConfiguration.current.locales[0]
+                val day = plan.nextMenuDate?.format(DateTimeFormatter.ofPattern("EEEE", locale)).orEmpty()
+                TiopSecondaryButton(
+                    text = stringResource(R.string.plan_send_menu, day),
+                    onClick = { context.sendMenu(text) },
+                )
+            }
             if (plan.saturdayCoversSunday) {
                 Text(
                     text = stringResource(R.string.plan_saturday),

@@ -20,6 +20,15 @@
     <string name="mascot_neutral">Tiop, the cooking pot</string>
     <string name="mascot_rest">Tiop is asleep: it is a day of rest</string>
     <string name="mascot_suggestion">Tiop looks up: it is looking for an idea</string>
+    <string name="menu_days">For %1$d days.</string>
+    <string name="menu_link">The recipe: %1$s</string>
+    <plurals name="menu_people">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <string name="menu_shopping">The shopping:</string>
+    <string name="menu_steps">How to cook it:</string>
+    <string name="menu_title">%1$s, for %2$s</string>
     <string name="need_added_sugars">Less than 10 %% of your %1$s kcal, at 4 kcal per gram.</string>
     <string name="need_adjusted">You set this zone yourself.</string>
     <string name="need_carbohydrates">45 to 60 %% of your %1$s kcal, at 4 kcal per gram.</string>

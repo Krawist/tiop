@@ -162,6 +162,7 @@ private fun LazyListScope.recipeEnd(detail: RecipeDetail, actions: RecipeActions
     item(key = "collect") {
         TiopTextLink(text = stringResource(R.string.collections_add), onClick = actions.onCollect)
     }
+    item(key = "send") { SendMenuLink(detail = detail) }
     item(key = "adapt") { TiopSecondaryButton(text = stringResource(R.string.adapt_button), onClick = actions.onAdapt) }
     item(key = "start") { TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook) }
 }

@@ -3,9 +3,11 @@ package com.tiop.feature.today.plan
 import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.meal.FakeSuggester
 import com.tiop.core.data.plan.WeekPlanReader
+import com.tiop.core.data.share.MenuReader
 import com.tiop.core.engine.plan.PlanChoice
 import com.tiop.core.engine.plan.PlanKind
 import com.tiop.core.engine.plan.PlannedDay
+import com.tiop.core.engine.share.Menu
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -43,6 +45,9 @@ internal class PlanViewModelTest {
             },
             suggester = FakeSuggester(),
             dishes = FakeDishRepository(),
+            menus = object : MenuReader {
+                override suspend fun menuOf(dishId: String, days: Int): Menu? = null
+            },
             clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
         )
     }
