@@ -6,8 +6,8 @@ import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.ExclusionRepository
 import com.tiop.core.engine.catalogue.ExclusionRules
 import com.tiop.core.engine.model.DishSummary
+import com.tiop.core.engine.text.searchKey
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.text.Normalizer
 import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject
@@ -123,10 +123,6 @@ private fun RecipeItem.matches(query: String, filter: RecipeFilter): Boolean {
     }
     return kept && searchKey(name).contains(searchKey(query.trim()))
 }
-
-/** Returns [text] in lower case and without accents, so « ndole » finds « Ndolé ». */
-private fun searchKey(text: String): String =
-    Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).replace(Regex("""\p{M}"""), "")
 
 /** Returns the [items] by kind, the largest kind first and the dishes of no known kind last. */
 private fun sectionsOf(items: Collection<RecipeItem>): List<RecipeSection> = items

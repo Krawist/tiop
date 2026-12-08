@@ -23,7 +23,10 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - **`TiopMotion` in the Kit.** It was copied from Griot. Moving it to the Kit would share it; it changes the Kit.
 - **FAO licence.** The WAFCT 2019 table is for non-commercial use, share-alike. To check before any public release.
 - **Page « Composants ».** New components are not in the catalogue artifact yet: `TiopSaveField`, `TiopEntrySheet`
-  (async save), `TiopSegmentedControl`, `TiopListRow(subtitle)`, `TiopRecipeMedia` (TIO-17).
+  (async save), `TiopSegmentedControl`, `TiopListRow(subtitle)`, `TiopRecipeMedia` (TIO-17), `TiopInfoChip` (TIO-19),
+  `TiopAnswerButton` (TIO-21).
+- **« C'est bien {plat} ? » (TIO-21).** The mockup writes « C'est du ndolé ? », but French needs the right article
+  (du, de la, des) for each dish, which Tiop does not know. The question reads « C'est bien Ndolé ? » for now.
 - **Size of the Wikibooks photos (TIO-17).** Coil 3.6.3 loads the photos since 2026-12-08 (3.7 needs compileSdk 37.1
   in the Kit). The Wikibooks photos are the original files, sometimes several megabytes for a 52 dp thumbnail. Asking
   Wikimedia for a thumbnail (`Special:FilePath/{file}?width=600`) in the crawl would save data.

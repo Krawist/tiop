@@ -37,17 +37,21 @@ import io.github.krawist.design.glass.GlassScreen
 
 /**
  * The page of one recipe with its view model; [onCook] starts the cooking of the dish with the factor of its
- * quantities.
+ * quantities and the people it is for.
  */
 @Composable
-internal fun RecipeRoute(onBack: () -> Unit, onCook: (Double) -> Unit, viewModel: RecipeViewModel = hiltViewModel()) {
+internal fun RecipeRoute(
+    onBack: () -> Unit,
+    onCook: (factor: Double, people: Int) -> Unit,
+    viewModel: RecipeViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     RecipeScreen(
         state = state,
         onBack = onBack,
         onFewerPeople = viewModel::onFewerPeople,
         onMorePeople = viewModel::onMorePeople,
-        onCook = { (state as? RecipeUiState.Shown)?.let { onCook(it.detail.lineFactor) } },
+        onCook = { (state as? RecipeUiState.Shown)?.let { onCook(it.detail.lineFactor, it.detail.people) } },
     )
 }
 

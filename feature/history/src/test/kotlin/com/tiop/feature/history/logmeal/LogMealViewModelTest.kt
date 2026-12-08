@@ -1,0 +1,206 @@
+package com.tiop.feature.history.logmeal
+
+import androidx.lifecycle.SavedStateHandle
+import com.tiop.core.data.catalogue.FakeDishRepository
+import com.tiop.core.data.meal.FakeMealLogger
+import com.tiop.core.data.meal.MealEntry
+import com.tiop.core.data.meal.MealGuess
+import com.tiop.core.engine.meal.PortionSize
+import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.Recipe
+import io.kotest.matchers.booleans.shouldBeTrue
+import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.equality.shouldBeEqualToComparingFields
+import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Nested
+import org.junit.jupiter.api.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+internal class LogMealViewModelTest {
+    private val dispatcher = StandardTestDispatcher()
+    private val dishes = FakeDishRepository()
+    private val logger = FakeMealLogger()
+
+    @BeforeEach
+    fun setUp() {
+        Dispatchers.setMain(dispatcher)
+    }
+
+    @AfterEach
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
+    @Nested
+    inner class UiState {
+        @Test
+        fun `should ask first about the dish just cooked`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id-1", name = "Ndolé"))
+            logger.guessed = listOf(MealGuess(dishId = "my-dish-id-2", name = "Eru", leftover = true))
+            val viewModel = viewModel(dishId = "my-dish-id-1", cookedPortions = 3)
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            val state = viewModel.uiState.value
+            state.guess shouldBe DishChoice(id = "my-dish-id-1", name = "Ndolé")
+            state.reason shouldBe GuessReason.Cooked
+            state.chosen shouldBe DishChoice(id = "my-dish-id-1", name = "Ndolé")
+        }
+
+        @Test
+        fun `should ask about a leftover and offer the next guess`() = runTest(dispatcher) {
+            // given
+            logger.guessed = listOf(
+                MealGuess(dishId = "my-dish-id-1", name = "Ndolé", leftover = true),
+                MealGuess(dishId = "my-dish-id-2", name = "Eru", leftover = false),
+            )
+            val viewModel = viewModel(dishId = null, cookedPortions = 0)
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            val state = viewModel.uiState.value
+            state.reason shouldBe GuessReason.Leftover
+            state.other shouldBe DishChoice(id = "my-dish-id-2", name = "Eru")
+        }
+    }
+
+    @Nested
+    inner class OnQueryChange {
+        @Test
+        fun `should find the dishes whatever their accents`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id-1", name = "Ndolé"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-2", name = "Eru"))
+            val viewModel = viewModel(dishId = null, cookedPortions = 0)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            viewModel.onSearching(true)
+
+            // when
+            viewModel.onQueryChange("ndole")
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.results shouldContainExactly listOf(DishChoice(id = "my-dish-id-1", name = "Ndolé"))
+        }
+    }
+
+    @Nested
+    inner class OnCreateDish {
+        @Test
+        fun `should create the dish searched and choose it`() = runTest(dispatcher) {
+            // given
+            val viewModel = viewModel(dishId = null, cookedPortions = 0)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            viewModel.onSearching(true)
+            viewModel.onQueryChange("Poulet DG")
+
+            // when
+            viewModel.onCreateDish()
+            advanceUntilIdle()
+
+            // then
+            logger.created shouldContainExactly listOf("Poulet DG")
+            viewModel.uiState.value.chosen shouldBe DishChoice(id = "created-1", name = "Poulet DG")
+        }
+    }
+
+    @Nested
+    inner class OnSave {
+        @Test
+        fun `should record the dish just cooked with the portions cooked`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
+            val viewModel = viewModel(dishId = "my-dish-id", cookedPortions = 3)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            advanceUntilIdle()
+            viewModel.onSizeSelected(PortionSize.Large)
+
+            // when
+            viewModel.onSave()
+            advanceUntilIdle()
+
+            // then
+            logger.logged.single() shouldBeEqualToComparingFields MealEntry(
+                dishId = "my-dish-id",
+                size = PortionSize.Large,
+                bought = false,
+                priceFcfa = null,
+                cookedPortions = 3,
+            )
+            viewModel.uiState.value.saved.shouldBeTrue()
+        }
+
+        @Test
+        fun `should record a bought meal with its price and no portions cooked`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
+            val viewModel = viewModel(dishId = "my-dish-id", cookedPortions = 3)
+            backgroundScope.launch { viewModel.uiState.collect() }
+            advanceUntilIdle()
+            viewModel.onBoughtSelected(true)
+            viewModel.onPriceChange("1 500 F")
+
+            // when
+            viewModel.onSave()
+            advanceUntilIdle()
+
+            // then
+            val entry = logger.logged.single()
+            entry.priceFcfa.shouldNotBeNull() shouldBe 1_500
+            entry.cookedPortions shouldBe null
+        }
+    }
+
+    /** Returns the view model of a meal of the dish [dishId] cooked in [cookedPortions] portions, if any. */
+    private fun viewModel(dishId: String?, cookedPortions: Int) = LogMealViewModel(
+        savedStateHandle = SavedStateHandle(
+            listOfNotNull(
+                dishId?.let { "dishId" to it },
+                "cookedPortions" to cookedPortions,
+            ).toMap(),
+        ),
+        dishes = dishes,
+        logger = logger,
+    )
+
+    /** Returns a recipe of the dish [id] named [name], without lines. */
+    private fun recipe(id: String, name: String) = Recipe(
+        dish = Dish(
+            id = id,
+            name = name,
+            servings = 4,
+            prepMinutes = null,
+            keepsDays = 1,
+            tags = emptySet(),
+            area = null,
+            category = null,
+            bought = false,
+            photoUrl = null,
+            videoUrl = null,
+            userEdited = false,
+            userRemoved = false,
+        ),
+        ingredients = emptyList(),
+        steps = emptyList(),
+        origins = emptyList(),
+    )
+}

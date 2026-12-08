@@ -1,0 +1,145 @@
+package com.tiop.core.data.meal
+
+import com.tiop.core.data.catalogue.DishRepository
+import com.tiop.core.data.preferences.UserPreferencesRepository
+import com.tiop.core.engine.meal.MealLog
+import com.tiop.core.engine.meal.MealOrigin
+import com.tiop.core.engine.meal.PortionRules
+import com.tiop.core.engine.merge.RecipeMerger
+import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.model.RecipeOrigin
+import java.time.Clock
+import java.time.Duration
+import java.time.LocalDate
+import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.flow.first
+
+// The frequent dishes are those of the last four weeks.
+private val FrequentWindow = Duration.ofDays(28)
+
+// A dish the user names keeps a day, as most dishes, until they say otherwise.
+private const val NEW_DISH_KEEPS_DAYS = 1
+
+/** Default implementation for [MealLogger]. */
+@Singleton
+internal class MealLoggerImpl @Inject constructor(
+    private val meals: MealRepository,
+    private val leftovers: LeftoverRepository,
+    private val dishes: DishRepository,
+    private val preferences: UserPreferencesRepository,
+    private val rules: PortionRules,
+    private val clock: Clock,
+) : MealLogger {
+    override suspend fun guesses(limit: Int): List<MealGuess> {
+        val today = LocalDate.now(clock)
+        val now = clock.instant()
+        val leftoverIds = rules.stillGood(leftovers = leftovers.leftovers.first(), today = today).map { it.dishId }
+        val frequentIds = meals.mealsBetween(from = now.minus(FrequentWindow), to = now).first()
+            .groupingBy { it.dishId }
+            .eachCount()
+            .entries
+            .sortedByDescending { it.value }
+            .map { it.key }
+        return (leftoverIds + frequentIds).distinct()
+            .mapNotNull { id -> dishes.getRecipe(id)?.dish?.takeIf { !it.userRemoved } }
+            .take(limit)
+            .map { MealGuess(dishId = it.id, name = it.name, leftover = it.id in leftoverIds) }
+    }
+
+    override suspend fun createDish(name: String): String {
+        val id = "user-${UUID.randomUUID()}"
+        dishes.saveRecipe(
+            Recipe(
+                dish = Dish(
+                    id = id,
+                    name = name.trim(),
+                    servings = 1,
+                    prepMinutes = null,
+                    keepsDays = NEW_DISH_KEEPS_DAYS,
+                    tags = emptySet(),
+                    area = null,
+                    category = null,
+                    bought = false,
+                    photoUrl = null,
+                    videoUrl = null,
+                    userEdited = true,
+                    userRemoved = false,
+                ),
+                ingredients = emptyList(),
+                steps = emptyList(),
+                origins = listOf(
+                    RecipeOrigin(
+                        source = RecipeMerger.USER_SOURCE,
+                        externalId = id,
+                        url = "",
+                        licence = null,
+                        attribution = "",
+                        revision = null,
+                    ),
+                ),
+            ),
+        )
+        return id
+    }
+
+    override suspend fun log(entry: MealEntry): MealLog {
+        val today = LocalDate.now(clock)
+        val leftover = leftovers.getLeftover(entry.dishId)?.takeIf { !it.goodUntil.isBefore(today) }
+        val origin = when {
+            entry.bought -> MealOrigin.Bought
+            leftover != null && entry.cookedPortions == null -> MealOrigin.Leftover
+            else -> MealOrigin.Cooked
+        }
+        val id = UUID.randomUUID().toString()
+        val meal = MealLog(
+            id = id,
+            dishId = entry.dishId,
+            eatenAt = clock.instant(),
+            portions = entry.size.factor,
+            origin = origin,
+            cookedBy = null,
+            placeId = null,
+            priceFcfa = entry.priceFcfa.takeIf { entry.bought },
+            photoUri = null,
+            // Stable, so a new send to Health Connect replaces this meal instead of adding it twice.
+            healthRecordId = "tiop-meal-$id",
+            healthSentAt = null,
+        )
+        meals.save(meal)
+        when {
+            origin == MealOrigin.Leftover && leftover != null -> rules.eat(
+                leftover = leftover,
+                portions = meal.portions,
+            )
+                ?.let { leftovers.save(it) }
+                ?: leftovers.remove(entry.dishId)
+            origin == MealOrigin.Cooked && entry.cookedPortions != null -> saveLeftoverOfCooking(
+                dishId = entry.dishId,
+                cooked = entry.cookedPortions,
+                eaten = meal.portions,
+                today = today,
+            )
+            else -> Unit
+        }
+        return meal
+    }
+
+    /**
+     * Saves what is left of the dish [dishId] once [cooked] portions were made today and the household ate: the user
+     * [eaten] portions, the others one each.
+     */
+    private suspend fun saveLeftoverOfCooking(dishId: String, cooked: Int, eaten: Double, today: LocalDate) {
+        val household = preferences.householdSize.first()
+        dishes.getRecipe(dishId)?.dish?.let { dish ->
+            rules.leftoverAfterCooking(
+                dish = dish,
+                cooked = cooked.toDouble(),
+                eaten = household - 1 + eaten,
+                date = today,
+            )?.let { leftovers.save(it) }
+        }
+    }
+}

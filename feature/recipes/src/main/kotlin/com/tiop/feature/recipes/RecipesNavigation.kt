@@ -28,15 +28,17 @@ internal data class RecipeRoute(val dishId: String)
  *
  * @property dishId The dish cooked.
  * @property lineFactor What the recipe's quantities are multiplied by, as on the recipe page.
+ * @property people How many people the dish is cooked for, in usual portions.
  */
 @Serializable
-internal data class CookingRoute(val dishId: String, val lineFactor: Double)
+internal data class CookingRoute(val dishId: String, val lineFactor: Double, val people: Int)
 
 /**
- * « Recettes », the tab of the recipes, and the page of a recipe, which [navController] opens and leaves. The page sits
- * beside the tab rather than in it, so the floating bar hides while it shows.
+ * « Recettes », the tab of the recipes, the page of a recipe and its cooking mode, which [navController] opens and
+ * leaves. They sit beside the tab rather than in it, so the floating bar hides while they show. Once a dish is cooked,
+ * [onCooked] receives it with the people it was cooked for.
  */
-fun NavGraphBuilder.recipesGraph(navController: NavController) {
+fun NavGraphBuilder.recipesGraph(navController: NavController, onCooked: (dishId: String, people: Int) -> Unit) {
     navigation<RecipesGraph>(startDestination = RecipesRoute) {
         // Until the cooking mode (TIO-19), « cuisiner » opens the recipe page too, where the cooking starts.
         composable<RecipesRoute> {
@@ -50,11 +52,20 @@ fun NavGraphBuilder.recipesGraph(navController: NavController) {
         val dishId = entry.toRoute<RecipeRoute>().dishId
         RecipeRoute(
             onBack = { navController.popBackStack() },
-            onCook = { factor -> navController.navigate(CookingRoute(dishId = dishId, lineFactor = factor)) },
+            onCook = { factor, people ->
+                navController.navigate(CookingRoute(dishId = dishId, lineFactor = factor, people = people))
+            },
         )
     }
-    // « J'ai fini » goes back to the recipe until « Enregistrer un repas » (TIO-21) takes over.
-    composable<CookingRoute> {
-        CookingRoute(onLeave = { navController.popBackStack() }, onFinished = { navController.popBackStack() })
+    // « J'ai fini » leaves the cooking mode for « Enregistrer un repas », which the app opens.
+    composable<CookingRoute> { entry ->
+        val route = entry.toRoute<CookingRoute>()
+        CookingRoute(
+            onLeave = { navController.popBackStack() },
+            onFinished = {
+                navController.popBackStack()
+                onCooked(route.dishId, route.people)
+            },
+        )
     }
 }

@@ -5,3 +5,10 @@ plugins {
 android {
     namespace = "com.tiop.feature.history"
 }
+
+dependencies {
+    implementation(projects.core.data)
+
+    testImplementation(testFixtures(projects.core.data))
+    testImplementation(libs.kotlinx.coroutines.test)
+}

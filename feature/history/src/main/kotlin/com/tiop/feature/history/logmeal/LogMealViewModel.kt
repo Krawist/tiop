@@ -1,0 +1,153 @@
+package com.tiop.feature.history.logmeal
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.tiop.core.data.catalogue.DishRepository
+import com.tiop.core.data.meal.MealEntry
+import com.tiop.core.data.meal.MealLogger
+import com.tiop.core.engine.meal.PortionSize
+import com.tiop.core.engine.text.searchKey
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+private const val GUESSES = 2
+private const val RESULTS = 30
+private const val STOP_TIMEOUT_MILLIS = 5_000L
+
+// Navigation keeps the arguments of [com.tiop.feature.history.LogMealRoute] under the names of its properties.
+private const val DISH_ID_KEY = "dishId"
+private const val COOKED_KEY = "cookedPortions"
+
+/**
+ * « Enregistrer un repas »: asks whether the meal is the dish Tiop guesses (the one just cooked, a leftover, a
+ * frequent dish), lets the user find another or name a new one, then records it with its portion and its origin.
+ */
+@HiltViewModel
+internal class LogMealViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    dishes: DishRepository,
+    private val logger: MealLogger,
+) : ViewModel(),
+    LogMealActions {
+    private val cookedId = savedStateHandle.get<String>(DISH_ID_KEY)
+    private val cookedPortions = savedStateHandle.get<Int>(COOKED_KEY)?.takeIf { it > 0 }
+
+    private val form = MutableStateFlow(
+        LogMealUiState(
+            loading = true,
+            guess = null,
+            reason = null,
+            other = null,
+            chosen = null,
+            size = PortionSize.Normal,
+            bought = false,
+            price = "",
+            searching = false,
+            query = "",
+            results = emptyList(),
+            saved = false,
+        ),
+    )
+
+    val uiState: StateFlow<LogMealUiState> = combine(form, dishes.summaries) { state, summaries ->
+        val key = searchKey(state.query.trim())
+        state.copy(
+            results = if (state.searching && key.isNotEmpty()) {
+                summaries.asSequence()
+                    .filter { searchKey(it.dish.name).contains(key) }
+                    .take(RESULTS)
+                    .map { DishChoice(id = it.dish.id, name = it.dish.name) }
+                    .toList()
+            } else {
+                emptyList()
+            },
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), form.value)
+
+    init {
+        viewModelScope.launch {
+            val guesses = logger.guesses(limit = GUESSES)
+            val cooked = cookedId?.let { id ->
+                dishes.getRecipe(id)?.dish?.let { DishChoice(id = it.id, name = it.name) }
+            }
+            val first = cooked ?: guesses.firstOrNull()?.let { DishChoice(id = it.dishId, name = it.name) }
+            val second = guesses.firstOrNull { it.dishId != first?.id }?.takeIf { cooked == null }
+            form.update {
+                it.copy(
+                    loading = false,
+                    guess = first,
+                    reason = when {
+                        cooked != null -> GuessReason.Cooked
+                        guesses.firstOrNull()?.leftover == true -> GuessReason.Leftover
+                        first != null -> GuessReason.Frequent
+                        else -> null
+                    },
+                    other = second?.let { guess -> DishChoice(id = guess.dishId, name = guess.name) },
+                    chosen = first,
+                )
+            }
+        }
+    }
+
+    override fun onChoose(choice: DishChoice) {
+        form.update { state ->
+            // A dish found with « Autre chose… » takes the place of the second guess.
+            val other = if (choice == state.guess) state.other else choice
+            state.copy(chosen = choice, other = other, searching = false, query = "")
+        }
+    }
+
+    override fun onSearching(open: Boolean) {
+        form.update { it.copy(searching = open, query = "") }
+    }
+
+    override fun onQueryChange(text: String) {
+        form.update { it.copy(query = text) }
+    }
+
+    override fun onCreateDish() {
+        val name = form.value.query.trim()
+        if (name.isNotEmpty()) {
+            viewModelScope.launch { onChoose(DishChoice(id = logger.createDish(name), name = name)) }
+        }
+    }
+
+    override fun onSizeSelected(size: PortionSize) {
+        form.update { it.copy(size = size) }
+    }
+
+    override fun onBoughtSelected(bought: Boolean) {
+        form.update { it.copy(bought = bought) }
+    }
+
+    override fun onPriceChange(text: String) {
+        form.update { it.copy(price = text.filter(Char::isDigit)) }
+    }
+
+    override fun onSave() {
+        val state = form.value
+        state.chosen?.let { chosen ->
+            viewModelScope.launch {
+                logger.log(
+                    MealEntry(
+                        dishId = chosen.id,
+                        size = state.size,
+                        bought = state.bought,
+                        priceFcfa = state.price.toIntOrNull(),
+                        // The portions cooked count only for the dish just cooked.
+                        cookedPortions = cookedPortions.takeIf { chosen.id == cookedId && !state.bought },
+                    ),
+                )
+                form.update { it.copy(saved = true) }
+            }
+        }
+    }
+}

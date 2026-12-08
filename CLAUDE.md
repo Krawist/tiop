@@ -321,3 +321,14 @@ one depending on the other.
   `CookingTimerReceiver` (« C'est prêt ! », alarm sound); out of the screen, an ongoing notification counts down.
   Notifications are asked when a timer first starts. Checked on the S23 up to the permission prompt; the ring outside
   the app waits for « Autoriser » (`docs/blockers.md`).
+- [x] **TIO-21** — « Enregistrer un repas » in `:feature:history` (`logmeal/`, `LogMealRoute(dishId?, cookedPortions)`,
+  beside the Historique graph; `navigateToLogMeal`), opened by « J'ai fini » of the cooking mode with the dish and the
+  people cooked for. `MealLogger` in `:core:data`: `guesses` (the leftovers still good, then the dishes of the last
+  four weeks, most eaten first; the accepted suggestion joins with TIO-24), `createDish` (a dish of the user, source
+  `user`, without ingredients), `log` (Bought, Leftover when a leftover is eaten, else Cooked; eats from the
+  leftover, or keeps what the household did not eat: cooked − (household − 1) − the user's portion). The screen:
+  « C'est bien {dish} ? » with why (just cooked, left over, often eaten), `TiopAnswerButton`s for the guess and the
+  other dish, « Autre chose… » (a search sheet with « Ajouter « … » »), « Portion » and « D'où ça vient »
+  (`TiopSegmentedControl`), the price when bought, « Enregistrer ». `searchKey` (no case, no accents) is in
+  `:core:engine` (`text/`). Checked on the S23 without saving. Left: the photo (phase 3), the place (TIO-28),
+  « Ton bilan du jour » after saving (TIO-39).

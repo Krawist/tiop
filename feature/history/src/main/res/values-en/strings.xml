@@ -2,4 +2,27 @@
 <resources>
     <string name="history_text">Coming soon: your meals of the past days.</string>
     <string name="history_title">History</string>
+    <string name="log_meal_bought">Bought</string>
+    <string name="log_meal_close">Close</string>
+    <string name="log_meal_create">Add « %1$s »</string>
+    <string name="log_meal_homemade">Homemade</string>
+    <string name="log_meal_no">No, %1$s</string>
+    <string name="log_meal_no_guess">What are you eating?</string>
+    <string name="log_meal_origin">Where it comes from</string>
+    <string name="log_meal_other">Something else…</string>
+    <string name="log_meal_other_title">Something else</string>
+    <string name="log_meal_portion">Portion</string>
+    <string name="log_meal_price">Price</string>
+    <string name="log_meal_price_suffix">FCFA</string>
+    <string name="log_meal_question">Is it %1$s?</string>
+    <string name="log_meal_reason_cooked">You just cooked it.</string>
+    <string name="log_meal_reason_frequent">You often eat it.</string>
+    <string name="log_meal_reason_leftover">There is some left, still good.</string>
+    <string name="log_meal_save">Save</string>
+    <string name="log_meal_search">Search a dish</string>
+    <string name="log_meal_size_large">Large</string>
+    <string name="log_meal_size_normal">Normal</string>
+    <string name="log_meal_size_small">Small</string>
+    <string name="log_meal_title">Your meal</string>
+    <string name="log_meal_yes">Yes, %1$s</string>
 </resources>

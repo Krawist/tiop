@@ -2,4 +2,27 @@
 <resources>
     <string name="history_text">Bientôt ici : tes repas des jours passés.</string>
     <string name="history_title">Historique</string>
+    <string name="log_meal_bought">Acheté</string>
+    <string name="log_meal_close">Fermer</string>
+    <string name="log_meal_create">Ajouter « %1$s »</string>
+    <string name="log_meal_homemade">Fait maison</string>
+    <string name="log_meal_no">Non, %1$s</string>
+    <string name="log_meal_no_guess">Qu\'est-ce que tu manges ?</string>
+    <string name="log_meal_origin">D\'où ça vient</string>
+    <string name="log_meal_other">Autre chose…</string>
+    <string name="log_meal_other_title">Autre chose</string>
+    <string name="log_meal_portion">Portion</string>
+    <string name="log_meal_price">Prix</string>
+    <string name="log_meal_price_suffix">FCFA</string>
+    <string name="log_meal_question">C\'est bien %1$s ?</string>
+    <string name="log_meal_reason_cooked">Tu viens de le cuisiner.</string>
+    <string name="log_meal_reason_frequent">Tu en manges souvent.</string>
+    <string name="log_meal_reason_leftover">Il en reste, et c\'est encore bon.</string>
+    <string name="log_meal_save">Enregistrer</string>
+    <string name="log_meal_search">Chercher un plat</string>
+    <string name="log_meal_size_large">Grosse</string>
+    <string name="log_meal_size_normal">Normale</string>
+    <string name="log_meal_size_small">Petite</string>
+    <string name="log_meal_title">Ton repas</string>
+    <string name="log_meal_yes">Oui, %1$s</string>
 </resources>
