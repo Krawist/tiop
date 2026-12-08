@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="cuisine_cameroonian">Camerounaise</string>
+    <string name="cuisine_international">Internationale</string>
+    <string name="cuisine_west_african">D\'Afrique de l\'Ouest</string>
     <string name="day_friday">Vendredi</string>
     <string name="day_friday_short">ven</string>
     <string name="day_monday">Lundi</string>
@@ -76,10 +79,16 @@
     <string name="health_zone_min">Minimum</string>
     <string name="health_zone_reset">Revenir à Auto</string>
     <string name="settings_back">Retour</string>
+    <string name="settings_cuisine">Cuisine de base</string>
+    <string name="settings_cuisine_subtitle">Tiop la propose plus souvent, sans cacher les autres.</string>
     <string name="settings_display">Affichage</string>
+    <string name="settings_first_name">Prénom</string>
     <string name="settings_health">Santé et nutrition</string>
     <string name="settings_health_summary" translatable="false">%1$s · %2$s</string>
+    <string name="settings_household">Personnes</string>
+    <string name="settings_household_error">Un nombre entre %1$d et %2$d.</string>
     <string name="settings_links">Liens</string>
+    <string name="settings_meals_per_day">Repas par jour</string>
     <string name="settings_samsung_health">Samsung Health</string>
     <string name="settings_samsung_health_off">Désactivé</string>
     <string name="settings_samsung_health_on">Repas envoyés</string>

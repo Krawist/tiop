@@ -1,13 +1,24 @@
 package com.tiop.feature.settings
 
+import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.TiopStyle
 
 /**
- * What « Réglages » shows.
+ * What « Réglages » shows; every property is `null` while it loads.
  *
- * @property style The display style the user chose; `null` while it loads.
- * @property profile The nutrition profile, for the rows « Santé et nutrition » and « Samsung Health »; `null` while it
- *   loads.
+ * @property style The display style the user chose.
+ * @property profile The nutrition profile, for the rows « Santé et nutrition » and « Samsung Health ».
+ * @property firstName The user's first name; empty when they gave none.
+ * @property mealsPerDay How many meals the user eats a day.
+ * @property householdSize How many people the user cooks for, themselves included.
+ * @property baseCuisine The cooking the user eats most.
  */
-internal data class SettingsUiState(val style: TiopStyle?, val profile: NutritionProfile?)
+internal data class SettingsUiState(
+    val style: TiopStyle?,
+    val profile: NutritionProfile?,
+    val firstName: String?,
+    val mealsPerDay: Int?,
+    val householdSize: Int?,
+    val baseCuisine: Cuisine?,
+)

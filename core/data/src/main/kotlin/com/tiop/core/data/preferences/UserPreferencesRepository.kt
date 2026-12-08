@@ -1,5 +1,6 @@
 package com.tiop.core.data.preferences
 
+import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
 import kotlinx.coroutines.flow.Flow
 
@@ -17,6 +18,9 @@ interface UserPreferencesRepository {
     /** How many people the user cooks for, themselves included; 1 until changed. */
     val householdSize: Flow<Int>
 
+    /** The cooking the user eats most; [Cuisine.Cameroonian] until changed. */
+    val baseCuisine: Flow<Cuisine>
+
     /** How the screens look; [TiopStyle.Classic] until changed. */
     val style: Flow<TiopStyle>
 
@@ -31,6 +35,9 @@ interface UserPreferencesRepository {
 
     /** Saves how many people the user cooks for. */
     suspend fun setHouseholdSize(householdSize: Int)
+
+    /** Saves the cooking the user eats most. */
+    suspend fun setBaseCuisine(cuisine: Cuisine)
 
     /** Saves how the screens look; every screen follows at once. */
     suspend fun setStyle(style: TiopStyle)

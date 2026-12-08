@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -23,6 +24,8 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
     override val mealsPerDay: Flow<Int> = dataStore.data.map { it[MealsPerDay] ?: 1 }
 
     override val householdSize: Flow<Int> = dataStore.data.map { it[HouseholdSize] ?: 1 }
+
+    override val baseCuisine: Flow<Cuisine> = dataStore.data.map { it[BaseCuisine].toEnumOr(Cuisine.Cameroonian) }
 
     override val style: Flow<TiopStyle> = dataStore.data.map { it[Style].toEnumOr(TiopStyle.Classic) }
 
@@ -42,6 +45,10 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         dataStore.edit { it[HouseholdSize] = householdSize }
     }
 
+    override suspend fun setBaseCuisine(cuisine: Cuisine) {
+        dataStore.edit { it[BaseCuisine] = cuisine.name }
+    }
+
     override suspend fun setStyle(style: TiopStyle) {
         dataStore.edit { it[Style] = style.name }
     }
@@ -52,6 +59,7 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         val MealsPerDay = intPreferencesKey("meals_per_day")
         val HouseholdSize = intPreferencesKey("household_size")
         val Style = stringPreferencesKey("style")
+        val BaseCuisine = stringPreferencesKey("base_cuisine")
     }
 }
 

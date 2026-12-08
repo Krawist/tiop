@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="entry_save">Enregistrer</string>
     <string name="health_sync_sent">Envoyé à Samsung Health à %1$s</string>
     <string name="health_sync_subtitle">Par Health Connect. Tiop envoie, il ne lit rien.</string>
     <string name="health_sync_title">Envoyer mes repas</string>

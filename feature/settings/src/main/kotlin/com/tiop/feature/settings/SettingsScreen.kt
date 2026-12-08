@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -22,17 +23,22 @@ import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCard
+import com.tiop.core.design.component.TiopEntrySheet
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
+import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Sex
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 import java.time.DayOfWeek
+
+// Meals per day offered: 1, 2 or 3.
+private val MealsPerDayChoices = 1..3
 
 /** « Réglages » with the state of its [viewModel]. */
 @Composable
@@ -42,27 +48,22 @@ internal fun SettingsRoute(
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    SettingsScreen(
-        uiState = uiState,
-        onBack = onBack,
-        onOpenHealth = onOpenHealth,
-        onStyleSelected = viewModel::onStyleSelected,
-    )
+    SettingsScreen(uiState = uiState, actions = viewModel, onBack = onBack, onOpenHealth = onOpenHealth)
 }
 
 /**
- * « Réglages »: « Toi » with the row « Santé et nutrition », « Affichage » with the row « Style d'affichage », which
- * opens the choice between « Classique » and « Verre », and « Liens » with the state of Samsung Health.
+ * « Réglages »: « Toi » with the first name, the meals per day, the household, the base cuisine and « Santé et
+ * nutrition », « Affichage » with the display style, and « Liens » with the state of Samsung Health.
  */
 @Composable
 internal fun SettingsScreen(
     uiState: SettingsUiState,
+    actions: SettingsActions,
     onBack: () -> Unit,
     onOpenHealth: () -> Unit,
-    onStyleSelected: (TiopStyle) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var styleSheetOpen by rememberSaveable { mutableStateOf(false) }
+    var sheet by rememberSaveable { mutableStateOf<SettingsSheet?>(null) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -76,40 +77,120 @@ internal fun SettingsScreen(
             backLabel = stringResource(R.string.settings_back),
             onBack = onBack,
         )
-        SettingsSection(title = stringResource(R.string.settings_you)) {
-            TiopCard {
-                TiopListRow(
-                    label = stringResource(R.string.settings_health),
-                    value = uiState.profile?.let { profileSummary(it) },
-                    last = true,
-                    onClick = onOpenHealth,
-                )
-            }
-        }
+        YouSection(uiState = uiState, onOpen = { sheet = it }, onOpenHealth = onOpenHealth)
         SettingsSection(title = stringResource(R.string.settings_display)) {
             TiopCard {
                 TiopListRow(
                     label = stringResource(R.string.settings_style),
                     value = uiState.style?.let { styleName(it) },
                     last = true,
-                    onClick = { styleSheetOpen = true },
+                    onClick = { sheet = SettingsSheet.Style },
                 )
             }
         }
         LinksSection(profile = uiState.profile, onOpenHealth = onOpenHealth)
     }
-    val style = uiState.style
-    if (styleSheetOpen && style != null) {
-        TiopSingleSelectSheet(
+    sheet?.let { SettingsSheetContent(sheet = it, uiState = uiState, actions = actions, onDismiss = { sheet = null }) }
+}
+
+/** Draws « Toi »: the rows the user sets about themselves, each opening its sheet with [onOpen]. */
+@Composable
+private fun YouSection(uiState: SettingsUiState, onOpen: (SettingsSheet) -> Unit, onOpenHealth: () -> Unit) {
+    SettingsSection(title = stringResource(R.string.settings_you)) {
+        TiopCard {
+            TiopListRow(
+                label = stringResource(R.string.settings_first_name),
+                value = uiState.firstName?.ifEmpty { stringResource(R.string.health_unknown) },
+                onClick = { onOpen(SettingsSheet.FirstName) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.settings_meals_per_day),
+                value = uiState.mealsPerDay?.toString(),
+                onClick = { onOpen(SettingsSheet.MealsPerDay) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.settings_household),
+                value = uiState.householdSize?.toString(),
+                onClick = { onOpen(SettingsSheet.Household) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.settings_cuisine),
+                value = uiState.baseCuisine?.let { cuisineName(it) },
+                onClick = { onOpen(SettingsSheet.Cuisine) },
+            )
+            TiopListRow(
+                label = stringResource(R.string.settings_health),
+                value = uiState.profile?.let { profileSummary(it) },
+                last = true,
+                onClick = onOpenHealth,
+            )
+        }
+    }
+}
+
+/** Draws the open [sheet], which saves through [actions] and closes with [onDismiss]. */
+@Composable
+private fun SettingsSheetContent(
+    sheet: SettingsSheet,
+    uiState: SettingsUiState,
+    actions: SettingsActions,
+    onDismiss: () -> Unit,
+) {
+    when (sheet) {
+        SettingsSheet.FirstName -> TiopEntrySheet(
+            title = stringResource(R.string.settings_first_name),
+            initial = uiState.firstName.orEmpty(),
+            error = "",
+            onSave = actions::saveFirstName,
+            onDismiss = onDismiss,
+        )
+        SettingsSheet.MealsPerDay -> TiopSingleSelectSheet(
+            title = stringResource(R.string.settings_meals_per_day),
+            options = MealsPerDayChoices.map { SelectOption(value = it, title = it.toString()) },
+            selected = uiState.mealsPerDay ?: 1,
+            onSelect = actions::onMealsPerDaySelected,
+            onDismiss = onDismiss,
+        )
+        SettingsSheet.Household -> TiopEntrySheet(
+            title = stringResource(R.string.settings_household),
+            initial = uiState.householdSize?.toString().orEmpty(),
+            error = stringResource(
+                R.string.settings_household_error,
+                SettingsViewModel.HOUSEHOLD_RANGE.first,
+                SettingsViewModel.HOUSEHOLD_RANGE.last,
+            ),
+            onSave = actions::saveHouseholdSize,
+            onDismiss = onDismiss,
+            keyboardType = KeyboardType.Number,
+        )
+        SettingsSheet.Cuisine -> TiopSingleSelectSheet(
+            title = stringResource(R.string.settings_cuisine),
+            subtitle = stringResource(R.string.settings_cuisine_subtitle),
+            options = Cuisine.entries.map { SelectOption(value = it, title = cuisineName(it)) },
+            selected = uiState.baseCuisine ?: Cuisine.Cameroonian,
+            onSelect = actions::onBaseCuisineSelected,
+            onDismiss = onDismiss,
+        )
+        SettingsSheet.Style -> TiopSingleSelectSheet(
             title = stringResource(R.string.settings_style),
             subtitle = stringResource(R.string.settings_style_sheet_subtitle),
             options = TiopStyle.entries.map { styleOption(it) },
-            selected = style,
-            onSelect = onStyleSelected,
-            onDismiss = { styleSheetOpen = false },
+            selected = uiState.style ?: TiopStyle.Classic,
+            onSelect = actions::onStyleSelected,
+            onDismiss = onDismiss,
         )
     }
 }
+
+/** Returns the name of the [cuisine], such as « Camerounaise ». */
+@Composable
+private fun cuisineName(cuisine: Cuisine): String = stringResource(
+    when (cuisine) {
+        Cuisine.Cameroonian -> R.string.cuisine_cameroonian
+        Cuisine.WestAfrican -> R.string.cuisine_west_african
+        Cuisine.International -> R.string.cuisine_international
+    },
+)
 
 /** Draws « Liens »: whether the meals are sent to Samsung Health, a row that opens « Santé et nutrition ». */
 @Composable
@@ -151,7 +232,7 @@ private fun styleOption(style: TiopStyle): SelectOption<TiopStyle> = SelectOptio
     },
 )
 
-@Preview
+@Preview(heightDp = 900)
 @Composable
 private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopStyle) {
     TiopTheme(style = style) {
@@ -168,11 +249,28 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                         goal = NutritionGoal.Maintain,
                         sendToHealthConnect = true,
                     ),
+                    firstName = "Krawist",
+                    mealsPerDay = 1,
+                    householdSize = 1,
+                    baseCuisine = Cuisine.Cameroonian,
                 ),
+                actions = PreviewActions,
                 onBack = {},
                 onOpenHealth = {},
-                onStyleSelected = {},
             )
         }
     }
+}
+
+// Actions that change nothing, for the preview.
+private object PreviewActions : SettingsActions {
+    override fun saveFirstName(text: String) = true
+
+    override fun onMealsPerDaySelected(mealsPerDay: Int) = Unit
+
+    override fun saveHouseholdSize(text: String) = true
+
+    override fun onBaseCuisineSelected(cuisine: Cuisine) = Unit
+
+    override fun onStyleSelected(style: TiopStyle) = Unit
 }

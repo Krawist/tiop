@@ -5,3 +5,9 @@ plugins {
 android {
     namespace = "com.tiop.feature.onboarding"
 }
+
+dependencies {
+    implementation(projects.core.data)
+
+    testImplementation(testFixtures(projects.core.data))
+}

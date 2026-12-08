@@ -52,6 +52,9 @@ class TiopType internal constructor() {
     /** The largest title, such as the promise of « Bienvenue ». */
     val display = outfit(size = 34, lineHeight = 40)
 
+    /** The greeting and the first words of Tiop, such as « Bonjour Krawist ». */
+    val greeting = outfit(size = 28, lineHeight = 34)
+
     /** Screen titles, such as « Réglages ». */
     val title = outfit(size = 24, lineHeight = 30)
 

@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="onboarding_first_name">Ton prénom</string>
+    <string name="onboarding_household">Tu cuisines pour</string>
+    <string name="onboarding_household_error">Un nombre entre %1$d et %2$d.</string>
+    <plurals name="onboarding_household_many">
+        <item quantity="one">%1$d personne</item>
+        <item quantity="many">%1$d personnes</item>
+        <item quantity="other">%1$d personnes</item>
+    </plurals>
+    <string name="onboarding_household_more">Plus</string>
+    <string name="onboarding_household_one">1 personne</string>
+    <string name="onboarding_household_unit">personnes</string>
+    <string name="onboarding_meals_per_day">Repas par jour</string>
     <string name="onboarding_start">C\'est parti</string>
     <string name="onboarding_text">Je te dis quoi manger chaque jour, selon ce que tu as et ce que tu as déjà mangé.</string>
     <string name="onboarding_title">Salut, moi c\'est Tiop</string>

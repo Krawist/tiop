@@ -11,9 +11,9 @@ data object OnboardingGraph
 @Serializable
 internal data object WelcomeRoute
 
-/** « Bienvenue », shown on first launch; [onCompleted] once the user starts. */
+/** « Bienvenue », shown on first launch; [onCompleted] once what the user filled in is saved. */
 fun NavGraphBuilder.onboardingGraph(onCompleted: () -> Unit) {
     navigation<OnboardingGraph>(startDestination = WelcomeRoute) {
-        composable<WelcomeRoute> { WelcomeScreen(onStart = onCompleted) }
+        composable<WelcomeRoute> { WelcomeRoute(onCompleted = onCompleted) }
     }
 }

@@ -188,3 +188,9 @@ one depending on the other.
   (`rememberHealthConnectRequest`); a refusal or a missing Health Connect leaves it off with a line. `connect-client`
   1.1.0 was added to the Kit's catalog. Left: sending the meals, once they are logged. The texts « Tiop envoie, il ne
   lit rien » stay true until TIO-42, which changes them.
+- [x] **TIO-02** — « Bienvenue » asks the first name, the meals per day and the household (`TiopSegmentedControl`;
+  « Plus » opens a `TiopEntrySheet`) and saves them before opening Aujourd'hui. Réglages « Toi »: Prénom, Repas par
+  jour, Personnes, Cuisine de base (`Cuisine` in `:core:engine`, a preference) and Santé et nutrition, through
+  `SettingsActions`. `TiopEntrySheet` is the one sheet to type a value; the number sheet of « Santé et nutrition »
+  uses it. New type `greeting` (Outfit 28). The mascot of the mockup comes with TIO-04. Réglages checked on the S23;
+  « Bienvenue » only in previews, to keep the phone's data.

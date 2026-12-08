@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="onboarding_first_name">Your first name</string>
+    <string name="onboarding_household">You cook for</string>
+    <string name="onboarding_household_error">A number between %1$d and %2$d.</string>
+    <plurals name="onboarding_household_many">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <string name="onboarding_household_more">More</string>
+    <string name="onboarding_household_one">1 person</string>
+    <string name="onboarding_household_unit">people</string>
+    <string name="onboarding_meals_per_day">Meals a day</string>
     <string name="onboarding_start">Let\'s go</string>
     <string name="onboarding_text">I tell you what to eat every day, from what you have and what you already ate.</string>
     <string name="onboarding_title">Hi, I am Tiop</string>

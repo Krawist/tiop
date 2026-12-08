@@ -3,6 +3,7 @@ package com.tiop.core.data.preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
@@ -174,6 +175,34 @@ internal class UserPreferencesRepositoryImplTest {
 
             // then
             style shouldBe TiopStyle.Classic
+        }
+    }
+
+    @Nested
+    inner class BaseCuisinePreference {
+        @Test
+        fun `should be cameroonian until changed`() = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+
+            // when
+            val cuisine = repository.baseCuisine.first()
+
+            // then
+            cuisine shouldBe Cuisine.Cameroonian
+        }
+
+        @ParameterizedTest
+        @EnumSource(Cuisine::class)
+        fun `should give back the saved cuisine`(cuisine: Cuisine) = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+
+            // when
+            repository.setBaseCuisine(cuisine)
+
+            // then
+            repository.baseCuisine.first() shouldBe cuisine
         }
     }
 }

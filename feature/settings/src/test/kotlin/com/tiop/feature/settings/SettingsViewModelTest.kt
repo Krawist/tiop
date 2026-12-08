@@ -2,7 +2,10 @@ package com.tiop.feature.settings
 
 import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
+import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
+import io.kotest.matchers.booleans.shouldBeFalse
+import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -18,6 +21,7 @@ import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
+import org.junit.jupiter.params.provider.ValueSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class SettingsViewModelTest {
@@ -63,6 +67,66 @@ internal class SettingsViewModelTest {
 
             // then
             preferences.style.value shouldBe TiopStyle.Glass
+        }
+    }
+
+    @Nested
+    inner class SaveHouseholdSize {
+        @Test
+        fun `should save a number of people`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+
+            // when
+            val saved = viewModel.saveHouseholdSize("3")
+
+            // then
+            saved.shouldBeTrue()
+            preferences.householdSize.value shouldBe 3
+        }
+
+        @ParameterizedTest
+        @ValueSource(strings = ["0", "21", "deux"])
+        fun `should refuse what is not a number of people`(text: String) = runTest {
+            // given
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+
+            // when
+            val saved = viewModel.saveHouseholdSize(text)
+
+            // then
+            saved.shouldBeFalse()
+            preferences.householdSize.value shouldBe 1
+        }
+    }
+
+    @Nested
+    inner class SaveFirstName {
+        @Test
+        fun `should save the first name without its spaces`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+
+            // when
+            viewModel.saveFirstName(" Krawist ")
+
+            // then
+            preferences.firstName.value shouldBe "Krawist"
+        }
+    }
+
+    @Nested
+    inner class OnBaseCuisineSelected {
+        @Test
+        fun `should save the base cuisine`() = runTest {
+            // given
+            val viewModel = SettingsViewModel(preferences = preferences, profiles = profiles)
+
+            // when
+            viewModel.onBaseCuisineSelected(Cuisine.WestAfrican)
+
+            // then
+            preferences.baseCuisine.value shouldBe Cuisine.WestAfrican
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.tiop.core.data.preferences
 
+import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -9,6 +10,8 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
     override val firstName = MutableStateFlow<String?>(null)
     override val mealsPerDay = MutableStateFlow(1)
     override val householdSize = MutableStateFlow(1)
+    override val baseCuisine = MutableStateFlow(Cuisine.Cameroonian)
+
     override val style = MutableStateFlow(TiopStyle.Classic)
 
     override suspend fun setOnboardingCompleted() {
@@ -25,6 +28,10 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
 
     override suspend fun setHouseholdSize(householdSize: Int) {
         this.householdSize.value = householdSize
+    }
+
+    override suspend fun setBaseCuisine(cuisine: Cuisine) {
+        baseCuisine.value = cuisine
     }
 
     override suspend fun setStyle(style: TiopStyle) {
