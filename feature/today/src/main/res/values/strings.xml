@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="meal_notification_ok">Ok</string>
+    <string name="meal_notification_title">Et si tu mangeais %1$s ?</string>
+    <string name="morning_bought">Déjà acheté</string>
+    <string name="morning_leftovers">Des restes</string>
+    <string name="morning_no">Non</string>
+    <string name="morning_notification_text">Dis-le à Tiop, il ne te proposera pas un plat pour rien.</string>
+    <string name="morning_someone_cooks">Quelqu\'un cuisine</string>
+    <string name="morning_text">Rien n\'est noté pour aujourd\'hui. Je demande pour ne pas te proposer un plat pour rien.</string>
+    <string name="morning_title">Il y a quelque chose à manger aujourd\'hui ?</string>
+    <string name="morning_what">Si oui, c\'est quoi ?</string>
+    <string name="morning_yes">Oui</string>
+    <string name="reminder_channel">Rappels</string>
     <string name="today_ask_label">Ou dis-moi ce que tu as</string>
     <string name="today_ask_placeholder">thon, œufs, plantain, 25 min</string>
     <string name="today_cook">Ok, je cuisine</string>

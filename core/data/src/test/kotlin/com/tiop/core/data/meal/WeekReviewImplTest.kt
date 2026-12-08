@@ -30,8 +30,8 @@ internal class WeekReviewImplTest {
         meals = meals,
         dishes = dishes,
         ingredients = ingredients,
-        balance = BalanceRulesImpl(),
-        judges = WeekJudges(week = WeekJudgeImpl(), rhythm = RhythmRulesImpl()),
+        answers = FakeMorningAnswerRepository(),
+        judges = WeekJudges(balance = BalanceRulesImpl(), week = WeekJudgeImpl(), rhythm = RhythmRulesImpl()),
         clock = Clock.fixed(Instant.parse("2026-12-08T18:00:00Z"), ZoneOffset.UTC),
     )
 

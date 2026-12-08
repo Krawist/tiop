@@ -1,5 +1,6 @@
 package com.tiop.feature.today
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -23,13 +24,21 @@ internal fun suggestionMeta(dish: SuggestedDish): String = when (dish.kind) {
  * sentences, which a model can write better once a key is set.
  */
 @Composable
-internal fun reasonSentence(reason: SuggestionReason, daysSinceGreen: Int?): String = when (reason) {
-    SuggestionReason.Leftover -> stringResource(R.string.today_reason_leftover)
-    SuggestionReason.Greens -> daysSinceGreen?.let { stringResource(R.string.today_reason_greens, it) }
-        ?: stringResource(R.string.today_reason_greens_none)
-    SuggestionReason.Protein -> stringResource(R.string.today_reason_protein)
-    SuggestionReason.Quick -> stringResource(R.string.today_reason_quick)
-    SuggestionReason.Variety -> stringResource(R.string.today_reason_variety)
+internal fun reasonSentence(reason: SuggestionReason, daysSinceGreen: Int?): String =
+    stringResource(reasonSentenceOf(reason, daysSinceGreen), daysSinceGreen ?: 0)
+
+/**
+ * Returns the text of the sentence that says why Tiop suggests a dish for the [reason]; the one of green vegetables
+ * names the [daysSinceGreen] when they are known.
+ */
+@StringRes
+internal fun reasonSentenceOf(reason: SuggestionReason, daysSinceGreen: Int?): Int = when (reason) {
+    SuggestionReason.Leftover -> R.string.today_reason_leftover
+    SuggestionReason.Greens ->
+        if (daysSinceGreen != null) R.string.today_reason_greens else R.string.today_reason_greens_none
+    SuggestionReason.Protein -> R.string.today_reason_protein
+    SuggestionReason.Quick -> R.string.today_reason_quick
+    SuggestionReason.Variety -> R.string.today_reason_variety
 }
 
 /** Returns the tag of an alternative of [reason], with its tone. */

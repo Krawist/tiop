@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.tiop.feature.settings.exclusions.ExclusionsRoute as ExclusionsScreenRoute
 import com.tiop.feature.settings.health.HealthRoute
+import com.tiop.feature.settings.reminders.RemindersRoute as RemindersScreenRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -20,6 +21,9 @@ internal data object HealthRoute
 @Serializable
 internal data object ExclusionsRoute
 
+@Serializable
+internal data object RemindersRoute
+
 /** Opens Réglages. */
 fun NavController.navigateToSettings() = navigate(SettingsGraph)
 
@@ -31,11 +35,15 @@ fun NavGraphBuilder.settingsGraph(navController: NavController) {
     navigation<SettingsGraph>(startDestination = SettingsRoute) {
         composable<SettingsRoute> {
             SettingsRoute(
-                onBack = { navController.popBackStack() },
-                onOpenHealth = { navController.navigate(HealthRoute) },
-                onOpenExclusions = { navController.navigate(ExclusionsRoute) },
+                links = SettingsLinks(
+                    onBack = { navController.popBackStack() },
+                    onOpenHealth = { navController.navigate(HealthRoute) },
+                    onOpenExclusions = { navController.navigate(ExclusionsRoute) },
+                    onOpenReminders = { navController.navigate(RemindersRoute) },
+                ),
             )
         }
+        composable<RemindersRoute> { RemindersScreenRoute(onBack = { navController.popBackStack() }) }
         composable<ExclusionsRoute> { ExclusionsScreenRoute(onBack = { navController.popBackStack() }) }
         composable<HealthRoute> { HealthRoute(onBack = { navController.popBackStack() }) }
     }

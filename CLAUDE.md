@@ -392,3 +392,15 @@ one depending on the other.
   explains fibre, salt, sugars and the minerals too) and « Où en trouver » (`NutrientSources` in `:core:engine`: the
   five ingredients of the catalogue richest per usual portion, from `NutrientDetailsReader` in `:core:data`).
   Checked on the S23.
+- [x] **TIO-26** — reminders: `MorningAnswer` (Room version 6, `morning_answers`, `MorningAnswerRepository`) feeds the
+  rhythm (`RhythmRules.statsOf(meals, answers, …)`: a day without a main meal counts as its answer said).
+  `ReminderRules` in `:core:engine`: ask in the morning only when no meal and no answer today, no whole leftover
+  still good, and the weekday's rhythm not nearly certain (four days or more, 90 % one way); suggest half an hour
+  before the middle time of a week of main meals, 13:30 until then. `ReminderSettingsRepository` (7:45, meal time
+  set or learned) and the page « Rappels » in Réglages. In `:feature:today` (`reminder/`): `MorningWorker` and
+  `MealWorker` (one-time WorkManager jobs, each scheduling the next by `ReminderScheduler`, started by
+  `TiopApplication`), `ReminderNotifications` (« Oui » opens « Question du matin », « Non » is saved by
+  `MorningAnswerReceiver`; « Ok » opens the recipe or « Enregistrer un repas »), `ReminderTarget` read by
+  `MainActivity`. « Question du matin » (`morning/`). The notification permission is asked at the end of
+  « Bienvenue » (`rememberNotificationRequest` in `:core:design`, shared with the cooking timer). Not yet checked on
+  the phone (`docs/blockers.md`).

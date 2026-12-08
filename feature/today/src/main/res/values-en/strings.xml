@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="meal_notification_ok">Ok</string>
+    <string name="meal_notification_title">How about %1$s?</string>
+    <string name="morning_bought">Already bought</string>
+    <string name="morning_leftovers">Leftovers</string>
+    <string name="morning_no">No</string>
+    <string name="morning_notification_text">Tell Tiop, and it will not suggest a dish for nothing.</string>
+    <string name="morning_someone_cooks">Someone cooks</string>
+    <string name="morning_text">Nothing is noted for today. I ask so as not to suggest a dish for nothing.</string>
+    <string name="morning_title">Is there something to eat today?</string>
+    <string name="morning_what">If yes, what is it?</string>
+    <string name="morning_yes">Yes</string>
+    <string name="reminder_channel">Reminders</string>
     <string name="today_ask_label">Or tell me what you have</string>
     <string name="today_ask_placeholder">tuna, eggs, plantain, 25 min</string>
     <string name="today_cook">Ok, I\'ll cook</string>

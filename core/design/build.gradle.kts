@@ -14,5 +14,7 @@ dependencies {
     api(projects.core.engine)
     // Photos of the dishes, loaded from their URL.
     implementation(libs.coil.compose)
+    // The notification permission, asked from the screens.
+    implementation(libs.androidx.activity.compose)
     implementation(libs.coil.network.okhttp)
 }

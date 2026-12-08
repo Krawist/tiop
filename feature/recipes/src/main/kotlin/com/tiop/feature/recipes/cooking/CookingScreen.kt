@@ -1,11 +1,6 @@
 package com.tiop.feature.recipes.cooking
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +21,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -34,7 +28,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -49,6 +42,7 @@ import com.tiop.core.design.component.TiopTimerRing
 import com.tiop.core.design.component.clockText
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
+import com.tiop.core.design.permission.rememberNotificationRequest
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -69,7 +63,7 @@ internal fun CookingRoute(onLeave: () -> Unit, onFinished: () -> Unit, viewModel
     KeepScreenOn()
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onScreenHidden() }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onScreenShown() }
-    val startTimer = rememberTimerStart(onStart = viewModel::onStartTimer)
+    val startTimer = rememberNotificationRequest(then = viewModel::onStartTimer)
     CookingScreen(
         state = state,
         actions = CookingActions(
@@ -92,26 +86,6 @@ private fun KeepScreenOn() {
     DisposableEffect(view) {
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
-    }
-}
-
-/**
- * Returns what starts the timer: [onStart], after asking once for the notifications that ring it outside the app.
- * The timer starts whatever the answer: refused, it rings on the screen only.
- */
-@Composable
-private fun rememberTimerStart(onStart: () -> Unit): () -> Unit {
-    val context = LocalContext.current
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onStart() }
-    return {
-        val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
-        if (granted || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            onStart()
-        } else {
-            launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
     }
 }
 

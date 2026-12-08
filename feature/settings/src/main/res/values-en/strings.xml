@@ -77,6 +77,15 @@
     <string name="health_zone_max">Maximum</string>
     <string name="health_zone_min">Minimum</string>
     <string name="health_zone_reset">Back to Auto</string>
+    <string name="reminders_error">Write a time, such as 7:45 or 13:30.</string>
+    <string name="reminders_learned">Auto</string>
+    <string name="reminders_meal">Suggestion before the meal</string>
+    <string name="reminders_meal_sheet">Suggestion before the meal (empty: automatic)</string>
+    <string name="reminders_meal_subtitle">The dish of the day, if nothing is eaten yet</string>
+    <string name="reminders_morning">Morning question</string>
+    <string name="reminders_morning_subtitle">Only when nothing is planned for the day</string>
+    <string name="reminders_note">In automatic, Tiop suggests half an hour before the time you usually eat, 13:30 at first.</string>
+    <string name="reminders_title">Reminders</string>
     <string name="settings_ai">Artificial intelligence</string>
     <string name="settings_ai_claude_model">Claude model</string>
     <string name="settings_ai_claude_use">Suggests your dishes, reads your recipes, photos and what you dictate.</string>
@@ -109,6 +118,8 @@
     <string name="settings_household_error">A number between %1$d and %2$d.</string>
     <string name="settings_links">Links</string>
     <string name="settings_meals_per_day">Meals a day</string>
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_reminders_times">Reminder times</string>
     <string name="settings_samsung_health_off">Off</string>
     <string name="settings_samsung_health_on">Meals sent</string>
     <string name="settings_style">Display style</string>

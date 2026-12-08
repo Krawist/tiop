@@ -3,6 +3,7 @@ package com.tiop
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +41,8 @@ import com.tiop.feature.settings.navigateToHealthSettings
 import com.tiop.feature.settings.navigateToSettings
 import com.tiop.feature.settings.settingsGraph
 import com.tiop.feature.today.TodayGraph
+import com.tiop.feature.today.navigateToMorning
+import com.tiop.feature.today.reminder.ReminderTarget
 import com.tiop.feature.today.todayGraph
 import io.github.krawist.design.component.AnimatedPresence
 import io.github.krawist.design.glass.GlassScreen
@@ -49,9 +52,36 @@ import io.github.krawist.design.glass.GlassScreen
  * while the preferences load, for a few milliseconds: the window shows the flour background.
  */
 @Composable
-internal fun TiopApp(uiState: MainUiState, onOnboardingCompleted: () -> Unit) {
+internal fun TiopApp(
+    uiState: MainUiState,
+    onOnboardingCompleted: () -> Unit,
+    reminderTarget: ReminderTarget?,
+    onReminderOpened: () -> Unit,
+) {
     if (uiState is MainUiState.Ready) {
-        TiopNavHost(onboardingCompleted = uiState.onboardingCompleted, onOnboardingCompleted = onOnboardingCompleted)
+        val navController = rememberNavController()
+        TiopNavHost(
+            onboardingCompleted = uiState.onboardingCompleted,
+            onOnboardingCompleted = onOnboardingCompleted,
+            navController = navController,
+        )
+        // A reminder opens its screen once Tiop is set up; « Bienvenue » comes first otherwise.
+        LaunchedEffect(reminderTarget) {
+            if (reminderTarget != null && uiState.onboardingCompleted) {
+                navController.openReminder(reminderTarget)
+                onReminderOpened()
+            }
+        }
+    }
+}
+
+/** Opens the screen a reminder notification asks for: the morning question, today, a recipe or a meal to log. */
+private fun NavHostController.openReminder(target: ReminderTarget) {
+    when (target) {
+        ReminderTarget.Morning -> navigateToMorning()
+        ReminderTarget.Today -> navigate(TodayGraph) { popUpTo(graph.id) { inclusive = true } }
+        is ReminderTarget.Recipe -> navigateToRecipe(target.dishId)
+        ReminderTarget.LogMeal -> navigateToLogMeal()
     }
 }
 
@@ -62,7 +92,7 @@ private val TabRoutes = listOf(TodayGraph, RecipesGraph, PlacesGraph, HistoryGra
 private fun TiopNavHost(
     onboardingCompleted: Boolean,
     onOnboardingCompleted: () -> Unit,
-    navController: NavHostController = rememberNavController(),
+    navController: NavHostController,
 ) {
     // Chosen once: a new start destination would rebuild the graph under the back stack when the onboarding completes.
     val startDestination = remember { if (onboardingCompleted) TodayGraph else OnboardingGraph }
@@ -96,6 +126,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
         },
     )
     todayGraph(
+        navController = navController,
         onOpenSettings = { navController.navigateToSettings() },
         onCook = { navController.navigateToRecipe(it) },
         onLogMeal = { navController.navigateToLogMeal() },

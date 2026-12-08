@@ -2,7 +2,6 @@ package com.tiop.core.data.meal
 
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.IngredientRepository
-import com.tiop.core.engine.week.BalanceRules
 import com.tiop.core.engine.week.JudgedMeal
 import com.tiop.core.engine.week.MealBalance
 import com.tiop.core.engine.week.RhythmStat
@@ -12,6 +11,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 // The week is judged on four weeks of meals (the last green vegetables may be older than a week); the rhythm on eight.
@@ -24,7 +24,7 @@ internal class WeekReviewImpl @Inject constructor(
     private val meals: MealRepository,
     private val dishes: DishRepository,
     private val ingredients: IngredientRepository,
-    private val balance: BalanceRules,
+    private val answers: MorningAnswerRepository,
     private val judges: WeekJudges,
     private val clock: Clock,
 ) : WeekReview {
@@ -51,15 +51,19 @@ internal class WeekReviewImpl @Inject constructor(
         val recipe = dishes.getRecipe(dishId)
         val lines = recipe?.ingredients.orEmpty()
         val known = ingredients.getAll(lines.mapNotNull { it.ingredientId }).associateBy { it.id }
-        return balance.balanceOf(lines = lines, ingredients = known)
+        return judges.balance.balanceOf(lines = lines, ingredients = known)
     }
 
     override val state: Flow<WeekState>
         get() = judgedMeals(STATE_DAYS).map { judges.week.stateOf(meals = it, today = LocalDate.now(clock)) }
 
     override val rhythm: Flow<List<RhythmStat>>
-        get() = judgedMeals(RHYTHM_WEEKS * DAYS_PER_WEEK + 1).map {
-            judges.rhythm.statsOf(meals = it, today = LocalDate.now(clock), weeks = RHYTHM_WEEKS)
+        get() {
+            val today = LocalDate.now(clock)
+            val answered = answers.answersBetween(from = today.minusDays(RHYTHM_WEEKS * DAYS_PER_WEEK), to = today)
+            return combine(judgedMeals(RHYTHM_WEEKS * DAYS_PER_WEEK + 1), answered) { judged, said ->
+                judges.rhythm.statsOf(meals = judged, answers = said, today = today, weeks = RHYTHM_WEEKS)
+            }
         }
 
     private companion object {

@@ -8,6 +8,7 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import com.tiop.core.data.food.FoodTableImport
 import com.tiop.core.design.image.tiopImageLoader
+import com.tiop.feature.today.reminder.ReminderScheduler
 import dagger.hilt.android.HiltAndroidApp
 import io.github.krawist.design.glass.supportsGlassBlur
 import javax.inject.Inject
@@ -19,6 +20,9 @@ internal class TiopApplication :
     SingletonImageLoader.Factory {
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
+
+    @Inject
+    lateinit var reminders: ReminderScheduler
 
     /** Whether glass surfaces blur, chosen once per process, never per frame or per screen. */
     val glassBlur: Boolean by lazy { supportsGlassBlur() }
@@ -33,5 +37,6 @@ internal class TiopApplication :
     override fun onCreate() {
         super.onCreate()
         FoodTableImport.schedule(this)
+        reminders.start()
     }
 }

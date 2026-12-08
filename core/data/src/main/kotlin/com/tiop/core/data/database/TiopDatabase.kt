@@ -9,6 +9,7 @@ import com.tiop.core.data.database.dao.ExclusionDao
 import com.tiop.core.data.database.dao.IngredientDao
 import com.tiop.core.data.database.dao.LeftoverDao
 import com.tiop.core.data.database.dao.MealDao
+import com.tiop.core.data.database.dao.MorningAnswerDao
 import com.tiop.core.data.database.dao.NutritionProfileDao
 import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
@@ -18,6 +19,7 @@ import com.tiop.core.data.database.entity.IngredientAliasEntity
 import com.tiop.core.data.database.entity.IngredientEntity
 import com.tiop.core.data.database.entity.LeftoverEntity
 import com.tiop.core.data.database.entity.MealLogEntity
+import com.tiop.core.data.database.entity.MorningAnswerEntity
 import com.tiop.core.data.database.entity.NutrientZoneOverrideEntity
 import com.tiop.core.data.database.entity.NutritionProfileEntity
 import com.tiop.core.data.database.entity.RecipeOriginEntity
@@ -36,13 +38,15 @@ import com.tiop.core.data.database.entity.RecipeOriginEntity
         ExclusionEntity::class,
         MealLogEntity::class,
         LeftoverEntity::class,
+        MorningAnswerEntity::class,
     ],
-    version = 5,
+    version = 6,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
         AutoMigration(from = 3, to = 4),
         AutoMigration(from = 4, to = 5),
+        AutoMigration(from = 5, to = 6),
     ],
 )
 @TypeConverters(DatabaseConverters::class)
@@ -58,4 +62,6 @@ internal abstract class TiopDatabase : RoomDatabase() {
     abstract fun mealDao(): MealDao
 
     abstract fun leftoverDao(): LeftoverDao
+
+    abstract fun morningAnswerDao(): MorningAnswerDao
 }

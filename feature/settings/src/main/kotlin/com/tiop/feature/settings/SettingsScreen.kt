@@ -47,33 +47,21 @@ private val MealsPerDayChoices = 1..3
 
 /** « Réglages » with the state of its [viewModel]. */
 @Composable
-internal fun SettingsRoute(
-    onBack: () -> Unit,
-    onOpenHealth: () -> Unit,
-    onOpenExclusions: () -> Unit,
-    viewModel: SettingsViewModel = hiltViewModel(),
-) {
+internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    SettingsScreen(
-        uiState = uiState,
-        actions = viewModel,
-        onBack = onBack,
-        onOpenHealth = onOpenHealth,
-        onOpenExclusions = onOpenExclusions,
-    )
+    SettingsScreen(uiState = uiState, actions = viewModel, links = links)
 }
 
 /**
  * « Réglages »: « Toi » with the first name, the meals per day, the household, the base cuisine and « Santé et
- * nutrition », « Affichage » with the display style, and « Liens » with the state of Samsung Health.
+ * nutrition », « Affichage » with the display style, « Rappels », and « Liens » with the state of Samsung Health; [links]
+ * open the pages.
  */
 @Composable
 internal fun SettingsScreen(
     uiState: SettingsUiState,
     actions: SettingsActions,
-    onBack: () -> Unit,
-    onOpenHealth: () -> Unit,
-    onOpenExclusions: () -> Unit,
+    links: SettingsLinks,
     modifier: Modifier = Modifier,
 ) {
     var sheet by rememberSaveable { mutableStateOf<SettingsSheet?>(null) }
@@ -88,13 +76,13 @@ internal fun SettingsScreen(
         TiopTopBar(
             title = stringResource(R.string.settings_title),
             backLabel = stringResource(R.string.settings_back),
-            onBack = onBack,
+            onBack = links.onBack,
         )
         YouSection(
             uiState = uiState,
             onOpen = { sheet = it },
-            onOpenHealth = onOpenHealth,
-            onOpenExclusions = onOpenExclusions,
+            onOpenHealth = links.onOpenHealth,
+            onOpenExclusions = links.onOpenExclusions,
         )
         TiopSection(title = stringResource(R.string.settings_display)) {
             TiopCard {
@@ -106,8 +94,17 @@ internal fun SettingsScreen(
                 )
             }
         }
+        TiopSection(title = stringResource(R.string.settings_reminders)) {
+            TiopCard {
+                TiopListRow(
+                    label = stringResource(R.string.settings_reminders_times),
+                    last = true,
+                    onClick = links.onOpenReminders,
+                )
+            }
+        }
         uiState.ai?.let { ai -> AiSection(ai = ai, onOpen = { sheet = it }) }
-        LinksSection(profile = uiState.profile, onOpenHealth = onOpenHealth)
+        LinksSection(profile = uiState.profile, onOpenHealth = links.onOpenHealth)
     }
     sheet?.let { SettingsSheetContent(sheet = it, uiState = uiState, actions = actions, onDismiss = { sheet = null }) }
 }
@@ -311,9 +308,7 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                     ),
                 ),
                 actions = PreviewActions,
-                onBack = {},
-                onOpenHealth = {},
-                onOpenExclusions = {},
+                links = SettingsLinks(onBack = {}, onOpenHealth = {}, onOpenExclusions = {}, onOpenReminders = {}),
             )
         }
     }

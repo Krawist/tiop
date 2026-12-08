@@ -36,6 +36,7 @@ import com.tiop.core.design.component.TiopPrimaryButton
 import com.tiop.core.design.component.TiopSegmentedControl
 import com.tiop.core.design.component.TiopTextField
 import com.tiop.core.design.mascot.TiopMascot
+import com.tiop.core.design.permission.rememberNotificationRequest
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Mood
@@ -57,7 +58,8 @@ internal fun WelcomeRoute(onCompleted: () -> Unit, viewModel: WelcomeViewModel =
         onMealsPerDaySelected = viewModel::onMealsPerDaySelected,
         onHouseholdSizeSelected = viewModel::onHouseholdSizeSelected,
         onLargeHouseholdEntered = viewModel::onLargeHouseholdEntered,
-        onStart = { viewModel.onStart(onSaved = onCompleted) },
+        // The notifications are asked last, for the morning question and the suggestion before the meal.
+        onStart = rememberNotificationRequest(then = { viewModel.onStart(onSaved = onCompleted) }),
     )
 }
 
