@@ -15,20 +15,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
+import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 
 /**
- * Temporary screen, used until a feature has its real screens: its [title] and a [subtitle] in the centre, and an
- * optional [action] under them. Transparent: the app draws the background behind it.
+ * Temporary screen, used until a feature has its real screens: the mascot in the [mood], its [title] and a [subtitle]
+ * in the centre, and an optional [action] under them. Transparent: the app draws the background behind it.
  */
 @Composable
 fun PlaceholderScreen(
     title: String,
     subtitle: String,
     modifier: Modifier = Modifier,
+    mood: Mood = Mood.Suggestion,
     action: @Composable () -> Unit = {},
 ) {
     Column(
@@ -39,6 +42,7 @@ fun PlaceholderScreen(
         verticalArrangement = Arrangement.spacedBy(TiopSpacing.space3, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        TiopMascot(mood = mood, contentDescription = null)
         Text(
             text = title,
             style = TiopTheme.type.title,

@@ -35,8 +35,10 @@ import com.tiop.core.design.component.TiopEntrySheet
 import com.tiop.core.design.component.TiopPrimaryButton
 import com.tiop.core.design.component.TiopSegmentedControl
 import com.tiop.core.design.component.TiopTextField
+import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
+import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 
@@ -127,7 +129,7 @@ internal fun WelcomeScreen(
     }
 }
 
-/** Draws Tiop's greeting and what it does. */
+/** Draws Tiop, the pot in its identity colour, its greeting and what it does. */
 @Composable
 private fun Introduction() {
     Column(
@@ -135,6 +137,7 @@ private fun Introduction() {
         verticalArrangement = Arrangement.spacedBy(TiopSpacing.space4),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        TiopMascot(mood = Mood.Neutral)
         Text(
             text = stringResource(R.string.onboarding_title),
             style = TiopTheme.type.greeting,

@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="entry_save">Save</string>
+    <string name="greeting">Hello</string>
+    <string name="greeting_named">Hello %1$s</string>
     <string name="health_sync_sent">Sent to Samsung Health at %1$s</string>
     <string name="health_sync_subtitle">Through Health Connect. Tiop sends, it reads nothing.</string>
     <string name="health_sync_title">Send my meals</string>
+    <string name="mascot_alert">Tiop raises an eyebrow: something is missing this week</string>
+    <string name="mascot_balanced">Tiop smiles: your week is going well</string>
+    <string name="mascot_neutral">Tiop, the cooking pot</string>
+    <string name="mascot_rest">Tiop is asleep: it is a day of rest</string>
+    <string name="mascot_suggestion">Tiop looks up: it is looking for an idea</string>
     <string name="nutrient_info_margin">Estimated from the ingredients and your portion. Allow a margin of about 20 %.</string>
     <string name="nutrient_info_need">Your need</string>
     <string name="nutrient_info_purpose">What it is for</string>

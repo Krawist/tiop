@@ -203,3 +203,8 @@ one depending on the other.
 - [x] **TIO-10** — `RecipeSource` (`crawl` as a `Flow`, `search`, `fetch`, `random`), `RawRecipe` and `RawIngredient` in
   `:core:engine` (`source/`); the normalized shape is `Recipe` (TIO-03), and an unmatched line keeps its text with no
   ingredient. `:core:engine` now exposes kotlinx-coroutines for `Flow`.
+- [x] **TIO-04** — `TiopMascot(mood)` in `:core:design` (`mascot/`), drawn on a Canvas with the coordinates of the logo
+  artifact (120 units): terracotta without a mood, leaf, plantain (eyes up), tomato (eyebrow raised) and indigo
+  (asleep). The eyes blink and drift each on its own, still under reduced motion (`TiopMotion.reduced`). Also
+  `TiopGreeting` and `TiopSpeech`. The mascot is on « Bienvenue » and the placeholder screens. Left for TIO-23: the
+  mood of the day from the week.
