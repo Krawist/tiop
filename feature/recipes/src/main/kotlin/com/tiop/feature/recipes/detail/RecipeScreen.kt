@@ -25,6 +25,7 @@ import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
+import com.tiop.core.engine.model.DishStep
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientStatus
 import com.tiop.core.engine.model.NutrientZone
@@ -34,16 +35,19 @@ import com.tiop.core.engine.normalize.ScaledLine
 import com.tiop.feature.recipes.R
 import io.github.krawist.design.glass.GlassScreen
 
-/** The page of one recipe with its view model; [onCook] starts the cooking of the dish. */
+/**
+ * The page of one recipe with its view model; [onCook] starts the cooking of the dish with the factor of its
+ * quantities.
+ */
 @Composable
-internal fun RecipeRoute(onBack: () -> Unit, onCook: () -> Unit, viewModel: RecipeViewModel = hiltViewModel()) {
+internal fun RecipeRoute(onBack: () -> Unit, onCook: (Double) -> Unit, viewModel: RecipeViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     RecipeScreen(
         state = state,
         onBack = onBack,
         onFewerPeople = viewModel::onFewerPeople,
         onMorePeople = viewModel::onMorePeople,
-        onCook = onCook,
+        onCook = { (state as? RecipeUiState.Shown)?.let { onCook(it.detail.lineFactor) } },
     )
 }
 
@@ -99,7 +103,7 @@ internal fun RecipeScreen(
                 }
                 if (detail.steps.isNotEmpty()) {
                     item(key = "steps-title") { SectionLabel(text = stringResource(R.string.recipe_steps)) }
-                    item(key = "steps") { TiopStepList(steps = detail.steps) }
+                    item(key = "steps") { TiopStepList(steps = detail.steps.map { it.text }) }
                 }
                 item(key = "source") { RecipeSource(detail = detail) }
                 item(key = "start") {
@@ -129,12 +133,16 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                         videoUrl = "https://example.com",
                         kept = listOf("Piment"),
                         people = 1,
+                        lineFactor = 1.0,
                         lines = listOf(
                             ScaledLine(name = "Spaghettis", amount = "100 g"),
                             ScaledLine(name = "Thon en boîte", amount = "1 boîte"),
                             ScaledLine(name = "Sel", amount = null),
                         ),
-                        steps = listOf("Fais cuire les spaghettis dans l'eau salée.", "Sers chaud."),
+                        steps = listOf(
+                            DishStep(text = "Fais cuire les spaghettis dans l'eau salée.", durationSeconds = null),
+                            DishStep(text = "Sers chaud.", durationSeconds = null),
+                        ),
                         nutrition = PortionNutrition(
                             amounts = mapOf(Nutrient.Energy to PREVIEW_ENERGY, Nutrient.Protein to PREVIEW_PROTEIN),
                             zones = mapOf(Nutrient.Energy to NutrientZone(min = 2_250.0, max = 2_750.0)),

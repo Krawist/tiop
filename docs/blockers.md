@@ -30,10 +30,18 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - **Chip of the base cuisine (TIO-17).** The ticket lists a chip for the base cuisine (« Camerounais »). It is left
   out for now: the app does not sort dishes by cuisine, and the catalogue gives an area to few of them. It can come
   back with TIO-43.
+- **Lint and a « % » in a text (TIO-37).** `lintDebug` reports `goal_gain_muscle_effect` (« 10 % ») as a bad format
+  string. The text is never formatted, so it shows well; `formatted="false"` on it would silence lint. Lint is not
+  in the required checks.
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 
 ## Phone checks waiting
+
+- TIO-19: the cooking timer outside the app. It needs « Autoriser » on the notification prompt, shown the first time a
+  timer starts. Then start a timer, leave the app: a notification counts down, and « C'est prêt ! » rings at the end.
+  On Android 14 exact alarms are off by default, so the ring may come a little late unless « Alarmes et rappels » is
+  allowed for Tiop in the system settings; a link to that setting could be added if it matters.
 
 - TIO-15: the first launch after the update imports the catalogue (about 700 recipes) after the food table. Check
   the time it takes on the S23 and that the user's data stays.

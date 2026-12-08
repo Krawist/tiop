@@ -17,7 +17,11 @@ internal class LineScalerImplTest {
         @CsvSource(
             delimiterString = "=>",
             value = [
-                "2 pounds cocoyam leaves => 0.25 => ½ pounds",
+                "2 pounds cocoyam leaves => 0.25 => ½ pound",
+                "2 cans tuna => 0.5 => 1 can",
+                "1 cup rice => 3 => 3 cups",
+                "1 pinch salt => 4 => 4 pinches",
+                "2 cuillères à soupe d'huile => 0.5 => 1 cuillère à soupe",
                 "2 onions, chopped => 0.25 => ½",
                 "1 can tuna => 1 => 1 can",
                 "3 tablespoons palm oil => 0.5 => 1 ½ tablespoons",

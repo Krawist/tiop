@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="cooking_channel_countdown">Minuteur en cours</string>
+    <string name="cooking_channel_ring">Fin du minuteur</string>
+    <string name="cooking_close">Quitter la cuisson</string>
+    <string name="cooking_done">J\'ai fini</string>
+    <string name="cooking_missing">Cette recette n\'a pas d\'étapes.</string>
+    <string name="cooking_next">Suivant</string>
+    <string name="cooking_pause">Pause</string>
+    <string name="cooking_previous">Précédent</string>
+    <string name="cooking_resume">Reprendre</string>
+    <string name="cooking_start_timer">Lancer le minuteur</string>
+    <string name="cooking_step">Étape %1$d sur %2$d</string>
+    <string name="cooking_timer_description">Minuteur : %1$s restantes</string>
+    <string name="cooking_timer_done">C\'est prêt !</string>
+    <string name="cooking_timer_running">Le minuteur tourne</string>
+    <string name="cooking_total">sur %1$s</string>
     <string name="recipe_back">Retour</string>
     <string name="recipe_credit">Recette : %1$s</string>
     <string name="recipe_credit_licence">Recette : %1$s · %2$s</string>

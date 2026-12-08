@@ -46,8 +46,9 @@ internal class RecipeRulesImpl @Inject constructor(
             videoUrl = recipe.dish.videoUrl,
             kept = emptyList(),
             people = household.people,
+            lineFactor = factor,
             lines = recipe.ingredients.map { scaler.scale(text = it.text, factor = factor) },
-            steps = recipe.steps.map { it.text },
+            steps = recipe.steps,
             nutrition = nutrition.nutritionOf(
                 recipe = recipe,
                 ingredients = ingredients,

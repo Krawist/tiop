@@ -6,6 +6,8 @@ import com.tiop.core.engine.meal.PortionRules
 import com.tiop.core.engine.meal.PortionRulesImpl
 import com.tiop.core.engine.normalize.LineScaler
 import com.tiop.core.engine.normalize.LineScalerImpl
+import com.tiop.core.engine.normalize.StepIngredients
+import com.tiop.core.engine.normalize.StepIngredientsImpl
 import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.DishNutrition
@@ -38,4 +40,7 @@ internal interface EngineModule {
 
     @Binds
     fun bindLineScaler(impl: LineScalerImpl): LineScaler
+
+    @Binds
+    fun bindStepIngredients(impl: StepIngredientsImpl): StepIngredients
 }

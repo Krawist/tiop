@@ -1,5 +1,7 @@
 package com.tiop.feature.recipes.di
 
+import com.tiop.feature.recipes.cooking.CookingTimerAlarm
+import com.tiop.feature.recipes.cooking.CookingTimerAlarmImpl
 import com.tiop.feature.recipes.detail.PortionNutritionRules
 import com.tiop.feature.recipes.detail.PortionNutritionRulesImpl
 import com.tiop.feature.recipes.detail.RecipeRules
@@ -14,6 +16,9 @@ import dagger.hilt.components.SingletonComponent
 internal interface RecipesModule {
     @Binds
     fun bindRecipeRules(impl: RecipeRulesImpl): RecipeRules
+
+    @Binds
+    fun bindCookingTimerAlarm(impl: CookingTimerAlarmImpl): CookingTimerAlarm
 
     @Binds
     fun bindPortionNutritionRules(impl: PortionNutritionRulesImpl): PortionNutritionRules

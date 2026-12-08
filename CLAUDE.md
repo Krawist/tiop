@@ -312,3 +312,12 @@ one depending on the other.
   `SavedStateHandle` by its key: `toRoute` needs Android classes the JVM tests lack. Checked on the S23. Left:
   « Commencer la cuisson » and the cards' play button wait for the cooking mode (TIO-19); « Tout le détail » and the
   mascot's advice come with TIO-38; « Adapter avec l'IA » is phase 2.
+- [x] **TIO-19** — « Mode cuisson » (`cooking/`, `CookingRoute(dishId, lineFactor)` opened by « Commencer la cuisson »
+  with the factor of the recipe page): one step at a time, `TiopProgressSegments`, the step in Outfit 28, the
+  ingredients it names as `TiopInfoChip`s (`StepIngredients` in `:core:engine`; `LineScaler` now puts the unit in the
+  number's form, « 1 can », « 4 pinches »), `TiopTimerRing` for a step with a duration (« Lancer le minuteur »,
+  « Pause », « Reprendre »), `TiopButtonPair` « Précédent » / « Suivant », « J'ai fini » on the last step (back to the
+  recipe until TIO-21). The screen stays on. A running timer rings through `AlarmManager` (exact when allowed) and
+  `CookingTimerReceiver` (« C'est prêt ! », alarm sound); out of the screen, an ongoing notification counts down.
+  Notifications are asked when a timer first starts. Checked on the S23 up to the permission prompt; the ring outside
+  the app waits for « Autoriser » (`docs/blockers.md`).

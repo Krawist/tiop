@@ -39,9 +39,35 @@ class LineScalerImpl @Inject constructor() : LineScaler {
                 } else {
                     readable(scaled)
                 }
-                listOfNotNull(number, parsed.unitWord).joinToString(" ")
+                val unit = parsed.unit
+                val word = parsed.unitWord?.let {
+                    if (unit ==
+                        null
+                    ) {
+                        it
+                    } else {
+                        numbered(word = it, unit = unit, value = scaled)
+                    }
+                }
+                listOfNotNull(number, word).joinToString(" ")
             },
         )
+    }
+
+    /**
+     * Returns the unit [word] in the number that [value] asks: singular for one or less, such as « 1 can », plural
+     * above, such as « 3 cans ». A form the [unit] does not know keeps the word as written.
+     */
+    private fun numbered(word: String, unit: MeasureUnit, value: Double): String {
+        val lower = word.lowercase()
+        val head = lower.substringBefore(' ')
+        val rest = lower.removePrefix(head)
+        val forms = if (value <= 1.0) {
+            listOf(head.removeSuffix("es"), head.removeSuffix("s"))
+        } else {
+            listOf(head + "s", head + "es")
+        }
+        return forms.map { it + rest }.firstOrNull { it != lower && it in unit.names } ?: word
     }
 
     /** Returns [value] grams rounded to 5, or to 1 below 20 g, never 0 for a quantity there is. */
