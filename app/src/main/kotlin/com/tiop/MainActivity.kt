@@ -13,6 +13,7 @@ import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Mood
 import com.tiop.core.engine.model.TiopStyle
 import com.tiop.feature.today.reminder.ReminderTarget
+import com.tiop.feature.today.reminder.dismissReminders
 import com.tiop.feature.today.reminder.reminderTargetOf
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,7 +26,7 @@ internal class MainActivity : ComponentActivity() {
     private val reminderTarget = MutableStateFlow<ReminderTarget?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (savedInstanceState == null) reminderTarget.value = reminderTargetOf(intent)
+        if (savedInstanceState == null) openReminder(intent)
         // The launch screen stays until the preferences are read, so the first screen appears whole.
         installSplashScreen().setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading }
         super.onCreate(savedInstanceState)
@@ -53,6 +54,14 @@ internal class MainActivity : ComponentActivity() {
     // The activity is single task: a notification tapped while the app runs comes here.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        reminderTarget.value = reminderTargetOf(intent)
+        openReminder(intent)
+    }
+
+    /** Asks to open the screen of the reminder that sent the [intent], if any, and takes the reminders away. */
+    private fun openReminder(intent: Intent) {
+        reminderTargetOf(intent)?.let {
+            reminderTarget.value = it
+            dismissReminders(this)
+        }
     }
 }

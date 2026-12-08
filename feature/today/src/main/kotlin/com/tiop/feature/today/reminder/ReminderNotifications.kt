@@ -67,6 +67,14 @@ internal object ReminderNotifications {
         notify(context = context, id = MEAL_ID, notification = notification)
     }
 
+    /** Takes both reminders away in the [context]: their buttons open the app, which does not close them. */
+    fun dismissAll(context: Context) {
+        NotificationManagerCompat.from(context).apply {
+            cancel(MORNING_ID)
+            cancel(MEAL_ID)
+        }
+    }
+
     /** Returns a notification of the reminders' channel, created in the [context] if it is not there yet. */
     private fun builder(context: Context): NotificationCompat.Builder {
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(

@@ -56,7 +56,7 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - **Reminders (TIO-26).** « Autre chose » in the suggestion's notification opens Aujourd'hui, where the button of
   the same name is, rather than the sheet itself. The card of Aujourd'hui does not change with the morning answer
   yet; only the notifications and the rhythm use it. WorkManager may run a reminder a little late when the phone
-  sleeps (Doze). The meal time is learned from a week of main meals, half an hour before their middle time.
+  sleeps (Doze): on the emulator a job ready at its time waited minutes while the app was frozen in the background. The meal time is learned from a week of main meals, half an hour before their middle time.
 - **Pages that are not dishes (TIO-15).** The Wikibooks crawl brings a few pages that are not dishes, such as « Cake
   Pan Goop » (a pan grease). A list of titles to leave out, or a check on the category, would remove them.
 
@@ -73,7 +73,3 @@ Points that need a decision, a key or a phone. Each says what is blocked and wha
 - TIO-39: « Ton bilan du jour » with real meals. The phone has none logged, and no test meal is saved there. Log a
   meal: « Enregistrer » opens the summary of today; the card of Aujourd'hui then opens it with « Voir mon bilan du
   jour », and « Bilan de ce jour » on a meal of Historique opens its day.
-
-- TIO-26: the S23 was disconnected before the check. Open « Réglages », « Heures des rappels »; open the morning
-  screen as the notification does (`adb shell am start -n com.tiop.debug/com.tiop.MainActivity --es
-  com.tiop.reminder.target morning`); then wait for 7:45 the next morning, or set the time a few minutes ahead.

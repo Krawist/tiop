@@ -70,6 +70,25 @@ internal class ReminderRulesImplTest {
         }
 
         @Test
+        fun `should ask when the weekday has nothing logged`() {
+            // given
+            val rhythm = RhythmStat(
+                weekday = DayOfWeek.MONDAY,
+                cooked = 0.0,
+                leftovers = 0.0,
+                bought = 0.0,
+                out = 1.0,
+                days = 8,
+            )
+
+            // when
+            val ask = rules.shouldAskMorning(mealsToday = 0, answered = false, leftoverCovers = false, rhythm = rhythm)
+
+            // then
+            ask.shouldBeTrue()
+        }
+
+        @Test
         fun `should ask when the weekday has too few days to be sure`() {
             // given
             val rhythm = RhythmStat(

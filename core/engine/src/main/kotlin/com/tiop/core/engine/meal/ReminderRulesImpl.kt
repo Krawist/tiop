@@ -5,7 +5,8 @@ import java.time.LocalTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
-// A weekday is nearly certain when at least four of them went the same way nine times out of ten.
+// A weekday is nearly certain when at least four of them went the same way nine times out of ten. Days without a
+// meal logged say nothing of the user's habits, so « out » never makes a weekday certain.
 private const val CERTAIN_SHARE = 0.9
 private const val CERTAIN_DAYS = 4
 
@@ -31,7 +32,7 @@ class ReminderRulesImpl @Inject constructor() : ReminderRules {
             ?.let { it[it.size / 2].minusMinutes(MINUTES_BEFORE_MEAL) }
         ?: DEFAULT_MEAL_REMINDER
 
-    /** Returns whether the days of the [rhythm] almost always went the same way. */
-    private fun isNearlyCertain(rhythm: RhythmStat): Boolean = rhythm.days >= CERTAIN_DAYS &&
-        listOf(rhythm.cooked, rhythm.leftovers, rhythm.bought, rhythm.out).max() >= CERTAIN_SHARE
+    /** Returns whether the days of the [rhythm] were almost always cooked, leftovers or bought the same way. */
+    private fun isNearlyCertain(rhythm: RhythmStat): Boolean =
+        rhythm.days >= CERTAIN_DAYS && listOf(rhythm.cooked, rhythm.leftovers, rhythm.bought).max() >= CERTAIN_SHARE
 }

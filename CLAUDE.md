@@ -402,5 +402,5 @@ one depending on the other.
   `TiopApplication`), `ReminderNotifications` (« Oui » opens « Question du matin », « Non » is saved by
   `MorningAnswerReceiver`; « Ok » opens the recipe or « Enregistrer un repas »), `ReminderTarget` read by
   `MainActivity`. « Question du matin » (`morning/`). The notification permission is asked at the end of
-  « Bienvenue » (`rememberNotificationRequest` in `:core:design`, shared with the cooking timer). Not yet checked on
-  the phone (`docs/blockers.md`).
+  « Bienvenue » (`rememberNotificationRequest` in `:core:design`, shared with the cooking timer). Checked on the
+  emulator `Tiop_API_36`: the prompt, « Question du matin », both notifications, « Non » and « Ok ».
