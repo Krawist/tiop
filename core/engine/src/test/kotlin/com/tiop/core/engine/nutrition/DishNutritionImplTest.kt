@@ -160,6 +160,21 @@ internal class DishNutritionImplTest {
         }
 
         @Test
+        fun `should count nothing for a line of 0 g, even not matched`() {
+            // when
+            val facts = nutrition.factsOf(
+                lines = listOf(
+                    DishIngredient(ingredientId = null, gramsPerPortion = 0.0, preparation = null, text = "my-text"),
+                ),
+                ingredients = emptyMap(),
+                portions = 1.0,
+            ).shouldNotBeNull()
+
+            // then
+            facts.amounts[Nutrient.Energy] shouldBe 0.0
+        }
+
+        @Test
         fun `should count the sugars of an added sugar as added sugars`() {
             // given
             val sugar = Ingredient(

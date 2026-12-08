@@ -31,12 +31,17 @@ class DishNutritionImpl @Inject constructor() : DishNutrition {
 
     /**
      * Returns the amount of [nutrient] that one portion of the [line] brings, or `null` when it cannot be known: the
-     * line is not matched, has no quantity, or its [ingredient] lacks the nutrient.
+     * line is not matched, has no quantity, or its [ingredient] lacks the nutrient. A line of 0 g, such as water,
+     * brings nothing, matched or not.
      */
     private fun lineAmount(line: DishIngredient, ingredient: Ingredient?, nutrient: Nutrient): Double? {
         val grams = line.gramsPerPortion
         val per100 = ingredient?.let { perHundredGrams(it, nutrient) }
-        return if (grams != null && per100 != null) per100 * grams / TABLE_GRAMS else null
+        return when {
+            grams == 0.0 -> 0.0
+            grams != null && per100 != null -> per100 * grams / TABLE_GRAMS
+            else -> null
+        }
     }
 
     override fun sum(facts: Collection<NutritionFacts>): NutritionFacts? = facts.takeIf { it.isNotEmpty() }?.let {

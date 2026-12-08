@@ -6,6 +6,8 @@ import com.tiop.core.ai.AiRouter
 import com.tiop.core.ai.AiRouterImpl
 import com.tiop.core.ai.ClaudeClient
 import com.tiop.core.ai.ClaudeClientImpl
+import com.tiop.core.ai.IngredientMatcher
+import com.tiop.core.ai.IngredientMatcherImpl
 import com.tiop.core.ai.claude.ClaudeApiFactory
 import com.tiop.core.ai.claude.ClaudeApiFactoryImpl
 import dagger.Binds
@@ -24,6 +26,9 @@ internal interface AiModule {
 
     @Binds
     fun bindClaudeClient(impl: ClaudeClientImpl): ClaudeClient
+
+    @Binds
+    fun bindIngredientMatcher(impl: IngredientMatcherImpl): IngredientMatcher
 
     @Binds
     fun bindClaudeApiFactory(impl: ClaudeApiFactoryImpl): ClaudeApiFactory

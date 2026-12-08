@@ -259,3 +259,12 @@ one depending on the other.
   food searched (`Exclusion.group`, column `groupName`, database version 4). Without a search, the page lists the
   foods kept out by group and preparation, each removed in one touch. The chips of TIO-08 were removed. Checked on the
   S23.
+- [x] **TIO-13** — `RecipeNormalizer` in `:core:engine` (`normalize/`): `parseLine` reads quantity (fractions, ranges
+  as their middle), unit (English and French, a cup is 240 ml), name, preparation and « optional »; `AliasIndex` finds
+  the alias of the longest run of words (1.0 for the whole name, 0.7 for part). Volumes use the density of the alias or
+  of the ingredient, water's by default; a can without weight is 400 g; a condiment « to taste » is 1 g per recipe;
+  water is `Ignored` (0 g, and `DishNutrition` counts a 0 g line as nothing). No servings means 4, flagged. The alias
+  table is `core/sources/src/main/resources/catalogue/aliases.json` (112 foods, from `tools/fao/build_aliases.py`),
+  read by `AliasTable`. Unmatched names go to `IngredientCandidates` (up to ten foods sharing words), then to
+  `IngredientMatcher` in `:core:ai` (Claude answers a number, 0 for none); its picks come back to `normalize` as
+  name → ID, method `Model`, confidence 0.8. Not yet called with a real key.
