@@ -1033,6 +1033,17 @@ Most recipes are in English, while the app is in French first.
 
 Size: M. Dependencies: TIO-15, TIO-16, TIO-45. Mockups: none.
 
+### TIO-65 · A soft background for the Classic style
+
+The white screens of the Classic style look flat, and the shadows of the cards weigh too much.
+
+- Behind every screen of the Classic style, a quiet version of the doodle backdrop of « Bienvenue »: a pale green at
+  the top that is gone by the middle of the screen, and the food doodles in very faint lines. No circles, no glow, no
+  confetti. The Glass style keeps its own backdrop.
+- The cards of the Classic style keep their border and get a much lighter shadow.
+
+Size: S. Dependencies: TIO-53, TIO-62. Mockups: the backdrops of the page « Mascotte ».
+
 ## Phase 3
 
 ### TIO-51 · Recognise a meal from a photo

@@ -141,6 +141,8 @@ one depending on the other.
 
 The palette is « Vert sur blanc » (decided on 2026-12-09, TIO-53): green replaced terracotta as Tiop's colour, and
 the flour background became plain white. Classic cards are white with a 1 dp `line` border and a light shadow.
+Since TIO-65 (decided on 2026-12-09), the Classic style draws a quiet green doodle backdrop behind every screen
+(`TiopBackdrop(doodles = true)`), and the shadow of its cards is a hint only (`CLASSIC_SHADOW_ALPHA`).
 
 - Outfit (titles, 600) and Inter (text) embedded as variable font resources (OFL, licences in
   `core/design/licenses/`). The scale is `TiopType`, read through `TiopTheme.type`.
@@ -677,3 +679,8 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   a Claude key is set. The line parser reads « une pincée » and « environ 2 tasses ». Checked on the emulator in French
   (Aujourd'hui and a recipe page) and on the S23: the migration from 15, the dishes in French, « peanut » finding
   the Maffé and the Ndolé.
+- [x] **TIO-65** — a soft background for the Classic style: `TiopDoodleBackdrop(quiet = true)` (a pale green fading
+  by the middle of the screen, the foods at 22 % of their alpha, no circles, glow nor confetti), drawn behind the whole
+  app by `TiopBackdrop(doodles = true)` in `TiopApp`; component previews keep the white. The Classic cards' shadow is
+  the `shadow` colour at 35 % (`CLASSIC_SHADOW_ALPHA` in `glassColors`). Checked on the S23 in Classique, then the
+  phone was set back to Verre.

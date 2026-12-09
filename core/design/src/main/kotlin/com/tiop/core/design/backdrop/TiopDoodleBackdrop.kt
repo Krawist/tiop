@@ -42,13 +42,24 @@ private const val DOT_RADIUS = 0.8f
 private const val CONFETTI_DOT_ALPHA = 0.7f
 private const val CONFETTI_STRIP_ALPHA = 0.75f
 
+// Quiet, behind every screen: a paler colour that is gone by the middle of the screen, and lines four times fainter.
+private const val QUIET_TINT_ALPHA = 0.6f
+private const val QUIET_WHITE_FROM = 0.45f
+private const val QUIET_DOODLE_ALPHA = 0.22f
+
 /**
  * The backdrop of the screens that would be too white, such as « Bienvenue »: the soft colour of [tone] at the top
  * fading to white, two large pale circles, a white glow behind the mascot, foods drawn in a line in the colour of
- * [tone], and [confetti] around the mascot. It is drawn on a frame of 390 × 844 and stretched to the screen.
+ * [tone], and [confetti] around the mascot. [quiet] keeps only a paler colour and faint foods, to sit behind every
+ * screen. It is drawn on a frame of 390 × 844 and stretched to the screen.
  */
 @Composable
-fun TiopDoodleBackdrop(tone: DoodleTone, modifier: Modifier = Modifier, confetti: Boolean = true) {
+fun TiopDoodleBackdrop(
+    tone: DoodleTone,
+    modifier: Modifier = Modifier,
+    confetti: Boolean = true,
+    quiet: Boolean = false,
+) {
     val palette = TiopTheme.palette
     val (soft, strong) = when (tone) {
         DoodleTone.Green -> palette.greenSoft to palette.green
@@ -58,28 +69,42 @@ fun TiopDoodleBackdrop(tone: DoodleTone, modifier: Modifier = Modifier, confetti
     val white = palette.surface
     val paths = remember { DoodleLayout.doodles.map { PathParser().parsePathString(it.path).toPath() } }
     Canvas(modifier = modifier.fillMaxSize()) {
-        drawRect(brush = Brush.verticalGradient(0f to soft, TINT_END to soft, WHITE_FROM to white))
+        if (quiet) {
+            drawRect(
+                brush = Brush.verticalGradient(0f to soft.copy(alpha = QUIET_TINT_ALPHA), QUIET_WHITE_FROM to white),
+            )
+        } else {
+            drawRect(brush = Brush.verticalGradient(0f to soft, TINT_END to soft, WHITE_FROM to white))
+        }
         scale(
             scaleX = size.width / DoodleLayout.WIDTH,
             scaleY = size.height / DoodleLayout.HEIGHT,
             pivot = Offset.Zero,
         ) {
-            drawCircles(strong = strong, soft = soft)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    0f to Color.White.copy(alpha = GLOW_CORE_ALPHA),
-                    GLOW_MIDDLE to Color.White.copy(alpha = GLOW_MIDDLE_ALPHA),
-                    GLOW_EDGE to Color.Transparent,
-                    center = Offset(GLOW_X, GLOW_Y),
-                    radius = GLOW_RADIUS,
-                ),
-                radius = GLOW_RADIUS,
-                center = Offset(GLOW_X, GLOW_Y),
-            )
-            DoodleLayout.doodles.forEachIndexed { index, doodle -> drawDoodle(doodle, paths[index], strong) }
-            if (confetti) DoodleLayout.confetti.forEach { drawConfetti(it) }
+            if (!quiet) drawFullDecor(strong = strong, soft = soft)
+            val doodleAlpha = if (quiet) QUIET_DOODLE_ALPHA else 1f
+            DoodleLayout.doodles.forEachIndexed { index, doodle ->
+                drawDoodle(doodle = doodle, path = paths[index], color = strong.copy(alpha = doodleAlpha))
+            }
+            if (confetti && !quiet) DoodleLayout.confetti.forEach { drawConfetti(it) }
         }
     }
+}
+
+/** Draws the circles and the white glow behind the mascot, which only the full backdrop has. */
+private fun DrawScope.drawFullDecor(strong: Color, soft: Color) {
+    drawCircles(strong = strong, soft = soft)
+    drawCircle(
+        brush = Brush.radialGradient(
+            0f to Color.White.copy(alpha = GLOW_CORE_ALPHA),
+            GLOW_MIDDLE to Color.White.copy(alpha = GLOW_MIDDLE_ALPHA),
+            GLOW_EDGE to Color.Transparent,
+            center = Offset(GLOW_X, GLOW_Y),
+            radius = GLOW_RADIUS,
+        ),
+        radius = GLOW_RADIUS,
+        center = Offset(GLOW_X, GLOW_Y),
+    )
 }
 
 /** Draws the two large circles of the [strong] colour at the top, and two of the [soft] one at the bottom. */
@@ -91,13 +116,13 @@ private fun DrawScope.drawCircles(strong: Color, soft: Color) {
     drawCircle(color = soft, radius = 55f, center = Offset(375f, 699f))
 }
 
-/** Draws one [doodle], whose line is [path], in [color]. */
+/** Draws one [doodle], whose line is [path], in [color] made as transparent as the doodle asks. */
 private fun DrawScope.drawDoodle(doodle: Doodle, path: Path, color: Color) {
     val unit = doodle.size / DOODLE_GRID
     translate(left = doodle.x, top = doodle.y) {
         rotate(degrees = doodle.rotation, pivot = Offset(doodle.size / 2, doodle.size / 2)) {
             scale(scale = unit, pivot = Offset.Zero) {
-                val ink = color.copy(alpha = doodle.alpha)
+                val ink = color.copy(alpha = color.alpha * doodle.alpha)
                 drawPath(
                     path = path,
                     color = ink,
@@ -122,6 +147,12 @@ private fun DrawScope.drawConfetti(confetti: Confetti) {
             cornerRadius = CornerRadius(if (strip) 2f else confetti.width / 2),
         )
     }
+}
+
+@Preview(widthDp = 390, heightDp = 844)
+@Composable
+private fun TiopDoodleBackdropQuietPreview() {
+    TiopTheme { TiopDoodleBackdrop(tone = DoodleTone.Green, quiet = true) }
 }
 
 @Preview(widthDp = 390, heightDp = 844)

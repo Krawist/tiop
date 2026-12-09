@@ -125,7 +125,7 @@ internal class TiopThemeTest {
                     fill = palette.surfaceRaised,
                     strongFill = palette.surfaceRaised,
                     border = palette.line,
-                    shadow = palette.shadow,
+                    shadow = palette.shadow.copy(alpha = 0.35f),
                 ),
             )
         }

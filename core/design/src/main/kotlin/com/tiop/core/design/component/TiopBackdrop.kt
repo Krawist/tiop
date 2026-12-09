@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
+import com.tiop.core.design.backdrop.DoodleTone
+import com.tiop.core.design.backdrop.TiopDoodleBackdrop
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.component.BackdropShape
@@ -64,14 +66,15 @@ fun tiopBackdropShapes(): List<BackdropShape> {
 }
 
 /**
- * Background of a glass screen, filling it: the coloured shapes in the Glass style, nothing in the Classic style,
- * where the white background of the screen shows.
+ * Background of a glass screen, filling it: the coloured shapes in the Glass style; in the Classic style, the quiet
+ * green foods of [TiopDoodleBackdrop] when [doodles] is set (behind the whole app), else nothing, where the white
+ * background of the screen shows.
  */
 @Composable
-fun BoxScope.TiopBackdrop() {
-    if (TiopTheme.style == TiopStyle.Glass) {
-        Box(Modifier.matchParentSize().backdrop(tiopBackdropShapes()))
-    } else {
-        Box(Modifier.fillMaxSize())
+fun BoxScope.TiopBackdrop(doodles: Boolean = false) {
+    when {
+        TiopTheme.style == TiopStyle.Glass -> Box(Modifier.matchParentSize().backdrop(tiopBackdropShapes()))
+        doodles -> TiopDoodleBackdrop(tone = DoodleTone.Green, modifier = Modifier.matchParentSize(), quiet = true)
+        else -> Box(Modifier.fillMaxSize())
     }
 }

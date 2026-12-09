@@ -111,8 +111,9 @@ private fun TiopNavHost(
     var adding by rememberSaveable { mutableStateOf(AddSheet.None) }
     QuickAddSheets(sheet = adding, onSheet = { adding = it }, navController = navController)
     GlassScreen(
-        // Drawn once behind every screen, which are transparent: the backdrop of the Glass style, nothing in Classic.
-        background = { TiopBackdrop() },
+        // Drawn once behind every screen, which are transparent: the backdrop of the Glass style, the quiet foods in
+        // Classic.
+        background = { TiopBackdrop(doodles = true) },
         overlay = { TabsOverlay(navController = navController, onAdd = { adding = AddSheet.Menu }) },
     ) {
         NavHost(

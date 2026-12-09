@@ -133,6 +133,9 @@ internal val LocalTiopPalette = staticCompositionLocalOf { LightPalette }
 
 internal val LocalTiopMotion = staticCompositionLocalOf { TiopMotion(reduced = false) }
 
+// The white cards of the Classic style already stand out by their border: their shadow is only a hint.
+internal const val CLASSIC_SHADOW_ALPHA = 0.35f
+
 /**
  * Returns the colours of the glass surfaces for [style]: the opaque white cards with a [TiopPalette.line] border of
  * the Classic style, or the translucent white of the Glass style.
@@ -143,7 +146,7 @@ internal fun TiopPalette.glassColors(style: TiopStyle): GlassColors = when (styl
         fill = surfaceRaised,
         strongFill = surfaceRaised,
         border = line,
-        shadow = shadow,
+        shadow = shadow.copy(alpha = CLASSIC_SHADOW_ALPHA),
     )
     TiopStyle.Glass -> GlassColors(
         background = surface,
