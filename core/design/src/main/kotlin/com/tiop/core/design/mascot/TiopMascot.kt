@@ -1,5 +1,6 @@
 package com.tiop.core.design.mascot
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +30,7 @@ import com.tiop.core.design.theme.TiopPalette
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Mood
+import kotlinx.coroutines.delay
 
 /** Default size of the mascot, as on « Bienvenue ». */
 val MascotSize = 120.dp
@@ -37,9 +40,11 @@ private const val BLINK_PERIOD_MILLIS = 4_000
 private const val BLINK_MILLIS = 120
 private const val CLOSED_EYE = 0.1f
 
-// Each pupil drifts on its own, with its own period, by up to two units: the eyes of a chameleon.
-private const val LEFT_DRIFT_MILLIS = 2_600
-private const val RIGHT_DRIFT_MILLIS = 3_400
+// Each pupil glances aside on its own, after its own pause, by up to two units: the eyes of a chameleon. Between two
+// glances nothing moves, so the screen is not redrawn: a motion that never stops redraws it 120 times a second.
+private const val LEFT_PAUSE_MILLIS = 2_600L
+private const val RIGHT_PAUSE_MILLIS = 3_400L
+private const val GLANCE_MILLIS = 450
 private const val DRIFT_UNITS = 2f
 
 /**
@@ -57,9 +62,9 @@ fun TiopMascot(
     contentDescription: String? = moodDescription(mood),
 ) {
     val still = TiopTheme.motion.reduced
-    val blink = blinkState(still = still, periodMillis = BLINK_PERIOD_MILLIS)
-    val leftDrift = swingState(still = still, periodMillis = LEFT_DRIFT_MILLIS)
-    val rightDrift = swingState(still = still, periodMillis = RIGHT_DRIFT_MILLIS)
+    val blink = blinksState(still = still)
+    val leftDrift = glancesState(still = still, pauseMillis = LEFT_PAUSE_MILLIS)
+    val rightDrift = glancesState(still = still, pauseMillis = RIGHT_PAUSE_MILLIS)
     val colors = TiopTheme.palette.mascotColors(mood)
     MascotCanvas(size = size, contentDescription = contentDescription, modifier = modifier) {
         MascotPose(
@@ -71,6 +76,37 @@ fun TiopMascot(
             eyesOpen = blink.value,
         )
     }
+}
+
+/** Returns how open the eyes are: 1, then a quick blink every four seconds, and nothing moving in between. */
+@Composable
+private fun blinksState(still: Boolean): State<Float> {
+    val open = remember { Animatable(1f) }
+    LaunchedEffect(still) {
+        open.snapTo(1f)
+        while (!still) {
+            delay((BLINK_PERIOD_MILLIS - BLINK_MILLIS).toLong())
+            open.animateTo(CLOSED_EYE, tween(BLINK_MILLIS / 2))
+            open.animateTo(1f, tween(BLINK_MILLIS / 2))
+        }
+    }
+    return open.asState()
+}
+
+/** Returns where a pupil looks, from -1 to 1: it glances aside after each pause, or stays at 0 when [still]. */
+@Composable
+private fun glancesState(still: Boolean, pauseMillis: Long): State<Float> {
+    val look = remember { Animatable(0f) }
+    LaunchedEffect(still) {
+        look.snapTo(0f)
+        var side = 1f
+        while (!still) {
+            delay(pauseMillis)
+            look.animateTo(side, tween(GLANCE_MILLIS))
+            side = -side
+        }
+    }
+    return look.asState()
 }
 
 /** Draws the mascot in the [pose] read at each frame, with [contentDescription] for TalkBack when there is one. */
