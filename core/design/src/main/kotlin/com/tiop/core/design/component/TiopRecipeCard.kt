@@ -1,6 +1,5 @@
 package com.tiop.core.design.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +21,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.pressScale
+import com.tiop.core.design.interaction.rememberPress
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -50,8 +52,14 @@ fun TiopRecipeCard(
 ) {
     val type = TiopTheme.type
     val elevation = if (TiopTheme.style == TiopStyle.Classic) CardElevation else 0.dp
-    GlassSurface(shape = RoundedCornerShape(CardRadius), modifier = modifier, blur = false, elevation = elevation) {
-        Column(modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
+    val press = rememberPress()
+    GlassSurface(
+        shape = RoundedCornerShape(CardRadius),
+        modifier = modifier.pressScale(press),
+        blur = false,
+        elevation = elevation,
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().tiopClickable(role = Role.Button, source = press, onClick = onOpen)) {
             Box(modifier = Modifier.fillMaxWidth().height(PhotoHeight)) {
                 TiopRecipeMedia(
                     photoUrl = recipe.photoUrl,

@@ -57,11 +57,12 @@ private const val BREATH_SCALE = 1.04f
 
 /**
  * The mascot while Tiop waits for something, moving according to [kind]. It appears only after 300 ms, so a short wait
- * shows nothing, and it stays still when the phone asks for no animations. TalkBack reads what it waits for.
+ * shows nothing, unless it shows [atOnce] for a pause Tiop takes on purpose; it stays still when the phone asks for no
+ * animations. TalkBack reads what it waits for.
  */
 @Composable
-fun TiopLoader(kind: LoaderKind, modifier: Modifier = Modifier, size: Dp = LoaderSize) {
-    var shown by remember { mutableStateOf(false) }
+fun TiopLoader(kind: LoaderKind, modifier: Modifier = Modifier, size: Dp = LoaderSize, atOnce: Boolean = false) {
+    var shown by remember { mutableStateOf(atOnce) }
     LaunchedEffect(Unit) {
         delay(SHOW_AFTER_MILLIS)
         shown = true

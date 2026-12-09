@@ -1,7 +1,6 @@
 package com.tiop.core.design.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -19,6 +18,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.pressScale
+import com.tiop.core.design.interaction.rememberPress
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -45,13 +47,15 @@ fun TiopAddFab(contentDescription: String, onClick: () -> Unit, modifier: Modifi
     } else {
         palette.greenStrong
     }
+    val press = rememberPress()
     Box(
         modifier = modifier
+            .pressScale(press)
             .size(FabSize)
             .shadow(elevation = FabElevation, shape = CircleShape, spotColor = palette.greenStrong)
             .clip(CircleShape)
             .background(fill)
-            .clickable(role = Role.Button, onClick = onClick),
+            .tiopClickable(role = Role.Button, source = press, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

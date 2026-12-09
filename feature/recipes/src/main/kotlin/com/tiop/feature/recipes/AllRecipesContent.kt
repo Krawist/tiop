@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +21,7 @@ import com.tiop.core.design.component.TiopFilterChip
 import com.tiop.core.design.component.TiopRecipeRow
 import com.tiop.core.design.component.TiopSearchField
 import com.tiop.core.design.component.TiopSecondaryButton
+import com.tiop.core.design.interaction.appear
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.feature.recipes.importing.ImportLink
@@ -162,8 +164,12 @@ private fun filterName(filter: RecipeFilter): String = stringResource(
 
 /** Adds the [items] as rows, each an element of the list so that only the rows on screen are drawn. */
 private fun LazyListScope.recipeRows(items: List<RecipeItem>, links: RecipesLinks) {
-    items(items, key = { "row-${it.id}" }, contentType = { "recipe-row" }) { item ->
-        RichRow(item = item, onOpen = { links.onOpenRecipe(item.id) }, modifier = Modifier.padding(bottom = RowGap))
+    itemsIndexed(items, key = { _, item -> "row-${item.id}" }, contentType = { _, _ -> "recipe-row" }) { index, item ->
+        RichRow(
+            item = item,
+            onOpen = { links.onOpenRecipe(item.id) },
+            modifier = Modifier.appear(index).padding(bottom = RowGap),
+        )
     }
     item(key = "rows-end") { Spacer(modifier = Modifier.height(cardGap - RowGap)) }
 }

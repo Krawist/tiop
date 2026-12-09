@@ -1,6 +1,8 @@
 package com.tiop.feature.recipes
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -8,6 +10,9 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -79,7 +84,10 @@ internal fun RecipesRoute(
     )
 }
 
-/** « Recettes »: « Pour toi » and « Toutes les recettes » behind a tab switch, above the floating bar. */
+/**
+ * « Recettes »: « Pour toi » and « Toutes les recettes » behind a tab switch, above the floating bar. The two pages
+ * slide into each other, and the user can swipe from one to the other.
+ */
 @Composable
 internal fun RecipesScreen(
     state: RecipesUiState,
@@ -94,24 +102,31 @@ internal fun RecipesScreen(
             TiopLoader(kind = LoaderKind.Importing)
         }
     } else {
-        LazyColumn(
-            modifier = modifier.fillMaxSize().safeDrawingPadding(),
-            contentPadding = PaddingValues(
-                start = TiopSpacing.space5,
-                end = TiopSpacing.space5,
-                top = TiopSpacing.space6,
-                bottom = TiopSpacing.bottomBarClearance,
-            ),
-        ) {
-            spacedItem(key = "title") {
+        val pager = rememberPagerState(initialPage = state.tab.ordinal) { RecipesTab.entries.size }
+        // The pager and the tab switch follow each other: a swipe chooses the tab, a touch on the switch slides.
+        LaunchedEffect(pager.settledPage) { actions.onTabSelected(RecipesTab.entries[pager.settledPage]) }
+        LaunchedEffect(state.tab) {
+            if (pager.currentPage !=
+                state.tab.ordinal
+            ) {
+                pager.animateScrollToPage(state.tab.ordinal)
+            }
+        }
+        Column(modifier = modifier.fillMaxSize().safeDrawingPadding()) {
+            Column(
+                modifier = Modifier.padding(
+                    start = TiopSpacing.space5,
+                    end = TiopSpacing.space5,
+                    top = TiopSpacing.space6,
+                ),
+                verticalArrangement = Arrangement.spacedBy(ListGap),
+            ) {
                 Text(
                     text = stringResource(R.string.recipes_title),
                     style = TiopTheme.type.title,
                     color = TiopTheme.palette.ink,
                     modifier = Modifier.semantics { heading() },
                 )
-            }
-            spacedItem(key = "tabs") {
                 TiopTabSwitch(
                     options = listOf(
                         stringResource(R.string.recipes_tab_for_you),
@@ -119,9 +134,45 @@ internal fun RecipesScreen(
                     ),
                     selected = state.tab.ordinal,
                     onSelect = { actions.onTabSelected(RecipesTab.entries[it]) },
+                    position = pager.currentPage + pager.currentPageOffsetFraction,
                 )
             }
-            when (state.tab) {
+            RecipesPages(
+                pager = pager,
+                state = state,
+                actions = actions,
+                links = links,
+                collection = collection,
+                collections = collections,
+            )
+        }
+    }
+}
+
+/**
+ * Draws the two pages of « Recettes » side by side in the [pager], each a list of its own; the [collection] chosen,
+ * `null` for none, keeps its dishes in « Toutes les recettes », under the chips of [collections].
+ */
+@Composable
+private fun RecipesPages(
+    pager: PagerState,
+    state: RecipesUiState,
+    actions: RecipesActions,
+    links: RecipesLinks,
+    collection: Set<String>? = null,
+    collections: @Composable () -> Unit = {},
+) {
+    HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), beyondViewportPageCount = 1) { page ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = TiopSpacing.space5,
+                end = TiopSpacing.space5,
+                top = ListGap,
+                bottom = TiopSpacing.bottomBarClearance,
+            ),
+        ) {
+            when (RecipesTab.entries[page]) {
                 RecipesTab.ForYou -> forYouContent(
                     state = state,
                     actions = actions,
@@ -180,6 +231,7 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     loading = false,
                     tab = RecipesTab.ForYou,
                     pick = items[2],
+                    thinking = false,
                     shelves = listOf(
                         RecipeShelf(shelf = Shelf.Fridge, items = items.takeLast(2)),
                         RecipeShelf(shelf = Shelf.Quick, items = items.take(2)),

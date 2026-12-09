@@ -1,7 +1,6 @@
 package com.tiop.core.design.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -28,6 +27,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.LocalAccent
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -89,7 +89,7 @@ fun TiopAskField(
                     .size(FieldHeight)
                     .clip(CircleShape)
                     .background(accent.fill)
-                    .clickable(role = Role.Button, onClick = dictate),
+                    .tiopClickable(role = Role.Button, onClick = dictate),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

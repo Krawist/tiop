@@ -6,6 +6,7 @@ package com.tiop.feature.recipes
  * @property loading Whether the dishes are still being read.
  * @property tab The view shown.
  * @property pick The dish of « Sur un coup de tête »; `null` when there is no dish.
+ * @property thinking Whether Tiop is thinking of another dish for « Surprends-moi ».
  * @property shelves The sections of « Pour toi » that hold recipes, in their order.
  * @property fridgeEmpty Whether « Ton frigo » is empty, so that « Pour toi » invites the user to fill it.
  * @property query What the user searches in « Toutes les recettes », as typed.
@@ -19,6 +20,7 @@ internal data class RecipesUiState(
     val loading: Boolean,
     val tab: RecipesTab,
     val pick: RecipeItem?,
+    val thinking: Boolean,
     val shelves: List<RecipeShelf>,
     val fridgeEmpty: Boolean,
     val query: String,

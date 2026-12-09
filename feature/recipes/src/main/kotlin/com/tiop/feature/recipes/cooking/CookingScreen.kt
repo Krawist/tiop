@@ -40,6 +40,7 @@ import com.tiop.core.design.component.TiopProgressSegments
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopTimerRing
 import com.tiop.core.design.component.clockText
+import com.tiop.core.design.interaction.rememberSuccessFeedback
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
 import com.tiop.core.design.permission.rememberNotificationRequest
@@ -64,6 +65,7 @@ internal fun CookingRoute(onLeave: () -> Unit, onFinished: () -> Unit, viewModel
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onScreenHidden() }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onScreenShown() }
     val startTimer = rememberNotificationRequest(then = viewModel::onStartTimer)
+    val success = rememberSuccessFeedback()
     CookingScreen(
         state = state,
         actions = CookingActions(
@@ -72,6 +74,7 @@ internal fun CookingRoute(onLeave: () -> Unit, onFinished: () -> Unit, viewModel
             onPrevious = viewModel::onPrevious,
             onNext = viewModel::onNext,
             onFinished = {
+                success()
                 viewModel.onLeave(cooked = true)
                 onFinished()
             },

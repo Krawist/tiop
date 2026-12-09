@@ -1,6 +1,5 @@
 package com.tiop.core.design.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -15,6 +14,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -39,7 +39,7 @@ fun TiopTextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifie
             .offset(x = -TiopSpacing.space2)
             .heightIn(min = TiopSpacing.touchTarget)
             .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .tiopClickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = TiopSpacing.space2)
             .wrapContentHeight(),
     )

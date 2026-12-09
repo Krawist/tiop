@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -22,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopSelectable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -76,7 +76,7 @@ fun TiopInlineSegmentedControl(
                     .height(ControlHeight - ControlPadding * 2)
                     .then(raised)
                     .clip(shape)
-                    .selectable(selected = active, role = Role.RadioButton, onClick = { onSelect(index) }),
+                    .tiopSelectable(selected = active, role = Role.RadioButton, onClick = { onSelect(index) }),
                 contentAlignment = Alignment.Center,
             ) {
                 val text = TiopTheme.type.subtitle

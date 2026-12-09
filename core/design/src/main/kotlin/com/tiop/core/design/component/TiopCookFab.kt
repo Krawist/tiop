@@ -1,7 +1,6 @@
 package com.tiop.core.design.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -20,6 +19,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.pressScale
+import com.tiop.core.design.interaction.rememberPress
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.mascot.MascotCanvas
 import com.tiop.core.design.mascot.MascotColors
 import com.tiop.core.design.mascot.MascotFace
@@ -45,7 +47,13 @@ private val MascotBottom = 6.dp
 @Composable
 fun TiopCookFab(text: String, contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val palette = TiopTheme.palette
-    Box(modifier = modifier.semantics(mergeDescendants = true) { this.contentDescription = contentDescription }) {
+    val press = rememberPress()
+    Box(
+        modifier = modifier.pressScale(press).semantics(mergeDescendants = true) {
+            this.contentDescription =
+                contentDescription
+        },
+    ) {
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
@@ -53,7 +61,7 @@ fun TiopCookFab(text: String, contentDescription: String, onClick: () -> Unit, m
                 .shadow(elevation = FabElevation, shape = CircleShape, spotColor = palette.greenStrong)
                 .clip(CircleShape)
                 .background(palette.greenStrong)
-                .clickable(role = Role.Button, onClick = onClick)
+                .tiopClickable(role = Role.Button, source = press, onClick = onClick)
                 .padding(start = LabelStart, end = LabelEnd),
             contentAlignment = Alignment.CenterStart,
         ) {

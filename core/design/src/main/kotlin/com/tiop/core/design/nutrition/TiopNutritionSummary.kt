@@ -1,7 +1,6 @@
 package com.tiop.core.design.nutrition
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.StatusColors
 import com.tiop.core.design.theme.TiopRadius
 import com.tiop.core.design.theme.TiopSpacing
@@ -67,7 +67,7 @@ fun TiopNutritionSummary(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(TiopRadius.medium))
-            .clickable(onClick = onClick)
+            .tiopClickable(onClick = onClick)
             .clearAndSetSemantics {
                 contentDescription = description
                 role = Role.Button

@@ -618,3 +618,11 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   has its tile and the row « Dernier envoi ». New palette token `inkFaint` (chevrons, footer) and twenty line icons
   from the mockups. « Liens » gains « Sources de recettes » with the count of channels (`SettingsViewModel` reads
   `ChannelRepository`); « Recettes » is gone; « Rappels » keeps its own section. Not yet seen on a phone.
+- [x] **TIO-60** — the app answers the touch (`interaction/` in `:core:design`): `tiopClickable` and `tiopSelectable`
+  give every touch its ripple and a light haptic tick (`ContextClick`, `SegmentTick`), `pressScale` with
+  `rememberPress` makes buttons, chips, cards, tiles and the floating buttons sink to 96 % and spring back, and
+  `rememberSuccessFeedback` confirms a meal saved and « J'ai fini ». `TiopTabSwitch`'s capsule slides and follows a
+  swipe (`position`); « Recettes » is a `HorizontalPager` of its two pages. Screens open growing from 96 %, tabs rise a
+  little, and `Modifier.appear(index)` makes the first rows and cards of a list come one after the other.
+  « Surprends-moi » shows Tiop thinking for 0.9 s (`RecipesUiState.thinking`, `TiopLoader(atOnce)`). Everything
+  respects reduced motion. Left: « Autre chose » of Aujourd'hui (with TIO-57). Not yet seen on a phone.

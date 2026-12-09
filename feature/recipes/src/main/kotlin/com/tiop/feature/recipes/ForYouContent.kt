@@ -1,5 +1,7 @@
 package com.tiop.feature.recipes
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,10 +13,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -29,6 +34,9 @@ import com.tiop.core.design.component.TiopRecipeCard
 import com.tiop.core.design.component.TiopRecipeMedia
 import com.tiop.core.design.component.TiopTag
 import com.tiop.core.design.component.TiopTextLink
+import com.tiop.core.design.interaction.appear
+import com.tiop.core.design.mascot.LoaderKind
+import com.tiop.core.design.mascot.TiopLoader
 import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -36,6 +44,9 @@ import com.tiop.core.engine.model.Mood
 
 private val PickMediaHeight = 168.dp
 private val PickMascotSize = 44.dp
+
+// The photo fades behind the thinking mascot.
+private const val THINKING_SCRIM = 0.8f
 
 /**
  * Adds « Pour toi » to the list: the dish picked on a whim, the quick dishes, the recipes discovered, then « Avec ce
@@ -50,7 +61,12 @@ internal fun LazyListScope.forYouContent(
 ) {
     state.pick?.let { pick ->
         spacedItem(key = "pick") {
-            PickCard(item = pick, onCook = { onCook(pick.id) }, onSurprise = actions::onSurprise)
+            PickCard(
+                item = pick,
+                thinking = state.thinking,
+                onCook = { onCook(pick.id) },
+                onSurprise = actions::onSurprise,
+            )
         }
     }
     state.shelves.forEach { shelf -> shelfRow(shelf = shelf, actions = actions, onOpenRecipe = onOpenRecipe) }
@@ -89,11 +105,11 @@ private fun LazyListScope.shelfRow(shelf: RecipeShelf, actions: RecipesActions, 
     }
     spacedItem(key = "shelf-${shelf.shelf}") {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
-            items(shelf.items, key = { it.id }) { item ->
+            itemsIndexed(shelf.items, key = { _, item -> item.id }) { index, item ->
                 TiopRecipeCard(
                     recipe = RecipeDisplay(title = item.name, photoUrl = item.photoUrl, meta = cardMeta(item)),
                     onOpen = { onOpenRecipe(item.id) },
-                    modifier = Modifier.width(RecipeCardWidth),
+                    modifier = Modifier.appear(index).width(RecipeCardWidth),
                     badge = item.missing?.let { { FridgeShortBadge(item = item) } },
                 )
             }
@@ -127,9 +143,12 @@ private val Shelf.filter: RecipeFilter?
         Shelf.News -> null
     }
 
-/** Draws the dish picked on a whim, with « Je cuisine » and « Surprends-moi ». */
+/**
+ * Draws the dish picked on a whim, with « Je cuisine » and « Surprends-moi »; while Tiop is [thinking] of another, the
+ * photo fades behind the mascot looking for an idea.
+ */
 @Composable
-private fun PickCard(item: RecipeItem, onCook: () -> Unit, onSurprise: () -> Unit) {
+private fun PickCard(item: RecipeItem, thinking: Boolean, onCook: () -> Unit, onSurprise: () -> Unit) {
     TiopCard {
         Box(modifier = Modifier.fillMaxWidth().height(PickMediaHeight)) {
             // The card clips its content to its own corners: the photo needs no shape of its own.
@@ -148,6 +167,18 @@ private fun PickCard(item: RecipeItem, onCook: () -> Unit, onSurprise: () -> Uni
                 size = PickMascotSize,
                 modifier = Modifier.align(Alignment.TopEnd).padding(TiopSpacing.space3),
             )
+            val shown by animateFloatAsState(targetValue = if (thinking) 1f else 0f, label = "thinking")
+            if (shown > 0f) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .alpha(shown)
+                        .background(TiopTheme.palette.surface.copy(alpha = THINKING_SCRIM)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    TiopLoader(kind = LoaderKind.Thinking, atOnce = true)
+                }
+            }
         }
         Column(
             modifier = Modifier.padding(TiopSpacing.space4),

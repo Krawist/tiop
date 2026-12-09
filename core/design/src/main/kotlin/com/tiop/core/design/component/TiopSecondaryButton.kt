@@ -1,6 +1,5 @@
 package com.tiop.core.design.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,6 +14,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.pressScale
+import com.tiop.core.design.interaction.rememberPress
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopRadius
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -35,12 +37,17 @@ fun TiopSecondaryButton(
     modifier: Modifier = Modifier,
     height: Dp = PrimaryButtonHeight,
 ) {
-    GlassSurface(shape = RoundedCornerShape(TiopRadius.medium), modifier = modifier.fillMaxWidth(), blur = false) {
+    val press = rememberPress()
+    GlassSurface(
+        shape = RoundedCornerShape(TiopRadius.medium),
+        modifier = modifier.pressScale(press).fillMaxWidth(),
+        blur = false,
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(height)
-                .clickable(role = Role.Button, onClick = onClick)
+                .tiopClickable(role = Role.Button, source = press, onClick = onClick)
                 .padding(horizontal = TiopSpacing.space4),
             contentAlignment = Alignment.Center,
         ) {

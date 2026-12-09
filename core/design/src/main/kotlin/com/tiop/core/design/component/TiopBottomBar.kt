@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -43,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopSelectable
 import com.tiop.core.design.theme.TiopMotion
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -140,7 +140,7 @@ private fun Tab(tab: BottomBarTab, selected: Boolean, onClick: () -> Unit) {
             .height(TabHeight)
             .clip(CircleShape)
             .background(capsule)
-            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .tiopSelectable(selected = selected, role = Role.Tab, onClick = onClick)
             .semantics { contentDescription = tab.label }
             .padding(start = TabStart, end = end),
         verticalAlignment = Alignment.CenterVertically,

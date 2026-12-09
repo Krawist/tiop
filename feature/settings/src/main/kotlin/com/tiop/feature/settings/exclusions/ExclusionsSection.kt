@@ -1,6 +1,5 @@
 package com.tiop.feature.settings.exclusions
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -15,6 +14,7 @@ import com.tiop.core.design.component.TiopAddChip
 import com.tiop.core.design.component.TiopBanChip
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopSettingsSection
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Exclusion
@@ -32,7 +32,7 @@ internal fun ExclusionsSection(exclusions: List<Exclusion>, onOpen: () -> Unit) 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(role = Role.Button, onClick = onOpen)
+                    .tiopClickable(role = Role.Button, onClick = onOpen)
                     .padding(TiopSpacing.space4),
                 verticalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
             ) {

@@ -1,7 +1,6 @@
 package com.tiop.core.design.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +23,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
+import com.tiop.core.design.interaction.pressScale
+import com.tiop.core.design.interaction.rememberPress
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -73,14 +75,16 @@ fun TiopQuickAddSheet(title: String, main: ActionTile, tiles: List<ActionTile>, 
 private fun MainAction(tile: ActionTile, onDismiss: () -> Unit) {
     val palette = TiopTheme.palette
     val shape = RoundedCornerShape(MainRadius)
+    val press = rememberPress()
     Row(
         modifier = Modifier
+            .pressScale(press)
             .fillMaxWidth()
             .heightIn(min = MainHeight)
             .shadow(elevation = MainElevation, shape = shape, spotColor = palette.greenStrong)
             .clip(shape)
             .background(palette.greenStrong)
-            .clickable(role = Role.Button) {
+            .tiopClickable(role = Role.Button, source = press) {
                 onDismiss()
                 tile.onClick()
             }
@@ -124,12 +128,13 @@ private fun Tile(tile: ActionTile, onDismiss: () -> Unit, modifier: Modifier = M
     val palette = TiopTheme.palette
     val shape = RoundedCornerShape(TileRadius)
     val elevation = if (TiopTheme.style == TiopStyle.Classic) 1.dp else 0.dp
-    GlassSurface(shape = shape, modifier = modifier, blur = false, elevation = elevation) {
+    val press = rememberPress()
+    GlassSurface(shape = shape, modifier = modifier.pressScale(press), blur = false, elevation = elevation) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = TileHeight)
-                .clickable(role = Role.Button) {
+                .tiopClickable(role = Role.Button, source = press) {
                     onDismiss()
                     tile.onClick()
                 }

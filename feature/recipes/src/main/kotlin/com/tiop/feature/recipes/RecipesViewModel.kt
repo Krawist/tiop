@@ -17,6 +17,7 @@ import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +42,9 @@ private const val CAMEROONIAN = "Cameroonian"
 
 // « Nouveautés » offers the recipes discovered made in an hour or less.
 private const val NEWS_MINUTES = 60
+
+// How long Tiop thinks before « Surprends-moi » shows the next dish.
+private const val THINKING_MILLIS = 900L
 
 // « Découvrir » asks again when the recipe found breaks an exclusion, a few times at most.
 private const val DISCOVERY_TRIES = 3
@@ -69,6 +73,7 @@ internal class RecipesViewModel @Inject constructor(
     private val query = MutableStateFlow("")
     private val filter = MutableStateFlow(RecipeFilter.All)
     private val surprises = MutableStateFlow(0)
+    private val thinking = MutableStateFlow(false)
     private val online = MutableStateFlow<OnlineSearch?>(null)
 
     // The dishes shown, each with what the user has of it and what it brings.
@@ -93,7 +98,7 @@ internal class RecipesViewModel @Inject constructor(
         Choices(tab = shownTab, query = text, filter = chip, surprise = surprise, online = search)
     }
 
-    val uiState: StateFlow<RecipesUiState> = combine(lists, choices) { read, chosen ->
+    val uiState: StateFlow<RecipesUiState> = combine(lists, choices, thinking) { read, chosen, pondering ->
         val items = read.items
         val ofTheDay = read.ofTheDay
         val found = read.found
@@ -110,6 +115,7 @@ internal class RecipesViewModel @Inject constructor(
             loading = false,
             tab = chosen.tab,
             pick = pick,
+            thinking = pondering,
             shelves = shelvesOf(ofTheDay = ofTheDay, pick = pick, found = found),
             fridgeEmpty = items.none { it.missing != null },
             query = chosen.query,
@@ -128,6 +134,7 @@ internal class RecipesViewModel @Inject constructor(
             loading = true,
             tab = RecipesTab.ForYou,
             pick = null,
+            thinking = false,
             shelves = emptyList(),
             fridgeEmpty = false,
             query = "",
@@ -152,8 +159,16 @@ internal class RecipesViewModel @Inject constructor(
         filter.value = selected
     }
 
+    // Tiop thinks a moment before the next dish shows, even though it is already known: the user sees it choose.
     override fun onSurprise() {
-        surprises.update { it + 1 }
+        if (!thinking.value) {
+            thinking.value = true
+            viewModelScope.launch {
+                delay(THINKING_MILLIS)
+                surprises.update { it + 1 }
+                thinking.value = false
+            }
+        }
     }
 
     override fun onSearchOnline() {

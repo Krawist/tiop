@@ -1,6 +1,5 @@
 package com.tiop.core.design.nutrition
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,6 +21,7 @@ import com.tiop.core.design.component.CardDivider
 import com.tiop.core.design.component.CardPadding
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCard
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.NutrientStatus
@@ -61,7 +61,7 @@ fun TiopNutrientRow(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onClick)
+                .tiopClickable(onClick = onClick)
                 .clearAndSetSemantics {
                     contentDescription = description
                     role = Role.Button

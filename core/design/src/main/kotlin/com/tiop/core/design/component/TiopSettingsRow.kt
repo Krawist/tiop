@@ -2,7 +2,6 @@ package com.tiop.core.design.component
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +25,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -65,7 +65,7 @@ fun TiopSettingsRow(
 ) {
     val type = TiopTheme.type
     Column(modifier = modifier.fillMaxWidth()) {
-        val touch = onClick?.let { Modifier.clickable(role = Role.Button, onClick = it) } ?: Modifier
+        val touch = onClick?.let { Modifier.tiopClickable(role = Role.Button, onClick = it) } ?: Modifier
         Row(
             modifier = Modifier
                 .fillMaxWidth()

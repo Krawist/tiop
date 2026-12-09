@@ -35,6 +35,7 @@ import com.tiop.core.design.component.TiopSegmentedControl
 import com.tiop.core.design.component.TiopTextField
 import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.component.TiopTopBar
+import com.tiop.core.design.interaction.rememberSuccessFeedback
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
 import com.tiop.core.design.theme.TiopSpacing
@@ -51,7 +52,13 @@ import io.github.krawist.design.glass.GlassScreen
 @Composable
 internal fun LogMealRoute(links: LogMealLinks, scannedDishId: String?, viewModel: LogMealViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(state.saved) { if (state.saved) links.onSaved() }
+    val success = rememberSuccessFeedback()
+    LaunchedEffect(state.saved) {
+        if (state.saved) {
+            success()
+            links.onSaved()
+        }
+    }
     // Opened from « Photo du plat »: the camera opens once, right away.
     val takePhoto = rememberPlatePhoto(viewModel::onPhoto)
     var photoAsked by rememberSaveable { mutableStateOf(false) }

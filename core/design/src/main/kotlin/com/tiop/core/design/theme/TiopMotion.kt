@@ -9,6 +9,7 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -31,9 +32,11 @@ class TiopMotion(val reduced: Boolean) {
     fun <T> tween(duration: Int = MEDIUM, easing: Easing = Standard): FiniteAnimationSpec<T> =
         if (reduced) snap() else tween(durationMillis = duration, easing = easing)
 
-    /** A screen opened from another: it slides in a little from the side while it fades in. */
+    /** A screen opened from another: it slides in a little from the side and grows into place while it fades in. */
     fun screenEnter(): EnterTransition = enter {
-        slideInHorizontally(tween<IntOffset>(LONG, Emphasized)) { it / SLIDE_FRACTION } + fadeIn(tween(MEDIUM))
+        slideInHorizontally(tween<IntOffset>(LONG, Emphasized)) { it / SLIDE_FRACTION } +
+            scaleIn(tween(LONG, Emphasized), initialScale = OPENING_SCALE) +
+            fadeIn(tween(MEDIUM))
     }
 
     /** The screen left for another: it fades out, quickly. */
@@ -49,8 +52,10 @@ class TiopMotion(val reduced: Boolean) {
         slideOutHorizontally(tween<IntOffset>(MEDIUM, Exit)) { it / SLIDE_FRACTION } + fadeOut(tween(SHORT, Exit))
     }
 
-    /** A tab: it only fades, side by side with the others. */
-    fun tabEnter(): EnterTransition = enter { fadeIn(tween(MEDIUM)) }
+    /** A tab: it fades in while it rises a little, side by side with the others. */
+    fun tabEnter(): EnterTransition = enter {
+        fadeIn(tween(MEDIUM)) + slideInVertically(tween<IntOffset>(LONG, Emphasized)) { it / TAB_RISE_FRACTION }
+    }
 
     /** The tab left for another. */
     fun tabExit(): ExitTransition = exit { fadeOut(tween(SHORT, Exit)) }
@@ -65,7 +70,6 @@ class TiopMotion(val reduced: Boolean) {
         slideOutVertically(tween<IntOffset>(SHORT, Exit)) { it } + fadeOut(tween(SHORT, Exit))
     }
 
-    /** Returns the [transition], or none when motion is reduced. */
     /** A floating button that comes back: it rises from below the screen while it fades in. */
     fun fabEnter(): EnterTransition = enter {
         slideInVertically(tween(MEDIUM, Emphasized)) { it * 2 } + fadeIn(tween(SHORT))
@@ -76,6 +80,7 @@ class TiopMotion(val reduced: Boolean) {
         slideOutVertically(tween(MEDIUM, Exit)) { it * 2 } + fadeOut(tween(SHORT, Exit))
     }
 
+    /** Returns the [transition], or none when motion is reduced. */
     private inline fun enter(transition: () -> EnterTransition) = if (reduced) EnterTransition.None else transition()
 
     /** Returns the [transition], or none when motion is reduced. */
@@ -102,6 +107,10 @@ class TiopMotion(val reduced: Boolean) {
 
         /** What leaves: it starts slowly and goes away fast. */
         val Exit: Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+
+        // A screen opens from 96 % of its size; a tab rises by a fortieth of its height.
+        private const val OPENING_SCALE = 0.96f
+        private const val TAB_RISE_FRACTION = 40
 
         // Screens slide by a tenth of their width: enough to feel the direction, never a full swipe.
         private const val SLIDE_FRACTION = 10

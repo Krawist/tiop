@@ -2,7 +2,6 @@ package com.tiop.core.design.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,6 +20,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.pressScale
+import com.tiop.core.design.interaction.rememberPress
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopRadius
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -57,6 +59,7 @@ fun TiopPrimaryButton(
     enabled: Boolean = true,
 ) {
     val palette = TiopTheme.palette
+    val press = rememberPress()
     val shape = RoundedCornerShape(TiopRadius.medium)
     val fill = if (TiopTheme.style == TiopStyle.Glass) {
         Modifier
@@ -67,12 +70,13 @@ fun TiopPrimaryButton(
     }
     Box(
         modifier = modifier
+            .pressScale(press)
             .fillMaxWidth()
             .height(height)
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clip(shape)
             .then(fill)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .tiopClickable(enabled = enabled, role = Role.Button, source = press, onClick = onClick)
             .padding(horizontal = TiopSpacing.space4),
         contentAlignment = Alignment.Center,
     ) {

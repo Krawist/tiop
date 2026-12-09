@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopSelectable
 import com.tiop.core.design.theme.TiopRadius
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -40,7 +40,7 @@ private val SelectedBorder = 2.dp
 fun TiopAnswerButton(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val palette = TiopTheme.palette
     val shape = RoundedCornerShape(TiopRadius.medium)
-    val select = Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+    val select = Modifier.tiopSelectable(selected = selected, role = Role.RadioButton, onClick = onClick)
     val label = @Composable {
         Text(
             text = text,

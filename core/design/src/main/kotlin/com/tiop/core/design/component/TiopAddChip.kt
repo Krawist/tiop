@@ -1,6 +1,5 @@
 package com.tiop.core.design.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
@@ -26,6 +25,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
@@ -58,7 +58,7 @@ fun TiopAddChip(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
                     style = Stroke(width = BorderWidth.toPx(), pathEffect = PathEffect.dashPathEffect(dash)),
                 )
             }
-            .clickable(role = Role.Button, onClick = onClick)
+            .tiopClickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = FoodChipPadding),
         horizontalArrangement = Arrangement.spacedBy(IconGap),
         verticalAlignment = Alignment.CenterVertically,

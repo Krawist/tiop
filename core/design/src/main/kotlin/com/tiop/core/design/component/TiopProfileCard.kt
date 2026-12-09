@@ -2,7 +2,6 @@ package com.tiop.core.design.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +24,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
@@ -61,7 +61,7 @@ fun TiopProfileCard(name: String, summary: String, onClick: () -> Unit, modifier
             .clip(shape)
             .background(if (glass) palette.green.copy(alpha = GLASS_FILL_ALPHA) else palette.greenSoft, shape)
             .border(CardBorder, if (glass) palette.glassBorder else palette.green.copy(alpha = BORDER_ALPHA), shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .tiopClickable(role = Role.Button, onClick = onClick)
             .padding(TiopSpacing.space4),
         horizontalArrangement = Arrangement.spacedBy(CardGap),
         verticalAlignment = Alignment.CenterVertically,
