@@ -627,12 +627,11 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   « Surprends-moi » shows Tiop thinking for 0.9 s (`RecipesUiState.thinking`, `TiopLoader(atOnce)`). Everything
   respects reduced motion. « Autre chose » of Aujourd'hui shows Tiop thinking 0.8 s before its dishes. Not yet seen on
   a phone.
-- [ ] **TIO-61** — needs estimated for a partial profile: `DailyNeedsImpl.needsOf` counts a reference adult of 35 years
+- [x] **TIO-61** — needs estimated for a partial profile: `DailyNeedsImpl.needsOf` counts a reference adult of 35 years
   (a woman of 60 kg and 160 cm, or a man of 70 kg and 170 cm) for what the profile lacks, and says so
   (`DayNeeds.estimated`, `PortionNutrition.estimated`); the basis stays the user's own. The recipe page says « Ce sont
   des estimations : complète ton profil » (`RecipePageLinks.onOpenProfile`), the goal card of the nutrition pages « …
-  · estimation, complète ton profil »; « Santé et nutrition » still shows no need. Left: the questions of « Bienvenue »,
-  with the welcome of TIO-62.
+  · estimation, complète ton profil »; « Santé et nutrition » still shows no need. « Bienvenue » asks the body since TIO-62.
 - [x] **TIO-57** — « Aujourd'hui » becomes a scrolling page: the header with the mascot in a round of the mood's soft
   colour and the gear; `TiopSuggestionCard` with the dish's photo (« Suggestion du jour » and the time on it), Tiop's
   sentence, two `TiopStatusPill`s (`NutrientHighlights` in `:core:engine`: a nutrient it brings well, then an excess
@@ -645,3 +644,12 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   (`TiopTipCard`, `NutritionTip` and `TipRules` in `:core:engine`, never the tip of the preference `lastTip`), which
   opens « Ton bilan du jour » with the nutrient's sheet (`DaySummaryRoute.nutrient`). The new components are not on
   the page « Composants » yet. Not yet seen on a phone.
+- [x] **TIO-62** — Tiop becomes a companion. `TiopDoodleBackdrop(tone)` (`backdrop/`: the soft gradient, a glow and
+  the food doodles and confetti of the mockups) behind « Bienvenue » and « Bien joué ». The mascot gets `MascotFace.Happy`
+  and `MascotReaction` (Wave, Cheer, Proud, Think), set on `TiopMascot`; `TiopSpeechBubble` is shared with
+  `TiopSpeech`. « Bienvenue » has four steps (`WelcomeStep`: first name, meals and household, the body, then the
+  energy of the day computed by `DailyNeeds`), each skippable, sliding one into the other. « Bien joué »
+  (`MealDoneRoute` in `:feature:history`, after « Enregistrer ») cheers the meal with its balance and the week's
+  vegetables. `TiopCoachTip` shows a tip once (`CoachTip`, `CoachTipRepository` in the preferences): « Adapter avec
+  l'IA » on the first recipe page, the « + » on Aujourd'hui. Tiop sleeps on Aujourd'hui from 22:00 to 6:00, and about
+  forty sentences now speak as Tiop, to « tu ». Checked on the S23: both tips and Aujourd'hui.

@@ -16,4 +16,7 @@ internal enum class MascotFace {
 
     /** Eyes closed and a small smile: asleep. */
     Asleep,
+
+    /** Eyes closed in two arcs of joy and a wide smile: happy. */
+    Happy,
 }

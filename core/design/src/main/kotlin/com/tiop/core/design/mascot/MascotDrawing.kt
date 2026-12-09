@@ -18,6 +18,10 @@ import androidx.compose.ui.graphics.isSpecified
 // The ring around the eyes of a white mascot, in units.
 private const val EYE_OUTLINE = 1.5f
 
+// A waving handle turns up by this much; happy eyes are drawn this thick.
+private const val WAVE_DEGREES = 110f
+private const val JOY_WIDTH = 4f
+
 /** Width and height of the square the mascot is drawn on. */
 internal const val MASCOT_UNITS = 120f
 
@@ -30,13 +34,15 @@ private const val HANDLE_WIDTH = 7f
 /** Draws the mascot in [pose], scaled from its 120-unit square to the size of this drawing. */
 internal fun DrawScope.drawMascot(pose: MascotPose) {
     scale(scale = size.minDimension / MASCOT_UNITS, pivot = Offset.Zero) {
-        scale(scale = pose.breath, pivot = Offset(MASCOT_UNITS / 2, MASCOT_UNITS / 2)) {
-            drawHandles(pose)
-            drawBody(pose)
-            drawLid(pose)
-            drawEyes(pose)
-            drawMouth(pose)
-            pose.steam?.let { drawSteam(it, pose) }
+        translate(top = -pose.hop) {
+            scale(scale = pose.breath, pivot = Offset(MASCOT_UNITS / 2, MASCOT_UNITS / 2)) {
+                drawHandles(pose)
+                drawBody(pose)
+                drawLid(pose)
+                drawEyes(pose)
+                drawMouth(pose)
+                pose.steam?.let { drawSteam(it, pose) }
+            }
         }
     }
 }
@@ -51,7 +57,11 @@ private fun DrawScope.drawHandles(pose: MascotPose) {
     )
     // Stirring, the handle goes up and over the pot, turned towards it, then comes back.
     translate(left = -40f * pose.stir, top = -32f * pose.stir) {
-        rotate(degrees = -120f * pose.stir, pivot = Offset(109f, 72f)) {
+        // Waving, the handle turns up around its top end.
+        rotate(
+            degrees = -120f * pose.stir - WAVE_DEGREES * pose.wave,
+            pivot = Offset(102f, 62f + 10f * (1 - pose.wave)),
+        ) {
             drawPath(
                 path = curve(Offset(102f, 62f), Offset(116f, 62f), Offset(116f, 82f), Offset(102f, 82f)),
                 color = pose.colors.body,
@@ -93,7 +103,20 @@ private fun DrawScope.drawEyes(pose: MascotPose) {
     drawCircle(color = pose.colors.body, radius = 15f, center = Offset(LEFT_EYE_X, EYE_Y))
     drawCircle(color = pose.colors.body, radius = 15f, center = Offset(RIGHT_EYE_X, EYE_Y))
     val line = Stroke(width = LINE_WIDTH, cap = StrokeCap.Round)
-    if (pose.face == MascotFace.Asleep) {
+    if (pose.face == MascotFace.Happy) {
+        // Two arcs of joy, in the colour of the whites, closed on the body.
+        val joy = Stroke(width = JOY_WIDTH, cap = StrokeCap.Round)
+        drawPath(
+            path = arc(Offset(35f, 42f), Offset(42f, 34f), Offset(49f, 42f)),
+            color = pose.colors.eyeWhite,
+            style = joy,
+        )
+        drawPath(
+            path = arc(Offset(71f, 42f), Offset(78f, 34f), Offset(85f, 42f)),
+            color = pose.colors.eyeWhite,
+            style = joy,
+        )
+    } else if (pose.face == MascotFace.Asleep) {
         drawPath(
             path = arc(Offset(34f, 41f), Offset(42f, 47f), Offset(50f, 41f)),
             color = pose.colors.mouth,
@@ -138,7 +161,7 @@ private fun DrawScope.drawEye(x: Float, look: Offset, pose: MascotPose) {
 private fun DrawScope.drawMouth(pose: MascotPose) {
     val mouth = when (pose.face) {
         MascotFace.Smile -> arc(Offset(50f, 84f), Offset(60f, 92f), Offset(70f, 84f))
-        MascotFace.BigSmile -> arc(Offset(46f, 82f), Offset(60f, 96f), Offset(74f, 82f))
+        MascotFace.BigSmile, MascotFace.Happy -> arc(Offset(46f, 82f), Offset(60f, 96f), Offset(74f, 82f))
         MascotFace.Thinking -> arc(Offset(54f, 86f), Offset(62f, 84f), Offset(68f, 88f))
         MascotFace.Flat -> arc(Offset(50f, 87f), Offset(60f, 87f), Offset(70f, 87f))
         MascotFace.Asleep -> arc(Offset(54f, 85f), Offset(60f, 89f), Offset(66f, 85f))

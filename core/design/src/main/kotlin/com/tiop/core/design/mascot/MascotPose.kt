@@ -15,6 +15,8 @@ import androidx.compose.ui.geometry.Offset
  * @property stir How far the right handle has gone to stir, from 0 (in place) to 1 (in the pot).
  * @property steam Where the puffs of steam are in their rise, from 0 to 1; `null` for no steam.
  * @property breath How much the whole pot is grown, 1 for its size.
+ * @property wave How far the right handle is raised to wave, from 0 (in place) to 1 (up).
+ * @property hop How high the whole pot is lifted, in units, for a hop.
  */
 internal data class MascotPose(
     val colors: MascotColors,
@@ -27,4 +29,6 @@ internal data class MascotPose(
     val stir: Float = 0f,
     val steam: Float? = null,
     val breath: Float = 1f,
+    val wave: Float = 0f,
+    val hop: Float = 0f,
 )

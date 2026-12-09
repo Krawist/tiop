@@ -37,6 +37,7 @@ import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepList
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.mascot.LoaderKind
+import com.tiop.core.design.mascot.TiopCoachTip
 import com.tiop.core.design.mascot.TiopLoader
 import com.tiop.core.design.share.sendTiopFile
 import com.tiop.core.design.theme.TiopSpacing
@@ -77,26 +78,18 @@ internal fun RecipeRoute(
     viewModel: RecipeViewModel = hiltViewModel(),
     share: ShareViewModel = hiltViewModel(),
     collections: CollectionsViewModel = hiltViewModel(),
+    tip: RecipeTipViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val chosen by collections.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
+    val tipShown by tip.shown.collectAsStateWithLifecycle()
     // The wish chosen on the page, empty to let the user choose in the sheet; `null` while the sheet is closed.
     var adapting by rememberSaveable { mutableStateOf<String?>(null) }
     var collecting by rememberSaveable { mutableStateOf(false) }
     var sharing by rememberSaveable { mutableStateOf(false) }
     if (collecting) CollectionSheet(dishId = dishId, onDismiss = { collecting = false })
-    (state as? RecipeUiState.Shown)?.takeIf { sharing }?.let { shown ->
-        RecipeShareSheet(
-            detail = shown.detail,
-            onShareFile = {
-                scope.launch {
-                    share.recipeFile(dishId)?.let { context.sendTiopFile(text = it, name = shown.detail.name) }
-                }
-            },
-            onDismiss = { sharing = false },
-        )
+    (state as? RecipeUiState.Shown)?.takeIf { sharing }?.let {
+        RecipeSharing(dishId = dishId, detail = it.detail, share = share, onDismiss = { sharing = false })
     }
     adapting?.let { wish ->
         AdaptSheet(
@@ -128,6 +121,42 @@ internal fun RecipeRoute(
             onShare = { sharing = true },
         ),
         collection = chosen.collections.firstOrNull { dishId in it.dishIds }?.name,
+    )
+    // The first recipe opened, Tiop shows what it can do with it.
+    if (tipShown && state is RecipeUiState.Shown) {
+        AdaptTip(
+            onTry = {
+                tip.onSeen()
+                adapting = ""
+            },
+            onLater = tip::onSeen,
+        )
+    }
+}
+
+/** Draws « Partager la recette » of the dish [dishId] shown as [detail]; its Tiop file comes from [share]. */
+@Composable
+private fun RecipeSharing(dishId: String, detail: RecipeDetail, share: ShareViewModel, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    RecipeShareSheet(
+        detail = detail,
+        onShareFile = {
+            scope.launch { share.recipeFile(dishId)?.let { context.sendTiopFile(text = it, name = detail.name) } }
+        },
+        onDismiss = onDismiss,
+    )
+}
+
+/** Draws Tiop's tip about « Adapter avec l'IA »: [onTry] opens the sheet, [onLater] leaves it for later. */
+@Composable
+private fun AdaptTip(onTry: () -> Unit, onLater: () -> Unit) {
+    TiopCoachTip(
+        text = stringResource(R.string.recipe_tip_adapt),
+        action = stringResource(R.string.recipe_tip_try),
+        later = stringResource(R.string.recipe_tip_later),
+        onAction = onTry,
+        onDismiss = onLater,
     )
 }
 

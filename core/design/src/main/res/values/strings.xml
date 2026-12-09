@@ -34,8 +34,8 @@
     <string name="need_adjusted">Tu as fixé cette zone toi-même.</string>
     <string name="need_carbohydrates">45 à 60 %% de tes %1$s kcal, à 4 kcal par gramme.</string>
     <string name="need_energy_active">Au repos, ton corps brûle %1$s kcal. Avec la vie de tous les jours (× %2$s) et %3$s kcal d\'activité lus dans Samsung Health, ton maintien est de %4$s kcal.</string>
-    <string name="need_energy_gain_muscle">Pour prendre du muscle, Tiop vise 10 %% au-dessus, soit %1$s kcal, à 10 %% près.</string>
-    <string name="need_energy_lose_fat">Pour perdre du gras, Tiop vise 15 %% en dessous, soit %1$s kcal, à 10 %% près.</string>
+    <string name="need_energy_gain_muscle">Pour prendre du muscle, je vise 10 %% au-dessus, soit %1$s kcal, à 10 %% près.</string>
+    <string name="need_energy_lose_fat">Pour perdre du gras, je vise 15 %% en dessous, soit %1$s kcal, à 10 %% près.</string>
     <string name="need_energy_maintain">Ta zone va de 10 % en dessous à 10 % au-dessus.</string>
     <string name="need_energy_rest_day">Au repos, ton corps brûle %1$s kcal. Un jour sans sport, on multiplie par %2$s : ton maintien est de %3$s kcal.</string>
     <string name="need_energy_sport_day">Au repos, ton corps brûle %1$s kcal. Un jour de sport, on multiplie par %2$s : ton maintien est de %3$s kcal.</string>
@@ -46,7 +46,7 @@
     <string name="need_reference">Repère des apports de référence pour ton âge et ton sexe : %1$s par jour.</string>
     <string name="need_salt">Moins de 5 g par jour, la limite conseillée par l\'Organisation mondiale de la santé.</string>
     <string name="nutrient_amount" translatable="false">%1$s %2$s</string>
-    <string name="nutrient_amount_unknown">Quantité inconnue : un ingrédient n\'a pas ce chiffre</string>
+    <string name="nutrient_amount_unknown">Je ne connais pas cette quantité : un ingrédient n\'a pas ce chiffre</string>
     <string name="nutrient_gap_excess">%1$s de trop</string>
     <string name="nutrient_gap_missing">il manque %1$s au minimum</string>
     <string name="nutrient_info_margin">Estimation tirée des ingrédients et de ta portion. Compte une marge d\'environ 20 %.</string>

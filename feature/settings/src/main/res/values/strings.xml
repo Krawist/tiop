@@ -23,7 +23,7 @@
     <string name="exclusions_exclude">Exclure · %1$d</string>
     <string name="exclusions_kept_out">Déjà écartés</string>
     <string name="exclusions_none">Rien pour le moment. Cherche un aliment pour ne plus jamais le voir dans tes plats.</string>
-    <string name="exclusions_nothing_found">Aucun aliment ne porte ce nom.</string>
+    <string name="exclusions_nothing_found">Je ne connais aucun aliment de ce nom. Essaie un autre mot.</string>
     <string name="exclusions_raw_name">%1$s cru</string>
     <string name="exclusions_raw_only">Cru seulement</string>
     <string name="exclusions_remove">Retirer</string>
@@ -39,7 +39,7 @@
     <string name="goal_gain_muscle_effect">Énergie 10 % au-dessus, protéines 1,6 à 2,2 g/kg</string>
     <string name="goal_lose_fat_effect">Énergie 15 % sous ton maintien, protéines 1,8 à 2,4 g/kg</string>
     <string name="goal_maintain_effect">Garder ton poids : énergie au maintien, protéines 1,2 à 2,2 g/kg</string>
-    <string name="goal_sheet_note">Changer d\'objectif recolore aussi l\'historique : les repas passés sont jugés avec le nouvel objectif.</string>
+    <string name="goal_sheet_note">Si tu changes d\'objectif, je recolore aussi ton historique : tes repas passés sont jugés avec le nouveau.</string>
     <string name="goal_sheet_subtitle">Il fixe tes zones, donc les couleurs de toute l\'app.</string>
     <string name="goal_sheet_title">Ton objectif</string>
     <string name="health_after_sport">Après le sport</string>
@@ -91,7 +91,7 @@
     <string name="health_weight_value" translatable="false">%1$s kg</string>
     <string name="health_zone_error_empty">Donne au moins un minimum ou un maximum.</string>
     <string name="health_zone_error_number">Écris des nombres, sans unité.</string>
-    <string name="health_zone_error_order">Le minimum dépasse le maximum.</string>
+    <string name="health_zone_error_order">Ton minimum dépasse ton maximum.</string>
     <string name="health_zone_max">Maximum</string>
     <string name="health_zone_min">Minimum</string>
     <string name="health_zone_reset">Revenir à Auto</string>
@@ -99,9 +99,9 @@
     <string name="reminders_learned">Auto</string>
     <string name="reminders_meal">Suggestion avant le repas</string>
     <string name="reminders_meal_sheet">Suggestion avant le repas (vide : automatique)</string>
-    <string name="reminders_meal_subtitle">Le plat du jour, si rien n\'est encore mangé</string>
+    <string name="reminders_meal_subtitle">Le plat du jour, si tu n\'as encore rien mangé</string>
     <string name="reminders_morning">Question du matin</string>
-    <string name="reminders_morning_subtitle">Seulement quand rien n\'est prévu pour la journée</string>
+    <string name="reminders_morning_subtitle">Seulement quand tu n\'as rien de prévu pour la journée</string>
     <string name="reminders_note">En automatique, Tiop suggère une demi-heure avant l\'heure où tu manges d\'habitude, 13:30 au début.</string>
     <string name="reminders_title">Rappels</string>
     <string name="settings_ai">Intelligence artificielle</string>
@@ -135,7 +135,7 @@
     <string name="settings_cauri_not_installed">Pas installé</string>
     <string name="settings_cauri_off">Désactivé</string>
     <string name="settings_cuisine">Cuisine de base</string>
-    <string name="settings_cuisine_subtitle">Tiop la propose plus souvent, sans cacher les autres.</string>
+    <string name="settings_cuisine_subtitle">Je te la propose plus souvent, sans cacher les autres.</string>
     <string name="settings_display">Affichage</string>
     <string name="settings_exclusions">Jamais dans mes plats</string>
     <string name="settings_exclusions_add">Ajouter</string>
@@ -180,14 +180,14 @@
     <string name="sources_add">Ajouter une chaîne</string>
     <string name="sources_add_title">Lien ou nom de la chaîne</string>
     <string name="sources_channels">Chaînes YouTube</string>
-    <string name="sources_intro">Tiop vérifie ces sources une fois par semaine, en Wi-Fi et pendant la charge.</string>
+    <string name="sources_intro">Je vérifie ces sources une fois par semaine, en Wi-Fi et pendant la charge.</string>
     <string name="sources_last_check">Dernière vérification : %1$s</string>
     <string name="sources_never_checked">Pas encore vérifiées</string>
     <plurals name="sources_new_videos">
         <item quantity="one">%d nouvelle vidéo</item>
         <item quantity="other">%d nouvelles vidéos</item>
     </plurals>
-    <string name="sources_not_found">Aucune chaîne trouvée : colle le lien de la chaîne ou d\'une de ses vidéos.</string>
+    <string name="sources_not_found">Je ne trouve pas cette chaîne : colle le lien de la chaîne ou d\'une de ses vidéos.</string>
     <string name="sources_off">Désactivée</string>
     <string name="sources_on">Activée</string>
     <string name="sources_others">Autres sources</string>

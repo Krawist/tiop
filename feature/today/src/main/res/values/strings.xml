@@ -8,7 +8,7 @@
     <string name="morning_notification_text">Dis-le à Tiop, il ne te proposera pas un plat pour rien.</string>
     <string name="morning_someone_cooks">Quelqu\'un cuisine</string>
     <string name="morning_text">Rien n\'est noté pour aujourd\'hui. Je demande pour ne pas te proposer un plat pour rien.</string>
-    <string name="morning_title">Il y a quelque chose à manger aujourd\'hui ?</string>
+    <string name="morning_title">Tu as quelque chose à manger aujourd\'hui ?</string>
     <string name="morning_what">Si oui, c\'est quoi ?</string>
     <string name="morning_yes">Oui</string>
     <string name="plan_back">Retour</string>
@@ -30,7 +30,7 @@
     <string name="reminder_channel">Rappels</string>
     <string name="shopping_add">Ajouter, comme tu l\'écris d\'habitude</string>
     <string name="shopping_bought">Déjà acheté : %1$s</string>
-    <string name="shopping_empty">Rien à acheter pour les plats à cuisiner de la semaine.</string>
+    <string name="shopping_empty">Rien à acheter : tu as tout pour les plats de la semaine.</string>
     <string name="shopping_fcfa">FCFA</string>
     <string name="shopping_grams">%1$d g</string>
     <string name="shopping_kilos">%1$s kg</string>
@@ -115,12 +115,12 @@
         <item quantity="other">il manque %d ingrédients</item>
     </plurals>
     <string name="today_quick_ready">tout est là</string>
-    <string name="today_reason_greens">Il y a des légumes verts : ça fait %1$d jours sans vert.</string>
-    <string name="today_reason_greens_none">Il y a des légumes verts, pour bien commencer.</string>
-    <string name="today_reason_leftover">Il en reste, et c\'est encore bon : rien à cuisiner aujourd\'hui.</string>
-    <string name="today_reason_protein">Riche en protéines, qui ont manqué ces jours-ci.</string>
-    <string name="today_reason_quick">Vite fait, pour une journée chargée.</string>
-    <string name="today_reason_variety">Ça change des derniers jours.</string>
+    <string name="today_reason_greens">Il y a des légumes verts : ça fait %1$d jours que tu n\'en as pas mangé.</string>
+    <string name="today_reason_greens_none">Il y a des légumes verts, pour bien commencer ta semaine.</string>
+    <string name="today_reason_leftover">Il t\'en reste, et c\'est encore bon : rien à cuisiner aujourd\'hui.</string>
+    <string name="today_reason_protein">Riche en protéines, qui t\'ont manqué ces jours-ci.</string>
+    <string name="today_reason_quick">Vite fait, pour ta journée chargée.</string>
+    <string name="today_reason_variety">Ça te change des derniers jours.</string>
     <string name="today_settings">Réglages</string>
     <string name="today_suggestion_label">Suggestion du jour</string>
     <string name="today_tag_greens">Légumes</string>
@@ -128,10 +128,12 @@
     <string name="today_tag_protein">Protéines</string>
     <string name="today_tag_quick">Rapide</string>
     <string name="today_tag_variety">Nouveau</string>
+    <string name="today_tip_add">Tu as mangé ? Touche le + : une photo ou deux mots, et je m\'occupe du reste.</string>
     <string name="today_tip_calcium">Les petits poissons mangés avec leurs arêtes, comme les sardines, apportent du calcium pour tes os.</string>
     <string name="today_tip_fibre">Les légumes et les feuilles apportent des fibres : elles calent et aident la digestion.</string>
     <string name="today_tip_iron">Les feuilles vertes comme le ndolé, le folong ou l\'eru apportent du fer, qui te donne de l\'énergie.</string>
     <string name="today_tip_link">Voir la fiche : %1$s</string>
+    <string name="today_tip_ok">Compris</string>
     <string name="today_tip_potassium">Le plantain et l\'avocat apportent du potassium, bon pour le cœur et les muscles.</string>
     <string name="today_tip_protein_each">Chaque repas a besoin de sa protéine : poisson, viande, œufs ou haricots.</string>
     <string name="today_tip_protein_few">Avec peu de repas par jour, chaque repas doit apporter plus de protéines.</string>

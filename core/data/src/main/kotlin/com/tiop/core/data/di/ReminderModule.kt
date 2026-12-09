@@ -2,6 +2,8 @@ package com.tiop.core.data.di
 
 import com.tiop.core.data.meal.MorningAnswerRepository
 import com.tiop.core.data.meal.MorningAnswerRepositoryImpl
+import com.tiop.core.data.preferences.CoachTipRepository
+import com.tiop.core.data.preferences.CoachTipRepositoryImpl
 import com.tiop.core.data.preferences.ReminderSettingsRepository
 import com.tiop.core.data.preferences.ReminderSettingsRepositoryImpl
 import com.tiop.core.engine.meal.ReminderRules
@@ -23,4 +25,7 @@ internal interface ReminderModule {
 
     @Binds
     fun bindReminderRules(impl: ReminderRulesImpl): ReminderRules
+
+    @Binds
+    fun bindCoachTipRepository(impl: CoachTipRepositoryImpl): CoachTipRepository
 }

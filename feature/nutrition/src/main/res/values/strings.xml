@@ -21,12 +21,12 @@
     <string name="advice_missing_potassium">ajoute de la banane, du plantain ou des légumes verts</string>
     <string name="advice_missing_protein">ajoute du poisson, des œufs ou des haricots</string>
     <string name="advice_missing_vitamin_c">finis avec une orange ou une mangue</string>
-    <string name="day_summary_empty">Aucun repas enregistré ce jour-là.</string>
+    <string name="day_summary_empty">Tu n\'as rien noté ce jour-là.</string>
     <string name="day_summary_meals">Tes repas</string>
     <string name="day_summary_removed_dish">Plat supprimé</string>
     <string name="day_summary_sent">Envoyé à Samsung Health à %1$s</string>
     <string name="day_summary_title">Ton bilan du jour</string>
-    <string name="day_summary_unknown_hint">Un des repas n\'a pas d\'ingrédients connus</string>
+    <string name="day_summary_unknown_hint">Je ne connais pas les ingrédients d\'un de tes repas</string>
     <string name="dish_nutrition_missing">Ce plat n\'est plus dans tes recettes.</string>
     <string name="dish_nutrition_title">Nutrition du plat</string>
     <string name="nutrient_source">%1$s · %2$s</string>
@@ -50,7 +50,7 @@
     </plurals>
     <string name="nutrition_touch_hint">Touche un nutriment pour savoir à quoi il sert.</string>
     <string name="nutrition_unknown">Nutrition inconnue</string>
-    <string name="nutrition_unknown_hint">Ajoute les ingrédients pour la calculer</string>
+    <string name="nutrition_unknown_hint">Ajoute les ingrédients, et je la calcule pour toi</string>
     <string name="purpose_added_sugars">Les sucres ajoutés donnent de l\'énergie, sans vitamines ni fibres. Trop abîme les dents et fait prendre du poids.</string>
     <string name="purpose_calcium">Le calcium construit tes os et tes dents. Il aide aussi tes muscles et ton cœur à se contracter.</string>
     <string name="purpose_carbohydrates">Les glucides sont le carburant préféré de tes muscles et de ton cerveau. Ils comptent surtout les jours de sport.</string>

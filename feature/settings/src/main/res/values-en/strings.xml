@@ -23,7 +23,7 @@
     <string name="exclusions_exclude">Exclude · %1$d</string>
     <string name="exclusions_kept_out">Kept out</string>
     <string name="exclusions_none">Nothing yet. Search a food to never see it in your dishes again.</string>
-    <string name="exclusions_nothing_found">No food has this name.</string>
+    <string name="exclusions_nothing_found">I don\'t know any food by that name. Try another word.</string>
     <string name="exclusions_raw_name">Raw %1$s</string>
     <string name="exclusions_raw_only">Raw only</string>
     <string name="exclusions_remove">Remove</string>
@@ -38,7 +38,7 @@
     <string name="goal_gain_muscle_effect">Energy 10 % higher, protein 1.6 to 2.2 g/kg</string>
     <string name="goal_lose_fat_effect">Energy 15 % below your maintenance, protein 1.8 to 2.4 g/kg</string>
     <string name="goal_maintain_effect">Keep your weight: energy at maintenance, protein 1.2 to 2.2 g/kg</string>
-    <string name="goal_sheet_note">Changing the goal recolours the history too: past meals are judged with the new goal.</string>
+    <string name="goal_sheet_note">If you change your goal, I recolour your history too: your past meals are judged with the new one.</string>
     <string name="goal_sheet_subtitle">It sets your zones, so the colours of the whole app.</string>
     <string name="goal_sheet_title">Your goal</string>
     <string name="health_after_sport">After the sport</string>
@@ -85,7 +85,7 @@
     <string name="health_weight_from_health">%1$s · Samsung Health</string>
     <string name="health_zone_error_empty">Give at least a minimum or a maximum.</string>
     <string name="health_zone_error_number">Write numbers, without a unit.</string>
-    <string name="health_zone_error_order">The minimum is above the maximum.</string>
+    <string name="health_zone_error_order">Your minimum is above your maximum.</string>
     <string name="health_zone_max">Maximum</string>
     <string name="health_zone_min">Minimum</string>
     <string name="health_zone_reset">Back to Auto</string>
@@ -93,9 +93,9 @@
     <string name="reminders_learned">Auto</string>
     <string name="reminders_meal">Suggestion before the meal</string>
     <string name="reminders_meal_sheet">Suggestion before the meal (empty: automatic)</string>
-    <string name="reminders_meal_subtitle">The dish of the day, if nothing is eaten yet</string>
+    <string name="reminders_meal_subtitle">The dish of the day, if you haven\'t eaten yet</string>
     <string name="reminders_morning">Morning question</string>
-    <string name="reminders_morning_subtitle">Only when nothing is planned for the day</string>
+    <string name="reminders_morning_subtitle">Only when you have nothing planned for the day</string>
     <string name="reminders_note">In automatic, Tiop suggests half an hour before the time you usually eat, 13:30 at first.</string>
     <string name="reminders_title">Reminders</string>
     <string name="settings_ai">Artificial intelligence</string>
@@ -125,7 +125,7 @@
     <string name="settings_cauri_not_installed">Not installed</string>
     <string name="settings_cauri_off">Off</string>
     <string name="settings_cuisine">Base cuisine</string>
-    <string name="settings_cuisine_subtitle">Tiop suggests it more often, without hiding the others.</string>
+    <string name="settings_cuisine_subtitle">I suggest it more often, without hiding the others.</string>
     <string name="settings_display">Display</string>
     <string name="settings_exclusions">Never in my dishes</string>
     <string name="settings_exclusions_add">Add</string>
@@ -168,14 +168,14 @@
     <string name="sources_add">Add a channel</string>
     <string name="sources_add_title">Link or name of the channel</string>
     <string name="sources_channels">YouTube channels</string>
-    <string name="sources_intro">Tiop checks these sources once a week, on Wi-Fi while charging.</string>
+    <string name="sources_intro">I check these sources once a week, on Wi-Fi and while charging.</string>
     <string name="sources_last_check">Last check: %1$s</string>
     <string name="sources_never_checked">Not checked yet</string>
     <plurals name="sources_new_videos">
         <item quantity="one">%d new video</item>
         <item quantity="other">%d new videos</item>
     </plurals>
-    <string name="sources_not_found">No channel found: paste the link of the channel or of one of its videos.</string>
+    <string name="sources_not_found">I can\'t find this channel: paste the link of the channel or of one of its videos.</string>
     <string name="sources_off">Off</string>
     <string name="sources_on">On</string>
     <string name="sources_others">Other sources</string>

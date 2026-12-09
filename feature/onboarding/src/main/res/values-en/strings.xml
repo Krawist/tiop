@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="onboarding_age">Age</string>
+    <string name="onboarding_body_hello">To know how much you should eat, I need to know your body. Everything stays on your phone.</string>
+    <string name="onboarding_body_note">You can skip: I\'ll make an estimate, and you can complete it later in Settings.</string>
+    <string name="onboarding_cm">cm</string>
+    <string name="onboarding_female">Woman</string>
     <string name="onboarding_first_name">Your first name</string>
+    <string name="onboarding_height">Height</string>
+    <string name="onboarding_hello">Hi, I\'m Tiop! I\'ll tell you what to eat every day. What\'s your name?</string>
     <string name="onboarding_household">You cook for</string>
     <string name="onboarding_household_error">A number between %1$d and %2$d.</string>
     <plurals name="onboarding_household_many">
@@ -10,8 +17,29 @@
     <string name="onboarding_household_more">More</string>
     <string name="onboarding_household_one">1 person</string>
     <string name="onboarding_household_unit">people</string>
+    <string name="onboarding_kg">kg</string>
+    <string name="onboarding_male">Man</string>
+    <string name="onboarding_meals_hello">Nice to meet you! How many times a day do you eat, and how many people do you cook for?</string>
+    <string name="onboarding_meals_hello_name">Nice to meet you, %1$s! How many times a day do you eat, and how many people do you cook for?</string>
     <string name="onboarding_meals_per_day">Meals a day</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_nice">Nice to meet you!</string>
+    <string name="onboarding_ready_energy">Got it! You need about %1$d kcal on sport days. Let\'s find your meal of the day.</string>
+    <string name="onboarding_ready_estimate">Got it! I\'ll estimate your needs: you can complete your profile in Settings.</string>
+    <string name="onboarding_sex">Sex</string>
+    <string name="onboarding_skip">Skip</string>
     <string name="onboarding_start">Let\'s go</string>
-    <string name="onboarding_text">I tell you what to eat every day, from what you have and what you already ate.</string>
-    <string name="onboarding_title">Hi, I am Tiop</string>
+    <string name="onboarding_step">Step %1$d of %2$d</string>
+    <string name="onboarding_summary_alone">you cook for yourself</string>
+    <plurals name="onboarding_summary_household">
+        <item quantity="one">you cook for %1$d person</item>
+        <item quantity="other">you cook for %1$d people</item>
+    </plurals>
+    <plurals name="onboarding_summary_meals">
+        <item quantity="one">%1$d meal a day</item>
+        <item quantity="other">%1$d meals a day</item>
+    </plurals>
+    <string name="onboarding_summary_title">What I know about you</string>
+    <string name="onboarding_weight">Weight</string>
+    <string name="onboarding_years">yrs</string>
 </resources>

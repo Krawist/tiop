@@ -70,6 +70,22 @@ class TiopMotion(val reduced: Boolean) {
         slideOutVertically(tween<IntOffset>(SHORT, Exit)) { it } + fadeOut(tween(SHORT, Exit))
     }
 
+    /** The next step of a flow, such as « Bienvenue »: it comes from the side it goes [forward] to, as it fades in. */
+    fun stepEnter(forward: Boolean): EnterTransition = enter {
+        slideInHorizontally(tween<IntOffset>(LONG, Emphasized)) {
+            if (forward) it / STEP_FRACTION else -it / STEP_FRACTION
+        } +
+            fadeIn(tween(MEDIUM))
+    }
+
+    /** The step left: it goes away to the other side while it fades out. */
+    fun stepExit(forward: Boolean): ExitTransition = exit {
+        slideOutHorizontally(tween<IntOffset>(MEDIUM, Exit)) {
+            if (forward) -it / STEP_FRACTION else it / STEP_FRACTION
+        } +
+            fadeOut(tween(SHORT, Exit))
+    }
+
     /** A floating button that comes back: it rises from below the screen while it fades in. */
     fun fabEnter(): EnterTransition = enter {
         slideInVertically(tween(MEDIUM, Emphasized)) { it * 2 } + fadeIn(tween(SHORT))
@@ -111,6 +127,9 @@ class TiopMotion(val reduced: Boolean) {
         // A screen opens from 96 % of its size; a tab rises by a fortieth of its height.
         private const val OPENING_SCALE = 0.96f
         private const val TAB_RISE_FRACTION = 40
+
+        // A step of a flow slides by a fifth of the width.
+        private const val STEP_FRACTION = 5
 
         // Screens slide by a tenth of their width: enough to feel the direction, never a full swipe.
         private const val SLIDE_FRACTION = 10

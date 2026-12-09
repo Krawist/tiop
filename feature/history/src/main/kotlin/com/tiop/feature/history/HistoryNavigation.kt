@@ -6,6 +6,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
+import com.tiop.feature.history.done.MealDoneRoute as MealDoneScreenRoute
 import com.tiop.feature.history.logmeal.LogMealLinks
 import com.tiop.feature.history.logmeal.LogMealRoute
 import com.tiop.feature.history.scan.ScanRoute
@@ -39,6 +40,14 @@ internal data class LogMealRoute(
 
 @Serializable
 internal data object ScanRoute
+
+/**
+ * « Bien joué », after a meal is logged.
+ *
+ * @property dishId The dish eaten; `null` when the screen did not know it.
+ */
+@Serializable
+internal data class MealDoneRoute(val dishId: String? = null)
 
 // The key the dish of a scanned product goes back under, in the saved state of « Enregistrer un repas ».
 private const val SCANNED_DISH_KEY = "scannedDishId"
@@ -94,14 +103,23 @@ fun NavGraphBuilder.historyGraph(
             links = LogMealLinks(
                 onClose = { navController.popBackStack() },
                 // A meal is recorded at the time it is saved, so its day is today.
-                onSaved = {
+                onSaved = { dishId ->
                     navController.popBackStack()
-                    onOpenDay(LocalDate.now())
+                    navController.navigate(MealDoneRoute(dishId = dishId))
                 },
                 onScan = { navController.navigate(ScanRoute) },
                 onScannedTaken = { entry.savedStateHandle[SCANNED_DISH_KEY] = null },
             ),
             scannedDishId = scanned,
+        )
+    }
+    composable<MealDoneRoute> {
+        MealDoneScreenRoute(
+            onOpenDay = {
+                navController.popBackStack()
+                onOpenDay(LocalDate.now())
+            },
+            onClose = { navController.popBackStack() },
         )
     }
     // The dish of the product goes back to « Enregistrer un repas », which waits for it in its saved state.

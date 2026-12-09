@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -27,6 +28,8 @@ import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopIconButton
 import com.tiop.core.design.component.TiopNote
+import com.tiop.core.design.mascot.MascotReaction
+import com.tiop.core.design.mascot.TiopCoachTip
 import com.tiop.core.design.mascot.TiopGreeting
 import com.tiop.core.design.mascot.TiopMascot
 import com.tiop.core.design.theme.TiopSpacing
@@ -39,6 +42,7 @@ import com.tiop.core.engine.tip.NutritionTip
 import com.tiop.core.engine.week.DayBalance
 import io.github.krawist.design.glass.GlassScreen
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -46,11 +50,35 @@ import java.util.Locale
 private val HeaderMascotSize = 46.dp
 private val HeaderMascotRound = 56.dp
 
+// Tiop sleeps from 22:00 to 6:00.
+private val NIGHT_FROM = LocalTime.of(22, 0)
+private val NIGHT_UNTIL = LocalTime.of(6, 0)
+
+// The tip of the « + » sits above the floating bar.
+private val TipAboveBar = 96.dp
+
 /** « Aujourd'hui » with its view model. */
 @Composable
-internal fun TodayRoute(navigation: TodayLinks, viewModel: TodayViewModel = hiltViewModel()) {
+internal fun TodayRoute(
+    navigation: TodayLinks,
+    viewModel: TodayViewModel = hiltViewModel(),
+    tip: TodayTipViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    TodayScreen(state = state, actions = viewModel, navigation = navigation)
+    val tipShown by tip.shown.collectAsStateWithLifecycle()
+    Box {
+        TodayScreen(state = state, actions = viewModel, navigation = navigation)
+        // The first time, Tiop shows the « + » of the bar, above it.
+        if (tipShown && !state.loading) {
+            TiopCoachTip(
+                text = stringResource(R.string.today_tip_add),
+                action = stringResource(R.string.today_tip_ok),
+                onAction = tip::onSeen,
+                onDismiss = tip::onSeen,
+                bottom = TipAboveBar,
+            )
+        }
+    }
 }
 
 /**
@@ -149,7 +177,13 @@ private fun TodayHeader(state: TodayUiState, onOpenSettings: () -> Unit) {
             modifier = Modifier.size(HeaderMascotRound).background(round, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            TiopMascot(mood = state.week?.mood ?: Mood.Neutral, size = HeaderMascotSize)
+            // At night Tiop sleeps; by day it shows the mood of the week and waves once when the page opens.
+            val night = remember { LocalTime.now().let { it >= NIGHT_FROM || it < NIGHT_UNTIL } }
+            TiopMascot(
+                mood = if (night) Mood.Rest else state.week?.mood ?: Mood.Neutral,
+                size = HeaderMascotSize,
+                reaction = if (night) MascotReaction.None else MascotReaction.Wave,
+            )
         }
         TiopIconButton(
             icon = DesignR.drawable.ic_settings,

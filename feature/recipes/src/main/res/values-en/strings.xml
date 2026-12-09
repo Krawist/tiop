@@ -23,7 +23,7 @@
     <string name="cooking_channel_ring">Timer end</string>
     <string name="cooking_close">Leave cooking</string>
     <string name="cooking_done">I\'m done</string>
-    <string name="cooking_missing">This recipe has no steps.</string>
+    <string name="cooking_missing">This recipe has no steps: I can\'t guide you.</string>
     <string name="cooking_next">Next</string>
     <string name="cooking_pause">Pause</string>
     <string name="cooking_previous">Previous</string>
@@ -60,14 +60,14 @@
     <string name="import_step_portions">Quantities for 1 person</string>
     <string name="import_step_recipe">It is a recipe</string>
     <string name="import_title">Import a recipe</string>
-    <string name="import_unreachable">No connection: the page does not answer.</string>
+    <string name="import_unreachable">I can\'t reach the page: check your connection.</string>
     <string name="import_wait">It takes about a minute. You can close, I will tell you when it is ready.</string>
     <string name="pantry_dictate">Dictate</string>
     <plurals name="pantry_found">
         <item quantity="one">%1$d food ticked</item>
         <item quantity="other">%1$d foods ticked</item>
     </plurals>
-    <string name="pantry_found_none">Tiop recognized no food. Try other words.</string>
+    <string name="pantry_found_none">I didn\'t recognise any food. Try other words.</string>
     <string name="pantry_group_other">Others</string>
     <string name="pantry_group_protein">Protein</string>
     <string name="pantry_group_starch">Starches</string>
@@ -124,6 +124,9 @@
     <string name="recipe_tile_share">Share</string>
     <string name="recipe_tile_share_detail">WhatsApp…</string>
     <string name="recipe_tile_source">Source</string>
+    <string name="recipe_tip_adapt">Psst! Missing something? I can rewrite this recipe with what you have, or to make it in 15 minutes.</string>
+    <string name="recipe_tip_later">Later</string>
+    <string name="recipe_tip_try">Try it</string>
     <string name="recipe_title">Recipe</string>
     <string name="recipe_video">Video</string>
     <string name="recipe_without">No %1$s</string>
@@ -133,7 +136,7 @@
     <string name="recipes_desserts_subtitle">For Sunday</string>
     <string name="recipes_desserts_title">Desserts</string>
     <string name="recipes_discover">Discover a recipe</string>
-    <string name="recipes_empty">No recipe matches.</string>
+    <string name="recipes_empty">I can\'t find any recipe that matches.</string>
     <string name="recipes_everyday_subtitle">Simple, for one meal a day</string>
     <string name="recipes_everyday_title">Everyday dishes</string>
     <string name="recipes_few_vegetables">Few vegetables</string>
@@ -157,7 +160,7 @@
     <string name="recipes_news_subtitle">Found on the internet, ready in under an hour</string>
     <string name="recipes_news_title">New recipes</string>
     <string name="recipes_offline">No connection: only your recipes are here.</string>
-    <string name="recipes_online_none">Nothing found on the internet either.</string>
+    <string name="recipes_online_none">I didn\'t find anything on the internet either.</string>
     <string name="recipes_online_search">Search the internet for “%1$s”</string>
     <string name="recipes_online_searching">Tiop is searching the internet…</string>
     <string name="recipes_online_subtitle">Keep or cook them to add them to your recipes.</string>
@@ -185,7 +188,7 @@
     <string name="share_collections">Collections</string>
     <string name="share_import">Import</string>
     <string name="share_intro">A friend sends you this. Keep what you want.</string>
-    <string name="share_not_tiop">This file is not a Tiop share.</string>
+    <string name="share_not_tiop">This file doesn\'t come from Tiop: I can\'t open it.</string>
     <string name="share_places">Places to try</string>
     <string name="share_recipe">Share the recipe</string>
     <string name="share_recipes">Recipes</string>

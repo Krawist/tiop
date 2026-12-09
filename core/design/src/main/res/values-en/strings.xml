@@ -34,8 +34,8 @@
     <string name="need_adjusted">You set this zone yourself.</string>
     <string name="need_carbohydrates">45 to 60 %% of your %1$s kcal, at 4 kcal per gram.</string>
     <string name="need_energy_active">At rest, your body burns %1$s kcal. With daily life (× %2$s) and %3$s kcal of activity read in Samsung Health, your maintenance is %4$s kcal.</string>
-    <string name="need_energy_gain_muscle">To gain muscle, Tiop aims 10 %% higher, at %1$s kcal, give or take 10 %%.</string>
-    <string name="need_energy_lose_fat">To lose fat, Tiop aims 15 %% lower, at %1$s kcal, give or take 10 %%.</string>
+    <string name="need_energy_gain_muscle">To gain muscle, I aim 10 %% above, that is %1$s kcal, give or take 10 %%.</string>
+    <string name="need_energy_lose_fat">To lose fat, I aim 15 %% below, that is %1$s kcal, give or take 10 %%.</string>
     <string name="need_energy_maintain">Your zone goes from 10 % below to 10 % above.</string>
     <string name="need_energy_rest_day">At rest, your body burns %1$s kcal. On a day without sport, it is multiplied by %2$s: your maintenance is %3$s kcal.</string>
     <string name="need_energy_sport_day">At rest, your body burns %1$s kcal. On a sport day, it is multiplied by %2$s: your maintenance is %3$s kcal.</string>
@@ -45,7 +45,7 @@
     <string name="need_protein">%1$s to %2$s g per kilo of body weight, for %3$s kg.</string>
     <string name="need_reference">Reference intake for your age and sex: %1$s a day.</string>
     <string name="need_salt">Less than 5 g a day, the limit the World Health Organization advises.</string>
-    <string name="nutrient_amount_unknown">Amount unknown: an ingredient lacks this figure</string>
+    <string name="nutrient_amount_unknown">I don\'t know this amount: an ingredient lacks this figure</string>
     <string name="nutrient_gap_excess">%1$s too much</string>
     <string name="nutrient_gap_missing">%1$s missing at least</string>
     <string name="nutrient_info_margin">Estimated from the ingredients and your portion. Allow a margin of about 20 %.</string>

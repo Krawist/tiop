@@ -24,6 +24,7 @@ private val SpeechMascotSize = 44.dp
 private val BubbleCorner = 18.dp
 private val BubbleTail = 4.dp
 private val BubbleGap = 10.dp
+private val BubbleElevation = 1.dp
 
 // The bubble starts from the mascot: its corner on the mascot's side is the tail.
 private val BubbleShape = RoundedCornerShape(
@@ -42,14 +43,24 @@ fun TiopSpeech(text: String, mood: Mood, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.Top,
     ) {
         TiopMascot(mood = mood, size = SpeechMascotSize, contentDescription = null)
-        GlassSurface(shape = BubbleShape, blur = false) {
-            Text(
-                text = text,
-                style = TiopTheme.type.row,
-                color = TiopTheme.palette.ink,
-                modifier = Modifier.padding(horizontal = TiopSpacing.space3 + 2.dp, vertical = TiopSpacing.space3),
-            )
-        }
+        TiopSpeechBubble(text = text)
+    }
+}
+
+/**
+ * What Tiop says, in its bubble: white with a quiet border in the Classic style, glass in the Glass style, its top
+ * left corner pointed towards the mascot.
+ */
+@Composable
+fun TiopSpeechBubble(text: String, modifier: Modifier = Modifier) {
+    val elevation = if (TiopTheme.style == TiopStyle.Classic) BubbleElevation else 0.dp
+    GlassSurface(shape = BubbleShape, modifier = modifier, blur = false, elevation = elevation) {
+        Text(
+            text = text,
+            style = TiopTheme.type.row,
+            color = TiopTheme.palette.ink,
+            modifier = Modifier.padding(horizontal = TiopSpacing.space3 + 2.dp, vertical = TiopSpacing.space3),
+        )
     }
 }
 

@@ -8,7 +8,7 @@
     <string name="morning_notification_text">Tell Tiop, and it will not suggest a dish for nothing.</string>
     <string name="morning_someone_cooks">Someone cooks</string>
     <string name="morning_text">Nothing is noted for today. I ask so as not to suggest a dish for nothing.</string>
-    <string name="morning_title">Is there something to eat today?</string>
+    <string name="morning_title">Do you have something to eat today?</string>
     <string name="morning_what">If yes, what is it?</string>
     <string name="morning_yes">Yes</string>
     <string name="plan_back">Back</string>
@@ -30,7 +30,7 @@
     <string name="reminder_channel">Reminders</string>
     <string name="shopping_add">Add, as you usually write it</string>
     <string name="shopping_bought">Already bought: %1$s</string>
-    <string name="shopping_empty">Nothing to buy for the dishes to cook this week.</string>
+    <string name="shopping_empty">Nothing to buy: you have everything for this week\'s dishes.</string>
     <string name="shopping_fcfa">FCFA</string>
     <string name="shopping_grams">%1$d g</string>
     <string name="shopping_kilos">%1$s kg</string>
@@ -115,12 +115,12 @@
         <item quantity="other">%d ingredients missing</item>
     </plurals>
     <string name="today_quick_ready">all there</string>
-    <string name="today_reason_greens">It has green vegetables: %1$d days without any.</string>
-    <string name="today_reason_greens_none">It has green vegetables, a good start.</string>
-    <string name="today_reason_leftover">There is some left, still good: nothing to cook today.</string>
-    <string name="today_reason_protein">Rich in protein, which was missing lately.</string>
-    <string name="today_reason_quick">Quick to make, for a busy day.</string>
-    <string name="today_reason_variety">A change from the last days.</string>
+    <string name="today_reason_greens">It has green vegetables: you haven\'t had any for %1$d days.</string>
+    <string name="today_reason_greens_none">It has green vegetables, to start your week well.</string>
+    <string name="today_reason_leftover">You have some left, and it\'s still good: nothing to cook today.</string>
+    <string name="today_reason_protein">Rich in protein, which you\'ve been missing these days.</string>
+    <string name="today_reason_quick">Quick, for your busy day.</string>
+    <string name="today_reason_variety">A change from the last few days.</string>
     <string name="today_settings">Settings</string>
     <string name="today_suggestion_label">Today\'s idea</string>
     <string name="today_tag_greens">Vegetables</string>
@@ -128,10 +128,12 @@
     <string name="today_tag_protein">Protein</string>
     <string name="today_tag_quick">Quick</string>
     <string name="today_tag_variety">New</string>
+    <string name="today_tip_add">Did you eat? Tap the +: a photo or two words, and I\'ll take care of the rest.</string>
     <string name="today_tip_calcium">Small fish eaten with their bones, such as sardines, bring calcium for your bones.</string>
     <string name="today_tip_fibre">Vegetables and leaves bring fibre: it keeps you full and helps digestion.</string>
     <string name="today_tip_iron">Green leaves such as ndolé, folong or eru bring iron, which gives you energy.</string>
     <string name="today_tip_link">See the sheet: %1$s</string>
+    <string name="today_tip_ok">Got it</string>
     <string name="today_tip_potassium">Plantain and avocado bring potassium, good for the heart and the muscles.</string>
     <string name="today_tip_protein_each">Each meal needs its protein: fish, meat, eggs or beans.</string>
     <string name="today_tip_protein_few">With few meals a day, each meal must bring more protein.</string>

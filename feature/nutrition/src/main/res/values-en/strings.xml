@@ -21,12 +21,12 @@
     <string name="advice_missing_potassium">add banana, plantain or green vegetables</string>
     <string name="advice_missing_protein">add fish, eggs or beans</string>
     <string name="advice_missing_vitamin_c">finish with an orange or a mango</string>
-    <string name="day_summary_empty">No meal recorded on this day.</string>
+    <string name="day_summary_empty">You didn\'t log anything that day.</string>
     <string name="day_summary_meals">Your meals</string>
     <string name="day_summary_removed_dish">Dish removed</string>
     <string name="day_summary_sent">Sent to Samsung Health at %1$s</string>
     <string name="day_summary_title">Your day summary</string>
-    <string name="day_summary_unknown_hint">One of the meals has no known ingredients</string>
+    <string name="day_summary_unknown_hint">I don\'t know the ingredients of one of your meals</string>
     <string name="dish_nutrition_missing">This dish is no longer in your recipes.</string>
     <string name="dish_nutrition_title">Dish nutrition</string>
     <string name="nutrient_source">%1$s · %2$s</string>
@@ -50,7 +50,7 @@
     </plurals>
     <string name="nutrition_touch_hint">Touch a nutrient to learn what it is for.</string>
     <string name="nutrition_unknown">Nutrition unknown</string>
-    <string name="nutrition_unknown_hint">Add the ingredients to compute it</string>
+    <string name="nutrition_unknown_hint">Add the ingredients, and I\'ll work it out for you</string>
     <string name="purpose_added_sugars">Added sugars give energy, without vitamins or fibre. Too much harms the teeth and makes you gain weight.</string>
     <string name="purpose_calcium">Calcium builds your bones and teeth. It also helps your muscles and your heart contract.</string>
     <string name="purpose_carbohydrates">Carbohydrates are the favourite fuel of your muscles and your brain. They matter most on sport days.</string>

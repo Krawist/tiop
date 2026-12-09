@@ -29,7 +29,7 @@
     <string name="place_walk">%1$d min on foot</string>
     <string name="places_closed">closed</string>
     <string name="places_dishes_price">%1$s · about %2$s</string>
-    <string name="places_empty">No place yet. Log a bought meal: its place will show here.</string>
+    <string name="places_empty">No place yet. Log a meal you bought: I\'ll put its place here.</string>
     <string name="places_filter_near">Under 10 min</string>
     <string name="places_filter_open">Open</string>
     <string name="places_map_attribution">© OpenStreetMap</string>

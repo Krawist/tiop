@@ -29,7 +29,7 @@
     <string name="place_walk">%1$d min à pied</string>
     <string name="places_closed">fermé</string>
     <string name="places_dishes_price">%1$s · environ %2$s</string>
-    <string name="places_empty">Aucun lieu pour l\'instant. Note un repas acheté : son lieu apparaîtra ici.</string>
+    <string name="places_empty">Pas encore de lieu. Note un repas acheté : je mettrai son lieu ici.</string>
     <string name="places_filter_near">Moins de 10 min</string>
     <string name="places_filter_open">Ouvert</string>
     <string name="places_map_attribution">© OpenStreetMap</string>

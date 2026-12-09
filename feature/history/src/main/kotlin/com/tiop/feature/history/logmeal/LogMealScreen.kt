@@ -56,7 +56,7 @@ internal fun LogMealRoute(links: LogMealLinks, scannedDishId: String?, viewModel
     LaunchedEffect(state.saved) {
         if (state.saved) {
             success()
-            links.onSaved()
+            links.onSaved(state.chosen?.id)
         }
     }
     // Opened from « Photo du plat »: the camera opens once, right away.

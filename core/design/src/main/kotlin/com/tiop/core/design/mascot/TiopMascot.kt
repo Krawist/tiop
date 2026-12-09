@@ -49,7 +49,8 @@ private const val DRIFT_UNITS = 2f
 
 /**
  * Tiop's mascot: a cooking pot with the eyes of a chameleon, whose colour and face follow the [mood]. The eyes blink
- * and move each on its own, unless the phone asks for no animations.
+ * and move each on its own, unless the phone asks for no animations. A [reaction] plays once each time it changes,
+ * such as a cheer when a meal is logged; its face stays while it is set.
  *
  * @param contentDescription What TalkBack says of it; `null` when it is only decoration, as next to a text that says
  *   the same.
@@ -60,8 +61,10 @@ fun TiopMascot(
     modifier: Modifier = Modifier,
     size: Dp = MascotSize,
     contentDescription: String? = moodDescription(mood),
+    reaction: MascotReaction = MascotReaction.None,
 ) {
     val still = TiopTheme.motion.reduced
+    val played = reactionProgress(reaction = reaction, still = still)
     val blink = blinksState(still = still)
     val leftDrift = glancesState(still = still, pauseMillis = LEFT_PAUSE_MILLIS)
     val rightDrift = glancesState(still = still, pauseMillis = RIGHT_PAUSE_MILLIS)
@@ -74,7 +77,7 @@ fun TiopMascot(
             leftLook = Offset(leftDrift.value * DRIFT_UNITS, 0f),
             rightLook = Offset(rightDrift.value * DRIFT_UNITS, 0f),
             eyesOpen = blink.value,
-        )
+        ).reacting(reaction = reaction, progress = played.value)
     }
 }
 

@@ -23,7 +23,7 @@
     <string name="cooking_channel_ring">Fin du minuteur</string>
     <string name="cooking_close">Quitter la cuisson</string>
     <string name="cooking_done">J\'ai fini</string>
-    <string name="cooking_missing">Cette recette n\'a pas d\'étapes.</string>
+    <string name="cooking_missing">Cette recette n\'a pas d\'étapes : je ne peux pas te guider.</string>
     <string name="cooking_next">Suivant</string>
     <string name="cooking_pause">Pause</string>
     <string name="cooking_previous">Précédent</string>
@@ -60,14 +60,14 @@
     <string name="import_step_portions">Quantités pour 1 personne</string>
     <string name="import_step_recipe">C\'est bien une recette</string>
     <string name="import_title">Importer une recette</string>
-    <string name="import_unreachable">Pas de connexion : la page ne répond pas.</string>
+    <string name="import_unreachable">Je n\'arrive pas à joindre la page : vérifie ta connexion.</string>
     <string name="import_wait">Ça prend environ une minute. Tu peux fermer, je te préviens quand c\'est prêt.</string>
     <string name="pantry_dictate">Dicter</string>
     <plurals name="pantry_found">
         <item quantity="one">%1$d aliment coché</item>
         <item quantity="other">%1$d aliments cochés</item>
     </plurals>
-    <string name="pantry_found_none">Tiop n\'a reconnu aucun aliment. Essaie avec d\'autres mots.</string>
+    <string name="pantry_found_none">Je n\'ai reconnu aucun aliment. Essaie avec d\'autres mots.</string>
     <string name="pantry_group_other">Autres</string>
     <string name="pantry_group_protein">Protéines</string>
     <string name="pantry_group_starch">Féculents</string>
@@ -124,6 +124,9 @@
     <string name="recipe_tile_share">Partager</string>
     <string name="recipe_tile_share_detail">WhatsApp…</string>
     <string name="recipe_tile_source">Source</string>
+    <string name="recipe_tip_adapt">Psst ! Pas tout sous la main ? Je peux réécrire cette recette avec ce que tu as, ou pour la faire en 15 minutes.</string>
+    <string name="recipe_tip_later">Plus tard</string>
+    <string name="recipe_tip_try">Essayer</string>
     <string name="recipe_title">Recette</string>
     <string name="recipe_video">Vidéo</string>
     <string name="recipe_without">Sans %1$s</string>
@@ -133,7 +136,7 @@
     <string name="recipes_desserts_subtitle">Pour le dimanche</string>
     <string name="recipes_desserts_title">Desserts</string>
     <string name="recipes_discover">Découvrir une recette</string>
-    <string name="recipes_empty">Aucune recette ne correspond.</string>
+    <string name="recipes_empty">Je ne trouve aucune recette qui correspond.</string>
     <string name="recipes_everyday_subtitle">Simples, pour un repas par jour</string>
     <string name="recipes_everyday_title">Plats du quotidien</string>
     <string name="recipes_few_vegetables">Peu de légumes</string>
@@ -157,7 +160,7 @@
     <string name="recipes_news_subtitle">Trouvées sur internet, prêtes en moins d\'une heure</string>
     <string name="recipes_news_title">Nouveautés</string>
     <string name="recipes_offline">Pas de connexion : seules tes recettes sont là.</string>
-    <string name="recipes_online_none">Rien trouvé sur internet non plus.</string>
+    <string name="recipes_online_none">Je n\'ai rien trouvé sur internet non plus.</string>
     <string name="recipes_online_search">Chercher « %1$s » sur internet</string>
     <string name="recipes_online_searching">Tiop cherche sur internet…</string>
     <string name="recipes_online_subtitle">Garde-les ou cuisine-les pour les ajouter à tes recettes.</string>
@@ -185,7 +188,7 @@
     <string name="share_collections">Collections</string>
     <string name="share_import">Importer</string>
     <string name="share_intro">Un ami t\'envoie ceci. Garde ce que tu veux.</string>
-    <string name="share_not_tiop">Ce fichier n\'est pas un partage de Tiop.</string>
+    <string name="share_not_tiop">Ce fichier ne vient pas de Tiop : je ne peux pas l\'ouvrir.</string>
     <string name="share_places">Lieux à essayer</string>
     <string name="share_recipe">Partager la recette</string>
     <string name="share_recipes">Recettes</string>

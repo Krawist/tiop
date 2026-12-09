@@ -5,7 +5,7 @@
     <string name="history_cooked">Fait maison</string>
     <string name="history_day_summary">Bilan de ce jour</string>
     <string name="history_delete">Supprimer ce repas</string>
-    <string name="history_empty">Aucun repas pour l\'instant. Touche + pour en enregistrer un.</string>
+    <string name="history_empty">Tu n\'as encore rien noté. Touche + pour enregistrer ton premier repas.</string>
     <string name="history_greens">%1$d repas sur %2$d avec des légumes</string>
     <plurals name="history_left">
         <item quantity="one">reste %1$s portion</item>
@@ -20,15 +20,15 @@
     <string name="history_month">Mois</string>
     <string name="history_month_of">Mois de %1$s</string>
     <string name="history_nutrition">Voir la nutrition</string>
-    <string name="history_remark_balanced">Belle semaine : tout est équilibré.</string>
+    <string name="history_remark_balanced">Belle semaine : tu manges équilibré.</string>
     <string name="history_remark_empty">Enregistre tes repas : Tiop suivra ta semaine.</string>
-    <string name="history_remark_no_green">Pas de légumes verts depuis %1$d jours.</string>
-    <string name="history_remark_no_green_yet">Pas encore de légumes verts ces dernières semaines.</string>
+    <string name="history_remark_no_green">Tu n\'as pas mangé de légumes verts depuis %1$d jours.</string>
+    <string name="history_remark_no_green_yet">Pas encore de légumes verts ces dernières semaines : on en met ce soir ?</string>
     <plurals name="history_remark_protein">
         <item quantity="one">Il a manqué des protéines à %1$d repas.</item>
         <item quantity="other">Il a manqué des protéines à %1$d repas.</item>
     </plurals>
-    <string name="history_remark_repeated">%1$s, deux fois en trois jours.</string>
+    <string name="history_remark_repeated">%1$s, deux fois en trois jours : on change ?</string>
     <string name="history_removed_dish">Plat retiré</string>
     <string name="history_snack">Grignotage</string>
     <string name="history_title">Historique</string>
@@ -58,7 +58,7 @@
     <string name="log_meal_question">C\'est bien %1$s ?</string>
     <string name="log_meal_reason_cooked">Tu viens de le cuisiner.</string>
     <string name="log_meal_reason_frequent">Tu en manges souvent.</string>
-    <string name="log_meal_reason_leftover">Il en reste, et c\'est encore bon.</string>
+    <string name="log_meal_reason_leftover">Il t\'en reste, et c\'est encore bon.</string>
     <string name="log_meal_reason_photo">Je le vois sur ta photo.</string>
     <string name="log_meal_recognizing">Je regarde ton assiette…</string>
     <string name="log_meal_save">Enregistrer</string>
@@ -68,6 +68,20 @@
     <string name="log_meal_size_small">Petite</string>
     <string name="log_meal_title">Ton repas</string>
     <string name="log_meal_yes">Oui, %1$s</string>
+    <string name="meal_done_close">Fermer</string>
+    <string name="meal_done_day">Voir mon bilan du jour</string>
+    <string name="meal_done_green_good">Légumes · bon</string>
+    <string name="meal_done_green_low">Légumes · pas assez</string>
+    <string name="meal_done_noted">%1$s, c\'est noté. Je le garde pour ton bilan de la semaine.</string>
+    <string name="meal_done_protein_good">Protéines · bon</string>
+    <string name="meal_done_protein_low">Protéines · pas assez</string>
+    <string name="meal_done_title">Bien joué !</string>
+    <string name="meal_done_title_name">Bien joué, %1$s !</string>
+    <plurals name="meal_done_week_green">
+        <item quantity="one">%1$s, c\'est noté. Ton premier repas avec des légumes cette semaine : bon début !</item>
+        <item quantity="other">%1$s, c\'est noté. Ton %2$de repas avec des légumes cette semaine : tu es en forme.</item>
+    </plurals>
+    <string name="meal_done_your_meal">Ton repas</string>
     <string name="scan_carbohydrates">Glucides</string>
     <string name="scan_describe">Le décrire</string>
     <string name="scan_energy">Énergie</string>
@@ -86,5 +100,5 @@
     <string name="scan_sugars">dont sucres</string>
     <string name="scan_sweet">Produit sucré (biscuits, gâteaux, sodas)</string>
     <string name="scan_title">Scanner un emballage</string>
-    <string name="scan_unknown">Open Food Facts ne connaît pas ce produit. Recopie ce que dit son étiquette.</string>
+    <string name="scan_unknown">Open Food Facts ne connaît pas ce produit. Recopie son étiquette, je m\'occupe du reste.</string>
 </resources>
