@@ -32,7 +32,10 @@ internal class NutritionReaderImpl @Inject constructor(
                     name = recipe.dish.name,
                     goal = profile.goal,
                     sportDay = needs.sportDay,
-                    nutrition = rules.portion.nutritionOf(facts = facts, zones = needs.zones),
+                    nutrition = rules.portion.nutritionOf(
+                        facts = facts,
+                        zones = needs.zones,
+                    ).copy(estimated = needs.estimated),
                     known = facts?.amounts?.get(Nutrient.Energy) != null,
                 )
             }
@@ -60,7 +63,7 @@ internal class NutritionReaderImpl @Inject constructor(
                 nutrition = rules.portion.nutritionOf(
                     facts = if (facts.any { it == null }) null else rules.dish.sum(facts.filterNotNull()),
                     zones = needs.zones,
-                ),
+                ).copy(estimated = needs.estimated),
                 sentAt = eaten.mapNotNull { it.healthSentAt }.maxOrNull(),
             )
         }

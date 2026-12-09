@@ -43,7 +43,8 @@ internal class HealthViewModel @Inject constructor(
         val sentAt = sent?.atZone(clock.zone)
         HealthUiState(
             profile = profile,
-            zones = day.zones,
+            // The needs of a reference adult would read as the user's own: a partial profile shows none.
+            zones = day.zones.takeUnless { day.estimated }.orEmpty(),
             basis = day.basis,
             adjusted = if (profile.goal == NutritionGoal.Custom) overrides.map { it.nutrient }.toSet() else emptySet(),
             sentToday = sentAt?.takeIf { it.toLocalDate() == today }?.toLocalTime(),

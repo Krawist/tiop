@@ -35,6 +35,7 @@
     <string name="nutrition_compared">Compared to your needs of the day</string>
     <string name="nutrition_details">Fibre, vitamins and minerals</string>
     <string name="nutrition_essentials">The essentials</string>
+    <string name="nutrition_estimated">%1$s · estimate, complete your profile</string>
     <string name="nutrition_fewer_portions">Fewer portions</string>
     <string name="nutrition_for">For %1$s</string>
     <string name="nutrition_goal_sport_day">%1$s · sport day</string>

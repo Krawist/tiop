@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
 import com.tiop.feature.recipes.cooking.CookingRoute
+import com.tiop.feature.recipes.detail.RecipePageLinks
 import com.tiop.feature.recipes.detail.RecipeRoute
 import com.tiop.feature.recipes.importing.ImportRequest
 import com.tiop.feature.recipes.importing.ImportRoute as ImportScreenRoute
@@ -81,6 +82,7 @@ fun NavGraphBuilder.recipesGraph(
     onOpenNutrition: (dishId: String) -> Unit,
     onCooked: (dishId: String, people: Int) -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenProfile: () -> Unit,
 ) {
     navigation<RecipesGraph>(startDestination = RecipesRoute) {
         // Until the cooking mode (TIO-19), « cuisiner » opens the recipe page too, where the cooking starts.
@@ -114,12 +116,15 @@ fun NavGraphBuilder.recipesGraph(
         val dishId = entry.toRoute<RecipeRoute>().dishId
         RecipeRoute(
             dishId = dishId,
-            onBack = { navController.popBackStack() },
-            onOpenNutrition = { onOpenNutrition(dishId) },
-            onCook = { factor, people ->
-                navController.navigate(CookingRoute(dishId = dishId, lineFactor = factor, people = people))
-            },
-            onOpenRecipe = { navController.navigate(RecipeRoute(dishId = it)) },
+            links = RecipePageLinks(
+                onBack = { navController.popBackStack() },
+                onOpenNutrition = { onOpenNutrition(dishId) },
+                onCook = { factor, people ->
+                    navController.navigate(CookingRoute(dishId = dishId, lineFactor = factor, people = people))
+                },
+                onOpenRecipe = { navController.navigate(RecipeRoute(dishId = it)) },
+                onOpenProfile = onOpenProfile,
+            ),
         )
     }
     // « J'ai fini » leaves the cooking mode for « Enregistrer un repas », which the app opens.

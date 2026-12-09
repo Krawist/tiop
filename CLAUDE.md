@@ -626,3 +626,9 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   little, and `Modifier.appear(index)` makes the first rows and cards of a list come one after the other.
   « Surprends-moi » shows Tiop thinking for 0.9 s (`RecipesUiState.thinking`, `TiopLoader(atOnce)`). Everything
   respects reduced motion. Left: « Autre chose » of Aujourd'hui (with TIO-57). Not yet seen on a phone.
+- [ ] **TIO-61** — needs estimated for a partial profile: `DailyNeedsImpl.needsOf` counts a reference adult of 35 years
+  (a woman of 60 kg and 160 cm, or a man of 70 kg and 170 cm) for what the profile lacks, and says so
+  (`DayNeeds.estimated`, `PortionNutrition.estimated`); the basis stays the user's own. The recipe page says « Ce sont
+  des estimations : complète ton profil » (`RecipePageLinks.onOpenProfile`), the goal card of the nutrition pages « …
+  · estimation, complète ton profil »; « Santé et nutrition » still shows no need. Left: the questions of « Bienvenue »,
+  with the welcome of TIO-62.

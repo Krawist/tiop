@@ -5,6 +5,7 @@ package com.tiop.feature.recipes.detail
  *
  * @property onBack Leaves the page.
  * @property onOpenNutrition Opens the nutrition of one portion of the user.
+ * @property onOpenProfile Opens « Santé et nutrition », to complete a partial profile.
  * @property onFewerPeople Cooks for one person less.
  * @property onMorePeople Cooks for one person more.
  * @property onCook Starts the cooking.
@@ -16,6 +17,7 @@ package com.tiop.feature.recipes.detail
 internal data class RecipeActions(
     val onBack: () -> Unit,
     val onOpenNutrition: () -> Unit,
+    val onOpenProfile: () -> Unit,
     val onFewerPeople: () -> Unit,
     val onMorePeople: () -> Unit,
     val onCook: () -> Unit,

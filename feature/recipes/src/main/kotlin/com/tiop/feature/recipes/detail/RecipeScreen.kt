@@ -69,18 +69,11 @@ private val FabRoom = 104.dp
 // A scroll of a few pixels, such as a finger resting, does not move the button.
 private const val SCROLL_SLOP = 4f
 
-/**
- * The page of the recipe of the dish [dishId] with its view model; [onOpenNutrition] opens the nutrition of one
- * portion of the user, [onCook] starts the cooking of the dish with the factor of its quantities and the people it is
- * for, and [onOpenRecipe] opens a recipe adapted from it.
- */
+/** The page of the recipe of the dish [dishId] with its view model; [links] says what it opens. */
 @Composable
 internal fun RecipeRoute(
     dishId: String,
-    onBack: () -> Unit,
-    onOpenNutrition: () -> Unit,
-    onCook: (factor: Double, people: Int) -> Unit,
-    onOpenRecipe: (String) -> Unit,
+    links: RecipePageLinks,
     viewModel: RecipeViewModel = hiltViewModel(),
     share: ShareViewModel = hiltViewModel(),
     collections: CollectionsViewModel = hiltViewModel(),
@@ -110,7 +103,7 @@ internal fun RecipeRoute(
             wish = wish.ifEmpty { null },
             onOpenRecipe = {
                 adapting = null
-                onOpenRecipe(it)
+                links.onOpenRecipe(it)
             },
             onDismiss = { adapting = null },
         )
@@ -118,14 +111,15 @@ internal fun RecipeRoute(
     RecipeScreen(
         state = state,
         actions = RecipeActions(
-            onBack = onBack,
-            onOpenNutrition = onOpenNutrition,
+            onBack = links.onBack,
+            onOpenNutrition = links.onOpenNutrition,
+            onOpenProfile = links.onOpenProfile,
             onFewerPeople = viewModel::onFewerPeople,
             onMorePeople = viewModel::onMorePeople,
             onCook = {
                 (state as? RecipeUiState.Shown)?.let {
                     viewModel.onKeep()
-                    onCook(it.detail.lineFactor, it.detail.people)
+                    links.onCook(it.detail.lineFactor, it.detail.people)
                 }
             },
             onKeep = viewModel::onKeep,
@@ -215,9 +209,7 @@ private fun RecipeList(state: RecipeUiState?, actions: RecipeActions, collection
                 item(key = "header") { RecipeHeader(detail = detail) }
                 // Dashes say nothing: the section is left out when the recipe's nutrition is unknown.
                 if (detail.nutrition.amounts[Nutrient.Energy] != null) {
-                    item(key = "nutrition") {
-                        RecipeNutrition(nutrition = detail.nutrition, onOpen = actions.onOpenNutrition)
-                    }
+                    item(key = "nutrition") { RecipeNutrition(nutrition = detail.nutrition, actions = actions) }
                 }
                 item(key = "ingredients") {
                     RecipeIngredients(
@@ -297,6 +289,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                 actions = RecipeActions(
                     onBack = {},
                     onOpenNutrition = {},
+                    onOpenProfile = {},
                     onFewerPeople = {},
                     onMorePeople = {},
                     onCook = {},

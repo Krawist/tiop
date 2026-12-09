@@ -163,6 +163,7 @@ private fun NavGraphBuilder.tiopGraphs(
         onOpenNutrition = { navController.navigateToDishNutrition(it) },
         onCooked = { dishId, people -> navController.navigateToLogMeal(dishId = dishId, cookedPortions = people) },
         onOpenSettings = { navController.navigateToSettings() },
+        onOpenProfile = { navController.navigateToHealthSettings() },
     )
     placesGraph(navController = navController, onLogMeal = { navController.navigateToLogMeal(placeId = it) })
     historyGraph(

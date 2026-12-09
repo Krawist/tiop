@@ -96,6 +96,7 @@
     <string name="recipe_credit">Recipe: %1$s</string>
     <string name="recipe_credit_licence">Recipe: %1$s · %2$s</string>
     <string name="recipe_discovered">Found on the internet: keep it or cook it to add it to your recipes.</string>
+    <string name="recipe_estimated">These are estimates: complete your profile</string>
     <string name="recipe_fab">Let\'s go</string>
     <string name="recipe_fab_description">Cook this recipe</string>
     <string name="recipe_fewer_people">One person less</string>

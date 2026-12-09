@@ -144,7 +144,12 @@ private fun DishHeader(report: DishReport, onChangeGoal: () -> Unit) {
             color = TiopTheme.palette.ink,
             modifier = Modifier.semantics { heading() },
         )
-        GoalCard(goal = report.goal, sportDay = report.sportDay, onChangeGoal = onChangeGoal)
+        GoalCard(
+            goal = report.goal,
+            sportDay = report.sportDay,
+            estimated = report.nutrition.estimated,
+            onChangeGoal = onChangeGoal,
+        )
     }
 }
 

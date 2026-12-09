@@ -26,6 +26,7 @@ import com.tiop.core.design.component.TiopMediaGallery
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepper
+import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.nutrition.TiopNutritionSummary
 import com.tiop.core.design.nutrition.nutrientFigure
 import com.tiop.core.design.theme.TiopSpacing
@@ -84,11 +85,12 @@ internal fun RecipeHeader(detail: RecipeDetail) {
 }
 
 /**
- * Draws what one portion of the user brings to their day: energy, protein, carbohydrates and fat, which [onOpen] opens
- * in full, with a hint when one portion is not enough energy for the day.
+ * Draws what one portion of the user brings to their day: energy, protein, carbohydrates and fat, which the [actions]
+ * open in full, with a hint when one portion is not enough energy for the day, and a link to the profile when the
+ * needs are an estimate.
  */
 @Composable
-internal fun RecipeNutrition(nutrition: PortionNutrition, onOpen: () -> Unit) {
+internal fun RecipeNutrition(nutrition: PortionNutrition, actions: RecipeActions) {
     Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
         TiopSectionLabel(text = stringResource(R.string.recipe_for_your_day))
         TiopNutritionSummary(
@@ -96,8 +98,16 @@ internal fun RecipeNutrition(nutrition: PortionNutrition, onOpen: () -> Unit) {
             protein = nutrientFigure(Nutrient.Protein, nutrition),
             carbohydrates = nutrientFigure(Nutrient.Carbohydrates, nutrition),
             fat = nutrientFigure(Nutrient.Fat, nutrition),
-            onClick = onOpen,
+            onClick = actions.onOpenNutrition,
         )
+        // A partial profile gives the needs of a reference adult: the user is asked to complete it.
+        if (nutrition.estimated) {
+            TiopTextLink(
+                text = stringResource(R.string.recipe_estimated),
+                alone = false,
+                onClick = actions.onOpenProfile,
+            )
+        }
         if (nutrition.statuses[Nutrient.Energy] == NutrientStatus.NotEnough) {
             Text(
                 text = stringResource(R.string.recipe_portion_not_enough),

@@ -95,7 +95,12 @@ internal fun DaySummaryScreen(
             val report = state.report
             item(key = "date") { DayTitle(date = state.date) }
             item(key = "goal") {
-                GoalCard(goal = report.goal, sportDay = report.sportDay, onChangeGoal = links.onChangeGoal)
+                GoalCard(
+                    goal = report.goal,
+                    sportDay = report.sportDay,
+                    estimated = report.nutrition.estimated,
+                    onChangeGoal = links.onChangeGoal,
+                )
             }
             report.sentAt?.let { sent -> item(key = "sent") { SentLine(sentAt = sent) } }
             item(key = "figures") {

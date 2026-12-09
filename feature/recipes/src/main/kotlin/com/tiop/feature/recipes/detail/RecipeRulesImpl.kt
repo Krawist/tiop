@@ -47,7 +47,7 @@ internal class RecipeRulesImpl @Inject constructor(
                 ingredients = ingredients,
                 portions = portion,
                 zones = needs.zones,
-            ),
+            ).copy(estimated = needs.estimated),
             origin = recipe.origins.firstOrNull(),
             discovered = DishTags.DISCOVERED in recipe.dish.tags,
         )

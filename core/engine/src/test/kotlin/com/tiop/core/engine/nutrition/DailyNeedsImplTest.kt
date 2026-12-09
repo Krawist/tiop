@@ -7,6 +7,7 @@ import com.tiop.core.engine.model.NutrientZoneOverride
 import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Sex
+import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.doubles.plusOrMinus
@@ -523,6 +524,51 @@ internal class DailyNeedsImplTest {
 
             // then
             zones.keys shouldContainExactlyInAnyOrder listOf(Nutrient.Salt)
+        }
+    }
+
+    @Nested
+    inner class NeedsOf {
+        @Test
+        fun `should estimate the needs of a reference adult for a profile without figures`() {
+            // given
+            val profile = NutritionProfile(
+                weightKg = null,
+                heightCm = null,
+                ageYears = null,
+                sex = null,
+                sportDays = emptySet(),
+                goal = NutritionGoal.Maintain,
+                sendToHealthConnect = false,
+            )
+
+            // when
+            val needs = needs.needsOf(profile = profile, date = monday, activity = null, overrides = emptyList())
+
+            // then
+            needs.estimated.shouldBeTrue()
+            needs.zones[Nutrient.Energy].shouldNotBeNull()
+            needs.basis.shouldBeNull()
+        }
+
+        @Test
+        fun `should not estimate the needs of a complete profile`() {
+            // given
+            val profile = NutritionProfile(
+                weightKg = 72.0,
+                heightCm = 172.0,
+                ageYears = 37,
+                sex = Sex.Male,
+                sportDays = emptySet(),
+                goal = NutritionGoal.Maintain,
+                sendToHealthConnect = false,
+            )
+
+            // when
+            val needs = needs.needsOf(profile = profile, date = monday, activity = null, overrides = emptyList())
+
+            // then
+            needs.estimated.shouldBeFalse()
         }
     }
 

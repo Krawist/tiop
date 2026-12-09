@@ -44,6 +44,13 @@ private const val FIBRE_MAX = 70.0
 // WHO: less than 5 g of salt a day.
 private const val SALT_MAX = 5.0
 
+// The reference adults of a partial profile.
+private const val REFERENCE_MAN_KG = 70.0
+private const val REFERENCE_MAN_CM = 170.0
+private const val REFERENCE_WOMAN_KG = 60.0
+private const val REFERENCE_WOMAN_CM = 160.0
+private const val REFERENCE_AGE = 35
+
 /** Default implementation for [DailyNeeds]. Public so that the app's Hilt modules can bind it. */
 @Singleton
 class DailyNeedsImpl @Inject constructor() : DailyNeeds {
@@ -82,11 +89,18 @@ class DailyNeedsImpl @Inject constructor() : DailyNeeds {
         date: LocalDate,
         activity: DayActivity?,
         overrides: Collection<NutrientZoneOverride>,
-    ): DayNeeds = DayNeeds(
-        zones = zones(profile = profile, date = date, activity = activity, overrides = overrides),
-        basis = basis(profile = profile, date = date, activity = activity),
-        sportDay = effortOf(profile = profile, date = date, activity = activity).sportDay,
-    )
+    ): DayNeeds {
+        // A partial profile counts as a reference adult of its sex, so that every figure gets a status; the needs say
+        // so. The basis stays the user's own: it explains nothing that was guessed.
+        val estimated = profile.bodyFigures() == null
+        val counted = if (estimated) profile.withReferenceFigures() else profile
+        return DayNeeds(
+            zones = zones(profile = counted, date = date, activity = activity, overrides = overrides),
+            basis = basis(profile = profile, date = date, activity = activity),
+            sportDay = effortOf(profile = profile, date = date, activity = activity).sportDay,
+            estimated = estimated,
+        )
+    }
 
     /** Returns the zones of every nutrient computed from the body [figures] and the figures of the day's [basis]. */
     private fun computedZones(figures: BodyFigures, basis: NeedBasis): Map<Nutrient, NutrientZone> {
@@ -187,6 +201,21 @@ private fun NutritionProfile.bodyFigures(): BodyFigures? {
     } else {
         null
     }
+}
+
+/**
+ * Returns this profile with what it lacks taken from a reference adult of 35 years: a woman of 60 kg and 160 cm, or a
+ * man of 70 kg and 170 cm, a man when the sex is unknown.
+ */
+private fun NutritionProfile.withReferenceFigures(): NutritionProfile {
+    val counted = sex ?: Sex.Male
+    val woman = counted == Sex.Female
+    return copy(
+        sex = counted,
+        weightKg = weightKg ?: if (woman) REFERENCE_WOMAN_KG else REFERENCE_MAN_KG,
+        heightCm = heightCm ?: if (woman) REFERENCE_WOMAN_CM else REFERENCE_MAN_CM,
+        ageYears = ageYears ?: REFERENCE_AGE,
+    )
 }
 
 /** Returns whether the user does sport on [date]. */
