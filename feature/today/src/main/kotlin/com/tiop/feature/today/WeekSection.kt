@@ -55,7 +55,7 @@ internal fun WeekSection(state: TodayUiState) {
                 } else {
                     pluralStringResource(R.plurals.today_protein_missing, missing, missing)
                 },
-                valueColor = if (missing == 0) palette.leafInk else palette.tomatoInk,
+                valueColor = if (missing == 0) palette.greenInk else palette.redInk,
             )
             TiopListRow(
                 label = stringResource(R.string.today_leftovers),
@@ -68,7 +68,7 @@ internal fun WeekSection(state: TodayUiState) {
     }
 }
 
-/** Draws when the last green vegetables were eaten, [days] ago, in leaf, plantain when due, tomato when late. */
+/** Draws when the last green vegetables were eaten, [days] ago, in green, amber when due, red when late. */
 @Composable
 private fun GreensRow(days: Int?) {
     val palette = TiopTheme.palette
@@ -81,9 +81,9 @@ private fun GreensRow(days: Int?) {
             else -> stringResource(R.string.today_greens_days, days)
         },
         valueColor = when {
-            days == null || days >= GREENS_LATE -> palette.tomatoInk
-            days >= GREENS_DUE -> palette.plantainInk
-            else -> palette.leafInk
+            days == null || days >= GREENS_LATE -> palette.redInk
+            days >= GREENS_DUE -> palette.amberInk
+            else -> palette.greenInk
         },
     )
 }

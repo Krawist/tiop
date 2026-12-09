@@ -11,23 +11,21 @@ import coil3.compose.AsyncImage
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
 
-// A terracotta tint on the Glass backdrop, where the line colour would not show.
+// A green tint on the Glass backdrop, where the line colour would not show.
 private const val GLASS_MEDIA_ALPHA = 0.16f
 
 /**
  * The photo of a dish at [photoUrl], cropped to fill the [shape]. While it loads, when it fails or without a photo,
- * its place shows in the colour of the style: the line colour in the Classic style, a terracotta tint in the Glass
+ * its place shows in the colour of the style: the muted surface in the Classic style, a green tint in the Glass
  * style.
  */
 @Composable
 fun TiopRecipeMedia(photoUrl: String?, shape: Shape, modifier: Modifier = Modifier) {
     val palette = TiopTheme.palette
-    val color = if (TiopTheme.style ==
-        TiopStyle.Glass
-    ) {
-        palette.terracotta.copy(alpha = GLASS_MEDIA_ALPHA)
+    val color = if (TiopTheme.style == TiopStyle.Glass) {
+        palette.green.copy(alpha = GLASS_MEDIA_ALPHA)
     } else {
-        palette.line
+        palette.surfaceMuted
     }
     Box(modifier = modifier.clip(shape).background(color)) {
         photoUrl?.let {

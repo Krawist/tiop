@@ -146,7 +146,7 @@ private fun OtherSources(state: SourcesUiState, onToggle: (SourceSwitch, Boolean
                     label = stringResource(source.second),
                     subtitle = stringResource(source.third),
                     value = stringResource(if (on) R.string.sources_on else R.string.sources_off),
-                    valueColor = TiopTheme.palette.leafInk.takeIf { on },
+                    valueColor = TiopTheme.palette.greenInk.takeIf { on },
                     last = index == 2,
                     onClick = { onToggle(source.first, !on) },
                 )

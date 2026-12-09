@@ -38,7 +38,7 @@ private val BoxRadius = 7.dp
 // The check of a ticked box, as fractions of the box: from the left, down to the bottom middle, up to the top right.
 private val CheckPoints = listOf(0.28f to 0.52f, 0.44f to 0.68f, 0.74f to 0.36f)
 
-// A selected option is terracotta at 8 % in the Classic style; a disabled one is faded to 45 %.
+// A selected option is green at 8 % in the Classic style; a disabled one is faded to 45 %.
 private const val CLASSIC_SELECTED_ALPHA = 0.08f
 private const val DISABLED_ALPHA = 0.45f
 
@@ -61,7 +61,7 @@ fun <T> TiopSelectOption(
     val background = when {
         !selected -> Color.Transparent
         TiopTheme.style == TiopStyle.Glass -> palette.glassSelected
-        else -> palette.terracotta.copy(alpha = CLASSIC_SELECTED_ALPHA)
+        else -> palette.green.copy(alpha = CLASSIC_SELECTED_ALPHA)
     }
     Row(
         modifier = modifier
@@ -84,9 +84,9 @@ fun <T> TiopSelectOption(
             option.subtitle?.let { Text(text = it, style = type.subtitle, color = TiopTheme.inkMuted) }
         }
         if (multiple) {
-            CheckControl(selected = selected, color = palette.terracottaStrong)
+            CheckControl(selected = selected, color = palette.greenStrong)
         } else {
-            RadioControl(selected = selected, color = palette.terracottaStrong)
+            RadioControl(selected = selected, color = palette.greenStrong)
         }
     }
 }

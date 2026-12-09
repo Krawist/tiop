@@ -43,7 +43,7 @@ private val LabelGap = 6.dp
  *
  * @param placeholder Text shown while the field is empty; `null` for none.
  * @param suffix Unit written after the text, such as « kg »; `null` for none.
- * @param error Why the text is refused, written under the field in tomato; `null` while it is accepted.
+ * @param error Why the text is refused, written under the field in red; `null` while it is accepted.
  * @param keyboardType Keyboard to open, such as [KeyboardType.Decimal] for a weight.
  * @param secret Whether the text is a secret, such as a key: its characters are hidden and never suggested.
  * @param onDone What the keyboard's « OK » key does; `null` to only close the keyboard.
@@ -75,7 +75,7 @@ fun TiopTextField(
                     .semantics { error?.let { error(it) } },
                 textStyle = type.row.copy(color = palette.ink),
                 singleLine = true,
-                cursorBrush = SolidColor(palette.terracottaStrong),
+                cursorBrush = SolidColor(palette.greenStrong),
                 keyboardOptions = KeyboardOptions(
                     keyboardType = if (secret) KeyboardType.Password else keyboardType,
                     autoCorrectEnabled = !secret,
@@ -100,7 +100,7 @@ fun TiopTextField(
                 },
             )
         }
-        error?.let { Text(text = it, style = type.caption, color = palette.tomatoInk) }
+        error?.let { Text(text = it, style = type.caption, color = palette.redInk) }
     }
 }
 

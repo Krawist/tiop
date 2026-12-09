@@ -22,7 +22,7 @@ import io.github.krawist.design.glass.GlassSurface
 private val PlayIconSize = 16.dp
 
 /**
- * Draws a round button of [size] with a play triangle in terracotta, which starts the cooking with [onClick]; a quiet
+ * Draws a round button of [size] with a play triangle in green, which starts the cooking with [onClick]; a quiet
  * [border] around it in the Classic style when it sits on a card rather than on a photo.
  */
 @Composable
@@ -39,7 +39,7 @@ internal fun CookButton(
             Icon(
                 painter = painterResource(R.drawable.ic_play),
                 contentDescription = contentDescription,
-                tint = palette.terracottaStrong,
+                tint = palette.greenStrong,
                 modifier = Modifier.size(PlayIconSize),
             )
         }

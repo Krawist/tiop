@@ -53,7 +53,7 @@ import io.github.krawist.design.glass.GlassScreen
 
 /**
  * Root of the app: « Bienvenue » on first launch, then the four tabs under the floating bottom bar. Nothing is shown
- * while the preferences load, for a few milliseconds: the window shows the flour background.
+ * while the preferences load, for a few milliseconds: the window shows the white background.
  */
 @Composable
 internal fun TiopApp(

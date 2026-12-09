@@ -39,17 +39,17 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
 - **Same stack and conventions as Cauri.** Kit convention plugins and version catalog (`../Kit`), Hilt, Room,
   DataStore, type-safe Navigation Compose, Kotlin sources in `src/main/kotlin`, type-safe project accessors.
 - **Local-first, no backend.** All data stays on the phone.
-- **Two visual styles, chosen by the user.** `Classic` (flat, opaque cards on the flour background) and `Glass`
+- **Two visual styles, chosen by the user.** `Classic` (flat, opaque cards on the white background) and `Glass`
   (coloured backdrop, translucent blurred surfaces from the Kit). The style is a user preference, switchable at any time
   in Réglages, and every screen must work in both. Glass falls back to the Kit's opaque tinted surfaces where blur is
   not supported (`supportsGlassBlur()`), whatever the user chose.
-- **Colour follows the mascot's mood.** There is no single accent: the theme's `accent` points at leaf, plantain,
-  tomato or indigo depending on the state of the week. Terracotta is the fixed identity colour (icon, splash, the
-  mascot's body when no mood applies) and is never used for text.
+- **Colour follows the mascot's mood.** There is no single accent: the theme's `accent` points at green, amber, red
+  or blue depending on the state of the week. Green is also the fixed identity colour (icon, splash, the mascot's body
+  when no mood applies, buttons).
 - **Material You dynamic colour is off.** The wallpaper never overrides the palette.
 - **Nutrition is shown as figures, each with a status.** `NutrientStatus { NotEnough, Good, Excess }` comes from the
   nutrient's good zone (a minimum and a maximum), which depends on the user's profile and `NutritionGoal { LoseFat,
-  Maintain, GainMuscle, Custom }`. NotEnough is plantain with an arrow down, Good is leaf with a check, Excess is tomato
+  Maintain, GainMuscle, Custom }`. NotEnough is amber with an arrow down, Good is green with a check, Excess is red
   with an arrow up; the icon always goes with the colour. Statuses are computed when read, never stored, so changing
   the goal recolours the history too.
 - **Samsung Health, both ways (decided on 2026-12-08).** Each logged meal is written to Health Connect as a
@@ -125,27 +125,30 @@ one depending on the other.
 
 ### Design tokens
 
-| Token                 | Value                             | Usage                                            |
-|-----------------------|-----------------------------------|--------------------------------------------------|
-| surface (flour)       | `#FAF6EF`                         | Background of the screens                        |
-| surfaceRaised         | `#FFFFFF`                         | Cards in the Classic style                       |
-| line                  | `#E6DDD0`                         | Dividers and quiet borders                       |
-| ink                   | `#2B2118`                         | Main text                                        |
-| inkMuted              | `#6B5D50`                         | Secondary text (`#5A4D41` on the Glass backdrop) |
-| terracotta            | `#C4622D`                         | Identity: icon, splash, mascot body. Never text  |
-| terracottaStrong      | `#A84F1E`                         | Primary buttons and links, white text on it      |
-| leaf / soft / ink     | `#3F9B4F` / `#E3F2E5` / `#2A6E37` | Mood « équilibré », status Good                  |
-| plantain / soft / ink | `#F2A33A` / `#FCEBD2` / `#8A5A10` | Mood « suggestion » (default), status NotEnough  |
-| tomato / soft / ink   | `#D9483B` / `#F9E0DD` / `#A8332A` | Mood « alerte », status Excess                   |
-| indigo / soft / ink   | `#4A55A2` / `#E4E6F4` / `#3B4588` | Mood « repos »                                   |
+| Token                   | Value                             | Usage                                              |
+|-------------------------|-----------------------------------|----------------------------------------------------|
+| surface                 | `#FFFFFF`                         | Background of the screens, plain white             |
+| surfaceMuted            | `#F4F4F5`                         | Fills inside a card: inputs, placeholders, chips   |
+| surfaceRaised           | `#FFFFFF`                         | Cards in the Classic style, with border and shadow |
+| line                    | `#E4E4E7`                         | Dividers and quiet borders                         |
+| ink                     | `#18181B`                         | Main text                                          |
+| inkMuted                | `#71717A`                         | Secondary text (`#52525B` on the Glass backdrop)   |
+| green / strong          | `#16A34A` / `#15803D`             | Tiop's colour: icon, splash, mascot; buttons, links|
+| green soft / ink        | `#E8F5EC` / `#15703A`             | Mood « équilibré », status Good                    |
+| amber / soft / ink      | `#F59E0B` / `#FEF3DC` / `#8A5800` | Mood « suggestion » (default), status NotEnough    |
+| red / soft / ink        | `#EF4444` / `#FDE8E8` / `#B42318` | Mood « alerte », status Excess                     |
+| blue / soft / ink       | `#3B82F6` / `#E6F0FE` / `#1D5FC4` | Mood « repos »                                     |
+
+The palette is « Vert sur blanc » (decided on 2026-12-09, TIO-53): green replaced terracotta as Tiop's colour, and
+the flour background became plain white. Classic cards are white with a 1 dp `line` border and a light shadow.
 
 - Outfit (titles, 600) and Inter (text) embedded as variable font resources (OFL, licences in
   `core/design/licenses/`). The scale is `TiopType`, read through `TiopTheme.type`.
 - Radii: 8, 16 (default), 24 (suggestion card), pill (`CircleShape`). Spacing on a 4 dp base (`TiopSpacing.space4` is
   the token `space-4`).
 - Glass: surfaces 42 % white with a 75 % white border, 24 dp blur (the Kit's `GlassSurface`); soft status backgrounds
-  become tints of their strong colour (plantain 26 %, leaf 20 %, tomato 18 %). The backdrop (`tiopBackdropShapes()`)
-  is plantain at the top left, terracotta on the right, leaf at the bottom left and indigo at the bottom right.
+  become tints of their strong colour (amber 26 %, green 20 %, red 18 %). The backdrop (`tiopBackdropShapes()`)
+  is amber at the top left, green on the right and at the bottom left, and blue at the bottom right.
 - `TiopTheme` calls the Kit's `GlassTheme` in both styles: in Classic with opaque colours (white cards, `line` border)
   and no blur, in Glass with the translucent colours. `TiopBackdrop()` draws the backdrop in Glass only.
 - `ThemeCatalog.kt` previews every token in both styles side by side; components preview both styles through
@@ -574,3 +577,8 @@ one depending on the other.
   recette » on the recipe page, « Partager » on a chosen collection, « Partager mes lieux » on « Carte ». A JSON file
   opened or shared to Tiop opens « Un partage » (`ImportFileRoute(uri)`, `sharedFileOf`, `AppOpening.file`): what it
   holds, all ticked, then « Importer ». Checked on the S23: a file of a collection and a place opened, not imported.
+- [x] **TIO-53** — the palette « Vert sur blanc »: `TiopPalette` renamed by colour (`green`, `greenStrong`,
+  `greenSoft`, `greenInk`, `amber…`, `red…`, `blue…`; terracotta and leaf merged into green) and `surfaceMuted` for
+  fills inside a card. Classic cards get a 1 dp shadow; photo placeholders are `surfaceMuted`; the icon and the
+  launch screen are green (`tiop_green`); `TagTone` is Amber, Green, Red, Blue. Checks pass; not yet seen on a phone
+  (none connected).

@@ -90,7 +90,7 @@ private fun loaderDescription(kind: LoaderKind): String = stringResource(
     },
 )
 
-/** Draws the AI thinking: plantain, the eyes up and moving side to side, steam rising. */
+/** Draws the AI thinking: amber, the eyes up and moving side to side, steam rising. */
 @Composable
 private fun ThinkingLoader(size: Dp, description: String, modifier: Modifier) {
     val still = TiopTheme.motion.reduced
@@ -128,22 +128,22 @@ private fun RecognizingLoader(size: Dp, description: String, modifier: Modifier)
     }
 }
 
-/** Returns the body colour of a chameleon: terracotta, then each colour of the moods; terracotta when [still]. */
+/** Returns the body colour of a chameleon: green, then each colour of the moods; green when [still]. */
 @Composable
 private fun chameleonColor(still: Boolean): State<Color> {
     val palette = TiopTheme.palette
     return if (still) {
-        remember { mutableStateOf(palette.terracotta) }
+        remember { mutableStateOf(palette.green) }
     } else {
         rememberInfiniteTransition(label = "chameleon").animateColor(
-            initialValue = palette.terracotta,
-            targetValue = palette.terracotta,
+            initialValue = palette.green,
+            targetValue = palette.green,
             animationSpec = infiniteRepeatable(
                 keyframes {
                     durationMillis = COLOUR_MILLIS
-                    palette.leaf at COLOUR_MILLIS / 4
-                    palette.plantain at COLOUR_MILLIS / 2
-                    palette.indigo at COLOUR_MILLIS * 3 / 4
+                    palette.green at COLOUR_MILLIS / 4
+                    palette.amber at COLOUR_MILLIS / 2
+                    palette.blue at COLOUR_MILLIS * 3 / 4
                 },
             ),
             label = "chameleon",
@@ -179,7 +179,7 @@ private fun CookingLoader(size: Dp, description: String, modifier: Modifier) {
     }
 }
 
-/** Draws a recipe being imported: leaf, a handle leaves to stir in the pot, then comes back. */
+/** Draws a recipe being imported: green, a handle leaves to stir in the pot, then comes back. */
 @Composable
 private fun ImportingLoader(size: Dp, description: String, modifier: Modifier) {
     val still = TiopTheme.motion.reduced

@@ -167,8 +167,8 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
         ),
         RecipeItem(
             id = "2",
-            name = "Omelette, plantain et avocat",
-            searchName = "omelette, plantain et avocat",
+            name = "Omelette, amber et avocat",
+            searchName = "omelette, amber et avocat",
             minutes = 15,
             source = "user",
             category = null,

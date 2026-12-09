@@ -86,11 +86,11 @@ internal fun reasonSentenceOf(reason: SuggestionReason, daysSinceGreen: Int?): I
 /** Returns the tag of an alternative of [reason], with its tone. */
 @Composable
 internal fun reasonTag(reason: SuggestionReason): Pair<String, TagTone> = when (reason) {
-    SuggestionReason.Leftover -> stringResource(R.string.today_tag_leftover) to TagTone.Indigo
-    SuggestionReason.Greens -> stringResource(R.string.today_tag_greens) to TagTone.Leaf
-    SuggestionReason.Protein -> stringResource(R.string.today_tag_protein) to TagTone.Leaf
-    SuggestionReason.Quick -> stringResource(R.string.today_tag_quick) to TagTone.Plantain
-    SuggestionReason.Variety -> stringResource(R.string.today_tag_variety) to TagTone.Indigo
+    SuggestionReason.Leftover -> stringResource(R.string.today_tag_leftover) to TagTone.Blue
+    SuggestionReason.Greens -> stringResource(R.string.today_tag_greens) to TagTone.Green
+    SuggestionReason.Protein -> stringResource(R.string.today_tag_protein) to TagTone.Green
+    SuggestionReason.Quick -> stringResource(R.string.today_tag_quick) to TagTone.Amber
+    SuggestionReason.Variety -> stringResource(R.string.today_tag_variety) to TagTone.Blue
 }
 
 /** Returns [portions] as the user reads them, such as « 1,5 portions ». */

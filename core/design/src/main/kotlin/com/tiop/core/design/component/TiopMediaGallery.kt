@@ -54,7 +54,7 @@ private const val DOT_ALPHA = 0.6f
 
 /**
  * The pictures at the top of a recipe: the selected one 220 dp high with its counter and its dots, then up to four
- * thumbnails, the video first, the selected one circled in terracotta. Touching the video opens it with [onPlayVideo].
+ * thumbnails, the video first, the selected one circled in green. Touching the video opens it with [onPlayVideo].
  * With one picture, only the photo shows.
  *
  * @param videoLabel The word under the video thumbnail, such as « Vidéo ».
@@ -151,7 +151,7 @@ private fun Thumbnail(
         modifier = modifier
             .height(ThumbnailHeight)
             .then(
-                if (selected) Modifier.border(SelectedBorder, TiopTheme.palette.terracottaStrong, shape) else Modifier,
+                if (selected) Modifier.border(SelectedBorder, TiopTheme.palette.greenStrong, shape) else Modifier,
             )
             .clickable(role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -166,7 +166,7 @@ private fun Thumbnail(
                 Icon(
                     painter = painterResource(R.drawable.ic_play),
                     contentDescription = null,
-                    tint = TiopTheme.palette.terracottaStrong,
+                    tint = TiopTheme.palette.greenStrong,
                     modifier = Modifier.size(ThumbnailPlaySize),
                 )
                 Text(text = videoLabel, style = TiopTheme.type.tab, color = TiopTheme.inkMuted)

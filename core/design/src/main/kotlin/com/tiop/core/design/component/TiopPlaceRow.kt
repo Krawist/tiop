@@ -24,7 +24,7 @@ private val RowPinSize = 28.dp
 
 /**
  * A place in the list under the map, in its own card: its [number] as on its pin, its [name], what it sells
- * ([dishes]) and how far and whether it is open ([meta]). A place [toTry] is indigo, with the tag [toTryLabel].
+ * ([dishes]) and how far and whether it is open ([meta]). A place [toTry] is blue, with the tag [toTryLabel].
  * Touching the row opens the place with [onClick].
  */
 @Composable
@@ -59,7 +59,7 @@ fun TiopPlaceRow(
                         color = TiopTheme.palette.ink,
                         modifier = Modifier.weight(1f),
                     )
-                    toTryLabel?.let { TiopTag(text = it, tone = TagTone.Indigo) }
+                    toTryLabel?.let { TiopTag(text = it, tone = TagTone.Blue) }
                 }
                 if (dishes.isNotEmpty()) {
                     Text(text = dishes, style = TiopTheme.type.subtitle, color = TiopTheme.palette.ink)

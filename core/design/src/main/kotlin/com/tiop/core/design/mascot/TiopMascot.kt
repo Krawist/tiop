@@ -175,14 +175,14 @@ internal fun swingState(still: Boolean, periodMillis: Int): State<Float> = if (s
     )
 }
 
-/** Returns the colours of the mascot in [mood]: the identity terracotta without a mood, else the mood's colour. */
+/** Returns the colours of the mascot in [mood]: the identity green without a mood, else the mood's colour. */
 internal fun TiopPalette.mascotColors(mood: Mood): MascotColors {
     val (body, lid, mouth) = when (mood) {
-        Mood.Neutral -> Triple(terracotta, terracottaStrong, ink)
-        Mood.Balanced -> Triple(leaf, leafInk, ink)
-        Mood.Suggestion -> Triple(plantain, plantainInk, ink)
-        Mood.Alert -> Triple(tomato, tomatoInk, surface)
-        Mood.Rest -> Triple(indigo, indigoInk, surface)
+        Mood.Neutral -> Triple(green, greenStrong, ink)
+        Mood.Balanced -> Triple(green, greenInk, ink)
+        Mood.Suggestion -> Triple(amber, amberInk, ink)
+        Mood.Alert -> Triple(red, redInk, surface)
+        Mood.Rest -> Triple(blue, blueInk, surface)
     }
     return MascotColors(body = body, lid = lid, mouth = mouth, eyeWhite = surface, pupil = ink, steam = line)
 }

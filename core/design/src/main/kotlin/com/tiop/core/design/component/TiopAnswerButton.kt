@@ -33,7 +33,7 @@ private val AnswerHeight = 48.dp
 private val SelectedBorder = 2.dp
 
 /**
- * One answer to a question Tiop asks, such as « Oui, ndolé »: a 48 dp button. The [selected] one is leaf with a
+ * One answer to a question Tiop asks, such as « Oui, ndolé »: a 48 dp button. The [selected] one is green with a
  * 2 dp border; the others are on the surface of the style.
  */
 @Composable
@@ -45,7 +45,7 @@ fun TiopAnswerButton(text: String, selected: Boolean, onClick: () -> Unit, modif
         Text(
             text = text,
             style = if (selected) TiopTheme.type.rowStrong else TiopTheme.type.row,
-            color = if (selected) palette.leafInk else palette.ink,
+            color = if (selected) palette.greenInk else palette.ink,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -57,8 +57,8 @@ fun TiopAnswerButton(text: String, selected: Boolean, onClick: () -> Unit, modif
             modifier = modifier
                 .height(AnswerHeight)
                 .clip(shape)
-                .background(palette.leafSoft)
-                .border(SelectedBorder, palette.leaf, shape)
+                .background(palette.greenSoft)
+                .border(SelectedBorder, palette.green, shape)
                 .then(select),
             contentAlignment = Alignment.Center,
         ) { label() }

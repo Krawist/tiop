@@ -76,7 +76,7 @@ fun TiopAskField(
                     onValueChange = onValueChange,
                     singleLine = true,
                     textStyle = TiopTheme.type.row.copy(color = palette.ink),
-                    cursorBrush = SolidColor(palette.terracottaStrong),
+                    cursorBrush = SolidColor(palette.greenStrong),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { onSubmit() }),
                     modifier = Modifier.fillMaxWidth(),
@@ -111,7 +111,7 @@ private fun TiopAskFieldPreview(@PreviewParameter(TiopStyles::class) style: Tiop
             TiopAskField(
                 value = "",
                 onValueChange = {},
-                labels = "thon, œufs, plantain, 25 min" to "Dicter",
+                labels = "thon, œufs, amber, 25 min" to "Dicter",
                 onSubmit = {},
                 onDictate = {},
                 modifier = Modifier.padding(TiopSpacing.space4),

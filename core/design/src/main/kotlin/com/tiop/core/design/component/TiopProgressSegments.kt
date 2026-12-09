@@ -26,7 +26,7 @@ private val SegmentGap = 6.dp
 private const val GLASS_TODO_ALPHA = 0.6f
 
 /**
- * How far the cooking is: one 6 dp segment per step out of [count], the [done] first ones in terracotta, the others
+ * How far the cooking is: one 6 dp segment per step out of [count], the [done] first ones in green, the others
  * in the colour of the style.
  */
 @Composable
@@ -45,7 +45,7 @@ fun TiopProgressSegments(count: Int, done: Int, modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .weight(1f)
                     .height(SegmentHeight)
-                    .background(if (index < done) palette.terracottaStrong else todo, CircleShape),
+                    .background(if (index < done) palette.greenStrong else todo, CircleShape),
             )
         }
     }

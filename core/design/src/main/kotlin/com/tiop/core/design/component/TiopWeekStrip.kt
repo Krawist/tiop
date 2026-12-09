@@ -29,8 +29,8 @@ private val DayHeight = 36.dp
 private val TodayBorder = 2.dp
 
 /**
- * The seven days of the week, Monday first: a 36 dp pill each with its [letters]. A balanced day is leaf, today is
- * circled in terracotta, the others are on the surface of the style.
+ * The seven days of the week, Monday first: a 36 dp pill each with its [letters]. A balanced day is green, today is
+ * circled in green, the others are on the surface of the style.
  *
  * @param description What TalkBack reads for the whole week, such as « Lundi équilibré, mardi aujourd'hui ».
  */
@@ -53,20 +53,20 @@ fun TiopWeekStrip(
                     text = letter,
                     style = TiopTheme.type.label,
                     color = when (state) {
-                        WeekDayState.Balanced -> palette.onTerracottaStrong
-                        WeekDayState.Today -> palette.terracottaStrong
+                        WeekDayState.Balanced -> palette.onGreenStrong
+                        WeekDayState.Today -> palette.greenStrong
                         WeekDayState.Past, WeekDayState.Coming -> TiopTheme.inkMuted
                     },
                 )
             }
             when (state) {
                 WeekDayState.Balanced -> Box(
-                    modifier = dayModifier.background(palette.leaf, CircleShape),
+                    modifier = dayModifier.background(palette.green, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) { text() }
                 WeekDayState.Today -> Box(
                     modifier = dayModifier.background(palette.surfaceRaised, CircleShape)
-                        .border(TodayBorder, palette.terracottaStrong, CircleShape),
+                        .border(TodayBorder, palette.greenStrong, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) { text() }
                 WeekDayState.Past, WeekDayState.Coming -> GlassSurface(

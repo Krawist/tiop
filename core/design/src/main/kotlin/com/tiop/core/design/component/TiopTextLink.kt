@@ -18,7 +18,7 @@ import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 
 /**
- * A tertiary action in a flow, such as « Voir la source » or « Autre chose… »: 14 sp terracotta text, underlined when
+ * A tertiary action in a flow, such as « Voir la source » or « Autre chose… »: 14 sp green text, underlined when
  * it stands [alone] on its line, with a touch area of 44 dp high.
  */
 @Composable
@@ -29,7 +29,7 @@ fun TiopTextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifie
             fontSize = TiopTheme.type.bodySmall.fontSize,
             textDecoration = if (alone) TextDecoration.Underline else null,
         ),
-        color = TiopTheme.palette.terracottaStrong,
+        color = TiopTheme.palette.greenStrong,
         modifier = modifier
             .heightIn(min = TiopSpacing.touchTarget)
             .clickable(role = Role.Button, onClick = onClick)

@@ -71,7 +71,7 @@ private const val COLOR_MILLIS = 200
 
 /**
  * Floating pill at the bottom of the tabs, centred and as wide as its tabs, 20 dp from the bottom. A tab at rest shows
- * its icon only; the selected one opens into a plantain capsule with its icon filled and its label beside it. It is a
+ * its icon only; the selected one opens into a amber capsule with its icon filled and its label beside it. It is a
  * glass surface in the Glass style and an opaque white pill with a soft shadow in the Classic style.
  *
  * @param selectedTab Index of the selected tab in [tabs].
@@ -112,12 +112,12 @@ private fun Tab(tab: BottomBarTab, selected: Boolean, onClick: () -> Unit) {
     val palette = TiopTheme.palette
     val motion = TiopTheme.motion
     val capsule by animateColorAsState(
-        targetValue = if (selected) palette.plantainSoft else Color.Transparent,
+        targetValue = if (selected) palette.amberSoft else Color.Transparent,
         animationSpec = motion.tween(COLOR_MILLIS),
         label = "capsule",
     )
     val ink by animateColorAsState(
-        targetValue = if (selected) palette.terracottaStrong else palette.inkMuted,
+        targetValue = if (selected) palette.greenStrong else palette.inkMuted,
         animationSpec = motion.tween(COLOR_MILLIS),
         label = "ink",
     )
@@ -136,7 +136,7 @@ private fun Tab(tab: BottomBarTab, selected: Boolean, onClick: () -> Unit) {
             .padding(start = TabStart, end = end),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TabGlyph(icon = tab.icon, filled = selected, ink = ink, capsule = palette.plantainSoft)
+        TabGlyph(icon = tab.icon, filled = selected, ink = ink, capsule = palette.amberSoft)
         AnimatedVisibility(
             visible = selected,
             enter = expandHorizontally(motion.tween(OPEN_MILLIS, TiopMotion.Overshoot)) +

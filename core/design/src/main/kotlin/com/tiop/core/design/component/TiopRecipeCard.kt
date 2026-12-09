@@ -105,7 +105,7 @@ private fun TiopRecipeCardPreview(@PreviewParameter(TiopStyles::class) style: Ti
                     onOpen = {},
                     onCook = {},
                     modifier = Modifier.weight(1f),
-                    tag = { TiopTag(text = "Tout est là", tone = TagTone.Leaf) },
+                    tag = { TiopTag(text = "Tout est là", tone = TagTone.Green) },
                 )
             }
         }

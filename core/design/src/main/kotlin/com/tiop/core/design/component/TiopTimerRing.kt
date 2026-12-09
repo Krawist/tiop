@@ -40,11 +40,11 @@ private const val PAUSED_ALPHA = 0.5f
 private const val GLASS_TRACK_ALPHA = 0.55f
 private const val SECONDS_PER_MINUTE = 60
 
-// The last seconds turn the arc tomato, to warn that the step is nearly done.
+// The last seconds turn the arc red, to warn that the step is nearly done.
 private const val WARNING_SECONDS = 10
 
 /**
- * A cooking timer: a 200 dp ring whose terracotta arc, from noon, is the time left and empties clockwise, tomato in
+ * A cooking timer: a 200 dp ring whose green arc, from noon, is the time left and empties clockwise, red in
  * the last 10 seconds and half transparent while [paused]. In the middle, the mascot (on alert at zero), the time left
  * as « 01:24 » and the [totalLabel], such as « sur 2:00 ».
  *
@@ -61,8 +61,8 @@ fun TiopTimerRing(
 ) {
     val palette = TiopTheme.palette
     val glass = TiopTheme.style == TiopStyle.Glass
-    val track = if (glass) palette.surfaceRaised.copy(alpha = GLASS_TRACK_ALPHA) else palette.plantainSoft
-    val arcColor = (if (remainingSeconds <= WARNING_SECONDS) palette.tomato else palette.terracottaStrong)
+    val track = if (glass) palette.surfaceRaised.copy(alpha = GLASS_TRACK_ALPHA) else palette.amberSoft
+    val arcColor = (if (remainingSeconds <= WARNING_SECONDS) palette.red else palette.greenStrong)
         .let { if (paused) it.copy(alpha = PAUSED_ALPHA) else it }
     val fraction = if (totalSeconds > 0) remainingSeconds.toFloat() / totalSeconds else 0f
     val content = @Composable {

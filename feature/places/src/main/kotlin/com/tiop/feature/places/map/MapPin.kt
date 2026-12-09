@@ -7,6 +7,6 @@ import com.tiop.core.engine.place.GeoPoint
  *
  * @property number The number of the place, as in the list.
  * @property position Where the place is.
- * @property toTry Whether the user wants to try the place, which colours the pin indigo.
+ * @property toTry Whether the user wants to try the place, which colours the pin blue.
  */
 internal data class MapPin(val number: Int, val position: GeoPoint, val toTry: Boolean)

@@ -18,46 +18,46 @@ internal class TiopThemeTest {
     inner class Accent {
         @ParameterizedTest
         @EnumSource(Mood::class, names = ["Neutral", "Suggestion"])
-        fun `should be plantain without a mood and for a suggestion`(mood: Mood) {
+        fun `should be amber without a mood and for a suggestion`(mood: Mood) {
             // when
             val accent = palette.accent(mood)
 
             // then
             accent.shouldBeEqualToComparingFields(
-                AccentColors(fill = palette.plantain, soft = palette.plantainSoft, ink = palette.plantainInk),
+                AccentColors(fill = palette.amber, soft = palette.amberSoft, ink = palette.amberInk),
             )
         }
 
         @Test
-        fun `should be leaf when the week is balanced`() {
+        fun `should be green when the week is balanced`() {
             // when
             val accent = palette.accent(Mood.Balanced)
 
             // then
             accent.shouldBeEqualToComparingFields(
-                AccentColors(fill = palette.leaf, soft = palette.leafSoft, ink = palette.leafInk),
+                AccentColors(fill = palette.green, soft = palette.greenSoft, ink = palette.greenInk),
             )
         }
 
         @Test
-        fun `should be tomato on an alert`() {
+        fun `should be red on an alert`() {
             // when
             val accent = palette.accent(Mood.Alert)
 
             // then
             accent.shouldBeEqualToComparingFields(
-                AccentColors(fill = palette.tomato, soft = palette.tomatoSoft, ink = palette.tomatoInk),
+                AccentColors(fill = palette.red, soft = palette.redSoft, ink = palette.redInk),
             )
         }
 
         @Test
-        fun `should be indigo at rest`() {
+        fun `should be blue at rest`() {
             // when
             val accent = palette.accent(Mood.Rest)
 
             // then
             accent.shouldBeEqualToComparingFields(
-                AccentColors(fill = palette.indigo, soft = palette.indigoSoft, ink = palette.indigoInk),
+                AccentColors(fill = palette.blue, soft = palette.blueSoft, ink = palette.blueInk),
             )
         }
     }
@@ -65,35 +65,35 @@ internal class TiopThemeTest {
     @Nested
     inner class StatusColorsOf {
         @Test
-        fun `should colour a nutrient that is not enough in plantain`() {
+        fun `should colour a nutrient that is not enough in amber`() {
             // when
             val colors = palette.statusColors(status = NutrientStatus.NotEnough, style = TiopStyle.Classic)
 
             // then
             colors.shouldBeEqualToComparingFields(
-                StatusColors(background = palette.plantainSoft, text = palette.plantainInk, strong = palette.plantain),
+                StatusColors(background = palette.amberSoft, text = palette.amberInk, strong = palette.amber),
             )
         }
 
         @Test
-        fun `should colour a good nutrient in leaf`() {
+        fun `should colour a good nutrient in green`() {
             // when
             val colors = palette.statusColors(status = NutrientStatus.Good, style = TiopStyle.Classic)
 
             // then
             colors.shouldBeEqualToComparingFields(
-                StatusColors(background = palette.leafSoft, text = palette.leafInk, strong = palette.leaf),
+                StatusColors(background = palette.greenSoft, text = palette.greenInk, strong = palette.green),
             )
         }
 
         @Test
-        fun `should colour a nutrient in excess in tomato`() {
+        fun `should colour a nutrient in excess in red`() {
             // when
             val colors = palette.statusColors(status = NutrientStatus.Excess, style = TiopStyle.Classic)
 
             // then
             colors.shouldBeEqualToComparingFields(
-                StatusColors(background = palette.tomatoSoft, text = palette.tomatoInk, strong = palette.tomato),
+                StatusColors(background = palette.redSoft, text = palette.redInk, strong = palette.red),
             )
         }
 

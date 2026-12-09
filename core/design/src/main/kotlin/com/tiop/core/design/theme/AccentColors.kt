@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * The accent of the screens, taken from the colour of the mascot's mood: leaf, plantain, tomato or indigo.
+ * The accent of the screens, taken from the colour of the mascot's mood: green, amber, red or blue.
  *
  * @property fill Strong colour: fills, icons, the mascot's body.
  * @property soft Light background of cards and badges.

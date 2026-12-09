@@ -20,7 +20,7 @@ internal fun GoalCard(goal: NutritionGoal, sportDay: Boolean, onChangeGoal: () -
             label = stringResource(R.string.nutrition_compared),
             subtitle = if (sportDay) stringResource(R.string.nutrition_goal_sport_day, name) else name,
             value = stringResource(R.string.nutrition_change),
-            valueColor = TiopTheme.palette.terracottaStrong,
+            valueColor = TiopTheme.palette.greenStrong,
             last = true,
             onClick = onChangeGoal,
         )

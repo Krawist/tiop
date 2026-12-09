@@ -24,7 +24,7 @@ internal fun LinksSection(uiState: SettingsUiState, onCauriLinked: (Boolean) -> 
                 TiopListRow(
                     label = stringResource(R.string.settings_cauri),
                     value = stringResource(cauriStatusText(status)),
-                    valueColor = TiopTheme.palette.leafInk.takeIf { status == CauriStatus.Connected },
+                    valueColor = TiopTheme.palette.greenInk.takeIf { status == CauriStatus.Connected },
                     onClick = when (status) {
                         CauriStatus.Connected -> {
                             { onCauriLinked(false) }

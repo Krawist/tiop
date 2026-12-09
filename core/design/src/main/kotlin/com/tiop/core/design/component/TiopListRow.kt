@@ -36,7 +36,7 @@ private val SubtitleGap = 2.dp
  *   none. An empty text keeps the column, so the labels of a list stay aligned.
  * @param subtitle A line under the [label] that says what the row is for; `null` for none.
  * @param value What the row is set to, such as « Classique »; `null` for none.
- * @param valueColor The colour of the [value] when it tells a state, such as tomato for an alert; `null` for the
+ * @param valueColor The colour of the [value] when it tells a state, such as red for an alert; `null` for the
  *   muted ink of a plain value.
  * @param onClick What a touch on the row does; `null` when it cannot be touched.
  */

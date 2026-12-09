@@ -18,7 +18,7 @@ TIO-01 (project skeleton, theme, the two styles, navigation) is written in `../t
 tickets can be written in any order: TIO-02 to TIO-09 for the remaining foundations (database, mascot, logo and launch
 screen, AI providers), TIO-10 to TIO-19 for the recipe catalogue, TIO-20 to TIO-29 for the daily loop (suggestion
 engine, meal logging, leftovers, places) and TIO-30 to TIO-42 for nutrition and Samsung Health. All of them are written; the phase 2 and 3
-features are TIO-44 to TIO-52, at the end. Some tickets still name others by subject (« the database ticket »,
+features are TIO-44 to TIO-52, at the end, and design updates to built screens start at TIO-53. Some tickets still name others by subject (« the database ticket »,
 « the recipe page ticket »); each subject is named in the ticket that holds it.
 
 ## Order of work
@@ -791,6 +791,247 @@ people and the days, and the steps in short. It opens the Android share sheet, W
 - The message is plain text in French, short enough to read on a phone, with the link of the recipe when it has one.
 
 Size: S. Dependencies: TIO-18, TIO-47, TIO-48. Mockup: « Plan de la semaine ».
+
+## Design updates
+
+These tickets change screens that are already built. They come from decisions taken on the mockups after the first
+version; the canvas and the design system already show the new state.
+
+### TIO-53 · Switch to the green-on-white palette
+
+The flour background and the brown inks made the app look dull. The palette becomes green on plain white: white
+background with no tint, white cards set apart by a border and a light shadow, neutral near-black and grey text, and
+green as Tiop's colour. The chameleon rule and the three nutrient statuses keep their meaning; only their colours
+change. The design system (https://claude.ai/artifact/6H2jbzneQPmhSx9BseVsPV) holds the new tokens, and every artboard
+of the canvas, Classic and Glass, already uses them.
+
+`TiopPalette` changes as follows. Fields are renamed so the names say the colour; `terracotta` and `leaf` merge into
+`green`, because the identity colour and the balanced mood are now the same green.
+
+| Before                                | After                                   | Light value                       |
+|---------------------------------------|-----------------------------------------|-----------------------------------|
+| `surface` (flour)                     | `surface`                               | `#FFFFFF`                         |
+| —                                     | `surfaceMuted` (new)                    | `#F4F4F5`                         |
+| `surfaceRaised`                       | `surfaceRaised`                         | `#FFFFFF`                         |
+| `line`                                | `line`                                  | `#E4E4E7`                         |
+| `ink` / `inkMuted` / `inkMutedOnGlass`| unchanged names                         | `#18181B` / `#71717A` / `#52525B` |
+| `tabInk`                              | `tabInk`                                | `#3F3F46`                         |
+| `terracotta`, `leaf`                  | `green`                                 | `#16A34A`                         |
+| `terracottaStrong`                    | `greenStrong`                           | `#15803D`                         |
+| `onTerracottaStrong`                  | `onGreenStrong`                         | `#FFFFFF`                         |
+| `leafSoft` / `leafInk`                | `greenSoft` / `greenInk`                | `#E8F5EC` / `#15703A`             |
+| `plantain` / `Soft` / `Ink`           | `amber` / `amberSoft` / `amberInk`      | `#F59E0B` / `#FEF3DC` / `#8A5800` |
+| `tomato` / `Soft` / `Ink`             | `red` / `redSoft` / `redInk`            | `#EF4444` / `#FDE8E8` / `#B42318` |
+| `indigo` / `Soft` / `Ink`             | `blue` / `blueSoft` / `blueInk`         | `#3B82F6` / `#E6F0FE` / `#1D5FC4` |
+| `shadow`                              | `shadow`                                | `#18181B`                         |
+| `track`                               | `track`                                 | `#EEEEF0`                         |
+
+- Classic cards (`TiopCard`, list containers, sheets' contents) are `surfaceRaised` with a 1 dp `line` border and a
+  light shadow: 1 dp down, 3 dp blur, `shadow` at 5 %. Anything that used `surface` as a fill inside a card (secondary
+  fills, inputs, photo placeholders, chips that are not selected) now uses `surfaceMuted`, or it would vanish on white.
+- The mascot without a mood, the app icon background and the launch screen are `green`; the rim of the mascot is
+  `greenStrong`. The adaptive icon of TIO-06 changes colour only; the logo artifact will be redrawn in green separately.
+- The Glass backdrop shapes become amber at the top left, green on the right and at the bottom left, and blue at the
+  bottom right, on white. Glass tints of the soft colours keep their opacities (amber 26 %, green 20 %, red 18 %).
+- `StatusColors` and `AccentColors` map to the new fields: NotEnough amber, Good green, Excess red; moods Balanced
+  green, Suggestion amber, Alert red, Rest blue.
+- Contrast stays at 4.5:1 or more for every text pair; the existing contrast test is updated to the new values.
+- `CLAUDE.md` gets the new token table, and its mentions of flour, terracotta, leaf, plantain, tomato and indigo are
+  updated.
+
+Size: M. Dependencies: none. Mockups: every artboard, and the page « Couleurs » (board « Vert sur blanc », variant D2).
+
+### TIO-54 · Float the cook button and add the recipe actions
+
+Two changes to the recipe page (TIO-18), from the mockup « Fiche recette ».
+
+- « Commencer la cuisson » at the end of the page becomes `TiopCookFab`: a pill floating at the bottom right (20 dp from
+  the right, 28 dp from the bottom), 56 dp high, « Allons-y » in white (17 sp), with the mascot (58 dp, upright) sitting
+  on its left and peeking above the pill, without any badge around it. The mascot is white with an `ink` rim and the
+  big smile of the balanced mood, with a soft shadow. It stays visible while the page
+  scrolls, and the page keeps 72 dp free at the bottom so nothing hides under it. It opens the cooking mode.
+- After the steps, `TiopActionTiles`: three equal tiles, Source (opens the recipe's origin, the detail line names it),
+  Collection (opens the collections sheet of TIO-49, the detail line names the current collection) and Partager (the
+  Android share sheet with the text of TIO-50). Each tile is 96 dp high, radius 18, with a 44 dp badge holding the icon
+  in `greenStrong`, a 13 sp label and an 11 sp detail on one line. These actions are never text buttons.
+
+Size: S. Dependencies: TIO-18, TIO-49, TIO-50. Mockups: « Fiche recette », boards « Actions et sélection » on the page
+« Composants » (`TiopCookFab`, `TiopActionTiles`).
+
+### TIO-55 · Add a meal from any tab
+
+Logging a meal is the action Tiop needs most, and it was only reachable from « Historique ». A round « + » button now
+sits beside the bottom bar on the four tabs and opens a sheet of the main things to add.
+
+- `TiopAddFab`: 56 dp, `greenStrong` with a soft green shadow (Classic) or the tinted glass (Glass), a 26 dp « + » in
+  white, 10 dp to the right of the bottom bar. In Glass the bar ends 86 dp from the right edge to leave it room. Shown
+  wherever the bottom bar is shown.
+- It opens `TiopQuickAddSheet`, titled « Ajouter ». First, full width, « J'ai mangé » (84 dp, `greenStrong`, the
+  balanced mascot on a white badge, « Enregistrer ton repas : un plat, des restes ou un achat »), which opens
+  « Enregistrer un repas ». Below, a 2 × 2 grid of 92 dp tiles: « Photo du plat » (the photo flow of TIO-51 when it
+  exists, otherwise the camera of « Enregistrer un repas »), « Mon frigo » (TIO-27), « Une recette » (the import of
+  TIO-45) and « Un lieu » (adding a place, TIO-28). Each tile opens its screen and closes the sheet.
+- « Historique » keeps its own « + »; it opens the same sheet.
+- The selected tab of the bottom bar is `greenSoft` with `greenInk` text in Classic, no longer the mood's amber.
+
+Size: S. Dependencies: TIO-53. Mockups: « Ajouter (bouton +) » on both pages, every tab screen, boards « Navigation,
+champs et mascotte » on the page « Composants » (`TiopAddFab`, `TiopQuickAddSheet`).
+
+### TIO-56 · Give Réglages some structure
+
+On white, the settings looked flat: sections ran into each other. Réglages and « Santé et nutrition » are redrawn.
+
+- At the top of Réglages, `TiopProfileCard`: a `greenSoft` card with the balanced mascot on a white badge, the first
+  name in Outfit 22 sp and a one-line summary of the household (« 1 repas par jour · 1 personne · cuisine
+  camerounaise »). It opens the household settings of TIO-02.
+- Each section has a real title (Outfit 17 sp, `ink`) and its rows in one bordered card; 24 dp between sections.
+- Every row is a `TiopSettingsRow`: a 32 dp coloured icon tile (radius 9, white icon), the label, the value or a status
+  with a 7 dp dot, and a chevron. The colours used: red for health, amber for meals, blue for people, green for the
+  cuisine, and so on as in the mockups.
+- « Jamais dans mes plats » becomes a card: red chips with a « ban » icon, a dashed « Ajouter », and the line « Tiop ne
+  te proposera jamais un plat qui en contient. »
+- « Style d'affichage » becomes an inline segmented control « Classique · Verre » on its row, no extra screen.
+- « Liens » gains « Sources de recettes » (« 4 chaînes »), which opens the sources screen.
+- « Santé et nutrition » uses the same rows and section titles.
+
+Size: S. Dependencies: TIO-53. Mockups: « Réglages », « Santé et nutrition » on both pages, boards « Surfaces et
+listes » (`TiopSettingsRow`, `TiopProfileCard`).
+
+### TIO-57 · Fill « Aujourd'hui »
+
+The home screen only held the suggestion and the week, so there was nothing to do there once the suggestion was read.
+It becomes a scrolling page that gives a reason to come back during the day, built only from data Tiop already has.
+
+- The header keeps the date and « Bonjour {prénom} », with the mascot in its current mood on the right.
+- The suggestion becomes a large card: the dish photo (or the video thumbnail) with « Suggestion du jour » and the
+  time, the dish name, Tiop's sentence, two `TiopStatusPill` for the main nutrients it fixes or misses, then « Je
+  cuisine » and « Autre chose ».
+- « Tu as déjà mangé ? » (`greenSoft` card, balanced mascot, « J'ai mangé » button) shows until today's meal is
+  logged, and opens « Enregistrer un repas ». Once the meal is logged it is replaced by a compact day summary that
+  opens « Ton bilan du jour ».
+- « Il te reste » lists leftovers (dish, portions, « À finir avant … »); hidden when there are none.
+- « Ta semaine »: the seven days as dots coloured by the day's balance, today ringed in `greenStrong`, empty days
+  dashed, and three figures (meals with vegetables, days since green vegetables, meals logged). « Voir le bilan »
+  opens the week view.
+- « Vite fait, moins de 20 min »: a horizontal row of recipe cards that fit the pantry and exclusions; « Tout voir »
+  opens « Recettes » filtered.
+- « À acheter près de toi »: the two closest places of the user's map with a dish and its last price; hidden without
+  places; « Carte » opens the map.
+- « Le savais-tu ? »: one short nutrition tip tied to the user's week, which opens the matching nutrient sheet
+  (TIO-40). A tip is not shown twice in a row.
+
+Size: M. Dependencies: TIO-25, TIO-27, TIO-28, TIO-40, TIO-53. Mockups: « Suggestion du jour » on both pages.
+
+### TIO-58 · Show recipes as rich rows
+
+« Toutes les recettes » lists recipes as `TiopRecipeRow` in its « ligne riche » style, and no recipe anywhere has its
+own cook button any more: the whole card opens the recipe page, and cooking starts only from there (`TiopCookFab`).
+
+- Each row is a card (radius 20, padding 10 dp): an 88 dp photo with radius 14, the name in 16 sp 600, the time and
+  the source on one line in 13 sp, then two 24 dp badges.
+- The first badge says what the user has, from the pantry: « Tu as tout » (`greenSoft`), « Il manque 1 ingrédient »
+  (`amberSoft`), « Il manque N ingrédients » for two or more (`redSoft`).
+- The second badge says what the recipe brings for one portion, from the nutrient that stands out most against the
+  user's zones: « Bon en protéines », « Peu de légumes », « Beaucoup de gras », with the status icon; « Rapide » when
+  nothing stands out and the recipe takes 20 minutes or less.
+- « Toutes les recettes » is one flat list of these rows, with no sections: the filters and the search still apply.
+- « Pour toi » carries the sections instead, below its hero: « Avec ce que tu as », « En moins de 20 minutes »,
+  « Plats du quotidien », « Plats camerounais », « Desserts ». Each section has an Outfit 17 sp title with « Tout voir »
+  on the right, then a horizontal row of 156 dp cards (photo, name, time, and the « −N » missing-ingredient badge on the
+  photo). « Tout voir » opens « Toutes les recettes » with that section's filter applied. A section with no recipe is
+  hidden.
+- The play badges on the cards of « Pour toi » and of « Aujourd'hui » are removed too.
+
+Size: S. Dependencies: TIO-17, TIO-27, TIO-34, TIO-53. Mockups: « Recettes · Pour toi » and « Recettes · Toutes » on both pages, board « Cartes
+de recette · propositions » (style B), board « Recettes, cuisine et suivi » on the page « Composants »
+(`TiopRecipeRow`).
+
+### TIO-59 · Polish the recipe page
+
+What the first use of the recipe page (TIO-18) showed, beside the cook button of TIO-54.
+
+- The photos and the video are swiped from left to right in the frame itself (`TiopMediaGallery` as a pager): dots at
+  the bottom of the frame, the active one longer, and « 2 / 4 » at the top right. The line under the frame says « Glisse
+  pour voir la vidéo et les photos » and names the video's channel. There is no other place to touch to open them.
+- « Pour ta journée » is hidden when the recipe's nutrition is unknown, instead of showing dashes.
+- « Adapter avec l'IA » comes right after the ingredients, as a title and its chips (« En 15 min », « Avec ce que
+  j'ai », « Pour deux jours », then the free wish): it was too far down for a feature this useful.
+- `TiopCookFab` slides away when the page scrolls down, so the steps can be read, and comes back as soon as it scrolls
+  up.
+- A text button (`TiopTextLink`) shows its touch as a pill around its text, not as a square.
+
+Size: S. Dependencies: TIO-46, TIO-54. Mockup: « Fiche recette ».
+
+### TIO-60 · Make the app feel alive
+
+The app felt flat: nothing answered the touch.
+
+- Haptics: a light tick on buttons, chips, switches, steppers and tabs; a stronger, happy one when a meal is logged or
+  a recipe is finished. Nothing when the phone's touch feedback is off.
+- Every button, card and tile sinks a little when pressed (scale 0.96) and springs back.
+- `TiopTabSwitch` pages (« Pour toi » / « Toutes les recettes », « Semaine » / « Mois ») slide into each other and can be
+  swiped; the selected capsule slides from one tab to the other.
+- Screens open with a short motion (fade and a slight rise or slide), lists show their items with a small stagger the
+  first time, and sheets spring up.
+- « Surprends-moi » and « Autre chose »: the mascot thinks for about 0.8 s (`LoaderKind.Thinking`, its eyes going from
+  side to side) before the new dish appears, even when the answer is already there.
+- Everything respects « Supprimer les animations » (`TiopMotion.reduced`).
+
+Size: M. Dependencies: TIO-04, TIO-05. Mockups: none; the motion follows `TiopMotion`.
+
+### TIO-61 · Ask the profile when welcoming
+
+Without a weight, a height, an age and a sex, Tiop knows no needs, so no figure gets a status and nothing is coloured
+(seen on a new phone).
+
+- « Bienvenue » asks them after the household, one question at a time, with Tiop saying why (« Pour savoir combien tu
+  dois manger »). Each can be skipped.
+- Until the profile is complete, the needs are those of a reference adult of the sex given (or a man of 70 kg, 170 cm,
+  35 years without one), and every place that shows a status says « Estimation » once, with a link to « Santé et
+  nutrition ».
+
+Size: S. Dependencies: TIO-02, TIO-31, TIO-36. Mockup: « Bienvenue » (to be drawn with TIO-62).
+
+### TIO-62 · Make Tiop a companion
+
+The mascot is there to talk to the user, like the owl of a language app: Tiop must be present, react and speak in the
+second person, with the user's first name.
+
+- The designs come first, on a page « Mascotte » of the canvas: a welcome in several steps where Tiop reacts to each
+  answer, a bubble the first time each tab opens that shows the one thing to try there (such as « Adapter avec
+  l'IA »), Tiop's reactions (a jump when a meal is logged, thinking, proud at the end of a recipe, asleep at night),
+  and the voice of the texts.
+- Then the code: `TiopSpeech` bubbles with these moments, new mascot poses for the reactions, a store of the tips
+  already shown, and the user-facing texts rewritten to speak to the user (« tu », the first name, short sentences).
+
+Size: L. Dependencies: TIO-04, TIO-60, TIO-61. Mockups: page « Mascotte » (to be drawn).
+
+### TIO-63 · Give every recipe a photo
+
+294 of the 387 recipes of catalogue 5 have no photo, the twelve Cameroonian ones included, and grey squares spoil the
+lists.
+
+- The catalogue tool looks for a photo of each recipe without one on Wikimedia Commons (search by the dish's name and
+  its English name, files with a free licence only), and keeps the file's author and licence with the recipe; the
+  recipe page credits them under the photo.
+- A recipe still without a photo is left out of the catalogue and listed in `tools/catalogue/no-photo-recipes.json`
+  with its name and source, to come back to later.
+
+Size: M. Dependencies: TIO-15, TIO-43. Mockups: none.
+
+### TIO-64 · Translate the recipes
+
+Most recipes are in English, while the app is in French first.
+
+- A recipe holds its name, its lines and its steps in French and in English (`RecipeText` per language); the catalogue
+  carries both, and the app shows the language of the phone, French when it is neither.
+- The catalogue's recipes are translated once when the catalogue is built, and the translations kept in
+  `tools/catalogue/translations/`, so a new build does not translate them again.
+- A recipe discovered, imported or adapted on the phone is translated by Claude when a key is set; otherwise it keeps
+  its own language.
+- The search finds a recipe by its name in either language.
+
+Size: M. Dependencies: TIO-15, TIO-16, TIO-45. Mockups: none.
 
 ## Phase 3
 

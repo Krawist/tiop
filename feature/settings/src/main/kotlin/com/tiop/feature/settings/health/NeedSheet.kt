@@ -123,7 +123,7 @@ private fun ZoneFields(nutrient: Nutrient, zone: NutrientZone?, onSave: (String,
         )
     }
     error?.let {
-        Text(text = zoneErrorText(it), style = TiopTheme.type.caption, color = TiopTheme.palette.tomatoInk)
+        Text(text = zoneErrorText(it), style = TiopTheme.type.caption, color = TiopTheme.palette.redInk)
     }
     TiopPrimaryButton(text = stringResource(R.string.health_save), onClick = { error = onSave(min, max) })
 }

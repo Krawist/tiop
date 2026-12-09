@@ -23,14 +23,14 @@ private val ThumbSize = 24.dp
 private val ThumbInset = 2.dp
 
 /**
- * A switch, leaf when [checked]. It only draws: the row that holds it is the touch target, with `toggleable`, so that
+ * A switch, green when [checked]. It only draws: the row that holds it is the touch target, with `toggleable`, so that
  * TalkBack reads the row's text with the state.
  */
 @Composable
 fun TiopSwitch(checked: Boolean, modifier: Modifier = Modifier) {
     val palette = TiopTheme.palette
     val off = if (TiopTheme.style == TiopStyle.Glass) palette.glassTrack else palette.line
-    val track by animateColorAsState(targetValue = if (checked) palette.leaf else off, label = "switch track")
+    val track by animateColorAsState(targetValue = if (checked) palette.green else off, label = "switch track")
     val thumbOffset by animateDpAsState(
         targetValue = if (checked) TrackWidth - ThumbSize - ThumbInset * 2 else 0.dp,
         label = "switch thumb",

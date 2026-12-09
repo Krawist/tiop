@@ -27,8 +27,8 @@ private val PinBorder = 3.dp
 private val MeSize = 16.dp
 
 /**
- * A place on the map: a round pin with its [number], as in the list under the map, terracotta for a place the user
- * knows and indigo for one [toTry]. [size] is 28 dp in a list row.
+ * A place on the map: a round pin with its [number], as in the list under the map, green for a place the user
+ * knows and blue for one [toTry]. [size] is 28 dp in a list row.
  */
 @Composable
 fun TiopPlacePin(number: Int, toTry: Boolean, modifier: Modifier = Modifier, size: Dp = PinSize) {
@@ -36,11 +36,11 @@ fun TiopPlacePin(number: Int, toTry: Boolean, modifier: Modifier = Modifier, siz
     Box(
         modifier = modifier
             .size(size)
-            .background(if (toTry) palette.indigo else palette.terracottaStrong, CircleShape)
+            .background(if (toTry) palette.blue else palette.greenStrong, CircleShape)
             .border(PinBorder, Color.White, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = number.toString(), style = TiopTheme.type.label, color = palette.onTerracottaStrong)
+        Text(text = number.toString(), style = TiopTheme.type.label, color = palette.onGreenStrong)
     }
 }
 

@@ -41,17 +41,17 @@ fun TiopTheme(
     val palette = LightPalette
     val colorScheme = remember(palette) {
         lightColorScheme(
-            primary = palette.terracottaStrong,
-            onPrimary = palette.onTerracottaStrong,
-            secondary = palette.terracottaStrong,
-            onSecondary = palette.onTerracottaStrong,
+            primary = palette.greenStrong,
+            onPrimary = palette.onGreenStrong,
+            secondary = palette.greenStrong,
+            onSecondary = palette.onGreenStrong,
             background = palette.surface,
             onBackground = palette.ink,
             surface = palette.surface,
             onSurface = palette.ink,
             onSurfaceVariant = palette.inkMuted,
             outline = palette.line,
-            error = palette.tomatoInk,
+            error = palette.redInk,
         )
     }
     val glassColors = remember(palette, style) { palette.glassColors(style) }
@@ -126,7 +126,7 @@ private val TiopTypeScale = TiopType()
 /** How the screens look; Classic outside of a [TiopTheme]. */
 val LocalTiopStyle = staticCompositionLocalOf { TiopStyle.Classic }
 
-/** The accent from the mascot's mood; Suggestion's plantain outside of a [TiopTheme]. */
+/** The accent from the mascot's mood; Suggestion's amber outside of a [TiopTheme]. */
 val LocalAccent = staticCompositionLocalOf { LightPalette.accent(Mood.Suggestion) }
 
 internal val LocalTiopPalette = staticCompositionLocalOf { LightPalette }
@@ -154,12 +154,12 @@ internal fun TiopPalette.glassColors(style: TiopStyle): GlassColors = when (styl
     )
 }
 
-/** Returns the accent of [mood]; without a mood, the default plantain of a suggestion. */
+/** Returns the accent of [mood]; without a mood, the default amber of a suggestion. */
 internal fun TiopPalette.accent(mood: Mood): AccentColors = when (mood) {
-    Mood.Balanced -> AccentColors(fill = leaf, soft = leafSoft, ink = leafInk)
-    Mood.Neutral, Mood.Suggestion -> AccentColors(fill = plantain, soft = plantainSoft, ink = plantainInk)
-    Mood.Alert -> AccentColors(fill = tomato, soft = tomatoSoft, ink = tomatoInk)
-    Mood.Rest -> AccentColors(fill = indigo, soft = indigoSoft, ink = indigoInk)
+    Mood.Balanced -> AccentColors(fill = green, soft = greenSoft, ink = greenInk)
+    Mood.Neutral, Mood.Suggestion -> AccentColors(fill = amber, soft = amberSoft, ink = amberInk)
+    Mood.Alert -> AccentColors(fill = red, soft = redSoft, ink = redInk)
+    Mood.Rest -> AccentColors(fill = blue, soft = blueSoft, ink = blueInk)
 }
 
 /**
@@ -167,9 +167,9 @@ internal fun TiopPalette.accent(mood: Mood): AccentColors = when (mood) {
  */
 internal fun TiopPalette.statusColors(status: NutrientStatus, style: TiopStyle): StatusColors {
     val colors = when (status) {
-        NutrientStatus.NotEnough -> StatusColors(background = plantainSoft, text = plantainInk, strong = plantain)
-        NutrientStatus.Good -> StatusColors(background = leafSoft, text = leafInk, strong = leaf)
-        NutrientStatus.Excess -> StatusColors(background = tomatoSoft, text = tomatoInk, strong = tomato)
+        NutrientStatus.NotEnough -> StatusColors(background = amberSoft, text = amberInk, strong = amber)
+        NutrientStatus.Good -> StatusColors(background = greenSoft, text = greenInk, strong = green)
+        NutrientStatus.Excess -> StatusColors(background = redSoft, text = redInk, strong = red)
     }
     val glassAlpha = when (status) {
         NutrientStatus.NotEnough -> GLASS_NOT_ENOUGH_ALPHA

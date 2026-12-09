@@ -2,15 +2,15 @@ package com.tiop.core.design.component
 
 /** What a [TiopTag] says, which gives its colour. */
 enum class TagTone {
-    /** Quick: plantain. */
-    Plantain,
+    /** Quick: amber. */
+    Amber,
 
-    /** Vegetables, everything is there: leaf. */
-    Leaf,
+    /** Vegetables, everything is there: green. */
+    Green,
 
-    /** To buy, a warning: tomato. */
-    Tomato,
+    /** To buy, a warning: red. */
+    Red,
 
-    /** Leftovers, to try: indigo. */
-    Indigo,
+    /** Leftovers, to try: blue. */
+    Blue,
 }

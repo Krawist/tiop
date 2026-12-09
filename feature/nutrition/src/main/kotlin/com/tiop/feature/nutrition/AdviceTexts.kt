@@ -38,7 +38,7 @@ internal fun adviceSentence(advice: NutritionAdvice): String? = when (advice) {
         )
 }
 
-/** Returns the mood of the mascot saying the [advice]: tomato for too much, plantain for too little, leaf when good. */
+/** Returns the mood of the mascot saying the [advice]: red for too much, amber for too little, green when good. */
 internal fun adviceMood(advice: NutritionAdvice): Mood = when (advice) {
     NutritionAdvice.Unknown -> Mood.Neutral
     NutritionAdvice.Good -> Mood.Balanced

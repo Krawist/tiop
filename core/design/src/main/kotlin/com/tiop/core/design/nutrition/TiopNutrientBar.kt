@@ -35,11 +35,11 @@ val NutrientBarTileHeight = 6.dp
 /** Height of the bar of a nutrient's sheet. */
 val NutrientBarSheetHeight = 10.dp
 
-// The good zone is a band of leaf at 22 %.
+// The good zone is a band of green at 22 %.
 private const val ZONE_ALPHA = 0.22f
 
 /**
- * Bar of a nutrient: the good [zone] as a leaf band, and the [amount] filled from zero in the strong colour of its
+ * Bar of a nutrient: the good [zone] as a green band, and the [amount] filled from zero in the strong colour of its
  * [status]. The scale ends at 1.2 times the maximum, or 1.8 times the minimum when there is no useful maximum. Nothing
  * is drawn when the zone has no bound.
  *
@@ -56,7 +56,7 @@ fun TiopNutrientBar(
 ) {
     val palette = TiopTheme.palette
     val track = if (TiopTheme.style == TiopStyle.Glass) palette.glassTrack else palette.track
-    val zoneColor = palette.leaf.copy(alpha = ZONE_ALPHA)
+    val zoneColor = palette.green.copy(alpha = ZONE_ALPHA)
     val fillColor = status?.let { TiopTheme.statusColors(it).strong } ?: TiopTheme.inkMuted
     barFractions(amount = amount, zone = zone, limit = limit)?.let { fractions ->
         Canvas(modifier = modifier.fillMaxWidth().height(height).clip(CircleShape)) {

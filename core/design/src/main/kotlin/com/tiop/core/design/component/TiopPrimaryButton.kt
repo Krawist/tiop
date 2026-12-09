@@ -36,13 +36,13 @@ val PrimaryButtonBottomHeight = 56.dp
 // A disabled button is faded to 45 %.
 private const val DISABLED_ALPHA = 0.45f
 
-// The Glass button is terracotta glass: the strong colour at 88 %, with a white border at 35 %.
+// The Glass button is green glass: the strong colour at 88 %, with a white border at 35 %.
 private const val GLASS_FILL_ALPHA = 0.88f
 private const val GLASS_BORDER_ALPHA = 0.35f
 private val GlassBorderWidth = 1.dp
 
 /**
- * The one main action of a screen, full width. Terracotta in the Classic style, terracotta glass in the Glass style,
+ * The one main action of a screen, full width. Terracotta in the Classic style, green glass in the Glass style,
  * with white text.
  *
  * @param height [PrimaryButtonHeight] inside a screen, [PrimaryButtonBottomHeight] at its bottom.
@@ -60,10 +60,10 @@ fun TiopPrimaryButton(
     val shape = RoundedCornerShape(TiopRadius.medium)
     val fill = if (TiopTheme.style == TiopStyle.Glass) {
         Modifier
-            .background(palette.terracottaStrong.copy(alpha = GLASS_FILL_ALPHA), shape)
+            .background(palette.greenStrong.copy(alpha = GLASS_FILL_ALPHA), shape)
             .border(GlassBorderWidth, Color.White.copy(alpha = GLASS_BORDER_ALPHA), shape)
     } else {
-        Modifier.background(palette.terracottaStrong, shape)
+        Modifier.background(palette.greenStrong, shape)
     }
     Box(
         modifier = modifier
@@ -76,7 +76,7 @@ fun TiopPrimaryButton(
             .padding(horizontal = TiopSpacing.space4),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = text, style = TiopTheme.type.button, color = palette.onTerracottaStrong)
+        Text(text = text, style = TiopTheme.type.button, color = palette.onGreenStrong)
     }
 }
 

@@ -178,7 +178,7 @@ private fun ImportSteps(state: ImportUiState) {
             TiopListRow(
                 label = stringResource(label),
                 value = if (done) stringResource(R.string.import_step_done) else null,
-                valueColor = TiopTheme.palette.leafInk.takeIf { done },
+                valueColor = TiopTheme.palette.greenInk.takeIf { done },
                 last = index == rows.lastIndex,
             )
         }

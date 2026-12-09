@@ -30,12 +30,12 @@ import io.github.krawist.design.glass.GlassScreen
 private val HandleWidth = 40.dp
 private val HandleHeight = 4.dp
 
-// The handle is ink at 20 %, visible on flour and on glass alike.
+// The handle is ink at 20 %, visible on white and on glass alike.
 private const val HANDLE_ALPHA = 0.2f
 
 /**
  * A choice or an entry that does not need a screen of its own: a sheet with rounded top corners, a handle, a [title]
- * and an optional [subtitle] above its [content]. Flour in the Classic style; in the Glass style, the coloured backdrop
+ * and an optional [subtitle] above its [content]. White in the Classic style; in the Glass style, the coloured backdrop
  * shows behind its content.
  *
  * @param title Title of the sheet; `null` when the [content] draws its own header, as a nutrient's sheet does.

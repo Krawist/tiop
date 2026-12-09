@@ -142,7 +142,7 @@ private fun ShopSection(shop: Shop, items: List<ShoppingItem>, onOpen: (String) 
                         stringResource(R.string.shopping_ticked).takeIf { item.ticked },
                     ).joinToString(" · ").ifEmpty { null },
                     value = item.priceFcfa?.let { priceText(it) } ?: stringResource(R.string.shopping_no_price),
-                    valueColor = TiopTheme.palette.leafInk.takeIf { item.ticked },
+                    valueColor = TiopTheme.palette.greenInk.takeIf { item.ticked },
                     last = index == items.lastIndex,
                     onClick = { onOpen(item.key) },
                 )

@@ -82,7 +82,7 @@ fun TiopHealthSyncRow(
                 Icon(
                     painter = painterResource(R.drawable.ic_status_good),
                     contentDescription = null,
-                    tint = TiopTheme.palette.leaf,
+                    tint = TiopTheme.palette.green,
                     modifier = Modifier.size(CheckSize),
                 )
                 Text(

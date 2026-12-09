@@ -25,10 +25,10 @@ private val TagHeight = 28.dp
 private val TagPadding = 10.dp
 
 // On the Glass backdrop, the soft colours become tints of the strong ones, as the status pills do.
-private const val GLASS_PLANTAIN_ALPHA = 0.24f
-private const val GLASS_LEAF_ALPHA = 0.18f
-private const val GLASS_TOMATO_ALPHA = 0.16f
-private const val GLASS_INDIGO_ALPHA = 0.16f
+private const val GLASS_AMBER_ALPHA = 0.24f
+private const val GLASS_GREEN_ALPHA = 0.18f
+private const val GLASS_RED_ALPHA = 0.16f
+private const val GLASS_BLUE_ALPHA = 0.16f
 
 /**
  * Information about a dish or a place, such as « Tout est là »: a 28 dp pill coloured by its [tone], never touched.
@@ -50,15 +50,15 @@ private fun tagColors(tone: TagTone): Pair<Color, Color> {
     val palette = TiopTheme.palette
     val glass = TiopTheme.style == TiopStyle.Glass
     return when (tone) {
-        TagTone.Plantain ->
-            (if (glass) palette.plantain.copy(alpha = GLASS_PLANTAIN_ALPHA) else palette.plantainSoft) to
-                palette.plantainInk
-        TagTone.Leaf -> (if (glass) palette.leaf.copy(alpha = GLASS_LEAF_ALPHA) else palette.leafSoft) to
-            palette.leafInk
-        TagTone.Tomato ->
-            (if (glass) palette.tomato.copy(alpha = GLASS_TOMATO_ALPHA) else palette.tomatoSoft) to palette.tomatoInk
-        TagTone.Indigo ->
-            (if (glass) palette.indigo.copy(alpha = GLASS_INDIGO_ALPHA) else palette.indigoSoft) to palette.indigoInk
+        TagTone.Amber ->
+            (if (glass) palette.amber.copy(alpha = GLASS_AMBER_ALPHA) else palette.amberSoft) to
+                palette.amberInk
+        TagTone.Green -> (if (glass) palette.green.copy(alpha = GLASS_GREEN_ALPHA) else palette.greenSoft) to
+            palette.greenInk
+        TagTone.Red ->
+            (if (glass) palette.red.copy(alpha = GLASS_RED_ALPHA) else palette.redSoft) to palette.redInk
+        TagTone.Blue ->
+            (if (glass) palette.blue.copy(alpha = GLASS_BLUE_ALPHA) else palette.blueSoft) to palette.blueInk
     }
 }
 
@@ -71,10 +71,10 @@ private fun TiopTagPreview(@PreviewParameter(TiopStyles::class) style: TiopStyle
                 modifier = Modifier.padding(TiopSpacing.space4),
                 horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space1),
             ) {
-                TiopTag(text = "Rapide", tone = TagTone.Plantain)
-                TiopTag(text = "Tout est là", tone = TagTone.Leaf)
-                TiopTag(text = "À acheter", tone = TagTone.Tomato)
-                TiopTag(text = "Restes", tone = TagTone.Indigo)
+                TiopTag(text = "Rapide", tone = TagTone.Amber)
+                TiopTag(text = "Tout est là", tone = TagTone.Green)
+                TiopTag(text = "À acheter", tone = TagTone.Red)
+                TiopTag(text = "Restes", tone = TagTone.Blue)
             }
         }
     }

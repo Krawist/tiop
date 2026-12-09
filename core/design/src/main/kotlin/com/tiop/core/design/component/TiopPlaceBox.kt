@@ -41,7 +41,7 @@ fun TiopPlaceBox(name: String, detail: String, modifier: Modifier = Modifier) {
             Icon(
                 painter = painterResource(R.drawable.ic_tab_places),
                 contentDescription = null,
-                tint = TiopTheme.palette.terracottaStrong,
+                tint = TiopTheme.palette.greenStrong,
                 modifier = Modifier.size(PinSize),
             )
             Column {

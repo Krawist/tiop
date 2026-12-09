@@ -66,7 +66,7 @@ fun TiopSearchField(
                     onValueChange = onValueChange,
                     singleLine = true,
                     textStyle = text.copy(color = palette.ink),
-                    cursorBrush = SolidColor(palette.terracottaStrong),
+                    cursorBrush = SolidColor(palette.greenStrong),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     modifier = Modifier.fillMaxWidth(),
                 )

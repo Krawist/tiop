@@ -12,14 +12,14 @@ internal class MascotColorsTest {
     @Nested
     inner class MascotColorsOf {
         @Test
-        fun `should wear the identity terracotta without a mood`() {
+        fun `should wear the identity green without a mood`() {
             // when
             val colors = palette.mascotColors(Mood.Neutral)
 
             // then
             colors shouldBeEqualToComparingFields MascotColors(
-                body = palette.terracotta,
-                lid = palette.terracottaStrong,
+                body = palette.green,
+                lid = palette.greenStrong,
                 mouth = palette.ink,
                 eyeWhite = palette.surface,
                 pupil = palette.ink,
@@ -28,14 +28,14 @@ internal class MascotColorsTest {
         }
 
         @Test
-        fun `should draw a flour mouth on the dark body of the alert`() {
+        fun `should draw a white mouth on the dark body of the alert`() {
             // when
             val colors = palette.mascotColors(Mood.Alert)
 
             // then
             colors shouldBeEqualToComparingFields MascotColors(
-                body = palette.tomato,
-                lid = palette.tomatoInk,
+                body = palette.red,
+                lid = palette.redInk,
                 mouth = palette.surface,
                 eyeWhite = palette.surface,
                 pupil = palette.ink,
@@ -50,8 +50,8 @@ internal class MascotColorsTest {
 
             // then
             colors shouldBeEqualToComparingFields MascotColors(
-                body = palette.leaf,
-                lid = palette.leafInk,
+                body = palette.green,
+                lid = palette.greenInk,
                 mouth = palette.ink,
                 eyeWhite = palette.surface,
                 pupil = palette.ink,

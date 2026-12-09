@@ -70,8 +70,8 @@ private fun Catalog(style: TiopStyle) {
                     palette.line,
                     palette.ink,
                     palette.inkMuted,
-                    palette.terracotta,
-                    palette.terracottaStrong,
+                    palette.green,
+                    palette.greenStrong,
                 ),
             )
         }

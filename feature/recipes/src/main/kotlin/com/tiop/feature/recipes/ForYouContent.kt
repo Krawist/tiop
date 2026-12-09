@@ -128,7 +128,7 @@ private fun PickCard(item: RecipeItem, onCook: () -> Unit, onSurprise: () -> Uni
             )
             TiopTag(
                 text = stringResource(R.string.recipes_pick_tag),
-                tone = TagTone.Plantain,
+                tone = TagTone.Amber,
                 modifier = Modifier.align(Alignment.BottomStart).padding(TiopSpacing.space3),
             )
             TiopMascot(
