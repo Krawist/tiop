@@ -156,6 +156,10 @@ private fun NavGraphBuilder.tiopGraphs(
             onAnswerExpense = { expenseId, priceFcfa, placeId ->
                 navController.navigateToAnswerExpense(expenseId = expenseId, priceFcfa = priceFcfa, placeId = placeId)
             },
+            onOpenNutrient = { date, nutrient -> navController.navigateToDaySummary(date = date, nutrient = nutrient) },
+            onOpenRecipes = { navController.navigateToTab(RecipesGraph) },
+            onOpenMap = { navController.navigateToTab(PlacesGraph) },
+            onOpenWeek = { navController.navigateToTab(HistoryGraph) },
         ),
     )
     recipesGraph(

@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.stateIn
 
 private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val DATE_KEY = "date"
+private const val NUTRIENT_KEY = "nutrient"
 
 /** « Ton bilan du jour »: the meals logged on a day, added up against the needs of that day. */
 @HiltViewModel
@@ -30,7 +31,10 @@ internal class DaySummaryViewModel @Inject constructor(
 ) : ViewModel() {
     // Navigation keeps the argument of [DaySummaryRoute] under the name of its property, as an ISO date.
     private val date = LocalDate.parse(checkNotNull(savedStateHandle.get<String>(DATE_KEY)) { "No day to show" })
-    private val sheets = NutrientSheetHolder(reader = details, date = date, scope = viewModelScope)
+    private val sheets = NutrientSheetHolder(reader = details, date = date, scope = viewModelScope).apply {
+        // A tip of Aujourd'hui opens the day with the sheet of its nutrient.
+        open(Nutrient.entries.firstOrNull { it.name == savedStateHandle.get<String>(NUTRIENT_KEY) })
+    }
 
     /** The summary of the day; `null` while it loads. */
     val uiState: StateFlow<DaySummaryUiState?> = reader.day(date)

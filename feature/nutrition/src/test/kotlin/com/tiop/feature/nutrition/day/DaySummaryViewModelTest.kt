@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.tiop.core.data.nutrition.DayReport
 import com.tiop.core.data.nutrition.FakeNutrientDetailsReader
 import com.tiop.core.data.nutrition.FakeNutritionReader
+import com.tiop.core.data.nutrition.NutrientDetails
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientStatus
 import com.tiop.core.engine.model.NutrientZone
@@ -74,6 +75,34 @@ internal class DaySummaryViewModelTest {
             val state = viewModel.uiState.value.shouldNotBeNull()
             state.date.toString() shouldBe "2026-12-08"
             state.advice shouldBe NutritionAdvice.MissingEssential(Nutrient.Protein)
+        }
+    }
+
+    @Nested
+    inner class NutrientSheet {
+        @Test
+        fun `should open the sheet of the nutrient asked when the day opens`() = runTest(dispatcher) {
+            // given
+            details.nutrientDetails.value = NutrientDetails(
+                basis = null,
+                goal = NutritionGoal.Maintain,
+                zone = null,
+                adjusted = false,
+                sources = emptyList(),
+            )
+            val viewModel = DaySummaryViewModel(
+                savedStateHandle = SavedStateHandle(mapOf("date" to "2026-12-08", "nutrient" to "Iron")),
+                reader = reader,
+                adviser = NutritionAdviserImpl(),
+                details = details,
+            )
+            backgroundScope.launch { viewModel.nutrientSheet.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            viewModel.nutrientSheet.value.shouldNotBeNull().nutrient shouldBe Nutrient.Iron
         }
     }
 }

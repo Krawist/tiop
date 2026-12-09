@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.core.engine.tip.NutritionTip
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.nulls.shouldBeNull
@@ -258,6 +259,33 @@ internal class UserPreferencesRepositoryImplTest {
 
             // then
             repository.claudeModel.first() shouldBe "claude-sonnet-5-5"
+        }
+    }
+
+    @Nested
+    inner class LastTipPreference {
+        @Test
+        fun `should have no tip until one is shown`() = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+
+            // when
+            val tip = repository.lastTip.first()
+
+            // then
+            tip.shouldBeNull()
+        }
+
+        @Test
+        fun `should give back the tip shown last`() = runTest {
+            // given
+            val repository = UserPreferencesRepositoryImpl(dataStore())
+
+            // when
+            repository.setLastTip(NutritionTip.SaltCubes)
+
+            // then
+            repository.lastTip.first() shouldBe NutritionTip.SaltCubes
         }
     }
 }

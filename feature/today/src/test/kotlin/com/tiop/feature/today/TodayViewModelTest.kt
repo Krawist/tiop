@@ -7,24 +7,41 @@ import com.tiop.core.data.cauri.PendingExpense
 import com.tiop.core.data.meal.FakeLeftoverRepository
 import com.tiop.core.data.meal.FakeSuggester
 import com.tiop.core.data.meal.FakeWeekReview
+import com.tiop.core.data.nutrition.DayReport
+import com.tiop.core.data.nutrition.DishReport
+import com.tiop.core.data.nutrition.FakeNutritionReader
+import com.tiop.core.data.pantry.FakeQuickDishReader
+import com.tiop.core.data.place.FakeLocationReader
 import com.tiop.core.data.place.FakePlaceReader
 import com.tiop.core.data.place.PlaceSummary
+import com.tiop.core.data.place.PricedDish
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
-import com.tiop.core.design.component.WeekDayState
 import com.tiop.core.engine.expense.FoodExpense
 import com.tiop.core.engine.expense.FoodExpenseKind
 import com.tiop.core.engine.expense.FoodExpenseState
+import com.tiop.core.engine.meal.Leftover
 import com.tiop.core.engine.meal.MealOrigin
 import com.tiop.core.engine.model.Dish
+import com.tiop.core.engine.model.Nutrient
+import com.tiop.core.engine.model.NutrientStatus
+import com.tiop.core.engine.model.NutritionGoal
 import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.nutrition.NutrientHighlight
+import com.tiop.core.engine.nutrition.NutrientHighlightsImpl
+import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.core.engine.place.GeoPoint
 import com.tiop.core.engine.place.Place
+import com.tiop.core.engine.place.PlaceRulesImpl
 import com.tiop.core.engine.suggest.Suggestion
 import com.tiop.core.engine.suggest.SuggestionKind
 import com.tiop.core.engine.suggest.SuggestionReason
 import com.tiop.core.engine.suggest.Suggestions
+import com.tiop.core.engine.tip.NutritionTip
+import com.tiop.core.engine.tip.TipRulesImpl
+import com.tiop.core.engine.week.DayBalance
 import com.tiop.core.engine.week.JudgedMeal
 import com.tiop.core.engine.week.MealBalance
+import com.tiop.core.engine.week.WeekJudgeImpl
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.equality.shouldBeEqualToComparingFields
 import io.kotest.matchers.nulls.shouldBeNull
@@ -57,6 +74,11 @@ internal class TodayViewModelTest {
     private val places = FakePlaceReader()
     private val expenses = FakeCauriExpenses()
     private val cauri = FakeCauriLink()
+    private val preferences = FakeUserPreferencesRepository()
+    private val leftovers = FakeLeftoverRepository()
+    private val nutrition = FakeNutritionReader()
+    private val quick = FakeQuickDishReader()
+    private val location = FakeLocationReader()
     private lateinit var viewModel: TodayViewModel
 
     @BeforeEach
@@ -64,15 +86,22 @@ internal class TodayViewModelTest {
         Dispatchers.setMain(dispatcher)
         // 2026-12-08 is a Tuesday.
         viewModel = TodayViewModel(
-            preferences = FakeUserPreferencesRepository(),
+            preferences = preferences,
             review = review,
             suggester = suggester,
             stores = TodayStores(
                 dishes = dishes,
-                leftovers = FakeLeftoverRepository(),
+                leftovers = leftovers,
                 places = places,
                 expenses = expenses,
                 cauri = cauri,
+                readers = TodayReaders(nutrition = nutrition, quick = quick, location = location),
+            ),
+            rules = TodayRules(
+                judge = WeekJudgeImpl(),
+                highlights = NutrientHighlightsImpl(),
+                places = PlaceRulesImpl(),
+                tips = TipRulesImpl(),
             ),
             clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
         )
@@ -100,6 +129,126 @@ internal class TodayViewModelTest {
         }
 
         @Test
+        fun `should show the nutrients that stand out in the dish suggested`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id", name = "Ndolé"))
+            suggester.suggested.value = Suggestions(main = suggestion("my-dish-id"), alternatives = emptyList())
+            nutrition.dishReport.value = DishReport(
+                name = "Ndolé",
+                goal = NutritionGoal.Maintain,
+                sportDay = false,
+                nutrition = PortionNutrition(
+                    amounts = emptyMap(),
+                    zones = emptyMap(),
+                    statuses = mapOf(
+                        Nutrient.Protein to NutrientStatus.Good,
+                        Nutrient.Fibre to NutrientStatus.NotEnough,
+                    ),
+                ),
+                known = true,
+            )
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.highlights shouldContainExactly listOf(
+                NutrientHighlight(nutrient = Nutrient.Protein, status = NutrientStatus.Good),
+                NutrientHighlight(nutrient = Nutrient.Fibre, status = NutrientStatus.NotEnough),
+            )
+        }
+
+        @Test
+        fun `should show the leftovers still good, the first to spoil first`() = runTest(dispatcher) {
+            // given
+            dishes.saveRecipe(recipe(id = "my-dish-id-1", name = "Ndolé"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-2", name = "Eru"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-3", name = "Koki"))
+            leftovers.save(Leftover(dishId = "my-dish-id-1", portions = 1.0, goodUntil = LocalDate.parse("2026-12-10")))
+            leftovers.save(Leftover(dishId = "my-dish-id-2", portions = 2.0, goodUntil = LocalDate.parse("2026-12-08")))
+            leftovers.save(Leftover(dishId = "my-dish-id-3", portions = 1.0, goodUntil = LocalDate.parse("2026-12-07")))
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.leftovers shouldContainExactly listOf(
+                LeftoverLine(name = "Eru", portions = 2.0, goodUntil = LocalDate.parse("2026-12-08")),
+                LeftoverLine(name = "Ndolé", portions = 1.0, goodUntil = LocalDate.parse("2026-12-10")),
+            )
+        }
+
+        @Test
+        fun `should show the dish of the nearest place first`() = runTest(dispatcher) {
+            // given
+            location.position = GeoPoint(latitude = 3.87, longitude = 11.52)
+            places.summaries.value = listOf(
+                PlaceSummary(
+                    place = Place(
+                        id = "my-place-id-1",
+                        name = "Le coin d'Eru",
+                        position = GeoPoint(latitude = 3.90, longitude = 11.52),
+                        opensAt = null,
+                        closesAt = null,
+                        toTry = false,
+                    ),
+                    dishes = listOf(
+                        PricedDish(
+                            dishId = "my-dish-id-1",
+                            name = "Eru",
+                            priceFcfa = 1500,
+                            date = LocalDate.parse("2026-12-01"),
+                        ),
+                    ),
+                    visits = emptyList(),
+                ),
+                PlaceSummary(
+                    place = Place(
+                        id = "my-place-id-2",
+                        name = "Chez Mama Rose",
+                        position = GeoPoint(latitude = 3.871, longitude = 11.52),
+                        opensAt = null,
+                        closesAt = null,
+                        toTry = false,
+                    ),
+                    dishes = listOf(
+                        PricedDish(
+                            dishId = "my-dish-id-2",
+                            name = "Poisson braisé",
+                            priceFcfa = 2000,
+                            date = LocalDate.parse("2026-12-01"),
+                        ),
+                    ),
+                    visits = emptyList(),
+                ),
+            )
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.panels.nearby.map { it.placeName } shouldContainExactly
+                listOf("Chez Mama Rose", "Le coin d'Eru")
+        }
+
+        @Test
+        fun `should show a tip other than the last one and remember it`() = runTest(dispatcher) {
+            // given
+            preferences.lastTip.value = NutritionTip.GreensIron
+            backgroundScope.launch { viewModel.uiState.collect() }
+
+            // when
+            advanceUntilIdle()
+
+            // then
+            viewModel.uiState.value.panels.tip shouldBe NutritionTip.GreensFibre
+            preferences.lastTip.value shouldBe NutritionTip.GreensFibre
+        }
+
+        @Test
         fun `should show the days of the week, a balanced Monday and today`() = runTest(dispatcher) {
             // given
             review.meals.value = listOf(
@@ -116,8 +265,7 @@ internal class TodayViewModelTest {
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.days shouldContainExactly
-                listOf(WeekDayState.Balanced, WeekDayState.Today) + List(5) { WeekDayState.Coming }
+            viewModel.uiState.value.days shouldContainExactly listOf(DayBalance.Balanced) + List(6) { DayBalance.Empty }
         }
 
         @Test
@@ -132,13 +280,27 @@ internal class TodayViewModelTest {
                     balance = MealBalance(green = true, protein = false),
                 ),
             )
+            nutrition.dayReport.value = DayReport(
+                meals = emptyList(),
+                goal = NutritionGoal.Maintain,
+                sportDay = false,
+                nutrition = PortionNutrition(
+                    amounts = mapOf(Nutrient.Energy to 850.0),
+                    zones = emptyMap(),
+                    statuses = emptyMap(),
+                ),
+                sentAt = null,
+            )
             backgroundScope.launch { viewModel.uiState.collect() }
 
             // when
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.eatenToday shouldBe "Eru"
+            val state = viewModel.uiState.value
+            state.eatenToday shouldBe "Eru"
+            state.mealsToday shouldBe 1
+            state.panels.energyToday shouldBe 850.0
         }
     }
 
@@ -165,6 +327,7 @@ internal class TodayViewModelTest {
                     reason = SuggestionReason.Quick,
                     minutes = null,
                     buy = BuyPlace(place = place, priceFcfa = 2500, visits = 4),
+                    photoUrl = null,
                 ),
             )
             advanceUntilIdle()

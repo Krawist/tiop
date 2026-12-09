@@ -71,7 +71,7 @@ fun TiopTag(text: String, tone: TagTone, modifier: Modifier = Modifier, @Drawabl
 
 /** Returns the background and the text colour of a tag of [tone] in the current style. */
 @Composable
-private fun tagColors(tone: TagTone): Pair<Color, Color> {
+internal fun tagColors(tone: TagTone): Pair<Color, Color> {
     val palette = TiopTheme.palette
     val glass = TiopTheme.style == TiopStyle.Glass
     return when (tone) {

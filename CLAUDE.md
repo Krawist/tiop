@@ -632,3 +632,15 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   des estimations : complète ton profil » (`RecipePageLinks.onOpenProfile`), the goal card of the nutrition pages « …
   · estimation, complète ton profil »; « Santé et nutrition » still shows no need. Left: the questions of « Bienvenue »,
   with the welcome of TIO-62.
+- [x] **TIO-57** — « Aujourd'hui » becomes a scrolling page: the header with the mascot in a round of the mood's soft
+  colour and the gear; `TiopSuggestionCard` with the dish's photo (« Suggestion du jour » and the time on it), Tiop's
+  sentence, two `TiopStatusPill`s (`NutrientHighlights` in `:core:engine`: a nutrient it brings well, then an excess
+  or a lack, from one portion against today's needs), « Je cuisine » / « Autre chose »; « Tu as déjà mangé ? »
+  (`TiopPromptCard`), replaced once a main meal is logged by « Ton bilan du jour » (meals and kcal); « Il te reste »
+  (`TiopIconRow`); « Ta semaine » (`TiopSectionHeader`, `TiopWeekStrip` now draws `DayBalance` dots from
+  `WeekJudge.balanceOf`, three `TiopStatTile`s, « Voir le bilan » opens Historique, the plan link kept); « Vite fait,
+  moins de 20 min » (`TiopRecipeTile`s from `QuickDishReader` in `:core:data`, with `PantryRules.missingOf`; « Tout
+  voir » opens Recettes); « À acheter près de toi » (the two nearest places with a dish, « Carte »); « Le savais-tu ? »
+  (`TiopTipCard`, `NutritionTip` and `TipRules` in `:core:engine`, never the tip of the preference `lastTip`), which
+  opens « Ton bilan du jour » with the nutrient's sheet (`DaySummaryRoute.nutrient`). The new components are not on
+  the page « Composants » yet. Not yet seen on a phone.

@@ -2,6 +2,7 @@ package com.tiop.core.data.preferences
 
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.core.engine.tip.NutritionTip
 import kotlinx.coroutines.flow.Flow
 
 /** Small user settings that are not business data. The Room database holds everything else. */
@@ -25,6 +26,9 @@ interface UserPreferencesRepository {
 
     /** How the screens look; [TiopStyle.Classic] until changed. */
     val style: Flow<TiopStyle>
+
+    /** The tip of « Le savais-tu ? » shown last; `null` until one is shown. */
+    val lastTip: Flow<NutritionTip?>
 
     /** The Claude key, encrypted by [com.tiop.core.data.security.SecretCipher]; `null` until the user gives one. */
     val claudeKey: Flow<String?>
@@ -73,4 +77,7 @@ interface UserPreferencesRepository {
 
     /** Saves how the screens look; every screen follows at once. */
     suspend fun setStyle(style: TiopStyle)
+
+    /** Remembers the [tip] of « Le savais-tu ? » shown, so that the next one is another. */
+    suspend fun setLastTip(tip: NutritionTip)
 }

@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.core.engine.tip.NutritionTip
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -40,6 +41,10 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
     override val catalogueVersion: Flow<Int> = dataStore.data.map { it[CatalogueVersion] ?: 0 }
 
     override val style: Flow<TiopStyle> = dataStore.data.map { it[Style].toEnumOr(TiopStyle.Classic) }
+
+    override val lastTip: Flow<NutritionTip?> = dataStore.data.map { preferences ->
+        NutritionTip.entries.firstOrNull { it.name == preferences[LastTip] }
+    }
 
     override suspend fun setOnboardingCompleted() {
         dataStore.edit { it[OnboardingCompleted] = true }
@@ -89,6 +94,10 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         dataStore.edit { it[Style] = style.name }
     }
 
+    override suspend fun setLastTip(tip: NutritionTip) {
+        dataStore.edit { it[LastTip] = tip.name }
+    }
+
     private companion object {
         val OnboardingCompleted = booleanPreferencesKey("onboarding_completed")
         val FirstName = stringPreferencesKey("first_name")
@@ -100,6 +109,7 @@ internal class UserPreferencesRepositoryImpl @Inject constructor(private val dat
         val CatalogueVersion = intPreferencesKey("catalogue_version")
         val GeminiKey = stringPreferencesKey("gemini_key")
         val ClaudeModel = stringPreferencesKey("claude_model")
+        val LastTip = stringPreferencesKey("last_tip")
 
         /** Returns the key of the version of the food composition [table] last imported. */
         fun foodTableVersionKey(table: String) = intPreferencesKey("food_table_version_$table")

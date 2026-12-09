@@ -122,6 +122,64 @@ internal class WeekJudgeImplTest {
         }
     }
 
+    @Nested
+    inner class BalanceOf {
+        @Test
+        fun `should find a day balanced with one meal of green vegetables and protein`() {
+            // given
+            val meals = listOf(meal(daysBefore = 0, dishId = "my-dish-id", green = true, protein = true))
+
+            // when
+            val balance = judge.balanceOf(meals = meals, day = sunday)
+
+            // then
+            balance shouldBe DayBalance.Balanced
+        }
+
+        @Test
+        fun `should find a day partial when its meals brought only green vegetables`() {
+            // given
+            val meals = listOf(meal(daysBefore = 0, dishId = "my-dish-id", green = true, protein = false))
+
+            // when
+            val balance = judge.balanceOf(meals = meals, day = sunday)
+
+            // then
+            balance shouldBe DayBalance.Partial
+        }
+
+        @Test
+        fun `should find a day unbalanced when its meals brought neither`() {
+            // given
+            val meals = listOf(meal(daysBefore = 0, dishId = "my-dish-id", green = false, protein = false))
+
+            // when
+            val balance = judge.balanceOf(meals = meals, day = sunday)
+
+            // then
+            balance shouldBe DayBalance.Unbalanced
+        }
+
+        @Test
+        fun `should find a day empty with only a snack`() {
+            // given
+            val meals = listOf(
+                JudgedMeal(
+                    date = sunday,
+                    dishId = "my-dish-id",
+                    origin = MealOrigin.Snack,
+                    balance = MealBalance(green = true, protein = true),
+                ),
+            )
+
+            // when
+            val balance = judge.balanceOf(meals = meals, day = sunday)
+
+            // then
+            balance shouldBe DayBalance.Empty
+        }
+    }
+
     /** Returns a meal cooked at home [daysBefore] the Sunday, of the dish [dishId]. */
     private fun meal(daysBefore: Long, dishId: String, green: Boolean, protein: Boolean) = JudgedMeal(
         date = sunday.minusDays(daysBefore),

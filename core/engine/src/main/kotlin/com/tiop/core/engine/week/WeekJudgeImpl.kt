@@ -54,4 +54,14 @@ class WeekJudgeImpl @Inject constructor() : WeekJudge {
             remark = remark,
         )
     }
+
+    override fun balanceOf(meals: Collection<JudgedMeal>, day: LocalDate): DayBalance {
+        val main = meals.filter { it.date == day && it.origin != MealOrigin.Snack }
+        return when {
+            main.isEmpty() -> DayBalance.Empty
+            main.any { it.balance.green && it.balance.protein } -> DayBalance.Balanced
+            main.any { it.balance.green || it.balance.protein } -> DayBalance.Partial
+            else -> DayBalance.Unbalanced
+        }
+    }
 }

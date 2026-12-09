@@ -1,6 +1,5 @@
 package com.tiop.feature.today
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +17,7 @@ import com.tiop.core.design.component.TiopBottomSheet
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopTag
 import com.tiop.core.design.component.rememberDictation
+import com.tiop.core.design.interaction.tiopClickable
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 
@@ -64,7 +64,7 @@ private fun AlternativeCard(dish: SuggestedDish, onChoose: () -> Unit) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(role = Role.Button, onClick = onChoose)
+                .tiopClickable(role = Role.Button, onClick = onChoose)
                 .padding(horizontal = TiopSpacing.space4, vertical = TiopSpacing.space3),
             horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
             verticalAlignment = Alignment.CenterVertically,

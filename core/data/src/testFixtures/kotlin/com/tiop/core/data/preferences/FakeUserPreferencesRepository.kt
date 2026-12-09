@@ -2,6 +2,7 @@ package com.tiop.core.data.preferences
 
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.core.engine.tip.NutritionTip
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -25,6 +26,8 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
     override val catalogueVersion = MutableStateFlow(0)
 
     override val style = MutableStateFlow(TiopStyle.Classic)
+
+    override val lastTip = MutableStateFlow<NutritionTip?>(null)
 
     override suspend fun setOnboardingCompleted() {
         onboardingCompleted.value = true
@@ -70,5 +73,9 @@ class FakeUserPreferencesRepository : UserPreferencesRepository {
 
     override suspend fun setStyle(style: TiopStyle) {
         this.style.value = style
+    }
+
+    override suspend fun setLastTip(tip: NutritionTip) {
+        lastTip.value = tip
     }
 }

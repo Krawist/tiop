@@ -6,6 +6,8 @@ import com.tiop.core.data.pantry.PantryFinder
 import com.tiop.core.data.pantry.PantryFinderImpl
 import com.tiop.core.data.pantry.PantryRepository
 import com.tiop.core.data.pantry.PantryRepositoryImpl
+import com.tiop.core.data.pantry.QuickDishReader
+import com.tiop.core.data.pantry.QuickDishReaderImpl
 import com.tiop.core.data.pantry.RecipeInsightReader
 import com.tiop.core.data.pantry.RecipeInsightReaderImpl
 import com.tiop.core.engine.normalize.PantryParser
@@ -30,6 +32,9 @@ internal interface PantryModule {
 
     @Binds
     fun bindCookableReader(impl: CookableReaderImpl): CookableReader
+
+    @Binds
+    fun bindQuickDishReader(impl: QuickDishReaderImpl): QuickDishReader
 
     @Binds
     fun bindPantryFinder(impl: PantryFinderImpl): PantryFinder

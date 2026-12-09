@@ -10,6 +10,8 @@ import com.tiop.core.engine.nutrition.DailyNeeds
 import com.tiop.core.engine.nutrition.DailyNeedsImpl
 import com.tiop.core.engine.nutrition.DishNutrition
 import com.tiop.core.engine.nutrition.DishNutritionImpl
+import com.tiop.core.engine.nutrition.NutrientHighlights
+import com.tiop.core.engine.nutrition.NutrientHighlightsImpl
 import com.tiop.core.engine.nutrition.NutrientSources
 import com.tiop.core.engine.nutrition.NutrientSourcesImpl
 import com.tiop.core.engine.nutrition.NutrientStatuses
@@ -53,4 +55,7 @@ internal interface EngineModule {
 
     @Binds
     fun bindStepIngredients(impl: StepIngredientsImpl): StepIngredients
+
+    @Binds
+    fun bindNutrientHighlights(impl: NutrientHighlightsImpl): NutrientHighlights
 }

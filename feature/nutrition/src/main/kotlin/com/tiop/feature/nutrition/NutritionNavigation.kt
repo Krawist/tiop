@@ -3,6 +3,7 @@ package com.tiop.feature.nutrition
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.tiop.core.engine.model.Nutrient
 import com.tiop.feature.nutrition.day.DaySummaryLinks
 import com.tiop.feature.nutrition.day.DaySummaryRoute
 import com.tiop.feature.nutrition.dish.DishNutritionRoute
@@ -22,12 +23,14 @@ internal data class DishNutritionRoute(val dishId: String, val portions: Double)
  * « Ton bilan du jour ».
  *
  * @property date The day, as an ISO date such as « 2026-12-08 ».
+ * @property nutrient The name of the [Nutrient] whose sheet opens over the day at once; `null` for none.
  */
 @Serializable
-internal data class DaySummaryRoute(val date: String)
+internal data class DaySummaryRoute(val date: String, val nutrient: String? = null)
 
-/** Opens « Ton bilan du jour » of the [date]. */
-fun NavController.navigateToDaySummary(date: LocalDate) = navigate(DaySummaryRoute(date = date.toString()))
+/** Opens « Ton bilan du jour » of the [date], with the sheet of the [nutrient] open over it when one is given. */
+fun NavController.navigateToDaySummary(date: LocalDate, nutrient: Nutrient? = null) =
+    navigate(DaySummaryRoute(date = date.toString(), nutrient = nutrient?.name))
 
 /** Opens the nutrition of the dish [dishId] at [portions] usual portions of the user. */
 fun NavController.navigateToDishNutrition(dishId: String, portions: Double = 1.0) =

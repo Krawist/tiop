@@ -42,6 +42,10 @@ fun NavGraphBuilder.todayGraph(navController: NavController, destinations: Today
                     onOpenDay = destinations.onOpenDay,
                     onAnswer = { destinations.onAnswerExpense(it.expenseId, it.amountFcfa, it.placeId) },
                     onOpenPlan = { navController.navigate(WeekPlanRoute) },
+                    onOpenNutrient = destinations.onOpenNutrient,
+                    onOpenRecipes = destinations.onOpenRecipes,
+                    onOpenMap = destinations.onOpenMap,
+                    onOpenWeek = destinations.onOpenWeek,
                 ),
             )
         }
