@@ -7,10 +7,12 @@
     <string name="adapt_needs_key">Pour adapter une recette, ajoute une clé Claude dans Réglages, Intelligence artificielle.</string>
     <string name="adapt_no_chili">Sans piment</string>
     <string name="adapt_open">Voir la recette</string>
+    <string name="adapt_other">Autre chose…</string>
     <string name="adapt_placeholder">Ce que tu veux changer…</string>
-    <string name="adapt_quick">En 20 minutes</string>
+    <string name="adapt_quick">En 15 min</string>
     <string name="adapt_running">Je réécris la recette…</string>
     <string name="adapt_title">Adapter avec l\'IA</string>
+    <string name="adapt_two_days">Pour deux jours</string>
     <string name="adapt_with_fridge">Avec ce que j\'ai</string>
     <string name="collections_add">Ajouter à une collection</string>
     <string name="collections_delete">Supprimer la collection</string>
@@ -115,6 +117,7 @@
     <string name="recipe_source">Voir la source</string>
     <string name="recipe_start">Commencer la cuisson</string>
     <string name="recipe_steps">Étapes</string>
+    <string name="recipe_swipe_hint">Glisse pour voir la vidéo et la photo</string>
     <string name="recipe_tile_collection">Collection</string>
     <string name="recipe_tile_no_collection">Aucune</string>
     <string name="recipe_tile_share">Partager</string>

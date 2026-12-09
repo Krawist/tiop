@@ -2,6 +2,8 @@ package com.tiop.feature.recipes.detail
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
@@ -18,6 +20,7 @@ import com.tiop.core.design.component.ActionTile
 import com.tiop.core.design.component.GalleryItem
 import com.tiop.core.design.component.TiopActionTiles
 import com.tiop.core.design.component.TiopCard
+import com.tiop.core.design.component.TiopFilterChip
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopMediaGallery
 import com.tiop.core.design.component.TiopSecondaryButton
@@ -31,9 +34,10 @@ import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientStatus
 import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.recipes.R
+import com.tiop.feature.recipes.adapt.AdaptWishes
 import com.tiop.feature.recipes.sourceName
 
-/** Draws the video and the photo of the dish, with where the photo comes from. */
+/** Draws the video and the photo of the dish to swipe, with how to see them and where the photo comes from. */
 @Composable
 internal fun RecipeMedia(detail: RecipeDetail) {
     val uriHandler = LocalUriHandler.current
@@ -47,12 +51,12 @@ internal fun RecipeMedia(detail: RecipeDetail) {
             videoLabel = stringResource(R.string.recipe_video),
             onPlayVideo = { video?.let(uriHandler::openUri) },
         )
-        detail.origin?.takeIf { detail.photoUrl != null }?.let { origin ->
-            Text(
-                text = stringResource(R.string.recipe_photo_credit, sourceName(origin.source)),
-                style = TiopTheme.type.caption,
-                color = TiopTheme.inkMuted,
-            )
+        val hint = stringResource(R.string.recipe_swipe_hint).takeIf { video != null && detail.photoUrl != null }
+        val credit = detail.origin?.takeIf { detail.photoUrl != null }?.let {
+            stringResource(R.string.recipe_photo_credit, sourceName(it.source))
+        }
+        listOfNotNull(hint, credit).takeIf { it.isNotEmpty() }?.let { parts ->
+            Text(text = parts.joinToString(" · "), style = TiopTheme.type.caption, color = TiopTheme.inkMuted)
         }
     }
 }
@@ -126,6 +130,28 @@ internal fun RecipeIngredients(detail: RecipeDetail, onFewerPeople: (() -> Unit)
             detail.lines.forEachIndexed { index, line ->
                 TiopListRow(label = line.name, value = line.amount, last = index == detail.lines.lastIndex)
             }
+        }
+    }
+}
+
+/**
+ * Draws « Adapter avec l'IA » and its chips: each gives its wish to [onAdapt], and « Autre chose… » opens the sheet to
+ * type or say one.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun RecipeAdapt(onAdapt: (String?) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
+        TiopSectionLabel(text = stringResource(R.string.adapt_title))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space2),
+            verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2),
+        ) {
+            AdaptWishes.forEach { wish ->
+                val text = stringResource(wish)
+                TiopFilterChip(label = text, selected = false, onClick = { onAdapt(text) })
+            }
+            TiopFilterChip(label = stringResource(R.string.adapt_other), selected = false, onClick = { onAdapt(null) })
         }
     }
 }

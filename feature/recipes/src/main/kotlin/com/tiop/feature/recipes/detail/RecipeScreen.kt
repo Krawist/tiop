@@ -1,5 +1,6 @@
 package com.tiop.feature.recipes.detail
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,11 +13,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,7 +33,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCookFab
-import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepList
 import com.tiop.core.design.component.TiopTopBar
@@ -50,6 +55,7 @@ import com.tiop.feature.recipes.collections.CollectionSheet
 import com.tiop.feature.recipes.collections.CollectionsViewModel
 import com.tiop.feature.recipes.sharing.ShareViewModel
 import io.github.krawist.design.glass.GlassScreen
+import kotlin.math.abs
 import kotlinx.coroutines.launch
 
 // The source of a recipe the model adapted from another.
@@ -59,6 +65,9 @@ private const val ADAPTED = "adapted"
 private val FabEnd = 20.dp
 private val FabBottom = 28.dp
 private val FabRoom = 104.dp
+
+// A scroll of a few pixels, such as a finger resting, does not move the button.
+private const val SCROLL_SLOP = 4f
 
 /**
  * The page of the recipe of the dish [dishId] with its view model; [onOpenNutrition] opens the nutrition of one
@@ -80,7 +89,8 @@ internal fun RecipeRoute(
     val chosen by collections.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var adapting by rememberSaveable { mutableStateOf(false) }
+    // The wish chosen on the page, empty to let the user choose in the sheet; `null` while the sheet is closed.
+    var adapting by rememberSaveable { mutableStateOf<String?>(null) }
     var collecting by rememberSaveable { mutableStateOf(false) }
     var sharing by rememberSaveable { mutableStateOf(false) }
     if (collecting) CollectionSheet(dishId = dishId, onDismiss = { collecting = false })
@@ -95,13 +105,14 @@ internal fun RecipeRoute(
             onDismiss = { sharing = false },
         )
     }
-    if (adapting) {
+    adapting?.let { wish ->
         AdaptSheet(
+            wish = wish.ifEmpty { null },
             onOpenRecipe = {
-                adapting = false
+                adapting = null
                 onOpenRecipe(it)
             },
-            onDismiss = { adapting = false },
+            onDismiss = { adapting = null },
         )
     }
     RecipeScreen(
@@ -118,7 +129,7 @@ internal fun RecipeRoute(
                 }
             },
             onKeep = viewModel::onKeep,
-            onAdapt = { adapting = true },
+            onAdapt = { adapting = it.orEmpty() },
             onCollect = { collecting = true },
             onShare = { sharing = true },
         ),
@@ -138,14 +149,28 @@ internal fun RecipeScreen(
     collection: String?,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier = modifier.fillMaxSize().safeDrawingPadding()) {
+    // « Allons-y » leaves while the user reads down the page, and comes back as soon as they scroll up.
+    var fabShown by remember { mutableStateOf(true) }
+    val scrolling = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (abs(available.y) > SCROLL_SLOP) fabShown = available.y > 0
+                return Offset.Zero
+            }
+        }
+    }
+    Box(modifier = modifier.fillMaxSize().safeDrawingPadding().nestedScroll(scrolling)) {
         RecipeList(state = state, actions = actions, collection = collection)
-        if (state is RecipeUiState.Shown) {
+        AnimatedVisibility(
+            visible = state is RecipeUiState.Shown && fabShown,
+            enter = TiopTheme.motion.fabEnter(),
+            exit = TiopTheme.motion.fabExit(),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = FabEnd, bottom = FabBottom),
+        ) {
             TiopCookFab(
                 text = stringResource(R.string.recipe_fab),
                 contentDescription = stringResource(R.string.recipe_fab_description),
                 onClick = actions.onCook,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = FabEnd, bottom = FabBottom),
             )
         }
     }
@@ -188,8 +213,11 @@ private fun RecipeList(state: RecipeUiState?, actions: RecipeActions, collection
                 val detail = state.detail
                 item(key = "media") { RecipeMedia(detail = detail) }
                 item(key = "header") { RecipeHeader(detail = detail) }
-                item(key = "nutrition") {
-                    RecipeNutrition(nutrition = detail.nutrition, onOpen = actions.onOpenNutrition)
+                // Dashes say nothing: the section is left out when the recipe's nutrition is unknown.
+                if (detail.nutrition.amounts[Nutrient.Energy] != null) {
+                    item(key = "nutrition") {
+                        RecipeNutrition(nutrition = detail.nutrition, onOpen = actions.onOpenNutrition)
+                    }
                 }
                 item(key = "ingredients") {
                     RecipeIngredients(
@@ -198,6 +226,7 @@ private fun RecipeList(state: RecipeUiState?, actions: RecipeActions, collection
                         onMorePeople = actions.onMorePeople,
                     )
                 }
+                item(key = "adapt") { RecipeAdapt(onAdapt = actions.onAdapt) }
                 if (detail.steps.isNotEmpty()) {
                     item(key = "steps-title") { TiopSectionLabel(text = stringResource(R.string.recipe_steps)) }
                     item(key = "steps") { TiopStepList(steps = detail.steps.map { it.text }) }
@@ -209,11 +238,10 @@ private fun RecipeList(state: RecipeUiState?, actions: RecipeActions, collection
 }
 
 /**
- * Adds the end of the page of the recipe of [detail]: « Adapter avec l'IA », its credit, the notice of a recipe not
+ * Adds the end of the page of the recipe of [detail]: its credit, the notice of a recipe not
  * kept yet, then the tiles Source, Collection (naming the [collection] that holds it) and Partager.
  */
 private fun LazyListScope.recipeEnd(detail: RecipeDetail, actions: RecipeActions, collection: String?) {
-    item(key = "adapt") { TiopSecondaryButton(text = stringResource(R.string.adapt_button), onClick = actions.onAdapt) }
     item(key = "source") { RecipeCredit(detail = detail) }
     if (detail.discovered) {
         item(key = "keep") { DiscoveredNotice(adapted = detail.origin?.source == ADAPTED, onKeep = actions.onKeep) }

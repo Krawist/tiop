@@ -66,6 +66,16 @@ class TiopMotion(val reduced: Boolean) {
     }
 
     /** Returns the [transition], or none when motion is reduced. */
+    /** A floating button that comes back: it rises from below the screen while it fades in. */
+    fun fabEnter(): EnterTransition = enter {
+        slideInVertically(tween(MEDIUM, Emphasized)) { it * 2 } + fadeIn(tween(SHORT))
+    }
+
+    /** A floating button that leaves: it goes down below the screen while it fades out. */
+    fun fabExit(): ExitTransition = exit {
+        slideOutVertically(tween(MEDIUM, Exit)) { it * 2 } + fadeOut(tween(SHORT, Exit))
+    }
+
     private inline fun enter(transition: () -> EnterTransition) = if (reduced) EnterTransition.None else transition()
 
     /** Returns the [transition], or none when motion is reduced. */

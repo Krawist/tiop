@@ -587,3 +587,9 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   opens `RecipeShareSheet` (the message of TIO-50, or the Tiop file of TIO-52). « Commencer la cuisson » became
   `TiopCookFab` « Allons-y », floating at the bottom right with the white mascot (`MascotColors.eyeOutline`); the
   list keeps 104 dp free under it. Not yet seen on a phone.
+- [x] **TIO-59** — the recipe page: `TiopMediaGallery` is a pager (dots and « 2 / 4 » on the frame, no thumbnails),
+  « Glisse pour voir la vidéo et la photo » under it; « Pour ta journée » is left out when the energy is unknown;
+  « Adapter avec l'IA » follows the ingredients as chips (`AdaptWishes`: « En 15 min », « Avec ce que j'ai »,
+  « Pour deux jours », then « Autre chose… »), a chip opening `AdaptSheet` with its wish already running;
+  `TiopCookFab` slides away while scrolling down and back up (`TiopMotion.fabEnter`/`fabExit`); `TiopTextLink` shows
+  its touch as a pill. Not yet seen on a phone.

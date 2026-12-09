@@ -2,11 +2,14 @@ package com.tiop.core.design.component
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,7 +22,8 @@ import io.github.krawist.design.glass.GlassScreen
 
 /**
  * A tertiary action in a flow, such as « Voir la source » or « Autre chose… »: 14 sp green text, underlined when
- * it stands [alone] on its line, with a touch area of 44 dp high.
+ * it stands [alone] on its line, with a touch area of 44 dp high. Its touch shows as a pill around the text, which
+ * stays aligned with the text above and below it.
  */
 @Composable
 fun TiopTextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, alone: Boolean = true) {
@@ -31,8 +35,12 @@ fun TiopTextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifie
         ),
         color = TiopTheme.palette.greenStrong,
         modifier = modifier
+            // The pill goes a little past the text on both sides; moving it back keeps the text in line.
+            .offset(x = -TiopSpacing.space2)
             .heightIn(min = TiopSpacing.touchTarget)
+            .clip(CircleShape)
             .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = TiopSpacing.space2)
             .wrapContentHeight(),
     )
 }

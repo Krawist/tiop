@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
@@ -25,23 +26,29 @@ import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.feature.recipes.R
 
+/** The wishes offered as chips, on the recipe page and in the sheet. */
+internal val AdaptWishes = listOf(R.string.adapt_quick, R.string.adapt_with_fridge, R.string.adapt_two_days)
+
 /**
  * The sheet « Adapter avec l'IA »: quick wishes, or one typed or said, then what changed and « Voir la recette »,
- * which [onOpenRecipe] opens; [onDismiss] closes it.
+ * which [onOpenRecipe] opens; [onDismiss] closes it. A [wish] chosen on the recipe page starts at once; `null` lets the
+ * user choose.
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun AdaptSheet(
+    wish: String?,
     onOpenRecipe: (String) -> Unit,
     onDismiss: () -> Unit,
     viewModel: AdaptViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(wish) { wish?.let(viewModel::onAdapt) }
     TiopBottomSheet(title = stringResource(R.string.adapt_title), onDismiss = onDismiss) {
         Column(verticalArrangement = Arrangement.spacedBy(TiopSpacing.space4)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space2)) {
-                listOf(R.string.adapt_no_chili, R.string.adapt_quick, R.string.adapt_with_fridge).forEach { wish ->
-                    val text = stringResource(wish)
+                (AdaptWishes + R.string.adapt_no_chili).forEach { chip ->
+                    val text = stringResource(chip)
                     TiopFilterChip(label = text, selected = state.wish == text, onClick = { viewModel.onAdapt(text) })
                 }
             }

@@ -7,10 +7,12 @@
     <string name="adapt_needs_key">To adapt a recipe, add a Claude key in Settings, Artificial intelligence.</string>
     <string name="adapt_no_chili">No chili</string>
     <string name="adapt_open">See the recipe</string>
+    <string name="adapt_other">Something else…</string>
     <string name="adapt_placeholder">What you want to change…</string>
-    <string name="adapt_quick">In 20 minutes</string>
+    <string name="adapt_quick">In 15 min</string>
     <string name="adapt_running">Rewriting the recipe…</string>
     <string name="adapt_title">Adapt with AI</string>
+    <string name="adapt_two_days">For two days</string>
     <string name="adapt_with_fridge">With what I have</string>
     <string name="collections_add">Add to a collection</string>
     <string name="collections_delete">Delete the collection</string>
@@ -115,6 +117,7 @@
     <string name="recipe_source">See the source</string>
     <string name="recipe_start">Start cooking</string>
     <string name="recipe_steps">Steps</string>
+    <string name="recipe_swipe_hint">Swipe to see the video and the photo</string>
     <string name="recipe_tile_collection">Collection</string>
     <string name="recipe_tile_no_collection">None</string>
     <string name="recipe_tile_share">Share</string>
