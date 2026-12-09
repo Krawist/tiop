@@ -9,6 +9,7 @@ import androidx.room.Update
 import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
 import com.tiop.core.data.database.entity.DishStepEntity
+import com.tiop.core.data.database.entity.DishTextEntity
 import com.tiop.core.data.database.entity.RecipeOriginEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -43,6 +44,12 @@ internal interface DishDao {
 
     @Query("SELECT * FROM dish_steps WHERE dishId = :dishId ORDER BY position")
     suspend fun getSteps(dishId: String): List<DishStepEntity>
+
+    @Query("SELECT * FROM dish_texts WHERE dishId = :dishId")
+    suspend fun getTexts(dishId: String): List<DishTextEntity>
+
+    @Query("SELECT dish_texts.* FROM dish_texts JOIN dishes ON dishes.id = dish_texts.dishId WHERE userId = :userId")
+    fun observeTexts(userId: String): Flow<List<DishTextEntity>>
 
     @Query("SELECT * FROM recipe_origins WHERE dishId = :dishId ORDER BY position")
     suspend fun getOrigins(dishId: String): List<RecipeOriginEntity>
@@ -85,8 +92,15 @@ internal interface DishDao {
     @Insert
     suspend fun insertOrigins(origins: List<RecipeOriginEntity>)
 
+    @Query("DELETE FROM dish_texts WHERE dishId = :dishId")
+    suspend fun deleteTexts(dishId: String)
+
+    @Insert
+    suspend fun insertTexts(texts: List<DishTextEntity>)
+
     /**
-     * Saves a dish with its [ingredients], [steps] and [origins], replacing those it had. The dish is updated in place
+     * Saves a dish with its [ingredients], [steps], [origins] and [texts] in other languages, replacing those it
+     * had. The dish is updated in place
      * rather than replaced, so that the meals logged with it keep it.
      */
     @Transaction
@@ -95,6 +109,7 @@ internal interface DishDao {
         ingredients: List<DishIngredientEntity>,
         steps: List<DishStepEntity>,
         origins: List<RecipeOriginEntity>,
+        texts: List<DishTextEntity>,
     ) {
         insertDish(dish)
         updateDish(dish)
@@ -104,5 +119,7 @@ internal interface DishDao {
         insertSteps(steps)
         deleteOrigins(dish.id)
         insertOrigins(origins)
+        deleteTexts(dish.id)
+        insertTexts(texts)
     }
 }

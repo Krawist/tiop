@@ -1,6 +1,7 @@
 package com.tiop.core.data.meal
 
 import com.tiop.core.data.catalogue.DishRepositoryImpl
+import com.tiop.core.data.catalogue.FakeAppLanguage
 import com.tiop.core.data.database.TiopDatabase
 import com.tiop.core.data.database.inMemoryDatabase
 import com.tiop.core.engine.meal.MealLog
@@ -37,7 +38,7 @@ internal class MealRepositoryImplTest {
         @Test
         fun `should give back the meal it saved`() = runTest {
             // given
-            DishRepositoryImpl(database.dishDao()).saveRecipe(recipe(id = "my-dish-id"))
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(recipe(id = "my-dish-id"))
             val meal = MealLog(
                 id = "my-id",
                 dishId = "my-dish-id",
@@ -65,7 +66,7 @@ internal class MealRepositoryImplTest {
         @Test
         fun `should give the meals of the range only, by time`() = runTest {
             // given
-            DishRepositoryImpl(database.dishDao()).saveRecipe(recipe(id = "my-dish-id"))
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(recipe(id = "my-dish-id"))
             repository.save(meal(id = "my-id-1", eatenAt = "2026-12-08T18:00:00Z"))
             repository.save(meal(id = "my-id-2", eatenAt = "2026-12-08T12:00:00Z"))
             repository.save(meal(id = "my-id-3", eatenAt = "2026-12-09T00:00:00Z"))
@@ -87,7 +88,7 @@ internal class MealRepositoryImplTest {
         @Test
         fun `should forget the meal`() = runTest {
             // given
-            DishRepositoryImpl(database.dishDao()).saveRecipe(recipe(id = "my-dish-id"))
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(recipe(id = "my-dish-id"))
             repository.save(meal(id = "my-id", eatenAt = "2026-12-08T12:00:00Z"))
 
             // when

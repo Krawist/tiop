@@ -24,6 +24,7 @@ import androidx.room.PrimaryKey
  * @property photoAuthor Who took the photo, when it does not come from the recipe's source; `null` otherwise.
  * @property photoLicence The licence of that photo, such as « CC BY-SA 4.0 »; `null` with no [photoAuthor].
  * @property photoPage The page of that photo, with its full credit; `null` with no [photoAuthor].
+ * @property language The language of its name, lines and steps, as an ISO 639-1 code; `null` when unknown.
  */
 @Entity(tableName = "dishes", indices = [Index("userId")])
 internal data class DishEntity(
@@ -44,4 +45,5 @@ internal data class DishEntity(
     val photoAuthor: String?,
     val photoLicence: String?,
     val photoPage: String?,
+    val language: String? = null,
 )

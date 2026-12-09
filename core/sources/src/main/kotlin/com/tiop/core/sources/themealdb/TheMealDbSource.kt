@@ -57,6 +57,9 @@ class TheMealDbSource(private val http: HttpGetter, private val key: String = TE
         const val TEST_KEY = "1"
 
         private const val BASE_URL = "https://www.themealdb.com/api/json/v1/"
+
+// TheMealDB writes its recipes in English.
+        private const val ENGLISH = "en"
         private const val PAGE_URL = "https://www.themealdb.com/meal/"
         private const val ATTRIBUTION = "TheMealDB"
         private const val MAX_INGREDIENTS = 20
@@ -88,6 +91,7 @@ class TheMealDbSource(private val http: HttpGetter, private val key: String = TE
                 licence = null,
                 attribution = ATTRIBUTION,
                 revision = null,
+                language = ENGLISH,
             )
         }
 

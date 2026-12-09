@@ -24,6 +24,10 @@ internal fun reportMarkdown(report: BuildReport): String = buildString {
     appendLine(
         "- Left out without a photo: ${report.withoutPhoto.size}, listed in `tools/catalogue/no-photo-recipes.json`.",
     )
+    appendLine(
+        "- Without a translation: ${report.untranslated.size}; add them to " +
+            "`tools/catalogue/translations/recipes.json`.",
+    )
     appendLine("- Complete nutrition: $complete of ${report.total} (${percent(complete, report.total)} %).")
     appendLine("- Servings assumed: ${report.servingsAssumed.size}.")
     appendLine("- Skipped pages: ${report.skippedPages.size}.")
@@ -42,6 +46,10 @@ internal fun reportMarkdown(report: BuildReport): String = buildString {
     )
     appendLine()
     report.withoutPhoto.sortedBy { it.name }.forEach { appendLine("- ${it.name} (${it.source}, `${it.id}`)") }
+    appendLine()
+    appendLine("## Without a translation (${report.untranslated.size})")
+    appendLine()
+    report.untranslated.sortedBy { it.name }.forEach { appendLine("- ${it.name} (${it.source}, `${it.id}`)") }
     appendLine()
     appendLine("## Merges (${report.merges.size})")
     appendLine()

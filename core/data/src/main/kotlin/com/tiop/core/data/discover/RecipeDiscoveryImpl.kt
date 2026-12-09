@@ -19,14 +19,14 @@ private const val TAG = "RecipeDiscovery"
 /**
  * Default implementation for [RecipeDiscovery]. The recipes are normalized on the phone with the alias table, then the
  * model for the lines no alias knows when a Claude key is saved; a line still unknown stays unmatched, and the recipe
- * shows « Nutrition inconnue » until it is fixed.
+ * shows « Nutrition inconnue » until it is fixed. With the key, the model also translates them into French and English.
  */
 @Singleton
 internal class RecipeDiscoveryImpl @Inject constructor(
     private val sources: DiscoverySources,
     private val normalizer: RecipeNormalizer,
     private val aliasTable: AliasTable,
-    private val picker: LinePicker,
+    private val models: DiscoveryModels,
     private val ingredients: IngredientRepository,
     private val dishes: DishRepository,
 ) : RecipeDiscovery {
@@ -60,7 +60,7 @@ internal class RecipeDiscoveryImpl @Inject constructor(
      * edited by the user, is left as it is. Returns its dish.
      */
     private suspend fun keepAside(raw: RawRecipe): String {
-        val picks = picker.picks(normalizer.unmatchedNames(raw = raw, aliases = aliases))
+        val picks = models.picker.picks(normalizer.unmatchedNames(raw = raw, aliases = aliases))
         val ids = (aliases.mapNotNull { it.ingredientId } + picks.values).distinct()
         val known = ingredients.getAll(ids).associateBy { it.id }
         val recipe: Recipe = normalizer.normalize(
@@ -71,7 +71,15 @@ internal class RecipeDiscoveryImpl @Inject constructor(
         ).recipe
         val id = recipe.dish.id
         if (dishes.getRecipe(id) == null) {
-            dishes.saveRecipe(recipe.copy(dish = recipe.dish.copy(tags = recipe.dish.tags + DishTags.DISCOVERED)))
+            val translated = models.translator.translated(recipe)
+            dishes.saveRecipe(
+                translated.copy(
+                    dish = translated.dish.copy(
+                        tags =
+                        translated.dish.tags + DishTags.DISCOVERED,
+                    ),
+                ),
+            )
         }
         return id
     }

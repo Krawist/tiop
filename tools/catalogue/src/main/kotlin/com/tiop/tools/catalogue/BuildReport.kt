@@ -17,6 +17,7 @@ import com.tiop.core.engine.normalize.LineMatch
  * @property cameroonian The name of each Cameroonian dish of the catalogue, by dish ID.
  * @property photosFound How many recipes got a photo from Wikimedia Commons, their source having none.
  * @property withoutPhoto The recipes left out because no photo of them was found.
+ * @property untranslated The recipes of the catalogue without their text in the other language, French or English.
  * @property total How many recipes the catalogue holds.
  */
 internal data class BuildReport(
@@ -31,5 +32,6 @@ internal data class BuildReport(
     val cameroonian: Map<String, String>,
     val photosFound: Int,
     val withoutPhoto: List<NoPhotoRecipe>,
+    val untranslated: List<NoPhotoRecipe> = emptyList(),
     val total: Int,
 )

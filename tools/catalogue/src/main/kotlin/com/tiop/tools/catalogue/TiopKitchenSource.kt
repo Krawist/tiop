@@ -48,4 +48,6 @@ private fun rawOf(recipe: TiopRecipe) = RawRecipe(
     licence = null,
     attribution = "Tiop",
     revision = null,
+    // The recipes written for Tiop are in French, its first language.
+    language = "fr",
 )

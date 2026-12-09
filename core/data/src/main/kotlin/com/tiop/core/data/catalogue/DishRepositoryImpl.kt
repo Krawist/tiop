@@ -5,6 +5,7 @@ import com.tiop.core.data.database.dao.DishDao
 import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
 import com.tiop.core.data.database.entity.DishStepEntity
+import com.tiop.core.data.database.entity.DishTextEntity
 import com.tiop.core.data.database.entity.RecipeOriginEntity
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
@@ -14,6 +15,8 @@ import com.tiop.core.engine.model.DishTags
 import com.tiop.core.engine.model.PhotoCredit
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.model.RecipeOrigin
+import com.tiop.core.engine.model.RecipeText
+import com.tiop.core.engine.text.inLanguage
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -23,11 +26,19 @@ import kotlinx.coroutines.flow.map
 // Android before 11 takes 999 values at most in one query.
 private const val QUERY_CHUNK = 500
 
+// Lines and steps of a text are kept in one column, separated by the unit separator character, which no text holds.
+private const val TEXT_SEPARATOR = "\u001F"
+
 /** Default implementation for [DishRepository]. */
 @Singleton
-internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) : DishRepository {
-    override val dishes: Flow<List<Dish>> = dao.observeDishes(LOCAL_USER_ID).map { dishes ->
-        dishes.map { it.toDish() }
+internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao, private val appLanguage: AppLanguage) :
+    DishRepository {
+    override val dishes: Flow<List<Dish>> = combine(
+        dao.observeDishes(LOCAL_USER_ID),
+        dao.observeTexts(LOCAL_USER_ID),
+    ) { dishes, texts ->
+        val textsByDish = texts.groupBy { it.dishId }
+        dishes.map { it.toDish().named(textsByDish[it.id].orEmpty()) }
     }
 
     override val summaries: Flow<List<DishSummary>>
@@ -40,16 +51,28 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
         dao.observeDishes(LOCAL_USER_ID),
         dao.observeIngredientLines(LOCAL_USER_ID),
         dao.observePrimaryOrigins(LOCAL_USER_ID),
-    ) { dishes, lines, origins ->
+        dao.observeTexts(LOCAL_USER_ID),
+    ) { dishes, lines, origins, texts ->
         val linesByDish = lines.groupBy { it.dishId }
         val sourceByDish = origins.associate { it.dishId to it.source }
+        val textsByDish = texts.groupBy { it.dishId }
         dishes.map { dish ->
+            val dishTexts = textsByDish[dish.id].orEmpty()
+            val shown = dish.toDish().named(dishTexts)
             DishSummary(
-                dish = dish.toDish(),
+                dish = shown,
                 source = sourceByDish[dish.id],
                 ingredients = linesByDish[dish.id].orEmpty().map { it.toDishIngredient() },
+                otherNames = (dishTexts.map { it.name } + dish.name).distinct() - shown.name,
             )
         }
+    }
+
+    /** Returns this dish with its name in the language of the phone, when one of its [texts] is in it. */
+    private fun Dish.named(texts: Collection<DishTextEntity>): Dish {
+        val code = appLanguage.code
+        val text = texts.firstOrNull { it.language == code }
+        return if (this.language != null && text != null) copy(name = text.name, language = code) else this
     }
 
     override suspend fun getRecipe(id: String): Recipe? = dao.get(id)?.let { dish ->
@@ -57,6 +80,7 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
             dish = dish.toDish(),
             ingredients = dao.getIngredients(id).map { it.toDishIngredient() },
             steps = dao.getSteps(id).map { DishStep(text = it.text, durationSeconds = it.durationSeconds) },
+            texts = dao.getTexts(id).map { it.toRecipeText() },
             origins = dao.getOrigins(id).map {
                 RecipeOrigin(
                     source = it.source,
@@ -67,7 +91,7 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
                     revision = it.revision,
                 )
             },
-        )
+        ).inLanguage(appLanguage.code)
     }
 
     override suspend fun saveRecipe(recipe: Recipe) {
@@ -104,6 +128,15 @@ internal class DishRepositoryImpl @Inject constructor(private val dao: DishDao) 
                     revision = origin.revision,
                 )
             },
+            texts = recipe.texts.map { text ->
+                DishTextEntity(
+                    dishId = dishId,
+                    language = text.language,
+                    name = text.name,
+                    lines = text.lines.joinToString(separator = TEXT_SEPARATOR),
+                    steps = text.steps.joinToString(separator = TEXT_SEPARATOR),
+                )
+            },
         )
     }
 
@@ -132,6 +165,17 @@ private fun DishIngredientEntity.toDishIngredient() = DishIngredient(
     text = text,
 )
 
+/** Reads this stored text and creates its [RecipeText]. */
+private fun DishTextEntity.toRecipeText() = RecipeText(
+    language = language,
+    name = name,
+    lines = lines.splitText(),
+    steps = steps.splitText(),
+)
+
+/** Splits these lines or steps kept in one column, an empty column holding none. */
+private fun String.splitText() = if (isEmpty()) emptyList() else split(TEXT_SEPARATOR)
+
 /** Reads this stored dish and creates its [Dish]. */
 private fun DishEntity.toDish() = Dish(
     id = id,
@@ -152,6 +196,7 @@ private fun DishEntity.toDish() = Dish(
     } else {
         null
     },
+    language = language,
 )
 
 /** Reads this dish and creates the row that stores it in the local user's catalogue. */
@@ -173,4 +218,5 @@ private fun Dish.toEntity() = DishEntity(
     photoAuthor = photoCredit?.author,
     photoLicence = photoCredit?.licence,
     photoPage = photoCredit?.url,
+    language = language,
 )

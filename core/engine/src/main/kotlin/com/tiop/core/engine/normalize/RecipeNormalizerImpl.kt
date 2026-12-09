@@ -63,6 +63,7 @@ class RecipeNormalizerImpl @Inject constructor() : RecipeNormalizer {
                 videoUrl = raw.videoUrl,
                 userEdited = false,
                 userRemoved = false,
+                language = raw.language,
             ),
             ingredients = lines.zip(rawLines).map { (line, rawLine) ->
                 DishIngredient(

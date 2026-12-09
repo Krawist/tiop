@@ -15,6 +15,7 @@ import com.tiop.core.engine.recipe.RecipeHighlight
  * @property area Where the dish comes from, such as « Cameroonian »; `null` when unknown.
  * @property missing How many of its main ingredients the fridge lacks; `null` while the fridge is empty.
  * @property highlight What stands out in one portion of the user; `null` when nothing does.
+ * @property otherSearchNames Its names in its other languages, as the search compares them.
  */
 internal data class RecipeItem(
     val id: String,
@@ -27,4 +28,5 @@ internal data class RecipeItem(
     val area: String?,
     val missing: Int?,
     val highlight: RecipeHighlight?,
+    val otherSearchNames: Collection<String> = emptyList(),
 )

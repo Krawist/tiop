@@ -4,7 +4,8 @@
 - Left out, of an area not kept or dropped: 1616.
 - Photos found on Wikimedia Commons: 116.
 - Left out without a photo: 178, listed in `tools/catalogue/no-photo-recipes.json`.
-- Complete nutrition: 112 of 209 (53 %).
+- Without a translation: 0; add them to `tools/catalogue/translations/recipes.json`.
+- Complete nutrition: 113 of 209 (54 %).
 - Servings assumed: 330.
 - Skipped pages: 0.
 
@@ -207,6 +208,9 @@ Add other names of a dish, such as its English name, to `tools/catalogue/photo-n
 - Zilzil Tibs (Spicy Ethiopian Beef Strips) (wikibooks, `wikibooks-cookbook-zilzil-tibs-spicy-ethiopian-beef-strips`)
 - Zitumbuwa (Malawian Banana Pancakes) (wikibooks, `wikibooks-cookbook-zitumbuwa-malawian-banana-pancakes`)
 
+## Without a translation (0)
+
+
 ## Merges (2)
 
 Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
@@ -330,7 +334,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 1 × « vine leaves »
 - 1 × « mulukhiyah »
 
-## Low-confidence matches (1499 lines, 741 names)
+## Low-confidence matches (1499 lines, 740 names)
 
 - 86 × « salt to taste » → `fao-13_015`
 - 63 × « ground cumin » → `fao-13_009`
@@ -481,7 +485,7 @@ Add a pair to `tools/catalogue/refused-merges.json` to undo a merge.
 - 2 × « butter or vegetable oil » → `fao-11_010`
 - 2 × « salt and black pepper » → `fao-13_014`
 - 2 × « diced sweet potatoes » → `fao-02_049`
-- 2 × « butter or margarine » → `fao-11_006`
+- 2 × « lukewarm water »
 
 ## Skipped pages
 

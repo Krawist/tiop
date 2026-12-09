@@ -92,7 +92,7 @@ internal class LogMealViewModel @Inject constructor(
             place = where,
             results = if (state.searching && key.isNotEmpty()) {
                 summaries.asSequence()
-                    .filter { searchKey(it.dish.name).contains(key) }
+                    .filter { summary -> (summary.otherNames + summary.dish.name).any { searchKey(it).contains(key) } }
                     .take(RESULTS)
                     .map { DishChoice(id = it.dish.id, name = it.dish.name) }
                     .toList()

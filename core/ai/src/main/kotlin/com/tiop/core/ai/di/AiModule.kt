@@ -8,6 +8,7 @@ import com.tiop.core.ai.ClaudeClient
 import com.tiop.core.ai.ClaudeClientImpl
 import com.tiop.core.ai.ClaudeRecipeAdapter
 import com.tiop.core.ai.ClaudeRecipeReader
+import com.tiop.core.ai.ClaudeRecipeTranslator
 import com.tiop.core.ai.IngredientMatcher
 import com.tiop.core.ai.IngredientMatcherImpl
 import com.tiop.core.ai.LinePickerImpl
@@ -16,6 +17,7 @@ import com.tiop.core.ai.claude.ClaudeApiFactoryImpl
 import com.tiop.core.data.adapt.RecipeAdapter
 import com.tiop.core.data.discover.LinePicker
 import com.tiop.core.data.importing.RecipeReader
+import com.tiop.core.data.translate.RecipeTranslator
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -41,6 +43,9 @@ internal interface AiModule {
 
     @Binds
     fun bindRecipeAdapter(impl: ClaudeRecipeAdapter): RecipeAdapter
+
+    @Binds
+    fun bindRecipeTranslator(impl: ClaudeRecipeTranslator): RecipeTranslator
 
     @Binds
     fun bindRecipeReader(impl: ClaudeRecipeReader): RecipeReader

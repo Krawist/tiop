@@ -1,6 +1,7 @@
 package com.tiop.core.data.pantry
 
 import com.tiop.core.data.catalogue.DishRepositoryImpl
+import com.tiop.core.data.catalogue.FakeAppLanguage
 import com.tiop.core.data.catalogue.IngredientRepositoryImpl
 import com.tiop.core.data.database.TiopDatabase
 import com.tiop.core.data.database.inMemoryDatabase
@@ -100,7 +101,7 @@ internal class PantryRepositoryImplTest {
                     ),
                 ),
             )
-            DishRepositoryImpl(database.dishDao()).saveRecipe(
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(
                 Recipe(
                     dish = Dish(
                         id = "my-dish-id",

@@ -1,5 +1,6 @@
 package com.tiop.core.data.catalogue
 
+import com.tiop.core.data.catalogue.FakeAppLanguage
 import com.tiop.core.data.database.TiopDatabase
 import com.tiop.core.data.database.inMemoryDatabase
 import com.tiop.core.data.meal.MealRepositoryImpl
@@ -17,12 +18,15 @@ import com.tiop.core.engine.model.PhotoCredit
 import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.model.RecipeOrigin
+import com.tiop.core.engine.model.RecipeText
+import com.tiop.core.engine.text.inLanguage
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.equality.shouldBeEqualToComparingFields
 import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.shouldBe
 import java.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -38,7 +42,7 @@ internal class DishRepositoryImplTest {
     @BeforeEach
     fun setUp() {
         database = inMemoryDatabase()
-        repository = DishRepositoryImpl(database.dishDao())
+        repository = DishRepositoryImpl(database.dishDao(), FakeAppLanguage())
     }
 
     @AfterEach
@@ -147,6 +151,92 @@ internal class DishRepositoryImplTest {
         }
 
         @Test
+        fun `should give back the recipe in the language of the phone`() = runTest {
+            // given
+            val recipe = Recipe(
+                dish = Dish(
+                    id = "my-dish-id",
+                    name = "Chicken DG",
+                    servings = 4,
+                    prepMinutes = 60,
+                    keepsDays = 2,
+                    tags = emptySet(),
+                    area = null,
+                    category = null,
+                    bought = false,
+                    photoUrl = null,
+                    videoUrl = null,
+                    userEdited = false,
+                    userRemoved = false,
+                    language = "en",
+                ),
+                ingredients = listOf(
+                    DishIngredient(ingredientId = null, gramsPerPortion = null, preparation = null, text = "1 chicken"),
+                ),
+                steps = listOf(DishStep(text = "Brown the chicken.", durationSeconds = null)),
+                origins = emptyList(),
+                texts = listOf(
+                    RecipeText(
+                        language = "fr",
+                        name = "Poulet DG",
+                        lines = listOf("1 poulet"),
+                        steps = listOf("Fais dorer le poulet."),
+                    ),
+                ),
+            )
+
+            // when
+            repository.saveRecipe(recipe)
+
+            // then
+            repository.getRecipe("my-dish-id").shouldNotBeNull() shouldBeEqualToComparingFields recipe.inLanguage("fr")
+        }
+
+        @Test
+        fun `should keep the recipe in its own language once saved again in the language of the phone`() = runTest {
+            // given
+            val recipe = Recipe(
+                dish = Dish(
+                    id = "my-dish-id",
+                    name = "Chicken DG",
+                    servings = 4,
+                    prepMinutes = 60,
+                    keepsDays = 2,
+                    tags = emptySet(),
+                    area = null,
+                    category = null,
+                    bought = false,
+                    photoUrl = null,
+                    videoUrl = null,
+                    userEdited = false,
+                    userRemoved = false,
+                    language = "en",
+                ),
+                ingredients = listOf(
+                    DishIngredient(ingredientId = null, gramsPerPortion = null, preparation = null, text = "1 chicken"),
+                ),
+                steps = listOf(DishStep(text = "Brown the chicken.", durationSeconds = null)),
+                origins = emptyList(),
+                texts = listOf(
+                    RecipeText(
+                        language = "fr",
+                        name = "Poulet DG",
+                        lines = listOf("1 poulet"),
+                        steps = listOf("Fais dorer le poulet."),
+                    ),
+                ),
+            )
+            repository.saveRecipe(recipe)
+
+            // when
+            repository.saveRecipe(repository.getRecipe("my-dish-id").shouldNotBeNull())
+
+            // then
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage("en")).getRecipe("my-dish-id").shouldNotBeNull()
+                .shouldBeEqualToComparingFields(recipe)
+        }
+
+        @Test
         fun `should replace the steps the dish had`() = runTest {
             // given
             val recipe = Recipe(
@@ -240,6 +330,56 @@ internal class DishRepositoryImplTest {
                 source = "my-source-1",
                 ingredients = kept.ingredients,
             )
+        }
+
+        @Test
+        fun `should name each dish in the language of the phone and keep its other name for the search`() = runTest {
+            // given
+            repository.saveRecipe(
+                Recipe(
+                    dish = Dish(
+                        id = "my-dish-id",
+                        name = "Chicken DG",
+                        servings = 4,
+                        prepMinutes = 60,
+                        keepsDays = 2,
+                        tags = emptySet(),
+                        area = null,
+                        category = null,
+                        bought = false,
+                        photoUrl = null,
+                        videoUrl = null,
+                        userEdited = false,
+                        userRemoved = false,
+                        language = "en",
+                    ),
+                    ingredients = listOf(
+                        DishIngredient(
+                            ingredientId = null,
+                            gramsPerPortion = null,
+                            preparation = null,
+                            text = "1 chicken",
+                        ),
+                    ),
+                    steps = listOf(DishStep(text = "Brown the chicken.", durationSeconds = null)),
+                    origins = emptyList(),
+                    texts = listOf(
+                        RecipeText(
+                            language = "fr",
+                            name = "Poulet DG",
+                            lines = listOf("1 poulet"),
+                            steps = listOf("Fais dorer le poulet."),
+                        ),
+                    ),
+                ),
+            )
+
+            // when
+            val summary = repository.summaries.first().single()
+
+            // then
+            summary.dish.name shouldBe "Poulet DG"
+            summary.otherNames shouldContainExactly listOf("Chicken DG")
         }
     }
 

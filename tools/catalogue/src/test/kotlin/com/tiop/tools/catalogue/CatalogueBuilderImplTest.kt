@@ -2,6 +2,7 @@ package com.tiop.tools.catalogue
 
 import com.tiop.core.engine.merge.RecipeMergerImpl
 import com.tiop.core.engine.model.PhotoCredit
+import com.tiop.core.engine.model.RecipeText
 import com.tiop.core.engine.normalize.RecipeNormalizerImpl
 import com.tiop.core.engine.source.RawIngredient
 import com.tiop.core.engine.source.RawRecipe
@@ -63,6 +64,68 @@ internal class CatalogueBuilderImplTest {
             result.catalogue.version shouldBe 3
             result.catalogue.recipes.map { it.dish.id } shouldContainExactly listOf("my-source-my-external-id")
             result.report.cameroonian.toList() shouldContainExactly listOf("my-source-my-external-id" to "my-name")
+        }
+
+        @Test
+        fun `should add the translation of a recipe`() = runTest {
+            // given
+            val source = mockk<RecipeSource> {
+                every { id } returns "my-source"
+                every { crawl() } returns flowOf(rawRecipe(lines = emptyList()))
+            }
+            val text = RecipeText(language = "fr", name = "my-name", lines = emptyList(), steps = emptyList())
+
+            // when
+            val result = builder.build(
+                version = 3,
+                sources = listOf(source),
+                inputs = BuildInputs(
+                    aliases = emptyList(),
+                    ingredients = emptyList(),
+                    picks = emptyMap(),
+                    refused = emptyList(),
+                    dropped = emptySet(),
+                    areas = setOf("Cameroonian"),
+                    photoNames = emptyMap(),
+                    translations = mapOf("my-source-my-external-id" to text),
+                ),
+                skippedPages = { emptyList() },
+            )
+
+            // then
+            result.catalogue.recipes.single().texts shouldContainExactly listOf(text)
+            result.report.untranslated.shouldBeEmpty()
+        }
+
+        @Test
+        fun `should report a recipe whose translation misses a step`() = runTest {
+            // given
+            val source = mockk<RecipeSource> {
+                every { id } returns "my-source"
+                every { crawl() } returns flowOf(rawRecipe(lines = emptyList()))
+            }
+            val text = RecipeText(language = "fr", name = "my-name", lines = emptyList(), steps = listOf("my-step"))
+
+            // when
+            val result = builder.build(
+                version = 3,
+                sources = listOf(source),
+                inputs = BuildInputs(
+                    aliases = emptyList(),
+                    ingredients = emptyList(),
+                    picks = emptyMap(),
+                    refused = emptyList(),
+                    dropped = emptySet(),
+                    areas = setOf("Cameroonian"),
+                    photoNames = emptyMap(),
+                    translations = mapOf("my-source-my-external-id" to text),
+                ),
+                skippedPages = { emptyList() },
+            )
+
+            // then
+            result.catalogue.recipes.single().texts.shouldBeEmpty()
+            result.report.untranslated.map { it.id } shouldContainExactly listOf("my-source-my-external-id")
         }
 
         @Test

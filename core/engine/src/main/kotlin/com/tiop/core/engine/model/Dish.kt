@@ -20,6 +20,8 @@ import kotlinx.serialization.Serializable
  * @property userRemoved Whether the user removed it: it is hidden, and a catalogue update never brings it back.
  * @property photoCredit Who took the [photoUrl] and its licence, when it does not come from the recipe's source;
  *   `null` otherwise.
+ * @property language The language its name, lines and steps are written in, as an ISO 639-1 code such as « fr »;
+ *   `null` when unknown.
  */
 @Serializable
 data class Dish(
@@ -37,4 +39,5 @@ data class Dish(
     val userEdited: Boolean,
     val userRemoved: Boolean,
     val photoCredit: PhotoCredit? = null,
+    val language: String? = null,
 )

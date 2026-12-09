@@ -23,6 +23,7 @@ private const val TIOP_RECIPES = "tools/catalogue/tiop-recipes.json"
 private const val PHOTO_NAMES = "tools/catalogue/photo-names.json"
 private const val NO_PHOTO = "tools/catalogue/no-photo-recipes.json"
 private const val REFUSED_PHOTOS = "tools/catalogue/refused-photos.json"
+private const val TRANSLATIONS = "tools/catalogue/translations/recipes.json"
 
 // The answers of Wikimedia Commons, kept so that a new build does not ask again.
 private const val COMMONS_DIR = "tools/catalogue/build/commons"
@@ -40,7 +41,8 @@ private const val CRAWL_DIR = "tools/catalogue/build/crawl"
  * Wikibooks Cookbook (or, with `--cached`, reads the last crawl), adds the Cameroonian recipes written for Tiop
  * (`tiop-recipes.json`), normalizes, keeps the African dishes ([AfricanAreas]) but those of `dropped-recipes.json`,
  * merges them, searches a photo on Wikimedia Commons for those without one (by their names and those of
- * `photo-names.json`, never with a photo of `refused-photos.json`), then writes `catalogue-v<version>.json` into the
+ * `photo-names.json`, never with a photo of `refused-photos.json`), adds their translations
+ * (`translations/recipes.json`, written once by a model and kept), then writes `catalogue-v<version>.json` into the
  * app's assets, in place of the older versions, the recipes still without a photo into `no-photo-recipes.json`, and
  * the review report into `docs/`.
  */
@@ -58,9 +60,7 @@ internal fun main(args: Array<String>) {
                     http = HttpGetterImpl(spacingMillis = COMMONS_SPACING_MILLIS),
                     directory = File(COMMONS_DIR),
                 ),
-                refused = File(REFUSED_PHOTOS).takeIf { it.exists() }
-                    ?.let { Json.decodeFromString<Set<String>>(it.readText()) }
-                    ?: emptySet(),
+                refused = readJson(REFUSED_PHOTOS) { emptySet() },
             ),
             log = ::println,
         ).build(
@@ -74,19 +74,12 @@ internal fun main(args: Array<String>) {
                 aliases = AliasTableImpl().load(),
                 ingredients = File(FOOD_TABLES).listFiles().orEmpty()
                     .flatMap { FoodTableParserImpl().parse(it.readText()).ingredients },
-                picks = File(PICKS).takeIf { it.exists() }
-                    ?.let { Json.decodeFromString<Map<String, String>>(it.readText()) }
-                    ?: emptyMap(),
-                refused = File(REFUSED).takeIf { it.exists() }
-                    ?.let { Json.decodeFromString<List<Set<String>>>(it.readText()) }
-                    ?: emptyList(),
-                dropped = File(DROPPED).takeIf { it.exists() }
-                    ?.let { Json.decodeFromString<Set<String>>(it.readText()) }
-                    ?: emptySet(),
+                picks = readJson(PICKS) { emptyMap() },
+                refused = readJson(REFUSED) { emptyList() },
+                dropped = readJson(DROPPED) { emptySet() },
                 areas = AfricanAreas,
-                photoNames = File(PHOTO_NAMES).takeIf { it.exists() }
-                    ?.let { Json.decodeFromString<Map<String, List<String>>>(it.readText()) }
-                    ?: emptyMap(),
+                photoNames = readJson(PHOTO_NAMES) { emptyMap() },
+                translations = readJson(TRANSLATIONS) { emptyMap() },
             ),
             skippedPages = { skipped },
         )
@@ -98,6 +91,10 @@ internal fun main(args: Array<String>) {
     File(REPORT).writeText(reportMarkdown(result.report))
     println("${result.report.total} recipes, ${result.report.completeIds.size} with complete nutrition. See $REPORT.")
 }
+
+/** Reads the JSON file at [path], or gives [missing] when there is no such file. */
+private inline fun <reified T> readJson(path: String, missing: () -> T): T =
+    File(path).takeIf { it.exists() }?.let { Json.decodeFromString<T>(it.readText()) } ?: missing()
 
 /**
  * Returns the recipes without a photo of the [result], with those of the last list the catalogue does not hold yet:

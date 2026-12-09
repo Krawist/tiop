@@ -21,6 +21,7 @@ import kotlinx.serialization.Serializable
  * @property licence Its licence, such as « CC BY-SA 4.0 »; `null` when none applies.
  * @property attribution The line that credits its authors.
  * @property revision Version of the page it was read from; `null` when the source has none.
+ * @property language The language it is written in, as an ISO 639-1 code such as « en »; `null` when unknown.
  */
 @Serializable
 data class RawRecipe(
@@ -40,4 +41,5 @@ data class RawRecipe(
     val licence: String?,
     val attribution: String,
     val revision: String?,
+    val language: String? = null,
 )

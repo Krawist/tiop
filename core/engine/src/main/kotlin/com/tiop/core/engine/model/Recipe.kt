@@ -9,6 +9,7 @@ import kotlinx.serialization.Serializable
  * @property ingredients Its ingredient lines, in the order of the recipe.
  * @property steps Its steps, in order.
  * @property origins Where it comes from; the first is its primary origin, the others were merged into it.
+ * @property texts The recipe in other languages than the [Dish.language] it is written in; empty when it has none.
  */
 @Serializable
 data class Recipe(
@@ -16,4 +17,5 @@ data class Recipe(
     val ingredients: List<DishIngredient>,
     val steps: List<DishStep>,
     val origins: List<RecipeOrigin>,
+    val texts: List<RecipeText> = emptyList(),
 )

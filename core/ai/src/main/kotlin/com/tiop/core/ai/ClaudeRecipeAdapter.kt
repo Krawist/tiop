@@ -63,4 +63,6 @@ private fun rawOf(answer: AdaptAnswer, original: Recipe, externalId: String) = R
     licence = null,
     attribution = original.dish.name,
     revision = null,
+    // The instructions ask Claude to write in French.
+    language = "fr",
 )

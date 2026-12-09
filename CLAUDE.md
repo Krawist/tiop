@@ -663,4 +663,16 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   version 15 (`photoAuthor`, `photoLicence`, `photoPage` on `dishes`). The recipe page shows « Photo : author ·
   licence ». A recipe still without a photo is left out and kept in `tools/catalogue/no-photo-recipes.json` (never
   delete it; a recipe leaves it once it has a photo). Catalogue version 6: 209 recipes, 116 photos from Commons, 178
-  left out (Sanga and Corn chaff among them). Not checked on the phone.
+  left out (Sanga and Corn chaff among them). Checked on the S23 (209 recipes imported, 180 dishes retired) and on the
+  emulator (« Photo : author · licence »).
+- [x] **TIO-64** — recipes in French and English: `RecipeText` (language, name, lines, steps) in `:core:engine`,
+  `Recipe.texts` for the other languages and `Dish.language` for its own (`RawRecipe.language`: « en » for TheMealDB
+  and Wikibooks, « fr » for Tiop's and the adapted ones). `Recipe.inLanguage(code)` swaps the texts without losing any,
+  so a recipe read in French and saved again keeps both. Room version 16 (`dish_texts`, `dishes.language`);
+  `DishRepository` gives every dish in the phone's language (`AppLanguage`: English, else French) and
+  `DishSummary.otherNames`, which the searches of « Recettes » and « Enregistrer un repas » also read. The catalogue
+  tool adds `tools/catalogue/translations/recipes.json` (written once by agents, never again) and reports the recipes
+  without one; catalogue version 7, every recipe translated. `RecipeTranslator` (`ClaudeRecipeTranslator`,
+  `TranslationAnswer`) translates what the phone discovers, imports or adapts, in `RecipeDiscoveryImpl.keepAside`, when
+  a Claude key is set. The line parser reads « une pincée » and « environ 2 tasses ». Checked on the emulator in French
+  (Aujourd'hui and a recipe page); not yet on the S23, which was in use.

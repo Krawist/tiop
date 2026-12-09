@@ -37,6 +37,9 @@ internal class LineParserTest {
                 "3 sprigs thyme => 3 => sprig => thyme",
                 "juice of 1/2 lemon => 0.5 => => lemon juice",
                 "zest of 1 lime => 1 => => lime zest",
+                "Une pincée de poivre => 1 => pinch => poivre",
+                "Environ 2 tasses d'eau tiède => 2 => cup => eau tiède",
+                "a pinch of salt => 1 => pinch => salt",
             ],
         )
         fun `should read the quantity, the unit and the ingredient`(

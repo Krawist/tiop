@@ -123,6 +123,7 @@ class WikibooksCookbookSource(
                 licence = LICENCE,
                 attribution = ATTRIBUTION,
                 revision = revision.text("revid"),
+                language = ENGLISH,
             )
         }
     }
@@ -136,6 +137,9 @@ class WikibooksCookbookSource(
         const val SOURCE_ID = "wikibooks"
 
         private const val API_URL = "https://en.wikibooks.org/w/api.php"
+
+// The English Wikibooks Cookbook writes its recipes in English.
+        private const val ENGLISH = "en"
         private const val PAGE_URL = "https://en.wikibooks.org/wiki/"
         private const val FILE_URL = "https://en.wikibooks.org/wiki/Special:FilePath/"
         private const val AFRICAN_RECIPES = "Category:African recipes"

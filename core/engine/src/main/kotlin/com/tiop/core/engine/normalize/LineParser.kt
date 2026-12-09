@@ -78,9 +78,12 @@ private val Frying = Regex("""\b(for frying|for deep frying|pour la friture|pour
 
 // What TheMealDB puts before the ingredient, such as « for frying » in « for frying vegetable oil ».
 private val Lead = Regex(
-    """^(?:for (?:deep )?frying|for garnish|to garnish|garnish|to serve|for serving|chopped)\s+""",
+    """^(?:for (?:deep )?frying|for garnish|to garnish|garnish|to serve|for serving|chopped|about|environ)\s+""",
     RegexOption.IGNORE_CASE,
 )
+
+// « une pincée de sel » is read as « pincée de sel », one pinch; « un oignon » keeps its article, one onion.
+private val Article = Regex("""^(?:une?|an?)\s+""", RegexOption.IGNORE_CASE)
 
 // « juice of 1 lemon » is read as « 1 lemon juice », and « zest of 1 lemon » as « 1 lemon zest ».
 private val JuiceOf = Regex("""^(?:zest and )?juice of\s+(.+)$""", RegexOption.IGNORE_CASE)
@@ -129,15 +132,22 @@ internal fun parseLine(text: String): ParsedLine {
 
 /**
  * Returns the [line] written the way the parser reads it: fractions in digits, without words such as « for frying »
- * before the ingredient, and « juice of 1 lemon » as « 1 lemon juice ».
+ * or « environ » before the ingredient, nor the article before a unit, and « juice of 1 lemon » as « 1 lemon juice ».
  */
 private fun spell(line: String): String = Fractions.entries.fold(line) { spelled, (glyph, fraction) ->
     // « 1½ » becomes « 1 1/2 »: a space keeps the whole number apart.
     spelled.replace(Regex("""(\d)$glyph"""), "$1 $fraction").replace(glyph.toString(), fraction)
 }.trim()
     .let { Lead.replace(it, "") }
+    .let(::withoutArticle)
     .let { JuiceOf.replace(it, "$1 juice") }
     .let { ZestOf.replace(it, "$1 zest") }
+
+/** Returns the [line] without its first word when it is an article before a unit, such as « une » in « une pincée ». */
+private fun withoutArticle(line: String): String {
+    val rest = Article.replace(line, "")
+    return if (rest != line && UnitNames.any { (name, _) -> startsWithWord(rest, name) }) rest else line
+}
 
 /** Returns the quantity of a [match] of [Quantity]: its number, or the middle of its range. */
 private fun quantityOf(match: MatchResult): Double {

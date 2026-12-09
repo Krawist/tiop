@@ -1,5 +1,7 @@
 package com.tiop.core.data.di
 
+import com.tiop.core.data.catalogue.AppLanguage
+import com.tiop.core.data.catalogue.AppLanguageImpl
 import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.DishRepositoryImpl
 import com.tiop.core.data.catalogue.ExclusionRepository
@@ -22,6 +24,9 @@ import dagger.hilt.components.SingletonComponent
 internal interface RepositoryModule {
     @Binds
     fun bindDishRepository(impl: DishRepositoryImpl): DishRepository
+
+    @Binds
+    fun bindAppLanguage(impl: AppLanguageImpl): AppLanguage
 
     @Binds
     fun bindExclusionRepository(impl: ExclusionRepositoryImpl): ExclusionRepository

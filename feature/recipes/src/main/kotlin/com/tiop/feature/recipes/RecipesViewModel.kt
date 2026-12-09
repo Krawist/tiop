@@ -249,6 +249,7 @@ private fun itemOf(summary: DishSummary, insight: RecipeInsight?) = RecipeItem(
     id = summary.dish.id,
     name = summary.dish.name,
     searchName = searchKey(summary.dish.name),
+    otherSearchNames = summary.otherNames.map(::searchKey),
     minutes = summary.dish.prepMinutes,
     source = summary.source,
     category = summary.dish.category,
@@ -304,5 +305,5 @@ private fun RecipeItem.matches(searched: String, filter: RecipeFilter): Boolean 
         RecipeFilter.Fridge -> fitsFridge()
         RecipeFilter.Everyday -> isEveryday()
     }
-    return kept && searchName.contains(searched)
+    return kept && (searchName.contains(searched) || otherSearchNames.any { it.contains(searched) })
 }

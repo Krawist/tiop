@@ -2,6 +2,7 @@ package com.tiop.tools.catalogue
 
 import com.tiop.core.engine.merge.RecipeMerger
 import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.model.RecipeText
 import com.tiop.core.engine.normalize.MatchMethod
 import com.tiop.core.engine.normalize.NormalizedRecipe
 import com.tiop.core.engine.normalize.RecipeNormalizer
@@ -46,7 +47,8 @@ internal class CatalogueBuilderImpl(
         log("Searching the photos of ${merged.recipes.count { it.dish.photoUrl == null }} recipes…")
         val pictured = merged.recipes.map { withPhoto(recipe = it, inputs = inputs) }
         // A recipe without a photo spoils the lists: it waits in `no-photo-recipes.json` until one is found.
-        val (shown, hidden) = pictured.partition { it.dish.photoUrl != null }
+        val (pictures, hidden) = pictured.partition { it.dish.photoUrl != null }
+        val shown = pictures.map { recipe -> recipe.withText(inputs.translations[recipe.dish.id]) }
         return BuildResult(
             catalogue = Catalogue(version = version, recipes = shown),
             report = BuildReport(
@@ -68,10 +70,27 @@ internal class CatalogueBuilderImpl(
                         source = it.origins.firstOrNull()?.source.orEmpty(),
                     )
                 },
+                untranslated = shown.filter { it.texts.isEmpty() }.map {
+                    NoPhotoRecipe(
+                        id = it.dish.id,
+                        name = it.dish.name,
+                        source = it.origins.firstOrNull()?.source.orEmpty(),
+                    )
+                },
                 total = shown.size,
             ),
         )
     }
+
+    /**
+     * Returns the [recipe] with its [text] in the other language, or as it is without a text, or with one written for
+     * another version of the recipe (a line or a step more or less).
+     */
+    private fun Recipe.withText(text: RecipeText?): Recipe = text?.takeIf {
+        it.lines.size == ingredients.size && it.steps.size == steps.size && it.language != dish.language
+    }
+        ?.let { copy(texts = listOf(it)) }
+        ?: this
 
     /**
      * Returns the [recipe] with a photo from Wikimedia Commons and its credit when its source gave none, searched by

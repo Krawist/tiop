@@ -1,6 +1,7 @@
 package com.tiop.core.data.meal
 
 import com.tiop.core.data.catalogue.DishRepositoryImpl
+import com.tiop.core.data.catalogue.FakeAppLanguage
 import com.tiop.core.data.database.TiopDatabase
 import com.tiop.core.data.database.inMemoryDatabase
 import com.tiop.core.engine.meal.Leftover
@@ -36,8 +37,8 @@ internal class LeftoverRepositoryImplTest {
         @Test
         fun `should list the first to spoil first`() = runTest {
             // given
-            DishRepositoryImpl(database.dishDao()).saveRecipe(recipe(id = "my-dish-id-1"))
-            DishRepositoryImpl(database.dishDao()).saveRecipe(recipe(id = "my-dish-id-2"))
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(recipe(id = "my-dish-id-1"))
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(recipe(id = "my-dish-id-2"))
             repository.save(
                 Leftover(dishId = "my-dish-id-1", portions = 1.0, goodUntil = LocalDate.parse("2026-12-10")),
             )
@@ -58,7 +59,7 @@ internal class LeftoverRepositoryImplTest {
         @Test
         fun `should replace the leftover of the same dish`() = runTest {
             // given
-            DishRepositoryImpl(database.dishDao()).saveRecipe(recipe(id = "my-dish-id"))
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(recipe(id = "my-dish-id"))
             repository.save(Leftover(dishId = "my-dish-id", portions = 2.0, goodUntil = LocalDate.parse("2026-12-10")))
 
             // when
@@ -74,7 +75,7 @@ internal class LeftoverRepositoryImplTest {
         @Test
         fun `should forget the leftover of the dish`() = runTest {
             // given
-            DishRepositoryImpl(database.dishDao()).saveRecipe(recipe(id = "my-dish-id"))
+            DishRepositoryImpl(database.dishDao(), FakeAppLanguage()).saveRecipe(recipe(id = "my-dish-id"))
             repository.save(Leftover(dishId = "my-dish-id", portions = 2.0, goodUntil = LocalDate.parse("2026-12-10")))
 
             // when

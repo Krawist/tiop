@@ -58,6 +58,7 @@ internal class TheMealDbSourceTest {
                 licence = null,
                 attribution = "TheMealDB",
                 revision = null,
+                language = "en",
             )
         }
 

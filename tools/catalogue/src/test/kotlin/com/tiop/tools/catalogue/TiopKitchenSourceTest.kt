@@ -54,6 +54,7 @@ internal class TiopKitchenSourceTest {
                     licence = null,
                     attribution = "Tiop",
                     revision = null,
+                    language = "fr",
                 ),
             )
         }

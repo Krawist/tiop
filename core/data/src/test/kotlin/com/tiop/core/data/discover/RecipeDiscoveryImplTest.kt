@@ -2,7 +2,10 @@ package com.tiop.core.data.discover
 
 import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.catalogue.FakeIngredientRepository
+import com.tiop.core.data.translate.RecipeTranslator
 import com.tiop.core.engine.model.DishTags
+import com.tiop.core.engine.model.Recipe
+import com.tiop.core.engine.model.RecipeText
 import com.tiop.core.engine.normalize.AliasEntry
 import com.tiop.core.engine.normalize.RecipeNormalizerImpl
 import com.tiop.core.engine.source.RawIngredient
@@ -34,9 +37,24 @@ internal class RecipeDiscoveryImplTest {
         aliasTable = object : AliasTable {
             override fun load(): List<AliasEntry> = emptyList()
         },
-        picker = object : LinePicker {
-            override suspend fun picks(names: Collection<String>): Map<String, String> = emptyMap()
-        },
+        models = DiscoveryModels(
+            picker = object : LinePicker {
+                override suspend fun picks(names: Collection<String>): Map<String, String> = emptyMap()
+            },
+            // Translates every recipe into a French text of the same name, as Claude would with a key.
+            translator = object : RecipeTranslator {
+                override suspend fun translated(recipe: Recipe): Recipe = recipe.copy(
+                    texts = listOf(
+                        RecipeText(
+                            language = "fr",
+                            name = recipe.dish.name,
+                            lines = recipe.ingredients.map { it.text },
+                            steps = recipe.steps.map { it.text },
+                        ),
+                    ),
+                )
+            },
+        ),
         ingredients = FakeIngredientRepository(),
         dishes = dishes,
     )
@@ -59,6 +77,19 @@ internal class RecipeDiscoveryImplTest {
             }
             dishes.summaries.first().shouldBeEmpty()
             dishes.discovered.first().map { it.dish.name } shouldContainExactly listOf("Teriyaki Chicken")
+        }
+
+        @Test
+        fun `should keep the recipes found with their translation`() = runTest {
+            // given
+            source.recipes = listOf(raw(externalId = "52772", name = "Teriyaki Chicken"))
+
+            // when
+            val result = discovery.search("chicken")
+
+            // then
+            val id = result.shouldBeInstanceOf<DiscoveryResult.Found>().dishIds.single()
+            dishes.getRecipe(id).shouldNotBeNull().texts.map { it.language } shouldContainExactly listOf("fr")
         }
 
         @Test

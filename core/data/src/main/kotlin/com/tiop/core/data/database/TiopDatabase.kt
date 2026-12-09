@@ -25,6 +25,7 @@ import com.tiop.core.data.database.entity.DayActivityEntity
 import com.tiop.core.data.database.entity.DishEntity
 import com.tiop.core.data.database.entity.DishIngredientEntity
 import com.tiop.core.data.database.entity.DishStepEntity
+import com.tiop.core.data.database.entity.DishTextEntity
 import com.tiop.core.data.database.entity.ExclusionEntity
 import com.tiop.core.data.database.entity.FoodExpenseEntity
 import com.tiop.core.data.database.entity.IngredientAliasEntity
@@ -52,6 +53,7 @@ import com.tiop.core.data.database.entity.YouTubeVideoEntity
         DishEntity::class,
         DishIngredientEntity::class,
         DishStepEntity::class,
+        DishTextEntity::class,
         RecipeOriginEntity::class,
         ExclusionEntity::class,
         MealLogEntity::class,
@@ -68,7 +70,7 @@ import com.tiop.core.data.database.entity.YouTubeVideoEntity
         CollectionEntity::class,
         CollectionDishEntity::class,
     ],
-    version = 15,
+    version = 16,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -84,6 +86,7 @@ import com.tiop.core.data.database.entity.YouTubeVideoEntity
         AutoMigration(from = 12, to = 13),
         AutoMigration(from = 13, to = 14),
         AutoMigration(from = 14, to = 15),
+        AutoMigration(from = 15, to = 16),
     ],
 )
 @TypeConverters(DatabaseConverters::class)
