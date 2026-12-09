@@ -4,7 +4,8 @@ import com.tiop.core.data.catalogue.FakeDishRepository
 import com.tiop.core.data.catalogue.FakeExclusionRepository
 import com.tiop.core.data.discover.DiscoveryResult
 import com.tiop.core.data.discover.FakeRecipeDiscovery
-import com.tiop.core.data.pantry.FakeCookableReader
+import com.tiop.core.data.pantry.FakeRecipeInsightReader
+import com.tiop.core.data.pantry.RecipeInsight
 import com.tiop.core.engine.catalogue.ExclusionRulesImpl
 import com.tiop.core.engine.model.Dish
 import com.tiop.core.engine.model.DishIngredient
@@ -38,7 +39,7 @@ internal class RecipesViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val dishes = FakeDishRepository()
     private val exclusions = FakeExclusionRepository()
-    private val cookable = FakeCookableReader()
+    private val insights = FakeRecipeInsightReader()
     private val discovery = FakeRecipeDiscovery()
     private lateinit var viewModel: RecipesViewModel
 
@@ -49,7 +50,7 @@ internal class RecipesViewModelTest {
             dishes = dishes,
             exclusions = exclusions,
             rules = ExclusionRulesImpl(),
-            cookable = cookable,
+            insights = insights,
             discovery = discovery,
             clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC),
         )
@@ -92,7 +93,8 @@ internal class RecipesViewModelTest {
             // then
             val state = viewModel.uiState.value
             val pick = state.pick.shouldNotBeNull()
-            state.quick.map { it.id }.toSet() shouldBe (setOf("my-dish-id-1", "my-dish-id-2") - pick.id)
+            state.shelves.first { it.shelf == Shelf.Quick }.items.map { it.id }.toSet() shouldBe
+                (setOf("my-dish-id-1", "my-dish-id-2") - pick.id)
         }
 
         @Test
@@ -114,19 +116,23 @@ internal class RecipesViewModelTest {
         @Test
         fun `should show the dishes the fridge makes, but those that break an exclusion`() = runTest(dispatcher) {
             // given
-            val kept = recipe(id = "my-dish-id-1", name = "Ndolé", ingredientId = "my-ingredient-id-1")
-            val excluded = recipe(id = "my-dish-id-2", name = "Eru", ingredientId = "my-ingredient-id-2")
-            dishes.saveRecipe(kept)
-            dishes.saveRecipe(excluded)
+            dishes.saveRecipe(recipe(id = "my-dish-id-1", name = "Ndolé", ingredientId = "my-ingredient-id-1"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-2", name = "Eru", ingredientId = "my-ingredient-id-2"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-3", name = "Koki", ingredientId = "my-ingredient-id-3"))
             exclusions.add(ingredientIds = listOf("my-ingredient-id-2"), preparation = null, group = "my-group")
-            cookable.dishes.value = dishes.summaries.first()
+            insights.insights.value = mapOf(
+                "my-dish-id-1" to RecipeInsight(missing = 1, highlight = null),
+                "my-dish-id-2" to RecipeInsight(missing = 0, highlight = null),
+                "my-dish-id-3" to RecipeInsight(missing = 2, highlight = null),
+            )
             backgroundScope.launch { viewModel.uiState.collect() }
 
             // when
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.fromPantry.map { it.id } shouldContainExactly listOf("my-dish-id-1")
+            viewModel.uiState.value.shelves.first { it.shelf == Shelf.Fridge }.items.map { it.id } shouldContainExactly
+                listOf("my-dish-id-1")
         }
     }
 
@@ -218,7 +224,8 @@ internal class RecipesViewModelTest {
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.news.map { it.id } shouldContainExactly listOf("my-dish-id-1")
+            viewModel.uiState.value.shelves.first { it.shelf == Shelf.News }.items.map { it.id } shouldContainExactly
+                listOf("my-dish-id-1")
         }
     }
 

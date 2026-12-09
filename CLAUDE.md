@@ -599,3 +599,13 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   (`navigateToPantry`), « Une recette » (`ImportRecipeSheet`, now public) and « Un lieu » (`AddPlaceSheet` in
   `:feature:places`: a name, the position of the phone, kept as « À essayer », then its page). The « + » of
   Historique opens the same sheet. The selected tab is `greenSoft` with `greenInk` in Classic. Not yet seen on a phone.
+- [x] **TIO-58** — recipes as rich rows: `TiopRecipeRow` is the « ligne riche » card (88 dp photo, two 24 dp badges) and
+  `TiopRecipeCard` the 156 dp card of a row that scrolls sideways (badge on the photo); no recipe has a cook button any
+  more (`RecipeDisplay.cookDescription` removed). `TiopTag` is 24 dp with an optional status icon. In `:core:engine`:
+  `PantryRules.missingCount` and `RecipeHighlightRules` (`RecipeHighlight`: too much fat, good in protein, good in
+  vegetables, quick, few vegetables). `RecipeInsightReader` in `:core:data` gives each recipe's `RecipeInsight`
+  (missing ingredients, `null` while the fridge is empty; highlight for the user's portion), off the main thread.
+  « Toutes les recettes »: one list of rows with « Tu as tout » / « Il manque n ingrédient(s) » and the highlight;
+  chips Tout, Rapide, Camerounais, Sucré. « Pour toi »: the pick, then `RecipeShelf`s (`Shelf`: Avec ce que tu as, En
+  moins de 20 minutes, Plats du quotidien, Plats camerounais, Desserts, Nouveautés), each with « Tout voir », which
+  opens « Toutes » with its filter. Not yet seen on a phone.

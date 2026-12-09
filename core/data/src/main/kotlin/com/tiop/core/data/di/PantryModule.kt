@@ -6,10 +6,14 @@ import com.tiop.core.data.pantry.PantryFinder
 import com.tiop.core.data.pantry.PantryFinderImpl
 import com.tiop.core.data.pantry.PantryRepository
 import com.tiop.core.data.pantry.PantryRepositoryImpl
+import com.tiop.core.data.pantry.RecipeInsightReader
+import com.tiop.core.data.pantry.RecipeInsightReaderImpl
 import com.tiop.core.engine.normalize.PantryParser
 import com.tiop.core.engine.normalize.PantryParserImpl
 import com.tiop.core.engine.pantry.PantryRules
 import com.tiop.core.engine.pantry.PantryRulesImpl
+import com.tiop.core.engine.recipe.RecipeHighlightRules
+import com.tiop.core.engine.recipe.RecipeHighlightRulesImpl
 import com.tiop.core.sources.catalogue.AliasTable
 import com.tiop.core.sources.catalogue.AliasTableImpl
 import dagger.Binds
@@ -38,4 +42,10 @@ internal interface PantryModule {
 
     @Binds
     fun bindAliasTable(impl: AliasTableImpl): AliasTable
+
+    @Binds
+    fun bindRecipeHighlightRules(impl: RecipeHighlightRulesImpl): RecipeHighlightRules
+
+    @Binds
+    fun bindRecipeInsightReader(impl: RecipeInsightReaderImpl): RecipeInsightReader
 }

@@ -4,17 +4,18 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.tiop.core.design.component.TiopCard
-import com.tiop.core.design.component.TiopCardSlice
+import androidx.compose.ui.unit.dp
 import com.tiop.core.design.component.TiopFilterChip
 import com.tiop.core.design.component.TiopRecipeRow
 import com.tiop.core.design.component.TiopSearchField
@@ -62,7 +63,6 @@ internal fun LazyListScope.allRecipesContent(
             state = state,
             actions = actions,
             onOpenRecipe = links.onOpenRecipe,
-            onCook = links.onCook,
         )
     }
 }
@@ -85,7 +85,6 @@ private fun LazyListScope.onlineContent(
     state: RecipesUiState,
     actions: RecipesActions,
     onOpenRecipe: (String) -> Unit,
-    onCook: (String) -> Unit,
 ) {
     when (state.online) {
         null -> spacedItem(key = "online-search") {
@@ -101,7 +100,7 @@ private fun LazyListScope.onlineContent(
             OnlineLine(text = stringResource(R.string.recipes_offline))
         }
         OnlineStatus.Found -> spacedItem(key = "online-found") {
-            OnlineCard(items = state.onlineItems, onOpenRecipe = onOpenRecipe, onCook = onCook)
+            OnlineCard(items = state.onlineItems, onOpenRecipe = onOpenRecipe)
         }
     }
 }
@@ -114,7 +113,7 @@ private fun OnlineLine(text: String) {
 
 /** Draws the recipes the search on the sources found, or says it found none. */
 @Composable
-private fun OnlineCard(items: List<RecipeItem>, onOpenRecipe: (String) -> Unit, onCook: (String) -> Unit) {
+private fun OnlineCard(items: List<RecipeItem>, onOpenRecipe: (String) -> Unit) {
     if (items.isEmpty()) {
         OnlineLine(text = stringResource(R.string.recipes_online_none))
     } else {
@@ -123,19 +122,16 @@ private fun OnlineCard(items: List<RecipeItem>, onOpenRecipe: (String) -> Unit, 
                 title = stringResource(R.string.recipes_online_title),
                 subtitle = stringResource(R.string.recipes_online_subtitle),
             )
-            TiopCard {
-                items.forEachIndexed { index, item ->
-                    TiopRecipeRow(
-                        recipe = recipeDisplay(item),
-                        onOpen = { onOpenRecipe(item.id) },
-                        onCook = { onCook(item.id) },
-                        last = index == items.lastIndex,
-                    )
-                }
-            }
+            items.forEach { item -> RichRow(item = item, onOpen = { onOpenRecipe(item.id) }) }
         }
     }
 }
+
+// The filters offered as chips; the others come from « Tout voir » of « Pour toi ».
+private val ChipFilters = listOf(RecipeFilter.All, RecipeFilter.Quick, RecipeFilter.Cameroonian, RecipeFilter.Sweet)
+
+// The space between two rows of recipes.
+private val RowGap = 10.dp
 
 /** Draws the filter chips in one row that scrolls sideways, the [selected] one filled. */
 @Composable
@@ -144,7 +140,8 @@ private fun FilterRow(selected: RecipeFilter, onSelect: (RecipeFilter) -> Unit) 
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space2),
     ) {
-        RecipeFilter.entries.forEach { filter ->
+        // The chips of the mockup, and the filter of a « Tout voir » when it is none of them.
+        (ChipFilters + selected).distinct().forEach { filter ->
             TiopFilterChip(label = filterName(filter), selected = filter == selected, onClick = { onSelect(filter) })
         }
     }
@@ -157,24 +154,25 @@ private fun filterName(filter: RecipeFilter): String = stringResource(
         RecipeFilter.All -> R.string.recipes_filter_all
         RecipeFilter.Quick -> R.string.recipes_filter_quick
         RecipeFilter.Sweet -> R.string.recipes_filter_sweet
+        RecipeFilter.Cameroonian -> R.string.recipes_filter_cameroonian
+        RecipeFilter.Fridge -> R.string.recipes_filter_fridge
+        RecipeFilter.Everyday -> R.string.recipes_filter_everyday
     },
 )
 
-/** Adds the [items] as the rows of one card, each an element of the list so that only the rows on screen are drawn. */
+/** Adds the [items] as rows, each an element of the list so that only the rows on screen are drawn. */
 private fun LazyListScope.recipeRows(items: List<RecipeItem>, links: RecipesLinks) {
-    itemsIndexed(items, key = { _, item -> "row-${item.id}" }, contentType = { _, _ -> "recipe-row" }) { index, item ->
-        val last = index == items.lastIndex
-        TiopCardSlice(
-            first = index == 0,
-            last = last,
-            modifier = if (last) Modifier.padding(bottom = cardGap) else Modifier,
-        ) {
-            TiopRecipeRow(
-                recipe = recipeDisplay(item),
-                onOpen = { links.onOpenRecipe(item.id) },
-                onCook = { links.onCook(item.id) },
-                last = last,
-            )
-        }
+    items(items, key = { "row-${it.id}" }, contentType = { "recipe-row" }) { item ->
+        RichRow(item = item, onOpen = { links.onOpenRecipe(item.id) }, modifier = Modifier.padding(bottom = RowGap))
+    }
+    item(key = "rows-end") { Spacer(modifier = Modifier.height(cardGap - RowGap)) }
+}
+
+/** Draws the dish [item] as a rich row: what the fridge has of it and what it brings; [onOpen] opens it. */
+@Composable
+private fun RichRow(item: RecipeItem, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    TiopRecipeRow(recipe = recipeDisplay(item), onOpen = onOpen, modifier = modifier) {
+        FridgeBadge(item = item)
+        HighlightBadge(item = item)
     }
 }

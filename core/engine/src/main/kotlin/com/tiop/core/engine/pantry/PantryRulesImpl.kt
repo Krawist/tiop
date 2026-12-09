@@ -49,6 +49,12 @@ class PantryRulesImpl @Inject constructor() : PantryRules {
         .take(count)
         .map { it.first }
 
+    override fun missingCount(
+        dish: DishSummary,
+        present: Set<String>,
+        categories: Map<String, IngredientCategory>,
+    ): Int = mainIngredients(dish = dish, categories = categories).count { it !in present }
+
     /**
      * Returns the ingredients of the [dish] that make it, without the staples of every kitchen and the water (a line
      * of 0 g); an unmatched line counts as missing.

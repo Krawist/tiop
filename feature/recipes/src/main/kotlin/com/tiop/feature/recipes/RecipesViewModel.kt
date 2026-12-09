@@ -6,7 +6,8 @@ import com.tiop.core.data.catalogue.DishRepository
 import com.tiop.core.data.catalogue.ExclusionRepository
 import com.tiop.core.data.discover.DiscoveryResult
 import com.tiop.core.data.discover.RecipeDiscovery
-import com.tiop.core.data.pantry.CookableReader
+import com.tiop.core.data.pantry.RecipeInsight
+import com.tiop.core.data.pantry.RecipeInsightReader
 import com.tiop.core.engine.catalogue.ExclusionRules
 import com.tiop.core.engine.model.DishSummary
 import com.tiop.core.engine.model.Exclusion
@@ -27,12 +28,19 @@ import kotlinx.coroutines.launch
 
 // « En moins de 20 minutes » and the chip « Rapide » keep the dishes made in this time or less.
 private const val QUICK_MINUTES = 20
-private const val QUICK_COUNT = 4
-private const val PANTRY_COUNT = 4
+
+// Each section of « Pour toi » shows this many recipes at most.
+private const val SHELF_COUNT = 8
+
+// « Plats du quotidien » keep the dishes made in this time or less; « Avec ce que tu as », those missing this or less.
+private const val EVERYDAY_MINUTES = 45
+private const val FRIDGE_MISSING = 1
+
+// The area of the Cameroonian dishes, as the sources and Tiop's own recipes write it.
+private const val CAMEROONIAN = "Cameroonian"
 
 // « Nouveautés » offers the recipes discovered made in an hour or less.
 private const val NEWS_MINUTES = 60
-private const val NEWS_COUNT = 4
 
 // « Découvrir » asks again when the recipe found breaks an exclusion, a few times at most.
 private const val DISCOVERY_TRIES = 3
@@ -52,7 +60,7 @@ internal class RecipesViewModel @Inject constructor(
     dishes: DishRepository,
     exclusions: ExclusionRepository,
     private val rules: ExclusionRules,
-    cookable: CookableReader,
+    insights: RecipeInsightReader,
     private val discovery: RecipeDiscovery,
     private val clock: Clock,
 ) : ViewModel(),
@@ -63,24 +71,22 @@ internal class RecipesViewModel @Inject constructor(
     private val surprises = MutableStateFlow(0)
     private val online = MutableStateFlow<OnlineSearch?>(null)
 
-    // The dishes shown, then those of « Avec ce que tu as » among them.
+    // The dishes shown, each with what the user has of it and what it brings.
     private val allowed =
-        combine(dishes.summaries, exclusions.exclusions, cookable.cookable(PANTRY_COUNT)) { summaries, excluded, made ->
-            val shown = summaries.filter { it.fits(excluded) }.map(::itemOf)
-            val ids = shown.map { it.id }.toSet()
-            shown to made.filter { it.dish.id in ids }.map(::itemOf)
+        combine(dishes.summaries, exclusions.exclusions, insights.insights) { summaries, excluded, known ->
+            summaries.filter { it.fits(excluded) }.map { itemOf(summary = it, insight = known[it.dish.id]) }
         }
 
     // The recipes discovered the user can eat.
     private val discovered = combine(dishes.discovered, exclusions.exclusions) { summaries, excluded ->
-        summaries.filter { it.fits(excluded) }.map(::itemOf)
+        summaries.filter { it.fits(excluded) }.map { itemOf(summary = it, insight = null) }
     }
 
     // The dishes of the catalogue, those of the fridge, and the recipes discovered.
-    private val lists = combine(allowed, discovered) { (items, fromPantry), found ->
+    private val lists = combine(allowed, discovered) { items, found ->
         // The same order all day, so « Pour toi » does not change each time the tab opens.
         val ofTheDay = items.shuffled(Random(LocalDate.now(clock).toEpochDay()))
-        Lists(items = items, ofTheDay = ofTheDay, fromPantry = fromPantry, found = found)
+        Lists(items = items, ofTheDay = ofTheDay, found = found)
     }
 
     private val choices = combine(tab, query, filter, surprises, online) { shownTab, text, chip, surprise, search ->
@@ -104,9 +110,8 @@ internal class RecipesViewModel @Inject constructor(
             loading = false,
             tab = chosen.tab,
             pick = pick,
-            quick = ofTheDay.filter { it != pick && it.isQuick() }.take(QUICK_COUNT),
-            fromPantry = read.fromPantry,
-            news = found.filter { item -> item.minutes?.let { it <= NEWS_MINUTES } ?: false }.take(NEWS_COUNT),
+            shelves = shelvesOf(ofTheDay = ofTheDay, pick = pick, found = found),
+            fridgeEmpty = items.none { it.missing != null },
             query = chosen.query,
             filter = chosen.filter,
             found = matching,
@@ -123,9 +128,8 @@ internal class RecipesViewModel @Inject constructor(
             loading = true,
             tab = RecipesTab.ForYou,
             pick = null,
-            quick = emptyList(),
-            fromPantry = emptyList(),
-            news = emptyList(),
+            shelves = emptyList(),
+            fridgeEmpty = false,
             query = "",
             filter = RecipeFilter.All,
             found = emptyList(),
@@ -172,15 +176,9 @@ internal class RecipesViewModel @Inject constructor(
      *
      * @property items The dishes of the catalogue the user can eat.
      * @property ofTheDay The same dishes in the order of the day.
-     * @property fromPantry Those of « Avec ce que tu as ».
      * @property found The recipes discovered the user can eat.
      */
-    private data class Lists(
-        val items: List<RecipeItem>,
-        val ofTheDay: List<RecipeItem>,
-        val fromPantry: List<RecipeItem>,
-        val found: List<RecipeItem>,
-    )
+    private data class Lists(val items: List<RecipeItem>, val ofTheDay: List<RecipeItem>, val found: List<RecipeItem>)
 
     /** Returns whether the dish is shown: not bought, and breaking none of the [exclusions]. */
     private fun DishSummary.fits(exclusions: Collection<Exclusion>): Boolean =
@@ -231,8 +229,8 @@ private fun searchOf(result: DiscoveryResult, discovery: Boolean) = when (result
     )
 }
 
-/** Reads the [summary] of a dish and creates its [RecipeItem]. */
-private fun itemOf(summary: DishSummary) = RecipeItem(
+/** Reads the [summary] of a dish with its [insight] (`null` for none) and creates its [RecipeItem]. */
+private fun itemOf(summary: DishSummary, insight: RecipeInsight?) = RecipeItem(
     id = summary.dish.id,
     name = summary.dish.name,
     searchName = searchKey(summary.dish.name),
@@ -240,7 +238,40 @@ private fun itemOf(summary: DishSummary) = RecipeItem(
     source = summary.source,
     category = summary.dish.category,
     photoUrl = summary.dish.photoUrl,
+    area = summary.dish.area,
+    missing = insight?.missing,
+    highlight = insight?.highlight,
 )
+
+/**
+ * Returns the sections of « Pour toi » that hold recipes: those of the dishes in the order of the day [ofTheDay], the
+ * quick ones without the dish [pick] already offered above them, then « Nouveautés » with the recipes [found] on the
+ * sources.
+ */
+private fun shelvesOf(ofTheDay: List<RecipeItem>, pick: RecipeItem?, found: List<RecipeItem>): List<RecipeShelf> =
+    listOf(
+        RecipeShelf(
+            shelf = Shelf.Fridge,
+            items = ofTheDay.filter { it.fitsFridge() }.sortedBy { it.missing }.take(SHELF_COUNT),
+        ),
+        RecipeShelf(shelf = Shelf.Quick, items = ofTheDay.filter { it != pick && it.isQuick() }.take(SHELF_COUNT)),
+        RecipeShelf(shelf = Shelf.Everyday, items = ofTheDay.filter { it.isEveryday() }.take(SHELF_COUNT)),
+        RecipeShelf(shelf = Shelf.Cameroonian, items = ofTheDay.filter { it.area == CAMEROONIAN }.take(SHELF_COUNT)),
+        RecipeShelf(shelf = Shelf.Desserts, items = ofTheDay.filter { it.isSweet() }.take(SHELF_COUNT)),
+        RecipeShelf(
+            shelf = Shelf.News,
+            items = found.filter { item -> item.minutes?.let { it <= NEWS_MINUTES } ?: false }.take(SHELF_COUNT),
+        ),
+    ).filter { it.items.isNotEmpty() }
+
+/** Returns whether the fridge lacks at most one of the dish's main ingredients. */
+private fun RecipeItem.fitsFridge(): Boolean = missing?.let { it <= FRIDGE_MISSING } ?: false
+
+/** Returns whether the dish is not sweet and made in [EVERYDAY_MINUTES] or less; a dish of unknown time is not. */
+private fun RecipeItem.isEveryday(): Boolean = !isSweet() && minutes?.let { it <= EVERYDAY_MINUTES } ?: false
+
+/** Returns whether the dish is a dessert or a sweet dish, from its kind. */
+private fun RecipeItem.isSweet(): Boolean = category?.lowercase() in SweetWords
 
 /** Returns whether the dish is made in [QUICK_MINUTES] or less; a dish of unknown time is not. */
 private fun RecipeItem.isQuick(): Boolean = minutes?.let { it <= QUICK_MINUTES } ?: false
@@ -253,7 +284,10 @@ private fun RecipeItem.matches(searched: String, filter: RecipeFilter): Boolean 
     val kept = when (filter) {
         RecipeFilter.All -> true
         RecipeFilter.Quick -> isQuick()
-        RecipeFilter.Sweet -> category?.lowercase() in SweetWords
+        RecipeFilter.Sweet -> isSweet()
+        RecipeFilter.Cameroonian -> area == CAMEROONIAN
+        RecipeFilter.Fridge -> fitsFridge()
+        RecipeFilter.Everyday -> isEveryday()
     }
     return kept && searchName.contains(searched)
 }

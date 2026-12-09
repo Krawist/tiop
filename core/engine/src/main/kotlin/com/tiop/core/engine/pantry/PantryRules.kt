@@ -19,4 +19,10 @@ interface PantryRules {
         categories: Map<String, IngredientCategory>,
         count: Int,
     ): List<DishSummary>
+
+    /**
+     * Reads the [dish] and the [categories] of its ingredients, and returns how many of its main ingredients are not
+     * [present]; staples and water do not count.
+     */
+    fun missingCount(dish: DishSummary, present: Set<String>, categories: Map<String, IngredientCategory>): Int
 }

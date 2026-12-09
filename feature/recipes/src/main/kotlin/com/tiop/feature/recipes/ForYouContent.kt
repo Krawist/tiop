@@ -4,11 +4,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.tiop.core.design.component.RecipeCardWidth
+import com.tiop.core.design.component.RecipeDisplay
 import com.tiop.core.design.component.TagTone
 import com.tiop.core.design.component.TiopButtonPair
 import com.tiop.core.design.component.TiopCard
@@ -32,7 +36,6 @@ import com.tiop.core.engine.model.Mood
 
 private val PickMediaHeight = 168.dp
 private val PickMascotSize = 44.dp
-private const val GRID_COLUMNS = 2
 
 /**
  * Adds « Pour toi » to the list: the dish picked on a whim, the quick dishes, the recipes discovered, then « Avec ce
@@ -50,70 +53,79 @@ internal fun LazyListScope.forYouContent(
             PickCard(item = pick, onCook = { onCook(pick.id) }, onSurprise = actions::onSurprise)
         }
     }
-    if (state.quick.isNotEmpty()) {
-        spacedItem(key = "quick-title") {
+    state.shelves.forEach { shelf -> shelfRow(shelf = shelf, actions = actions, onOpenRecipe = onOpenRecipe) }
+    // An empty fridge makes nothing: Tiop invites the user to fill it.
+    if (state.fridgeEmpty) {
+        spacedItem(key = "pantry-title") {
             SectionTitle(
-                title = stringResource(R.string.recipes_quick_title),
-                subtitle = stringResource(R.string.recipes_quick_subtitle),
+                title = stringResource(R.string.recipes_pantry_title),
+                subtitle = stringResource(R.string.recipes_pantry_empty),
             )
         }
-        recipeGrid(key = "quick", items = state.quick, onOpenRecipe = onOpenRecipe, onCook = onCook)
-    }
-    if (state.news.isNotEmpty()) {
-        spacedItem(key = "news-title") {
-            SectionTitle(
-                title = stringResource(R.string.recipes_news_title),
-                subtitle = stringResource(R.string.recipes_news_subtitle),
-            )
-        }
-        recipeGrid(key = "news", items = state.news, onOpenRecipe = onOpenRecipe, onCook = onCook)
-    }
-    spacedItem(key = "pantry-title") {
-        SectionTitle(
-            title = stringResource(R.string.recipes_pantry_title),
-            subtitle = stringResource(R.string.recipes_pantry_subtitle),
-        )
-    }
-    if (state.fromPantry.isEmpty()) {
-        spacedItem(key = "pantry-empty") {
-            Text(
-                text = stringResource(R.string.recipes_pantry_empty),
-                style = TiopTheme.type.bodySmall,
-                color = TiopTheme.inkMuted,
-            )
-        }
-    } else {
-        recipeGrid(key = "pantry", items = state.fromPantry, onOpenRecipe = onOpenRecipe, onCook = onCook)
     }
     spacedItem(key = "pantry-open") {
         TiopTextLink(text = stringResource(R.string.recipes_pantry_open), onClick = onOpenPantry)
     }
 }
 
-/** Adds the [items] to the list as cards, two per row; [key] tells the grids of one list apart. */
-private fun LazyListScope.recipeGrid(
-    key: String,
-    items: List<RecipeItem>,
-    onOpenRecipe: (String) -> Unit,
-    onCook: (String) -> Unit,
-) {
-    items.chunked(GRID_COLUMNS).forEach { pair ->
-        spacedItem(key = "$key-${pair.first().id}") {
-            Row(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
-                pair.forEach { item ->
-                    TiopRecipeCard(
-                        recipe = recipeDisplay(item),
-                        onOpen = { onOpenRecipe(item.id) },
-                        onCook = { onCook(item.id) },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                // A lone card keeps half the width, as in a full row.
-                if (pair.size < GRID_COLUMNS) Spacer(modifier = Modifier.weight(1f))
+/**
+ * Adds a section of « Pour toi »: its title with « Tout voir », which shows its dishes in « Toutes les recettes », then
+ * its cards in a row that scrolls sideways; [onOpenRecipe] opens the card touched.
+ */
+private fun LazyListScope.shelfRow(shelf: RecipeShelf, actions: RecipesActions, onOpenRecipe: (String) -> Unit) {
+    val (title, subtitle) = shelfTexts(shelf.shelf)
+    spacedItem(key = "shelf-${shelf.shelf}-title", gap = TiopSpacing.space3) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+            Box(modifier = Modifier.weight(1f)) {
+                SectionTitle(title = stringResource(title), subtitle = stringResource(subtitle))
+            }
+            shelf.shelf.filter?.let { filter ->
+                TiopTextLink(text = stringResource(R.string.recipes_see_all), alone = false, onClick = {
+                    actions.onTabSelected(RecipesTab.All)
+                    actions.onFilterSelected(filter)
+                })
+            }
+        }
+    }
+    spacedItem(key = "shelf-${shelf.shelf}") {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
+            items(shelf.items, key = { it.id }) { item ->
+                TiopRecipeCard(
+                    recipe = RecipeDisplay(title = item.name, photoUrl = item.photoUrl, meta = cardMeta(item)),
+                    onOpen = { onOpenRecipe(item.id) },
+                    modifier = Modifier.width(RecipeCardWidth),
+                    badge = item.missing?.let { { FridgeShortBadge(item = item) } },
+                )
             }
         }
     }
 }
+
+/** Returns the time of the dish [item] for its card, such as « 20 min », or nothing when unknown. */
+@Composable
+private fun cardMeta(item: RecipeItem): String =
+    item.minutes?.let { stringResource(R.string.recipes_minutes, it) }.orEmpty()
+
+/** Returns the title and the subtitle of the section [shelf]. */
+private fun shelfTexts(shelf: Shelf): Pair<Int, Int> = when (shelf) {
+    Shelf.Fridge -> R.string.recipes_pantry_title to R.string.recipes_pantry_subtitle
+    Shelf.Quick -> R.string.recipes_quick_title to R.string.recipes_quick_subtitle
+    Shelf.Everyday -> R.string.recipes_everyday_title to R.string.recipes_everyday_subtitle
+    Shelf.Cameroonian -> R.string.recipes_cameroonian_title to R.string.recipes_cameroonian_subtitle
+    Shelf.Desserts -> R.string.recipes_desserts_title to R.string.recipes_desserts_subtitle
+    Shelf.News -> R.string.recipes_news_title to R.string.recipes_news_subtitle
+}
+
+/** The filter of « Toutes les recettes » that shows the dishes of this section; `null` for the recipes discovered. */
+private val Shelf.filter: RecipeFilter?
+    get() = when (this) {
+        Shelf.Fridge -> RecipeFilter.Fridge
+        Shelf.Quick -> RecipeFilter.Quick
+        Shelf.Everyday -> RecipeFilter.Everyday
+        Shelf.Cameroonian -> RecipeFilter.Cameroonian
+        Shelf.Desserts -> RecipeFilter.Sweet
+        Shelf.News -> null
+    }
 
 /** Draws the dish picked on a whim, with « Je cuisine » and « Surprends-moi ». */
 @Composable

@@ -156,34 +156,23 @@ internal val cardGap: Dp = ListGap
 @Composable
 private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopStyle) {
     val items = listOf(
+        "Spaghettis sautés au thon",
+        "Omelette, plantain et avocat",
+        "Ndolé",
+    ).mapIndexed { index, name ->
         RecipeItem(
-            id = "1",
-            name = "Spaghettis sautés au thon",
-            searchName = "spaghettis sautes au thon",
-            minutes = 20,
+            id = index.toString(),
+            name = name,
+            searchName = name.lowercase(),
+            minutes = null,
             source = "themealdb",
-            category = "Pasta",
-            photoUrl = null,
-        ),
-        RecipeItem(
-            id = "2",
-            name = "Omelette, amber et avocat",
-            searchName = "omelette, amber et avocat",
-            minutes = 15,
-            source = "user",
             category = null,
             photoUrl = null,
-        ),
-        RecipeItem(
-            id = "3",
-            name = "Ndolé",
-            searchName = "ndolé",
-            minutes = 90,
-            source = "wikibooks",
-            category = null,
-            photoUrl = null,
-        ),
-    )
+            area = null,
+            missing = index,
+            highlight = null,
+        )
+    }
     TiopTheme(style = style) {
         GlassScreen(background = { TiopBackdrop() }) {
             RecipesScreen(
@@ -191,9 +180,11 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     loading = false,
                     tab = RecipesTab.ForYou,
                     pick = items[2],
-                    quick = items.take(2),
-                    fromPantry = items.takeLast(2),
-                    news = items.take(1),
+                    shelves = listOf(
+                        RecipeShelf(shelf = Shelf.Fridge, items = items.takeLast(2)),
+                        RecipeShelf(shelf = Shelf.Quick, items = items.take(2)),
+                    ),
+                    fridgeEmpty = false,
                     query = "",
                     filter = RecipeFilter.All,
                     found = emptyList(),

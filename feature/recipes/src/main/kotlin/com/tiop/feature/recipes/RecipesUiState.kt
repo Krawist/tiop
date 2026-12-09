@@ -6,9 +6,8 @@ package com.tiop.feature.recipes
  * @property loading Whether the dishes are still being read.
  * @property tab The view shown.
  * @property pick The dish of « Sur un coup de tête »; `null` when there is no dish.
- * @property quick The dishes of « En moins de 20 minutes », at most four.
- * @property fromPantry The dishes of « Avec ce que tu as », at most four; empty when « Ton frigo » makes none.
- * @property news The recipes discovered on the sources that « Nouveautés » offers, at most four; empty for none.
+ * @property shelves The sections of « Pour toi » that hold recipes, in their order.
+ * @property fridgeEmpty Whether « Ton frigo » is empty, so that « Pour toi » invites the user to fill it.
  * @property query What the user searches in « Toutes les recettes », as typed.
  * @property filter The active filter chip.
  * @property found The dishes found, by name.
@@ -20,9 +19,8 @@ internal data class RecipesUiState(
     val loading: Boolean,
     val tab: RecipesTab,
     val pick: RecipeItem?,
-    val quick: List<RecipeItem>,
-    val fromPantry: List<RecipeItem>,
-    val news: List<RecipeItem>,
+    val shelves: List<RecipeShelf>,
+    val fridgeEmpty: Boolean,
     val query: String,
     val filter: RecipeFilter,
     val found: List<RecipeItem>,

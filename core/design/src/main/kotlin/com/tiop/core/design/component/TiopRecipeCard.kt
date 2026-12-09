@@ -8,70 +8,79 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.tiop.core.design.catalog.TiopStyles
-import com.tiop.core.design.theme.TiopRadius
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
+import io.github.krawist.design.glass.GlassSurface
 
-private val ThumbnailHeight = 120.dp
-private val CookButtonSize = 36.dp
-private val ThumbnailInset = 8.dp
+/** The width of a card in a row that scrolls sideways. */
+val RecipeCardWidth = 156.dp
+
+private val CardRadius = 18.dp
+private val PhotoHeight = 112.dp
+private val BadgeInset = 8.dp
+private val CardElevation = 1.dp
 
 /**
- * A dish in a grid of two columns, as [recipe] describes it: its photo with a round button that starts the cooking,
- * its name on two lines and the line under it. Touching the card opens the dish with [onOpen].
- *
- * @param tag An optional label at the top left of the photo, such as « Tout est là ».
+ * A dish in a row that scrolls sideways, as [recipe] describes it: a card with its photo, a [badge] at the bottom left
+ * of the photo such as « −1 » or « Tu as tout », its name on two lines and the line under it. Touching the card opens
+ * the dish with [onOpen]: cooking starts only from the recipe page.
  */
 @Composable
 fun TiopRecipeCard(
     recipe: RecipeDisplay,
     onOpen: () -> Unit,
-    onCook: () -> Unit,
     modifier: Modifier = Modifier,
-    tag: (@Composable () -> Unit)? = null,
+    badge: (@Composable () -> Unit)? = null,
 ) {
     val type = TiopTheme.type
-    Column(
-        modifier = modifier.clickable(role = Role.Button, onClick = onOpen),
-        verticalArrangement = Arrangement.spacedBy(TiopSpacing.space2),
-    ) {
-        Box(modifier = Modifier.fillMaxWidth().height(ThumbnailHeight)) {
-            TiopRecipeMedia(
-                photoUrl = recipe.photoUrl,
-                shape = RoundedCornerShape(TiopRadius.medium),
-                modifier = Modifier.fillMaxWidth().height(ThumbnailHeight),
-            )
-            tag?.let { Box(modifier = Modifier.align(Alignment.TopStart).padding(ThumbnailInset)) { it() } }
-            CookButton(
-                size = CookButtonSize,
-                contentDescription = recipe.cookDescription,
-                onClick = onCook,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(ThumbnailInset),
-            )
+    val elevation = if (TiopTheme.style == TiopStyle.Classic) CardElevation else 0.dp
+    GlassSurface(shape = RoundedCornerShape(CardRadius), modifier = modifier, blur = false, elevation = elevation) {
+        Column(modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
+            Box(modifier = Modifier.fillMaxWidth().height(PhotoHeight)) {
+                TiopRecipeMedia(
+                    photoUrl = recipe.photoUrl,
+                    shape = RectangleShape,
+                    modifier = Modifier.fillMaxWidth().height(PhotoHeight),
+                )
+                badge?.let { Box(modifier = Modifier.align(Alignment.BottomStart).padding(BadgeInset)) { it() } }
+            }
+            Column(
+                modifier = Modifier.padding(
+                    start = TiopSpacing.space2 + TiopSpacing.space1 / 2,
+                    end = TiopSpacing.space2 + TiopSpacing.space1 / 2,
+                    top = TiopSpacing.space2,
+                    bottom = TiopSpacing.space2 + TiopSpacing.space1 / 2,
+                ),
+                verticalArrangement = Arrangement.spacedBy(TiopSpacing.space1 / 2),
+            ) {
+                // Two fixed lines, so the cards of a row stay aligned whatever the length of their titles.
+                Text(
+                    text = recipe.title,
+                    style = type.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = TiopTheme.palette.ink,
+                    minLines = 2,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(text = recipe.meta, style = type.caption, color = TiopTheme.inkMuted, maxLines = 1)
+            }
         }
-        // Two fixed lines, so the cards of a row stay aligned whatever the length of their titles.
-        Text(
-            text = recipe.title,
-            style = type.bodySmall.copy(fontWeight = type.label.fontWeight),
-            color = TiopTheme.palette.ink,
-            minLines = 2,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(text = recipe.meta, style = type.caption, color = TiopTheme.inkMuted, maxLines = 1)
     }
 }
 
@@ -85,27 +94,16 @@ private fun TiopRecipeCardPreview(@PreviewParameter(TiopStyles::class) style: Ti
                 horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
             ) {
                 TiopRecipeCard(
-                    recipe = RecipeDisplay(
-                        title = "Spaghettis sautés au thon",
-                        photoUrl = null,
-                        meta = "20 min · TheMealDB",
-                        cookDescription = "Cuisiner",
-                    ),
+                    recipe = RecipeDisplay(title = "Spaghettis sautés au thon", photoUrl = null, meta = "20 min"),
                     onOpen = {},
-                    onCook = {},
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(RecipeCardWidth),
+                    badge = { TiopTag(text = "Tu as tout", tone = TagTone.Green) },
                 )
                 TiopRecipeCard(
-                    recipe = RecipeDisplay(
-                        title = "Purée et sardines",
-                        photoUrl = null,
-                        meta = "25 min · 5 sur 5",
-                        cookDescription = "Cuisiner",
-                    ),
+                    recipe = RecipeDisplay(title = "Ndolé", photoUrl = null, meta = "90 min"),
                     onOpen = {},
-                    onCook = {},
-                    modifier = Modifier.weight(1f),
-                    tag = { TiopTag(text = "Tout est là", tone = TagTone.Green) },
+                    modifier = Modifier.width(RecipeCardWidth),
+                    badge = { TiopTag(text = "−2", tone = TagTone.Amber) },
                 )
             }
         }

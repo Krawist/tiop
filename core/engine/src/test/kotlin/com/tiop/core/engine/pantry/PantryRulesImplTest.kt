@@ -80,6 +80,37 @@ internal class PantryRulesImplTest {
         }
     }
 
+    @Nested
+    inner class MissingCount {
+        @Test
+        fun `should count the main ingredients the fridge lacks`() {
+            // given
+            val dish = dish(id = "my-dish-id", "rice", "tuna", "tomato")
+
+            // when
+            val missing = rules.missingCount(dish = dish, present = setOf("rice"), categories = emptyMap())
+
+            // then
+            missing shouldBe 2
+        }
+
+        @Test
+        fun `should not count the oil every kitchen has`() {
+            // given
+            val dish = dish(id = "my-dish-id", "rice", "oil")
+
+            // when
+            val missing = rules.missingCount(
+                dish = dish,
+                present = setOf("rice"),
+                categories = mapOf("oil" to IngredientCategory.Fat),
+            )
+
+            // then
+            missing shouldBe 0
+        }
+    }
+
     /** Returns the dish [id] of one line of 100 g per ingredient of [ingredientIds]. */
     private fun dish(id: String, vararg ingredientIds: String) = DishSummary(
         dish = Dish(
