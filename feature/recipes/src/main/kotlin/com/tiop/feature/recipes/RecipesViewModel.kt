@@ -77,31 +77,39 @@ internal class RecipesViewModel @Inject constructor(
     }
 
     // The dishes of the catalogue, those of the fridge, and the recipes discovered.
-    private val lists = combine(allowed, discovered) { (items, fromPantry), found -> Triple(items, fromPantry, found) }
+    private val lists = combine(allowed, discovered) { (items, fromPantry), found ->
+        // The same order all day, so « Pour toi » does not change each time the tab opens.
+        val ofTheDay = items.shuffled(Random(LocalDate.now(clock).toEpochDay()))
+        Lists(items = items, ofTheDay = ofTheDay, fromPantry = fromPantry, found = found)
+    }
 
     private val choices = combine(tab, query, filter, surprises, online) { shownTab, text, chip, surprise, search ->
         Choices(tab = shownTab, query = text, filter = chip, surprise = surprise, online = search)
     }
 
-    val uiState: StateFlow<RecipesUiState> = combine(lists, choices) { (items, fromPantry, found), chosen ->
-        // The same order all day, so « Pour toi » does not change each time the tab opens.
-        val ofTheDay = items.shuffled(Random(LocalDate.now(clock).toEpochDay()))
+    val uiState: StateFlow<RecipesUiState> = combine(lists, choices) { read, chosen ->
+        val items = read.items
+        val ofTheDay = read.ofTheDay
+        val found = read.found
         val pick = ofTheDay.takeIf { it.isNotEmpty() }?.let { it[chosen.surprise % it.size] }
         val search = chosen.online
         // A recipe of the sources may already be in the catalogue: it is shown from there.
         val reachable = (found + items).associateBy { it.id }
-        val sections = sectionsOf(items.filter { it.matches(query = chosen.query, filter = chosen.filter) })
-        val shown = sections.flatMap { section -> section.items.map { it.id } }.toSet()
+        val searched = searchKey(chosen.query.trim())
+        val matching = items.filter {
+            it.matches(searched = searched, filter = chosen.filter)
+        }.sortedBy { it.searchName }
+        val shown = matching.map { it.id }.toSet()
         RecipesUiState(
             loading = false,
             tab = chosen.tab,
             pick = pick,
             quick = ofTheDay.filter { it != pick && it.isQuick() }.take(QUICK_COUNT),
-            fromPantry = fromPantry,
+            fromPantry = read.fromPantry,
             news = found.filter { item -> item.minutes?.let { it <= NEWS_MINUTES } ?: false }.take(NEWS_COUNT),
             query = chosen.query,
             filter = chosen.filter,
-            sections = sections,
+            found = matching,
             online = search?.status,
             onlineItems = search?.takeUnless { it.discovery }?.dishIds.orEmpty()
                 .filterNot { it in shown }
@@ -120,7 +128,7 @@ internal class RecipesViewModel @Inject constructor(
             news = emptyList(),
             query = "",
             filter = RecipeFilter.All,
-            sections = emptyList(),
+            found = emptyList(),
             online = null,
             onlineItems = emptyList(),
             opened = null,
@@ -159,6 +167,21 @@ internal class RecipesViewModel @Inject constructor(
         online.value = null
     }
 
+    /**
+     * The lists « Recettes » draws from, read once and kept while the user types.
+     *
+     * @property items The dishes of the catalogue the user can eat.
+     * @property ofTheDay The same dishes in the order of the day.
+     * @property fromPantry Those of « Avec ce que tu as ».
+     * @property found The recipes discovered the user can eat.
+     */
+    private data class Lists(
+        val items: List<RecipeItem>,
+        val ofTheDay: List<RecipeItem>,
+        val fromPantry: List<RecipeItem>,
+        val found: List<RecipeItem>,
+    )
+
     /** Returns whether the dish is shown: not bought, and breaking none of the [exclusions]. */
     private fun DishSummary.fits(exclusions: Collection<Exclusion>): Boolean =
         !dish.bought && rules.brokenBy(ingredients = ingredients, exclusions = exclusions).isEmpty()
@@ -177,7 +200,7 @@ internal class RecipesViewModel @Inject constructor(
     /** Returns whether the [DiscoveryResult] gives a recipe the user can eat, or says the sources are unreachable. */
     private suspend fun DiscoveryResult.isAllowed(): Boolean = when (this) {
         DiscoveryResult.Offline -> true
-        is DiscoveryResult.Found -> lists.first().let { (items, _, found) -> (items + found).any { it.id in dishIds } }
+        is DiscoveryResult.Found -> lists.first().let { read -> (read.items + read.found).any { it.id in dishIds } }
     }
 }
 
@@ -212,6 +235,7 @@ private fun searchOf(result: DiscoveryResult, discovery: Boolean) = when (result
 private fun itemOf(summary: DishSummary) = RecipeItem(
     id = summary.dish.id,
     name = summary.dish.name,
+    searchName = searchKey(summary.dish.name),
     minutes = summary.dish.prepMinutes,
     source = summary.source,
     category = summary.dish.category,
@@ -221,18 +245,15 @@ private fun itemOf(summary: DishSummary) = RecipeItem(
 /** Returns whether the dish is made in [QUICK_MINUTES] or less; a dish of unknown time is not. */
 private fun RecipeItem.isQuick(): Boolean = minutes?.let { it <= QUICK_MINUTES } ?: false
 
-/** Returns whether the dish is shown for the search [query] and the [filter]: its name holds the words searched. */
-private fun RecipeItem.matches(query: String, filter: RecipeFilter): Boolean {
+/**
+ * Returns whether the dish is shown for the [searched] text, without case nor accents, and the [filter]: its name holds
+ * the words searched.
+ */
+private fun RecipeItem.matches(searched: String, filter: RecipeFilter): Boolean {
     val kept = when (filter) {
         RecipeFilter.All -> true
         RecipeFilter.Quick -> isQuick()
         RecipeFilter.Sweet -> category?.lowercase() in SweetWords
     }
-    return kept && searchKey(name).contains(searchKey(query.trim()))
+    return kept && searchName.contains(searched)
 }
-
-/** Returns the [items] by kind, the largest kind first and the dishes of no known kind last. */
-private fun sectionsOf(items: Collection<RecipeItem>): List<RecipeSection> = items
-    .groupBy { it.category }
-    .map { (category, dishes) -> RecipeSection(category = category, items = dishes) }
-    .sortedWith(compareBy<RecipeSection> { it.category == null }.thenByDescending { it.items.size })

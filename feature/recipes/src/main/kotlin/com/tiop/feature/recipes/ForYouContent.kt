@@ -46,12 +46,12 @@ internal fun LazyListScope.forYouContent(
     onOpenPantry: () -> Unit,
 ) {
     state.pick?.let { pick ->
-        item(key = "pick") {
+        spacedItem(key = "pick") {
             PickCard(item = pick, onCook = { onCook(pick.id) }, onSurprise = actions::onSurprise)
         }
     }
     if (state.quick.isNotEmpty()) {
-        item(key = "quick-title") {
+        spacedItem(key = "quick-title") {
             SectionTitle(
                 title = stringResource(R.string.recipes_quick_title),
                 subtitle = stringResource(R.string.recipes_quick_subtitle),
@@ -60,7 +60,7 @@ internal fun LazyListScope.forYouContent(
         recipeGrid(key = "quick", items = state.quick, onOpenRecipe = onOpenRecipe, onCook = onCook)
     }
     if (state.news.isNotEmpty()) {
-        item(key = "news-title") {
+        spacedItem(key = "news-title") {
             SectionTitle(
                 title = stringResource(R.string.recipes_news_title),
                 subtitle = stringResource(R.string.recipes_news_subtitle),
@@ -68,14 +68,14 @@ internal fun LazyListScope.forYouContent(
         }
         recipeGrid(key = "news", items = state.news, onOpenRecipe = onOpenRecipe, onCook = onCook)
     }
-    item(key = "pantry-title") {
+    spacedItem(key = "pantry-title") {
         SectionTitle(
             title = stringResource(R.string.recipes_pantry_title),
             subtitle = stringResource(R.string.recipes_pantry_subtitle),
         )
     }
     if (state.fromPantry.isEmpty()) {
-        item(key = "pantry-empty") {
+        spacedItem(key = "pantry-empty") {
             Text(
                 text = stringResource(R.string.recipes_pantry_empty),
                 style = TiopTheme.type.bodySmall,
@@ -85,7 +85,7 @@ internal fun LazyListScope.forYouContent(
     } else {
         recipeGrid(key = "pantry", items = state.fromPantry, onOpenRecipe = onOpenRecipe, onCook = onCook)
     }
-    item(key = "pantry-open") {
+    spacedItem(key = "pantry-open") {
         TiopTextLink(text = stringResource(R.string.recipes_pantry_open), onClick = onOpenPantry)
     }
 }
@@ -98,7 +98,7 @@ private fun LazyListScope.recipeGrid(
     onCook: (String) -> Unit,
 ) {
     items.chunked(GRID_COLUMNS).forEach { pair ->
-        item(key = "$key-${pair.first().id}") {
+        spacedItem(key = "$key-${pair.first().id}") {
             Row(horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3)) {
                 pair.forEach { item ->
                     TiopRecipeCard(

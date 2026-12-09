@@ -1,11 +1,13 @@
 package com.tiop.feature.recipes
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,6 +21,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.Dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.catalog.TiopStyles
@@ -99,9 +102,8 @@ internal fun RecipesScreen(
                 top = TiopSpacing.space6,
                 bottom = TiopSpacing.bottomBarClearance,
             ),
-            verticalArrangement = Arrangement.spacedBy(TiopSpacing.space5),
         ) {
-            item(key = "title") {
+            spacedItem(key = "title") {
                 Text(
                     text = stringResource(R.string.recipes_title),
                     style = TiopTheme.type.title,
@@ -109,7 +111,7 @@ internal fun RecipesScreen(
                     modifier = Modifier.semantics { heading() },
                 )
             }
-            item(key = "tabs") {
+            spacedItem(key = "tabs") {
                 TiopTabSwitch(
                     options = listOf(
                         stringResource(R.string.recipes_tab_for_you),
@@ -139,6 +141,17 @@ internal fun RecipesScreen(
     }
 }
 
+// The space between two elements of the list. Each element adds it below itself, so that the rows of one card can
+// follow each other without it.
+private val ListGap = TiopSpacing.space5
+
+/** Adds one element of the list with [key], followed by [gap]. */
+internal fun LazyListScope.spacedItem(key: String, gap: Dp = ListGap, content: @Composable LazyItemScope.() -> Unit) =
+    item(key = key) { Box(modifier = Modifier.padding(bottom = gap)) { content() } }
+
+/** Returns the space that follows the last row of a card in the list. */
+internal val cardGap: Dp = ListGap
+
 @Preview(heightDp = 1200)
 @Composable
 private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopStyle) {
@@ -146,6 +159,7 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
         RecipeItem(
             id = "1",
             name = "Spaghettis sautés au thon",
+            searchName = "spaghettis sautes au thon",
             minutes = 20,
             source = "themealdb",
             category = "Pasta",
@@ -154,12 +168,21 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
         RecipeItem(
             id = "2",
             name = "Omelette, plantain et avocat",
+            searchName = "omelette, plantain et avocat",
             minutes = 15,
             source = "user",
             category = null,
             photoUrl = null,
         ),
-        RecipeItem(id = "3", name = "Ndolé", minutes = 90, source = "wikibooks", category = null, photoUrl = null),
+        RecipeItem(
+            id = "3",
+            name = "Ndolé",
+            searchName = "ndolé",
+            minutes = 90,
+            source = "wikibooks",
+            category = null,
+            photoUrl = null,
+        ),
     )
     TiopTheme(style = style) {
         GlassScreen(background = { TiopBackdrop() }) {
@@ -173,7 +196,7 @@ private fun RecipesScreenPreview(@PreviewParameter(TiopStyles::class) style: Tio
                     news = items.take(1),
                     query = "",
                     filter = RecipeFilter.All,
-                    sections = emptyList(),
+                    found = emptyList(),
                     online = null,
                     onlineItems = emptyList(),
                     opened = null,

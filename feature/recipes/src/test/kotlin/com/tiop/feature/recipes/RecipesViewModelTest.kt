@@ -74,7 +74,7 @@ internal class RecipesViewModelTest {
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.sections.flatMap { it.items }.map { it.id } shouldContainExactly
+            viewModel.uiState.value.found.map { it.id } shouldContainExactly
                 listOf("my-dish-id-1")
         }
 
@@ -96,19 +96,19 @@ internal class RecipesViewModelTest {
         }
 
         @Test
-        fun `should group the dishes by kind, the largest first and the unknown kind last`() = runTest(dispatcher) {
+        fun `should list the dishes by name, without case nor accents`() = runTest(dispatcher) {
             // given
-            dishes.saveRecipe(recipe(id = "my-dish-id-1", name = "Gâteau", category = "Dessert"))
-            dishes.saveRecipe(recipe(id = "my-dish-id-2", name = "Ndolé", category = null))
-            dishes.saveRecipe(recipe(id = "my-dish-id-3", name = "Poulet DG", category = "Chicken"))
-            dishes.saveRecipe(recipe(id = "my-dish-id-4", name = "Yassa", category = "Chicken"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-1", name = "Yassa"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-2", name = "Ériss"))
+            dishes.saveRecipe(recipe(id = "my-dish-id-3", name = "achu"))
             backgroundScope.launch { viewModel.uiState.collect() }
 
             // when
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.sections.map { it.category } shouldContainExactly listOf("Chicken", "Dessert", null)
+            viewModel.uiState.value.found.map { it.id } shouldContainExactly
+                listOf("my-dish-id-3", "my-dish-id-2", "my-dish-id-1")
         }
 
         @Test
@@ -144,7 +144,7 @@ internal class RecipesViewModelTest {
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.sections.flatMap { it.items }.map { it.id } shouldContainExactly
+            viewModel.uiState.value.found.map { it.id } shouldContainExactly
                 listOf("my-dish-id-1")
         }
     }
@@ -164,7 +164,7 @@ internal class RecipesViewModelTest {
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.sections.flatMap { it.items }.map { it.id } shouldContainExactly
+            viewModel.uiState.value.found.map { it.id } shouldContainExactly
                 listOf("my-dish-id-1")
         }
 
@@ -180,7 +180,7 @@ internal class RecipesViewModelTest {
             advanceUntilIdle()
 
             // then
-            viewModel.uiState.value.sections.flatMap { it.items }.map { it.id } shouldContainExactly
+            viewModel.uiState.value.found.map { it.id } shouldContainExactly
                 listOf("my-dish-id-1")
         }
     }
