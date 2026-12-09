@@ -675,4 +675,5 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   without one; catalogue version 7, every recipe translated. `RecipeTranslator` (`ClaudeRecipeTranslator`,
   `TranslationAnswer`) translates what the phone discovers, imports or adapts, in `RecipeDiscoveryImpl.keepAside`, when
   a Claude key is set. The line parser reads « une pincée » and « environ 2 tasses ». Checked on the emulator in French
-  (Aujourd'hui and a recipe page); not yet on the S23, which was in use.
+  (Aujourd'hui and a recipe page) and on the S23: the migration from 15, the dishes in French, « peanut » finding
+  the Maffé and the Ndolé.
