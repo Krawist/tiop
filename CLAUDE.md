@@ -679,8 +679,9 @@ Since TIO-65 (decided on 2026-12-09), the Classic style draws a quiet green dood
   a Claude key is set. The line parser reads « une pincée » and « environ 2 tasses ». Checked on the emulator in French
   (Aujourd'hui and a recipe page) and on the S23: the migration from 15, the dishes in French, « peanut » finding
   the Maffé and the Ndolé.
-- [x] **TIO-65** — a soft background for the Classic style: `TiopDoodleBackdrop(quiet = true)` (a pale green fading
-  by the middle of the screen, the foods at 22 % of their alpha, no circles, glow nor confetti), drawn behind the whole
+- [x] **TIO-65** — a soft background for the Classic style: `TiopDoodleBackdrop(quiet = true)` (the soft green fading
+  to white by three quarters of the screen, the circles and the foods at 55 % of their strength, no glow nor
+  confetti; the first, fainter try went unnoticed), drawn behind the whole
   app by `TiopBackdrop(doodles = true)` in `TiopApp`; component previews keep the white. The Classic cards' shadow is
   the `shadow` colour at 35 % (`CLASSIC_SHADOW_ALPHA` in `glassColors`). Checked on the S23 in Classique, then the
   phone was set back to Verre.

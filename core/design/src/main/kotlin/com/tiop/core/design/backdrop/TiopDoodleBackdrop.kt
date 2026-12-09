@@ -42,16 +42,17 @@ private const val DOT_RADIUS = 0.8f
 private const val CONFETTI_DOT_ALPHA = 0.7f
 private const val CONFETTI_STRIP_ALPHA = 0.75f
 
-// Quiet, behind every screen: a paler colour that is gone by the middle of the screen, and lines four times fainter.
-private const val QUIET_TINT_ALPHA = 0.6f
-private const val QUIET_WHITE_FROM = 0.45f
-private const val QUIET_DOODLE_ALPHA = 0.22f
+// Quiet, behind every screen: the soft colour down to three quarters of the screen, the circles and the lines half as
+// strong as on « Bienvenue ».
+private const val QUIET_WHITE_FROM = 0.75f
+private const val QUIET_ALPHA = 0.55f
 
 /**
  * The backdrop of the screens that would be too white, such as « Bienvenue »: the soft colour of [tone] at the top
  * fading to white, two large pale circles, a white glow behind the mascot, foods drawn in a line in the colour of
- * [tone], and [confetti] around the mascot. [quiet] keeps only a paler colour and faint foods, to sit behind every
- * screen. It is drawn on a frame of 390 × 844 and stretched to the screen.
+ * [tone], and [confetti] around the mascot. [quiet] keeps the colour, the circles and the foods, these half as strong,
+ * without the glow nor the confetti, to sit behind every screen. It is drawn on a frame of 390 × 844 and stretched
+ * to the screen.
  */
 @Composable
 fun TiopDoodleBackdrop(
@@ -71,7 +72,7 @@ fun TiopDoodleBackdrop(
     Canvas(modifier = modifier.fillMaxSize()) {
         if (quiet) {
             drawRect(
-                brush = Brush.verticalGradient(0f to soft.copy(alpha = QUIET_TINT_ALPHA), QUIET_WHITE_FROM to white),
+                brush = Brush.verticalGradient(0f to soft, QUIET_WHITE_FROM to white),
             )
         } else {
             drawRect(brush = Brush.verticalGradient(0f to soft, TINT_END to soft, WHITE_FROM to white))
@@ -81,8 +82,12 @@ fun TiopDoodleBackdrop(
             scaleY = size.height / DoodleLayout.HEIGHT,
             pivot = Offset.Zero,
         ) {
-            if (!quiet) drawFullDecor(strong = strong, soft = soft)
-            val doodleAlpha = if (quiet) QUIET_DOODLE_ALPHA else 1f
+            val doodleAlpha = if (quiet) QUIET_ALPHA else 1f
+            if (quiet) {
+                drawCircles(strong = strong.copy(alpha = QUIET_ALPHA), soft = soft)
+            } else {
+                drawFullDecor(strong = strong, soft = soft)
+            }
             DoodleLayout.doodles.forEachIndexed { index, doodle ->
                 drawDoodle(doodle = doodle, path = paths[index], color = strong.copy(alpha = doodleAlpha))
             }
@@ -107,11 +112,22 @@ private fun DrawScope.drawFullDecor(strong: Color, soft: Color) {
     )
 }
 
-/** Draws the two large circles of the [strong] colour at the top, and two of the [soft] one at the bottom. */
+/**
+ * Draws the two large circles of the [strong] colour, as transparent as it is, at the top, and two of the [soft] one
+ * at the bottom.
+ */
 @Suppress("MagicNumber")
 private fun DrawScope.drawCircles(strong: Color, soft: Color) {
-    drawCircle(color = strong.copy(alpha = BIG_CIRCLE_ALPHA), radius = 115f, center = Offset(45f, 55f))
-    drawCircle(color = strong.copy(alpha = SIDE_CIRCLE_ALPHA), radius = 100f, center = Offset(370f, 250f))
+    drawCircle(
+        color = strong.copy(alpha = strong.alpha * BIG_CIRCLE_ALPHA),
+        radius = 115f,
+        center = Offset(45f, 55f),
+    )
+    drawCircle(
+        color = strong.copy(alpha = strong.alpha * SIDE_CIRCLE_ALPHA),
+        radius = 100f,
+        center = Offset(370f, 250f),
+    )
     drawCircle(color = soft, radius = 90f, center = Offset(40f, 824f))
     drawCircle(color = soft, radius = 55f, center = Offset(375f, 699f))
 }
