@@ -36,6 +36,7 @@ internal class RecipeRulesImpl @Inject constructor(
             minutes = recipe.dish.prepMinutes,
             keepsDays = recipe.dish.keepsDays,
             photoUrl = recipe.dish.photoUrl,
+            photoCredit = recipe.dish.photoCredit,
             videoUrl = recipe.dish.videoUrl,
             kept = emptyList(),
             people = household.people,

@@ -15,11 +15,15 @@ internal fun reportMarkdown(report: BuildReport): String = buildString {
     appendLine("# Catalogue build report")
     appendLine()
     appendLine(
-        "- Recipes: ${report.total} after merges (${report.recipesBySource.entries.joinToString {
+        "- Recipes: ${report.total} in the catalogue (crawled: ${report.recipesBySource.entries.joinToString {
             "${it.key} ${it.value}"
         }}).",
     )
     appendLine("- Left out, of an area not kept or dropped: ${report.leftOut}.")
+    appendLine("- Photos found on Wikimedia Commons: ${report.photosFound}.")
+    appendLine(
+        "- Left out without a photo: ${report.withoutPhoto.size}, listed in `tools/catalogue/no-photo-recipes.json`.",
+    )
     appendLine("- Complete nutrition: $complete of ${report.total} (${percent(complete, report.total)} %).")
     appendLine("- Servings assumed: ${report.servingsAssumed.size}.")
     appendLine("- Skipped pages: ${report.skippedPages.size}.")
@@ -29,6 +33,15 @@ internal fun reportMarkdown(report: BuildReport): String = buildString {
     report.cameroonian.entries.sortedBy { it.value }.forEach { (id, name) ->
         appendLine("- $name${if (id in report.completeIds) "" else " (nutrition incomplete)"}")
     }
+    appendLine()
+    appendLine("## Left out without a photo (${report.withoutPhoto.size})")
+    appendLine()
+    appendLine(
+        "Add other names of a dish, such as its English name, to `tools/catalogue/photo-names.json`, and the page " +
+            "of a photo that shows something else to `tools/catalogue/refused-photos.json`.",
+    )
+    appendLine()
+    report.withoutPhoto.sortedBy { it.name }.forEach { appendLine("- ${it.name} (${it.source}, `${it.id}`)") }
     appendLine()
     appendLine("## Merges (${report.merges.size})")
     appendLine()

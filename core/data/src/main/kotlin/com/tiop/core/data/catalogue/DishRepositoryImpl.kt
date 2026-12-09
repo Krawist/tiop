@@ -11,6 +11,7 @@ import com.tiop.core.engine.model.DishIngredient
 import com.tiop.core.engine.model.DishStep
 import com.tiop.core.engine.model.DishSummary
 import com.tiop.core.engine.model.DishTags
+import com.tiop.core.engine.model.PhotoCredit
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.model.RecipeOrigin
 import javax.inject.Inject
@@ -146,6 +147,11 @@ private fun DishEntity.toDish() = Dish(
     videoUrl = videoUrl,
     userEdited = userEdited,
     userRemoved = userRemoved,
+    photoCredit = if (photoAuthor != null && photoLicence != null && photoPage != null) {
+        PhotoCredit(author = photoAuthor, licence = photoLicence, url = photoPage)
+    } else {
+        null
+    },
 )
 
 /** Reads this dish and creates the row that stores it in the local user's catalogue. */
@@ -164,4 +170,7 @@ private fun Dish.toEntity() = DishEntity(
     videoUrl = videoUrl,
     userEdited = userEdited,
     userRemoved = userRemoved,
+    photoAuthor = photoCredit?.author,
+    photoLicence = photoCredit?.licence,
+    photoPage = photoCredit?.url,
 )

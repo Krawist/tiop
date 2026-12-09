@@ -18,6 +18,8 @@ import kotlinx.serialization.Serializable
  * @property videoUrl Video of the recipe; `null` for none.
  * @property userEdited Whether the user changed it: a catalogue update then never overwrites it.
  * @property userRemoved Whether the user removed it: it is hidden, and a catalogue update never brings it back.
+ * @property photoCredit Who took the [photoUrl] and its licence, when it does not come from the recipe's source;
+ *   `null` otherwise.
  */
 @Serializable
 data class Dish(
@@ -34,4 +36,5 @@ data class Dish(
     val videoUrl: String?,
     val userEdited: Boolean,
     val userRemoved: Boolean,
+    val photoCredit: PhotoCredit? = null,
 )

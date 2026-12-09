@@ -21,6 +21,9 @@ import androidx.room.PrimaryKey
  * @property videoUrl Video of the recipe; `null` for none.
  * @property userEdited Whether the user changed it.
  * @property userRemoved Whether the user removed it.
+ * @property photoAuthor Who took the photo, when it does not come from the recipe's source; `null` otherwise.
+ * @property photoLicence The licence of that photo, such as « CC BY-SA 4.0 »; `null` with no [photoAuthor].
+ * @property photoPage The page of that photo, with its full credit; `null` with no [photoAuthor].
  */
 @Entity(tableName = "dishes", indices = [Index("userId")])
 internal data class DishEntity(
@@ -38,4 +41,7 @@ internal data class DishEntity(
     val videoUrl: String?,
     val userEdited: Boolean,
     val userRemoved: Boolean,
+    val photoAuthor: String?,
+    val photoLicence: String?,
+    val photoPage: String?,
 )

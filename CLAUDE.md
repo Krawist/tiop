@@ -653,3 +653,14 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   vegetables. `TiopCoachTip` shows a tip once (`CoachTip`, `CoachTipRepository` in the preferences): « Adapter avec
   l'IA » on the first recipe page, the « + » on Aujourd'hui. Tiop sleeps on Aujourd'hui from 22:00 to 6:00, and about
   forty sentences now speak as Tiop, to « tu ». Checked on the S23: both tips and Aujourd'hui.
+- [x] **TIO-63** — every recipe has a photo: the catalogue tool searches Wikimedia Commons for the recipes without one
+  (`CommonsPhotoFinder` in `:core:sources`, `commons/`: JPEG, PNG or WebP, CC0, public domain, CC BY or CC BY-SA,
+  800 px wide), by the name without what is in parentheses, the names of `tools/catalogue/photo-names.json` (English
+  names of the Tiop recipes), then the name without its area when two words are left. A photo is taken when its title
+  or description holds the name's words one after the other (`showsDish`, with `searchKey`); a name of one word also
+  needs a word of food. `tools/catalogue/refused-photos.json` lists the pages seen to show something else. The answers
+  are cached in `tools/catalogue/build/commons/`. `PhotoCredit` (author, licence, page) in `Dish.photoCredit`; Room
+  version 15 (`photoAuthor`, `photoLicence`, `photoPage` on `dishes`). The recipe page shows « Photo : author ·
+  licence ». A recipe still without a photo is left out and kept in `tools/catalogue/no-photo-recipes.json` (never
+  delete it; a recipe leaves it once it has a photo). Catalogue version 6: 209 recipes, 116 photos from Commons, 178
+  left out (Sanga and Corn chaff among them). Not checked on the phone.

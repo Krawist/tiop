@@ -38,7 +38,10 @@ import com.tiop.feature.recipes.R
 import com.tiop.feature.recipes.adapt.AdaptWishes
 import com.tiop.feature.recipes.sourceName
 
-/** Draws the video and the photo of the dish to swipe, with how to see them and where the photo comes from. */
+/**
+ * Draws the video and the photo of the dish to swipe, how to see them, and who took the photo with its licence, or the
+ * source it comes from.
+ */
 @Composable
 internal fun RecipeMedia(detail: RecipeDetail) {
     val uriHandler = LocalUriHandler.current
@@ -53,10 +56,15 @@ internal fun RecipeMedia(detail: RecipeDetail) {
             onPlayVideo = { video?.let(uriHandler::openUri) },
         )
         val hint = stringResource(R.string.recipe_swipe_hint).takeIf { video != null && detail.photoUrl != null }
-        val credit = detail.origin?.takeIf { detail.photoUrl != null }?.let {
-            stringResource(R.string.recipe_photo_credit, sourceName(it.source))
+        val credit = detail.photoCredit
+        val source = detail.origin?.source
+        val creditText = when {
+            detail.photoUrl == null -> null
+            credit != null -> stringResource(R.string.recipe_photo_credit_by, credit.author, credit.licence)
+            source != null -> stringResource(R.string.recipe_photo_credit, sourceName(source))
+            else -> null
         }
-        listOfNotNull(hint, credit).takeIf { it.isNotEmpty() }?.let { parts ->
+        listOfNotNull(hint, creditText).takeIf { it.isNotEmpty() }?.let { parts ->
             Text(text = parts.joinToString(" · "), style = TiopTheme.type.caption, color = TiopTheme.inkMuted)
         }
     }

@@ -1,6 +1,7 @@
 package com.tiop.feature.recipes.detail
 
 import com.tiop.core.engine.model.DishStep
+import com.tiop.core.engine.model.PhotoCredit
 import com.tiop.core.engine.model.RecipeOrigin
 import com.tiop.core.engine.normalize.ScaledLine
 import com.tiop.core.engine.nutrition.PortionNutrition
@@ -12,6 +13,8 @@ import com.tiop.core.engine.nutrition.PortionNutrition
  * @property minutes Its total time in minutes; `null` when unknown.
  * @property keepsDays How many days a leftover stays good.
  * @property photoUrl Its photo; `null` for none.
+ * @property photoCredit Who took the photo and its licence, when it does not come from the recipe's source; `null`
+ *   otherwise.
  * @property videoUrl Its video; `null` for none.
  * @property kept The groups of foods the user keeps out of their dishes, which this one respects, such as « Piment ».
  * @property people How many people the quantities are for.
@@ -28,6 +31,7 @@ internal data class RecipeDetail(
     val minutes: Int?,
     val keepsDays: Int,
     val photoUrl: String?,
+    val photoCredit: PhotoCredit?,
     val videoUrl: String?,
     val kept: List<String>,
     val people: Int,

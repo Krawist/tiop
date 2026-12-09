@@ -7,6 +7,7 @@ import com.tiop.core.engine.normalize.NormalizedRecipe
 import com.tiop.core.engine.normalize.RecipeNormalizer
 import com.tiop.core.engine.source.RecipeSource
 import com.tiop.core.sources.catalogue.Catalogue
+import com.tiop.core.sources.commons.PhotoFinder
 import kotlinx.coroutines.flow.toList
 
 // A match through part of a name, such as « onion » for « onion powder », is shown for review.
@@ -18,6 +19,7 @@ private const val CAMEROONIAN = "Cameroonian"
 internal class CatalogueBuilderImpl(
     private val normalizer: RecipeNormalizer,
     private val merger: RecipeMerger,
+    private val photos: PhotoFinder,
     private val log: (String) -> Unit,
 ) : CatalogueBuilder {
     override suspend fun build(
@@ -41,8 +43,12 @@ internal class CatalogueBuilderImpl(
         val all = normalized.values.flatten()
         val kept = all.filter { it.recipe.dish.area in inputs.areas && it.recipe.dish.id !in inputs.dropped }
         val merged = merger.merge(recipes = kept.map { it.recipe }, refused = inputs.refused)
+        log("Searching the photos of ${merged.recipes.count { it.dish.photoUrl == null }} recipes…")
+        val pictured = merged.recipes.map { withPhoto(recipe = it, inputs = inputs) }
+        // A recipe without a photo spoils the lists: it waits in `no-photo-recipes.json` until one is found.
+        val (shown, hidden) = pictured.partition { it.dish.photoUrl != null }
         return BuildResult(
-            catalogue = Catalogue(version = version, recipes = merged.recipes),
+            catalogue = Catalogue(version = version, recipes = shown),
             report = BuildReport(
                 recipesBySource = normalized.mapValues { it.value.size },
                 skippedPages = skippedPages(),
@@ -52,14 +58,36 @@ internal class CatalogueBuilderImpl(
                     .filter { it.method != MatchMethod.None && it.confidence < SURE_CONFIDENCE },
                 servingsAssumed = kept.filter(NormalizedRecipe::servingsAssumed).map { it.recipe.dish.id },
                 merges = merged.merges,
-                completeIds = merged.recipes.filter(::isComplete).map { it.dish.id }.toSet(),
-                cameroonian = merged.recipes.filter { it.dish.area == CAMEROONIAN }.associate {
-                    it.dish.id to
-                        it.dish.name
+                completeIds = shown.filter(::isComplete).map { it.dish.id }.toSet(),
+                cameroonian = shown.filter { it.dish.area == CAMEROONIAN }.associate { it.dish.id to it.dish.name },
+                photosFound = pictured.count { it.dish.photoCredit != null },
+                withoutPhoto = hidden.map {
+                    NoPhotoRecipe(
+                        id = it.dish.id,
+                        name = it.dish.name,
+                        source = it.origins.firstOrNull()?.source.orEmpty(),
+                    )
                 },
-                total = merged.recipes.size,
+                total = shown.size,
             ),
         )
+    }
+
+    /**
+     * Returns the [recipe] with a photo from Wikimedia Commons and its credit when its source gave none, searched by
+     * its names and those of the [inputs]; the [recipe] as it is when it has a photo or none is found.
+     */
+    private suspend fun withPhoto(recipe: Recipe, inputs: BuildInputs): Recipe = if (recipe.dish.photoUrl == null) {
+        val names = photoNamesOf(
+            name = recipe.dish.name,
+            others = inputs.photoNames[recipe.dish.id].orEmpty(),
+            areas = inputs.areas,
+        )
+        photos.find(names)
+            ?.let { recipe.copy(dish = recipe.dish.copy(photoUrl = it.url, photoCredit = it.credit)) }
+            ?: recipe.also { log("No photo for ${it.dish.name}") }
+    } else {
+        recipe
     }
 
     /** Returns whether every line of the [recipe] has an ingredient and grams, so its nutrition is complete. */

@@ -13,6 +13,7 @@ import com.tiop.core.engine.model.DishTags
 import com.tiop.core.engine.model.Ingredient
 import com.tiop.core.engine.model.IngredientCategory
 import com.tiop.core.engine.model.IngredientSource
+import com.tiop.core.engine.model.PhotoCredit
 import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.Recipe
 import com.tiop.core.engine.model.RecipeOrigin
@@ -109,6 +110,40 @@ internal class DishRepositoryImplTest {
 
             // then
             repository.getRecipe("my-dish-id").shouldNotBeNull() shouldBeEqualToComparingFields recipe
+        }
+
+        @Test
+        fun `should give back the author and the licence of the photo`() = runTest {
+            // given
+            val credit = PhotoCredit(author = "my-author", licence = "CC BY-SA 4.0", url = "my-url")
+            val recipe = Recipe(
+                dish = Dish(
+                    id = "my-dish-id",
+                    name = "Injera",
+                    servings = 4,
+                    prepMinutes = null,
+                    keepsDays = 1,
+                    tags = emptySet(),
+                    area = null,
+                    category = null,
+                    bought = false,
+                    photoUrl = "my-photo-url",
+                    videoUrl = null,
+                    userEdited = false,
+                    userRemoved = false,
+                    photoCredit = credit,
+                ),
+                ingredients = emptyList(),
+                steps = emptyList(),
+                origins = emptyList(),
+            )
+
+            // when
+            repository.saveRecipe(recipe)
+
+            // then
+            repository.getRecipe("my-dish-id").shouldNotBeNull().dish.photoCredit.shouldNotBeNull()
+                .shouldBeEqualToComparingFields(credit)
         }
 
         @Test

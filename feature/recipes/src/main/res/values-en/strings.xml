@@ -112,6 +112,7 @@
     <string name="recipe_missing">This dish is no longer in your recipes.</string>
     <string name="recipe_more_people">One more person</string>
     <string name="recipe_photo_credit">Photo: %1$s</string>
+    <string name="recipe_photo_credit_by">Photo: %1$s · %2$s</string>
     <string name="recipe_portion_not_enough">One portion does not cover your day: add another meal.</string>
     <string name="recipe_send">Send to someone</string>
     <string name="recipe_share_file">To a friend who has Tiop</string>

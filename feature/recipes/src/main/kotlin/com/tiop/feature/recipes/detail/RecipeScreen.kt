@@ -286,6 +286,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                         minutes = 20,
                         keepsDays = 1,
                         photoUrl = null,
+                        photoCredit = null,
                         videoUrl = "https://example.com",
                         kept = listOf("Piment"),
                         people = 1,

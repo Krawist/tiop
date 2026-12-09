@@ -1,0 +1,892 @@
+[
+    {
+        "id": "tiop-corn-chaff",
+        "name": "Corn chaff",
+        "source": "tiop"
+    },
+    {
+        "id": "tiop-sanga",
+        "name": "Sanga",
+        "source": "tiop"
+    },
+    {
+        "id": "wikibooks-cookbook-accra-cassava-cameroonian-cassava-fritters",
+        "name": "Accra Cassava (Cameroonian Cassava Fritters)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-adoyo-nigerian-ogi-beverage",
+        "name": "Adoyo (Nigerian Ogi Beverage)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-akabenz-rwandan-fried-chicken",
+        "name": "Akabenz (Rwandan Fried Chicken)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-akarange-rwandan-tomato-sauce",
+        "name": "Akarange (Rwandan Tomato Sauce)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-akarubi-rwandan-grilled-banana",
+        "name": "Akarubi (Rwandan Grilled Banana)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-algerian-baghrir",
+        "name": "Algerian Baghrir",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-algerian-couscous-with-meat-and-vegetables",
+        "name": "Algerian Couscous with Meat and Vegetables",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-algerian-lemonade",
+        "name": "Algerian Lemonade",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-alicha-wot-mild-ethiopian-stew",
+        "name": "Alicha Wot (Mild Ethiopian Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-asida-sudanese-porridge",
+        "name": "Asida (Sudanese Porridge)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-atkilt-wat-ethiopian-cabbage-and-potato-stew",
+        "name": "Atkilt Wat (Ethiopian Cabbage and Potato Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ayamase-jollof-rice",
+        "name": "Ayamase Jollof Rice",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-bassi-salte-senegalese-couscous-with-meat-and-vegetables",
+        "name": "Bassi-Salté (Senegalese Couscous with Meat and Vegetables)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-bazeen-bil-lahm-libyan-meat-bazeen",
+        "name": "Bazeen bil Lahm (Libyan Meat Bazeen)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-beef-muchomo-ugandan-beef-skewers",
+        "name": "Beef Muchomo (Ugandan Beef Skewers)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-beef-skewers-with-baguette-slices",
+        "name": "Beef Skewers with Baguette Slices",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-benechin-kunkujang-gambian-seasoned-rice-and-lamb",
+        "name": "Benechin Kunkujang (Gambian Seasoned Rice and Lamb)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-bobotie",
+        "name": "Bobotie",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-bobozi-nigerian-soaked-cassava",
+        "name": "Bobozi (Nigerian Soaked Cassava)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-bonga-fish-domoda-gambian-fish-in-peanut-sauce",
+        "name": "Bonga Fish Domoda (Gambian Fish in Peanut Sauce)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-boule-di-senegalese-fish-and-rice",
+        "name": "Boule-Di (Senegalese Fish and Rice)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-cameroon-koki-corn",
+        "name": "Cameroon Koki Corn",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-canjeero-somali-pancake",
+        "name": "Canjeero (Somali Pancake)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chadian-gilled-fish",
+        "name": "Chadian Gilled Fish",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chadian-salad",
+        "name": "Chadian Salad",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chapati-za-maji-tanzanian-pancakes",
+        "name": "Chapati Za Maji (Tanzanian Pancakes)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chapman-nigerian-party-drink",
+        "name": "Chapman (Nigerian Party Drink)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-cherbet-mazhar-algerian-flower-water-drink",
+        "name": "Cherbet Mazhar (Algerian Flower Water Drink)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-cherbet-meliana-algerian-cherry-beverage",
+        "name": "Cherbet Meliana (Algerian Cherry Beverage)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chereh-tamba-gambian-groundnut-stew",
+        "name": "Chereh Tamba (Gambian Groundnut Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chibwabwa-zambian-pumpkin-leaves-with-groundnut-sauce",
+        "name": "Chibwabwa (Zambian Pumpkin Leaves with Groundnut Sauce)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chickpea-moi-moi",
+        "name": "Chickpea Moi Moi",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chikanda-zambian-orchid-sausage",
+        "name": "Chikanda (Zambian Orchid Sausage)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chikwanda-zambian-sweet-potato-stew",
+        "name": "Chikwanda (Zambian Sweet Potato Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-chishimba-zambian-cassava-cake",
+        "name": "Chishimba (Zambian Cassava Cake)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-couscous-bil-khodra-libyan-vegetable-couscous",
+        "name": "Couscous bil Khodra (Libyan Vegetable Couscous)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-diri-na-njar-chadian-spiced-rice-with-vegetables",
+        "name": "Diri Na Njar (Chadian Spiced Rice with Vegetables)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-doro-dabo-ethiopian-chicken-with-spiced-bread",
+        "name": "Doro Dabo (Ethiopian Chicken with Spiced Bread)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-doro-fitfit-ethiopian-chicken-salad",
+        "name": "Doro Fitfit (Ethiopian Chicken Salad)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-doro-tibs-ethiopian-sauteed-chicken",
+        "name": "Doro Tibs (Ethiopian Sauteed Chicken)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-dorowot-fitfit-ethiopian-chicken-stew-salad",
+        "name": "Dorowot Fitfit (Ethiopian Chicken Stew Salad)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-dumboy-and-pepper-soup",
+        "name": "Dumboy and Pepper Soup",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-east-african-beef-pilaf",
+        "name": "East African Beef Pilaf",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-egyptian-fish-tagine-samak-tajine",
+        "name": "Egyptian Fish Tagine (Samak Tajine)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-fattah-egyptian-layered-bread-dish",
+        "name": "Fattah (Egyptian Layered Bread Dish)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-filfel-chuma-libyan-spicy-tomato-sauce",
+        "name": "Filfel Chuma (Libyan Spicy Tomato Sauce)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-firire-senegalese-fried-fish-with-sauce",
+        "name": "Firire (Senegalese Fried Fish with Sauce)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-fumbua-wild-spinach-stew",
+        "name": "Fumbua (Wild Spinach Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-funje-cassava-flour-pudding",
+        "name": "Funje (Cassava Flour Pudding)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-gambian-chicken-with-lemon-and-mustard-yassa",
+        "name": "Gambian Chicken with Lemon and Mustard (Yassa)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-gambian-mbamba-soup",
+        "name": "Gambian Mbamba Soup",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-gambian-superkanja-soup",
+        "name": "Gambian Superkanja Soup",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-gboma-dessi-and-akoume-togolese-spinach-stew-with-corn-swallow",
+        "name": "Gboma Dessi and Akoume (Togolese Spinach Stew with Corn Swallow)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-genfo-ethiopian-porridge",
+        "name": "Genfo (Ethiopian Porridge)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-gored-gored-ethiopian-raw-beef",
+        "name": "Gored Gored (Ethiopian Raw Beef)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-habet-hlawa-algerian-anise-beverage",
+        "name": "Habet Hlawa (Algerian Anise Beverage)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-hamli-ethiopian-spinach-stew",
+        "name": "Hamli (Ethiopian Spinach Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-hanjin-ligidi-nigerian-lollipops",
+        "name": "Hanjin Ligidi (Nigerian Lollipops)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-hawawshi-egyptian-meat-pies",
+        "name": "Hawawshi (Egyptian Meat Pies)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-hlib-tmer-algerian-date-milk",
+        "name": "Hlib Tmer (Algerian Date Milk)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ibihaza-n-ubwoko-rwandan-beans-with-mushroom",
+        "name": "Ibihaza n'Ubwoko (Rwandan Beans with Mushroom)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ibijumba-n-ubwoko-rwandan-sweet-potato-and-mushroom-dish",
+        "name": "Ibijumba n'Ubwoko (Rwandan Sweet Potato and Mushroom Dish)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ibirayi-n-ibinyomoro-rwandan-bean-soup-with-smoked-beef",
+        "name": "Ibirayi n'Ibinyomoro (Rwandan Bean Soup with Smoked Beef)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ibirayi-n-ibishyimbo-rwandan-bean-soup-with-fish",
+        "name": "Ibirayi n'Ibishyimbo (Rwandan Bean Soup with Fish)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ibisuba-rwandan-bean-salad",
+        "name": "Ibisuba (Rwandan Bean Salad)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ibiwungu-rwandan-banana-beer",
+        "name": "Ibiwungu (Rwandan Banana Beer)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ifinkubala-zambian-fried-caterpillars",
+        "name": "Ifinkubala (Zambian Fried Caterpillars)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ifisashi-zambian-peanut-and-spinach-stew",
+        "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ifisashi-n-ubwoko-rwandan-peanut-spinach-stew-with-mushroom",
+        "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ifumbe-rwandan-cassava-fritters",
+        "name": "Ifumbe (Rwandan Cassava Fritters)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ikijumba-rwandan-sweet-potato-stew",
+        "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ikijumba-n-umutsima-rwandan-sweet-potato-stew-with-corn-and-bean-dish",
+        "name": "Ikijumba n'Umutsima (Rwandan Sweet Potato Stew with Corn and Bean Dish)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ikinyomoro-n-ibishyimbo-rwandan-smoked-fish-with-beans",
+        "name": "Ikinyomoro n'Ibishyimbo (Rwandan Smoked Fish with Beans)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-inguday-tibs-ethiopian-mushroom-stir-fry",
+        "name": "Inguday Tibs (Ethiopian Mushroom Stir-Fry)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-inswa-zambian-fried-flying-ants",
+        "name": "Inswa (Zambian Fried Flying Ants)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-inyama-y-isugi-rwandan-grilled-pork",
+        "name": "Inyama y'Isugi (Rwandan Grilled Pork)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-irio-kenyan-mashed-potatoes-with-veggies",
+        "name": "Irio (Kenyan Mashed Potatoes with Veggies)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-isombe-na-kariyo-cassava-leaves-with-pumpkin",
+        "name": "Isombe na Kariyo (Cassava Leaves with Pumpkin)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kabalagala-ugandan-pancakes",
+        "name": "Kabalagala (Ugandan Pancakes)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kala-liberian-fritters",
+        "name": "Kala (Liberian Fritters)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kanda-peanut-stew",
+        "name": "Kanda (Peanut Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-karkanji-chadian-spiced-hibiscus-drink",
+        "name": "Karkanji (Chadian Spiced Hibiscus Drink)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-key-wat-ethiopian-red-stew",
+        "name": "Key Wat (Ethiopian Red Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kondowole-malawian-toasted-sesame-seeds",
+        "name": "Kondowole (Malawian Toasted Sesame Seeds)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-krummelpap-south-african-maize-porridge",
+        "name": "Krummelpap (South African Maize Porridge)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kuku-paka",
+        "name": "Kuku Paka",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kunun-tamba-finger-millet-porridge",
+        "name": "Kunun Tamba (Finger Millet Porridge)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kunun-kanwa",
+        "name": "Kunun kanwa",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-kwado-nigerian-cassava-flour-salad",
+        "name": "Kwado (Nigerian Cassava Flour Salad)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-la-boule-steamed-millet-bread",
+        "name": "La Boule (Steamed Millet Bread)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-lekhchef-algerian-raisin-drink",
+        "name": "Lekhchef (Algerian Raisin Drink)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-liberian-cassava-leaf-soup",
+        "name": "Liberian Cassava Leaf Soup",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-liberian-collard-greens-stew",
+        "name": "Liberian Collard Greens Stew",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-liberian-country-beans-torborgee",
+        "name": "Liberian Country Beans Torborgee",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-liberian-fried-plantains-with-beans",
+        "name": "Liberian Fried Plantains with Beans",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-liberian-fried-sweet-potato-puffs",
+        "name": "Liberian Fried Sweet Potato Puffs",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-liberian-fufu",
+        "name": "Liberian Fufu",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-liberian-palm-oil-stew",
+        "name": "Liberian Palm Oil Stew",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-lumanda-zambian-okra-stew",
+        "name": "Lumanda (Zambian Okra Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-m-batata-sweet-potato-and-peanut-soup",
+        "name": "M'batata (Sweet Potato And Peanut Soup)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-m-semen-layered-algerian-flatbread",
+        "name": "M'semen (Layered Algerian Flatbread)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-madbucha-north-african-peppers-and-tomatoes",
+        "name": "Madbucha (North African Peppers and Tomatoes)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-maffe-west-african-peanut-stew-i",
+        "name": "Maffé (West African Peanut Stew) I",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mafrum-bil-lahm-libyan-baked-meat-and-potatoes",
+        "name": "Mafrum bil Lahm (Libyan Baked Meat and Potatoes)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mazagran-algerian-iced-coffee",
+        "name": "Mazagran (Algerian Iced Coffee)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mbahal-gambian-fish-and-okra",
+        "name": "Mbahal (Gambian Fish and Okra)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mbahal-kebb-gambian-chicken-skewers",
+        "name": "Mbahal Kebb (Gambian Chicken Skewers)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mbatata-a-matenda-malawian-cassava-fritters",
+        "name": "Mbatata a Matenda (Malawian Cassava Fritters)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mbulawu-malawian-fermented-millet-porridge",
+        "name": "Mbulawu (Malawian Fermented Millet Porridge)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mchemsho-tanzanian-cuisine",
+        "name": "Mchemsho (Tanzanian cuisine)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mesir-wat-spicy-ethiopian-lentil-stew",
+        "name": "Mesir Wat (Spicy Ethiopian Lentil Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mofletta-maghrebi-pancake",
+        "name": "Mofletta (Maghrebi Pancake)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-moroccan-couscous",
+        "name": "Moroccan Couscous",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mtori-tanzanian-stew",
+        "name": "Mtori (Tanzanian stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-muceere-ugandan-pumpkin-stew",
+        "name": "Muceere (Ugandan Pumpkin Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-mutura",
+        "name": "Mutura",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-n-gakasse-groundnut-sauce",
+        "name": "N'gakasse (Groundnut Sauce)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-cocoyam-chips",
+        "name": "Nigerian Cocoyam Chips",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-egg-pepper-soup",
+        "name": "Nigerian Egg Pepper Soup",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-eggplant-fufu",
+        "name": "Nigerian Eggplant Fufu",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-miyan-giyada",
+        "name": "Nigerian Miyan Giyada",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-pito",
+        "name": "Nigerian Pito",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-rice-and-beans-jollof",
+        "name": "Nigerian Rice and Beans Jollof",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-toasted-groundnuts",
+        "name": "Nigerian Toasted Groundnuts",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nigerian-yanrin",
+        "name": "Nigerian Yanrin",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nkhwani-wa-ndiwo-malawian-vegetable-fritters",
+        "name": "Nkhwani wa Ndiwo (Malawian Vegetable Fritters)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-nsima-cornmeal-swallow",
+        "name": "Nsima (Cornmeal Swallow)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-obuwunga-ugandan-traditional-bread",
+        "name": "Obuwunga (Ugandan Traditional Bread)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ofe-owerri",
+        "name": "Ofe Owerri",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ogolale-mashed-yam-and-plantain",
+        "name": "Ogolale (Mashed Yam and Plantain)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-okra-plantain-porridge",
+        "name": "Okra Plantain Porridge",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-omu-tuo-ghanian-mashed-rice",
+        "name": "Omu Tuo (Ghanian Mashed Rice)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ora-soup-ii",
+        "name": "Ora Soup II",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-osumade-soup",
+        "name": "Osumade Soup",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-ove-nigerian-yam-moi-moi",
+        "name": "Ove (Nigerian Yam Moi Moi)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-puff-pastry-with-nuts-and-whipped-cream-om-ali",
+        "name": "Puff Pastry with Nuts and Whipped Cream (Om Ali)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-pumpkin-souffle-casserole",
+        "name": "Pumpkin Soufflé Casserole",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-rice-water-porridge",
+        "name": "Rice Water Porridge",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-roz-bel-laban-egyptian-rice-pudding",
+        "name": "Roz bel Laban (Egyptian Rice Pudding)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-rwandan-goat-brochette",
+        "name": "Rwandan Goat Brochette",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-salata-hara-libyan-spicy-salad",
+        "name": "Salata Hara (Libyan Spicy Salad)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-sayadeya-egyptian-fish-with-rice",
+        "name": "Sayadeya (Egyptian Fish with Rice)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-scribbled-eggs",
+        "name": "Scribbled Eggs",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-sega-wat-spicy-ethiopian-beef-stew",
+        "name": "Sega Wat (Spicy Ethiopian Beef Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-sese-plaintains-cameroonian-plantain-stew",
+        "name": "Sese Plaintains (Cameroonian Plantain Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-sharba-libya-libyan-soup",
+        "name": "Sharba Libya (Libyan Soup)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-sharmoula-bil-lahm-libyan-marinated-meat-sharmoula",
+        "name": "Sharmoula bil Lahm (Libyan Marinated Meat Sharmoula)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-shiro-wat-ethiopian-pea-stew",
+        "name": "Shiro Wat (Ethiopian Pea Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-shorba-bil-lahm-libyan-meat-soup",
+        "name": "Shorba bil Lahm (Libyan Meat Soup)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-sosso-ngondi-ground-cassava-porridge",
+        "name": "Sosso-Ngondi (Ground Cassava Porridge)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-soup-du-pecheur-fisherman-soup",
+        "name": "Soup du Pecheur (Fisherman Soup)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-south-african-curry-and-rice",
+        "name": "South African Curry and Rice",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-superkanja-gambian-okra-stew",
+        "name": "Superkanja (Gambian Okra Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-supu-ya-ndizi",
+        "name": "Supu Ya Ndizi",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-suqaar-somali-spiced-meat-stir-fry",
+        "name": "Suqaar (Somali Spiced Meat Stir-fry)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-tajine-bil-samak-libyan-fish-tajine",
+        "name": "Tajine bil Samak (Libyan Fish Tajine)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-tamina-algerian-semolina-honey-dessert",
+        "name": "Tamina (Algerian Semolina Honey Dessert)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-tanzanian-sweet-fried-spaghetti",
+        "name": "Tanzanian Sweet Fried Spaghetti",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-tchakpolo-togolese-meat-and-vegetable-stew",
+        "name": "Tchakpolo (Togolese Meat and Vegetable Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-tchari-jollof-rice",
+        "name": "Tchari (Jollof Rice)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-tegabino-shiro-ethiopian-spiced-chickpea-dip",
+        "name": "Tegabino Shiro (Ethiopian Spiced Chickpea Dip)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-thobwa-la-mtedza-malawian-sesame-seed-drink",
+        "name": "Thobwa la Mtedza (Malawian Sesame Seed Drink)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-timatim-fitfit-ethiopian-tomato-salad",
+        "name": "Timatim Fitfit (Ethiopian Tomato Salad)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-tisane-ma-louisa-algerian-lemon-herb-tea",
+        "name": "Tisane ma Louisa (Algerian Lemon Herb Tea)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-waakyne-ghanaian-rice-and-beans",
+        "name": "Waakyne (Ghanaian Rice and Beans)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-wali-wa-nazi",
+        "name": "Wali Wa Nazi",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-white-bean-and-pumpkin-leaf-soup",
+        "name": "White Bean and Pumpkin Leaf Soup",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-wonjo-bissap-gambian-hibiscus-beverage",
+        "name": "Wonjo Bissap (Gambian Hibiscus Beverage)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-yataklete-kilkil-ethiopian-vegetable-stew",
+        "name": "Yataklete Kilkil (Ethiopian Vegetable Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-yemiser-selatta-ethiopian-lentil-salad",
+        "name": "Yemiser Selatta (Ethiopian Lentil Salad)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-yetakelt-alicha-ethiopian-vegetable-stew",
+        "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-yetakelt-wot-ethiopian-spiced-vegetable-stew",
+        "name": "Yetakelt Wot (Ethiopian Spiced Vegetable Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-yetsom-beyaynetu-ethiopian-vegan-platter",
+        "name": "Yetsom Beyaynetu (Ethiopian Vegan Platter)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-yetsom-shiro-ethiopian-vegan-chickpea-stew",
+        "name": "Yetsom Shiro (Ethiopian Vegan Chickpea Stew)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-zilzil-tibs-spicy-ethiopian-beef-strips",
+        "name": "Zilzil Tibs (Spicy Ethiopian Beef Strips)",
+        "source": "wikibooks"
+    },
+    {
+        "id": "wikibooks-cookbook-zitumbuwa-malawian-banana-pancakes",
+        "name": "Zitumbuwa (Malawian Banana Pancakes)",
+        "source": "wikibooks"
+    }
+]
