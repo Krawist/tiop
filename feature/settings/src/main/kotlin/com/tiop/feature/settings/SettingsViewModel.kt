@@ -8,6 +8,7 @@ import com.tiop.core.data.catalogue.ExclusionRepository
 import com.tiop.core.data.cauri.CauriLink
 import com.tiop.core.data.nutrition.NutritionProfileRepository
 import com.tiop.core.data.preferences.UserPreferencesRepository
+import com.tiop.core.data.youtube.ChannelRepository
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,6 +16,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -28,6 +30,7 @@ internal class SettingsViewModel @Inject constructor(
     private val keys: AiKeyRepository,
     exclusions: ExclusionRepository,
     private val cauri: CauriLink,
+    channels: ChannelRepository,
 ) : ViewModel(),
     SettingsActions {
     val uiState: StateFlow<SettingsUiState> = combine(
@@ -42,6 +45,7 @@ internal class SettingsViewModel @Inject constructor(
                 ai = null,
                 exclusions = null,
                 cauri = null,
+                channelCount = null,
             )
         },
         combine(preferences.mealsPerDay, preferences.householdSize, preferences.baseCuisine, ::Triple),
@@ -49,7 +53,8 @@ internal class SettingsViewModel @Inject constructor(
             AiSettings(hasClaudeKey = claude, claudeModel = model, hasGeminiKey = gemini)
         },
         combine(exclusions.exclusions, cauri.status) { excluded, link -> excluded to link },
-    ) { state, (mealsPerDay, householdSize, baseCuisine), ai, (excluded, link) ->
+        channels.channels.map { it.size },
+    ) { state, (mealsPerDay, householdSize, baseCuisine), ai, (excluded, link), channelCount ->
         state.copy(
             mealsPerDay = mealsPerDay,
             householdSize = householdSize,
@@ -57,6 +62,7 @@ internal class SettingsViewModel @Inject constructor(
             ai = ai,
             exclusions = excluded,
             cauri = link,
+            channelCount = channelCount,
         )
     }.stateIn(
         viewModelScope,
@@ -71,6 +77,7 @@ internal class SettingsViewModel @Inject constructor(
             ai = null,
             exclusions = null,
             cauri = null,
+            channelCount = null,
         ),
     )
 

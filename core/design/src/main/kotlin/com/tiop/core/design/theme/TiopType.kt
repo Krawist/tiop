@@ -64,6 +64,12 @@ class TiopType internal constructor() {
     /** Section titles inside a screen, such as « Ta semaine ». */
     val headline = outfit(size = 20, lineHeight = 26)
 
+    /** The first name on the profile card of Réglages. */
+    val profileName = outfit(size = 22, lineHeight = 28)
+
+    /** Titles of the sections of Réglages, above their card, such as « Toi ». */
+    val sectionTitle = outfit(size = 17, lineHeight = 22)
+
     /** Title of the top bar of a screen opened from another. */
     val topBarTitle = outfit(size = 18, lineHeight = 24)
 

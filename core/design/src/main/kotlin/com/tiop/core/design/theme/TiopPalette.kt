@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
  * @property ink Main text.
  * @property inkMuted Secondary text on [surface] and on opaque cards.
  * @property inkMutedOnGlass Secondary text on the backdrop of the Glass style, darker for contrast.
+ * @property inkFaint The quietest marks, such as the chevron of a settings row or a footnote.
  * @property tabInk Icons of the bottom bar tabs that are not selected.
  * @property green Tiop's colour: icon, splash, the mascot's body; mood « équilibré » and status Good. Fills only.
  * @property greenStrong Primary buttons and links.
@@ -45,6 +46,7 @@ data class TiopPalette(
     val ink: Color,
     val inkMuted: Color,
     val inkMutedOnGlass: Color,
+    val inkFaint: Color,
     val tabInk: Color,
     val green: Color,
     val greenStrong: Color,
@@ -76,6 +78,7 @@ internal val LightPalette = TiopPalette(
     ink = Color(0xFF18181B),
     inkMuted = Color(0xFF71717A),
     inkMutedOnGlass = Color(0xFF52525B),
+    inkFaint = Color(0xFFA1A1AA),
     tabInk = Color(0xFF3F3F46),
     green = Color(0xFF16A34A),
     greenStrong = Color(0xFF15803D),

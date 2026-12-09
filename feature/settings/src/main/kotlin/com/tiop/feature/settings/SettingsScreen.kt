@@ -1,5 +1,6 @@
 package com.tiop.feature.settings
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,12 +8,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -24,10 +29,7 @@ import com.tiop.core.data.cauri.CauriStatus
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopBackdrop
-import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopEntrySheet
-import com.tiop.core.design.component.TiopListRow
-import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.theme.TiopSpacing
@@ -39,7 +41,7 @@ import com.tiop.core.engine.model.NutritionProfile
 import com.tiop.core.engine.model.Preparation
 import com.tiop.core.engine.model.Sex
 import com.tiop.core.engine.model.TiopStyle
-import com.tiop.feature.settings.exclusions.exclusionsSummary
+import com.tiop.feature.settings.exclusions.ExclusionsSection
 import io.github.krawist.design.glass.GlassScreen
 import java.time.DayOfWeek
 
@@ -54,9 +56,8 @@ internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = 
 }
 
 /**
- * « Réglages »: « Toi » with the first name, the meals per day, the household, the base cuisine and « Santé et
- * nutrition », « Affichage » with the display style, « Rappels », and « Liens » with the state of Samsung Health; [links]
- * open the pages.
+ * « Réglages »: the card of the user, « Toi », « Jamais dans mes plats », « Affichage » with the display style,
+ * « Rappels », « Intelligence artificielle » and « Liens »; [links] open the pages.
  */
 @Composable
 internal fun SettingsScreen(
@@ -79,99 +80,37 @@ internal fun SettingsScreen(
             backLabel = stringResource(R.string.settings_back),
             onBack = links.onBack,
         )
-        YouSection(
-            uiState = uiState,
-            onOpen = { sheet = it },
-            onOpenHealth = links.onOpenHealth,
-            onOpenExclusions = links.onOpenExclusions,
+        YouSection(uiState = uiState, onOpen = { sheet = it }, onOpenHealth = links.onOpenHealth)
+        ExclusionsSection(exclusions = uiState.exclusions.orEmpty(), onOpen = links.onOpenExclusions)
+        DisplaySection(
+            style = uiState.style ?: TiopStyle.Classic,
+            onStyleSelected = actions::onStyleSelected,
+            onOpenReminders = links.onOpenReminders,
         )
-        PageSections(uiState = uiState, links = links, onOpenStyle = { sheet = SettingsSheet.Style })
         uiState.ai?.let { ai -> AiSection(ai = ai, onOpen = { sheet = it }) }
-        LinksSection(uiState = uiState, onCauriLinked = actions::onCauriLinked, onOpenHealth = links.onOpenHealth)
+        LinksSection(uiState = uiState, onCauriLinked = actions::onCauriLinked, links = links)
+        Footer(modifier = Modifier.align(Alignment.CenterHorizontally))
     }
     sheet?.let { SettingsSheetContent(sheet = it, uiState = uiState, actions = actions, onDismiss = { sheet = null }) }
 }
 
-/**
- * Draws « Affichage » with the display style, which [onOpenStyle] opens, then « Rappels » and « Recettes », whose rows
- * open their pages through [links].
- */
+/** Draws the version of the app and the promise that everything stays on the phone. */
 @Composable
-private fun PageSections(uiState: SettingsUiState, links: SettingsLinks, onOpenStyle: () -> Unit) {
-    TiopSection(title = stringResource(R.string.settings_display)) {
-        TiopCard {
-            TiopListRow(
-                label = stringResource(R.string.settings_style),
-                value = uiState.style?.let { styleName(it) },
-                last = true,
-                onClick = onOpenStyle,
-            )
-        }
-    }
-    TiopSection(title = stringResource(R.string.settings_reminders)) {
-        TiopCard {
-            TiopListRow(
-                label = stringResource(R.string.settings_reminders_times),
-                last = true,
-                onClick = links.onOpenReminders,
-            )
-        }
-    }
-    TiopSection(title = stringResource(R.string.settings_recipes)) {
-        TiopCard {
-            TiopListRow(
-                label = stringResource(R.string.settings_sources),
-                last = true,
-                onClick = links.onOpenSources,
-            )
-        }
-    }
+private fun Footer(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val version = remember(context) { versionOf(context) }
+    Text(
+        text = stringResource(R.string.settings_footer, version),
+        style = TiopTheme.type.caption,
+        color = TiopTheme.palette.inkFaint,
+        modifier = modifier,
+    )
 }
 
-/** Draws « Toi »: the rows the user sets about themselves, each opening its sheet with [onOpen]. */
-@Composable
-private fun YouSection(
-    uiState: SettingsUiState,
-    onOpen: (SettingsSheet) -> Unit,
-    onOpenHealth: () -> Unit,
-    onOpenExclusions: () -> Unit,
-) {
-    TiopSection(title = stringResource(R.string.settings_you)) {
-        TiopCard {
-            TiopListRow(
-                label = stringResource(R.string.settings_first_name),
-                value = uiState.firstName?.ifEmpty { stringResource(R.string.health_unknown) },
-                onClick = { onOpen(SettingsSheet.FirstName) },
-            )
-            TiopListRow(
-                label = stringResource(R.string.settings_meals_per_day),
-                value = uiState.mealsPerDay?.toString(),
-                onClick = { onOpen(SettingsSheet.MealsPerDay) },
-            )
-            TiopListRow(
-                label = stringResource(R.string.settings_household),
-                value = uiState.householdSize?.toString(),
-                onClick = { onOpen(SettingsSheet.Household) },
-            )
-            TiopListRow(
-                label = stringResource(R.string.settings_cuisine),
-                value = uiState.baseCuisine?.let { cuisineName(it) },
-                onClick = { onOpen(SettingsSheet.Cuisine) },
-            )
-            TiopListRow(
-                label = stringResource(R.string.settings_exclusions),
-                value = uiState.exclusions?.let { exclusionsSummary(it) },
-                onClick = onOpenExclusions,
-            )
-            TiopListRow(
-                label = stringResource(R.string.settings_health),
-                value = uiState.profile?.let { profileSummary(it) },
-                last = true,
-                onClick = onOpenHealth,
-            )
-        }
-    }
-}
+/** Returns the version name of the installed app, such as « 1.0 », or an empty text when Android does not tell. */
+private fun versionOf(context: Context): String = runCatching {
+    context.packageManager.getPackageInfo(context.packageName, 0).versionName
+}.getOrNull().orEmpty()
 
 /** Draws the open [sheet], which saves through [actions] and closes with [onDismiss]. */
 @Composable
@@ -208,14 +147,6 @@ private fun SettingsSheetContent(
             onSelect = actions::onBaseCuisineSelected,
             onDismiss = onDismiss,
         )
-        SettingsSheet.Style -> TiopSingleSelectSheet(
-            title = stringResource(R.string.settings_style),
-            subtitle = stringResource(R.string.settings_style_sheet_subtitle),
-            options = TiopStyle.entries.map { styleOption(it) },
-            selected = uiState.style ?: TiopStyle.Classic,
-            onSelect = actions::onStyleSelected,
-            onDismiss = onDismiss,
-        )
         SettingsSheet.Claude, SettingsSheet.Gemini, SettingsSheet.PhoneAi -> uiState.ai?.let {
             AiSheet(sheet = sheet, ai = it, actions = actions, onDismiss = onDismiss)
         }
@@ -239,35 +170,7 @@ private fun HouseholdSheet(initial: String, onSave: (String) -> Boolean, onDismi
     )
 }
 
-/** Returns the name of the [cuisine], such as « Camerounaise ». */
-@Composable
-private fun cuisineName(cuisine: Cuisine): String = stringResource(
-    when (cuisine) {
-        Cuisine.Cameroonian -> R.string.cuisine_cameroonian
-        Cuisine.WestAfrican -> R.string.cuisine_west_african
-        Cuisine.International -> R.string.cuisine_international
-    },
-)
-
-/** Returns the name the user reads for [style]. */
-@Composable
-private fun styleName(style: TiopStyle): String = when (style) {
-    TiopStyle.Classic -> stringResource(R.string.settings_style_classic)
-    TiopStyle.Glass -> stringResource(R.string.settings_style_glass)
-}
-
-/** Returns the choice of [style] in the sheet, with its name and what it looks like. */
-@Composable
-private fun styleOption(style: TiopStyle): SelectOption<TiopStyle> = SelectOption(
-    value = style,
-    title = styleName(style),
-    subtitle = when (style) {
-        TiopStyle.Classic -> stringResource(R.string.settings_style_classic_subtitle)
-        TiopStyle.Glass -> stringResource(R.string.settings_style_glass_subtitle)
-    },
-)
-
-@Preview(heightDp = 900)
+@Preview(heightDp = 1300)
 @Composable
 private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopStyle) {
     TiopTheme(style = style) {
@@ -304,6 +207,7 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                         ),
                     ),
                     cauri = CauriStatus.Connected,
+                    channelCount = 4,
                 ),
                 actions = PreviewActions,
                 links = SettingsLinks(

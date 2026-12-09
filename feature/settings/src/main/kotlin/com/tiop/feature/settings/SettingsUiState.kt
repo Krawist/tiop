@@ -18,6 +18,7 @@ import com.tiop.core.engine.model.TiopStyle
  * @property ai The keys and the model of the AI providers.
  * @property exclusions The foods the user never wants in a dish.
  * @property cauri Where the link with Cauri stands.
+ * @property channelCount How many YouTube channels the user follows for recipes.
  */
 internal data class SettingsUiState(
     val style: TiopStyle?,
@@ -29,4 +30,5 @@ internal data class SettingsUiState(
     val ai: AiSettings?,
     val exclusions: List<Exclusion>?,
     val cauri: CauriStatus?,
+    val channelCount: Int?,
 )

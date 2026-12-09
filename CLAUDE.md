@@ -609,3 +609,12 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   chips Tout, Rapide, Camerounais, Sucré. « Pour toi »: the pick, then `RecipeShelf`s (`Shelf`: Avec ce que tu as, En
   moins de 20 minutes, Plats du quotidien, Plats camerounais, Desserts, Nouveautés), each with « Tout voir », which
   opens « Toutes » with its filter. Not yet seen on a phone.
+- [x] **TIO-56** — Réglages and « Santé et nutrition » get structure. New catalogue components in `:core:design`:
+  `TiopProfileCard` (the balanced mascot on a white badge, the first name and the household in one line; it opens the
+  first name), `TiopSettingsSection` (title in Outfit 17, `TiopType.sectionTitle`), `TiopSettingsRow` (a 32 dp tile of
+  colour with a white icon, the value plain, as a status with a green dot or as an action, `SettingsValueTone`, a
+  chevron, or a `trailing` control), `TiopInlineSegmentedControl` (« Classique · Verre » on its row, no sheet),
+  `TiopBanChip` and `TiopAddChip` (« Jamais dans mes plats » is now a card of chips with its line). `TiopHealthSyncRow`
+  has its tile and the row « Dernier envoi ». New palette token `inkFaint` (chevrons, footer) and twenty line icons
+  from the mockups. « Liens » gains « Sources de recettes » with the count of channels (`SettingsViewModel` reads
+  `ChannelRepository`); « Recettes » is gone; « Rappels » keeps its own section. Not yet seen on a phone.

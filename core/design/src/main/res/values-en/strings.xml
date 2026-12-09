@@ -7,7 +7,8 @@
     <string name="goal_maintain">Maintain</string>
     <string name="greeting">Hello</string>
     <string name="greeting_named">Hello %1$s</string>
-    <string name="health_sync_sent">Sent to Samsung Health at %1$s</string>
+    <string name="health_sync_last">Last sent</string>
+    <string name="health_sync_last_value">Today, %1$s</string>
     <string name="health_sync_subtitle">Tiop sends your meals and reads your activity and your weight.</string>
     <string name="health_sync_title">Link to Samsung Health</string>
     <string name="loader_cooking">Cooking</string>

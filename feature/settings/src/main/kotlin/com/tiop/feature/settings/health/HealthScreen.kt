@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,14 +24,15 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.data.activity.ActivitySyncSchedule
+import com.tiop.core.design.R as DesignR
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopCard
-import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopMultiSelectSheet
 import com.tiop.core.design.component.TiopSecondaryButton
-import com.tiop.core.design.component.TiopSection
+import com.tiop.core.design.component.TiopSettingsRow
+import com.tiop.core.design.component.TiopSettingsSection
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.nutrition.TiopHealthSyncRow
@@ -115,7 +117,7 @@ internal fun HealthScreen(
             .verticalScroll(rememberScrollState())
             .safeDrawingPadding()
             .padding(horizontal = TiopSpacing.space4, vertical = TiopSpacing.space4),
-        verticalArrangement = Arrangement.spacedBy(TiopSpacing.space5),
+        verticalArrangement = Arrangement.spacedBy(TiopSpacing.space6),
     ) {
         TiopTopBar(
             title = stringResource(R.string.settings_health),
@@ -130,7 +132,7 @@ internal fun HealthScreen(
             custom = uiState.profile.goal == NutritionGoal.Custom,
             onOpen = { sheet = HealthSheet.Need(it) },
         )
-        TiopSection(title = stringResource(R.string.health_samsung)) {
+        TiopSettingsSection(title = stringResource(R.string.health_samsung)) {
             TiopHealthSyncRow(
                 checked = uiState.profile.sendToHealthConnect,
                 sentAt = uiState.sentToday?.takeIf { uiState.profile.sendToHealthConnect }
@@ -156,10 +158,13 @@ internal fun HealthScreen(
 @Composable
 private fun ProfileSection(profile: NutritionProfile, onOpen: (HealthSheet) -> Unit) {
     val unknown = stringResource(R.string.health_unknown)
-    TiopSection(title = stringResource(R.string.health_profile)) {
+    val palette = TiopTheme.palette
+    TiopSettingsSection(title = stringResource(R.string.health_profile)) {
         TiopCard {
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_weight),
+                icon = DesignR.drawable.ic_scale,
+                tileColor = palette.blue,
                 value = profile.weightKg?.let { weight ->
                     if (profile.weightFromHealth) {
                         stringResource(R.string.health_weight_from_health, weightText(weight))
@@ -169,28 +174,38 @@ private fun ProfileSection(profile: NutritionProfile, onOpen: (HealthSheet) -> U
                 } ?: unknown,
                 onClick = { onOpen(HealthSheet.Weight) },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_height),
+                icon = DesignR.drawable.ic_ruler,
+                tileColor = palette.blue,
                 value = profile.heightCm?.let { heightText(it) } ?: unknown,
                 onClick = { onOpen(HealthSheet.Height) },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_age),
+                icon = DesignR.drawable.ic_cake,
+                tileColor = palette.amber,
                 value = profile.ageYears?.let { stringResource(R.string.health_age_value, it) } ?: unknown,
                 onClick = { onOpen(HealthSheet.Age) },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_sex),
+                icon = DesignR.drawable.ic_person,
+                tileColor = palette.inkMuted,
                 value = profile.sex?.let { sexName(it) } ?: unknown,
                 onClick = { onOpen(HealthSheet.Sex) },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_goal),
+                icon = DesignR.drawable.ic_target,
+                tileColor = palette.green,
                 value = goalName(profile.goal),
                 onClick = { onOpen(HealthSheet.Goal) },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_sport),
+                icon = DesignR.drawable.ic_run,
+                tileColor = palette.red,
                 value = sportDaysText(profile.sportDays),
                 last = true,
                 onClick = { onOpen(HealthSheet.Sport) },
@@ -210,17 +225,18 @@ private fun NeedsSection(
     custom: Boolean,
     onOpen: (Nutrient) -> Unit,
 ) {
-    TiopSection(title = stringResource(R.string.health_needs)) {
+    TiopSettingsSection(title = stringResource(R.string.health_needs)) {
         if (ShownNeeds.all { it in zones }) {
             TiopCard {
                 ShownNeeds.forEach { nutrient ->
-                    TiopListRow(
+                    val (icon, color) = needTile(nutrient)
+                    TiopSettingsRow(
                         label = nutrientName(nutrient),
+                        icon = icon,
+                        tileColor = color,
                         value = zones[nutrient]?.let {
                             val range = zoneRange(zone = it, unit = unitOf(nutrient))
-                            if (nutrient in
-                                adjusted
-                            ) {
+                            if (nutrient in adjusted) {
                                 stringResource(R.string.health_need_adjusted_value, range)
                             } else {
                                 range
@@ -246,6 +262,15 @@ private fun NeedsSection(
             )
         }
     }
+}
+
+/** Returns the icon of the [nutrient]'s need and the colour of its tile, such as a flame on amber for the energy. */
+@Composable
+private fun needTile(nutrient: Nutrient): Pair<Int, Color> = when (nutrient) {
+    Nutrient.Protein -> DesignR.drawable.ic_bowl to TiopTheme.palette.red
+    Nutrient.Carbohydrates -> DesignR.drawable.ic_wheat to TiopTheme.palette.amber
+    Nutrient.Fat -> DesignR.drawable.ic_drop to TiopTheme.palette.blue
+    else -> DesignR.drawable.ic_flame to TiopTheme.palette.amber
 }
 
 /** Opens Health Connect, where the user sees what Tiop sent; nothing happens on a phone without it. */

@@ -7,11 +7,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.tiop.core.design.R as DesignR
 import com.tiop.core.design.component.SelectOption
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopEntrySheet
-import com.tiop.core.design.component.TiopListRow
-import com.tiop.core.design.component.TiopSection
+import com.tiop.core.design.component.TiopSettingsRow
+import com.tiop.core.design.component.TiopSettingsSection
 import com.tiop.core.design.component.TiopSingleSelectSheet
 import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.theme.TiopTheme
@@ -35,7 +36,7 @@ private val DefaultMealTo: LocalTime = LocalTime.of(14, 0)
 @Composable
 internal fun HabitsSection(habits: HabitsUiState, actions: HabitsActions) {
     var sheet by rememberSaveable { mutableStateOf<String?>(null) }
-    TiopSection(title = stringResource(R.string.health_habits)) {
+    TiopSettingsSection(title = stringResource(R.string.health_habits)) {
         habits.seenSportDays?.let { seen ->
             Text(
                 text = stringResource(R.string.health_seen_sport_days, sportDaysText(seen)),
@@ -48,13 +49,17 @@ internal fun HabitsSection(habits: HabitsUiState, actions: HabitsActions) {
             )
         }
         TiopCard {
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_meal_time),
+                icon = DesignR.drawable.ic_clock,
+                tileColor = TiopTheme.palette.amber,
                 value = mealWindowText(habits),
                 onClick = { sheet = MEAL_SHEET },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.health_sport_timing),
+                icon = DesignR.drawable.ic_run,
+                tileColor = TiopTheme.palette.blue,
                 value = timingName(habits.sportTiming),
                 last = true,
                 onClick = { sheet = TIMING_SHEET },

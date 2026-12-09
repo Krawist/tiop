@@ -7,8 +7,11 @@ import com.tiop.core.data.cauri.CauriStatus
 import com.tiop.core.data.cauri.FakeCauriLink
 import com.tiop.core.data.nutrition.FakeNutritionProfileRepository
 import com.tiop.core.data.preferences.FakeUserPreferencesRepository
+import com.tiop.core.data.youtube.FakeChannelRepository
 import com.tiop.core.engine.model.Cuisine
 import com.tiop.core.engine.model.TiopStyle
+import com.tiop.core.engine.youtube.ChannelRole
+import com.tiop.core.engine.youtube.YouTubeChannel
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.nulls.shouldBeNull
@@ -36,6 +39,7 @@ internal class SettingsViewModelTest {
     private val keys = FakeAiKeyRepository()
     private val exclusions = FakeExclusionRepository()
     private val cauri = FakeCauriLink()
+    private val channels = FakeChannelRepository()
 
     @BeforeEach
     fun setUp() {
@@ -60,6 +64,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -67,6 +72,48 @@ internal class SettingsViewModelTest {
 
             // then
             viewModel.uiState.value.style shouldBe style
+        }
+
+        @Test
+        fun `should count the channels followed`() = runTest {
+            // given
+            channels.saved.value = mapOf(
+                "my-id-1" to YouTubeChannel(
+                    id = "my-id-1",
+                    name = "my-name-1",
+                    role = ChannelRole.Meals,
+                    isDefault = false,
+                    removed = false,
+                ),
+                "my-id-2" to YouTubeChannel(
+                    id = "my-id-2",
+                    name = "my-name-2",
+                    role = ChannelRole.Desserts,
+                    isDefault = false,
+                    removed = false,
+                ),
+                "my-id-3" to YouTubeChannel(
+                    id = "my-id-3",
+                    name = "my-name-3",
+                    role = ChannelRole.Meals,
+                    isDefault = false,
+                    removed = true,
+                ),
+            )
+            val viewModel = SettingsViewModel(
+                preferences = preferences,
+                profiles = profiles,
+                keys = keys,
+                exclusions = exclusions,
+                cauri = cauri,
+                channels = channels,
+            )
+
+            // when
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
+
+            // then
+            viewModel.uiState.value.channelCount shouldBe 2
         }
     }
 
@@ -81,6 +128,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -102,6 +150,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -122,6 +171,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -144,6 +194,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -165,6 +216,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -186,6 +238,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -208,6 +261,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -230,6 +284,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
 
             // when
@@ -251,6 +306,7 @@ internal class SettingsViewModelTest {
                 keys = keys,
                 exclusions = exclusions,
                 cauri = cauri,
+                channels = channels,
             )
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
 

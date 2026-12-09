@@ -14,9 +14,6 @@ internal enum class SettingsSheet {
     /** The choice of the base cuisine. */
     Cuisine,
 
-    /** The choice of the display style. */
-    Style,
-
     /** Claude: its key and its model. */
     Claude,
 

@@ -7,42 +7,50 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.res.stringResource
 import com.tiop.core.ai.KeyCheck
+import com.tiop.core.design.R as DesignR
 import com.tiop.core.design.component.SelectOption
+import com.tiop.core.design.component.SettingsValueTone
 import com.tiop.core.design.component.TiopBottomSheet
 import com.tiop.core.design.component.TiopCard
-import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSaveField
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSelectOption
+import com.tiop.core.design.component.TiopSettingsRow
+import com.tiop.core.design.component.TiopSettingsSection
 import com.tiop.core.design.theme.TiopTheme
 import kotlinx.coroutines.launch
 
 /**
- * Draws « Intelligence artificielle »: Claude, Gemini and the phone's own model, each with what it does for Tiop and
- * whether it is ready. Each row opens its sheet with [onOpen].
+ * Draws « Intelligence artificielle »: Claude, Gemini and the phone's own model, each with whether it is ready, the
+ * Claude model once its key is saved. Each row opens its sheet with [onOpen].
  */
 @Composable
 internal fun AiSection(ai: AiSettings, onOpen: (SettingsSheet) -> Unit) {
-    val saved = stringResource(R.string.settings_ai_key_saved)
+    val palette = TiopTheme.palette
     val missing = stringResource(R.string.settings_ai_key_add)
-    TiopSection(title = stringResource(R.string.settings_ai)) {
+    TiopSettingsSection(title = stringResource(R.string.settings_ai)) {
         TiopCard {
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.settings_ai_claude),
-                subtitle = stringResource(R.string.settings_ai_claude_use),
-                value = if (ai.hasClaudeKey) saved else missing,
+                icon = DesignR.drawable.ic_sparkle,
+                tileColor = palette.amber,
+                value = if (ai.hasClaudeKey) claudeModelName(ai.claudeModel) else missing,
+                valueTone = if (ai.hasClaudeKey) SettingsValueTone.Status else SettingsValueTone.Action,
                 onClick = { onOpen(SettingsSheet.Claude) },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.settings_ai_gemini),
-                subtitle = stringResource(R.string.settings_ai_gemini_use),
-                value = if (ai.hasGeminiKey) saved else missing,
+                icon = DesignR.drawable.ic_play,
+                tileColor = palette.red,
+                value = if (ai.hasGeminiKey) stringResource(R.string.settings_ai_key_saved) else missing,
+                valueTone = if (ai.hasGeminiKey) SettingsValueTone.Status else SettingsValueTone.Action,
                 onClick = { onOpen(SettingsSheet.Gemini) },
             )
-            TiopListRow(
+            TiopSettingsRow(
                 label = stringResource(R.string.settings_ai_phone),
-                subtitle = stringResource(R.string.settings_ai_phone_use),
+                icon = DesignR.drawable.ic_phone,
+                tileColor = palette.inkMuted,
                 value = stringResource(R.string.settings_ai_phone_later),
                 last = true,
                 onClick = { onOpen(SettingsSheet.PhoneAi) },
@@ -50,6 +58,11 @@ internal fun AiSection(ai: AiSettings, onOpen: (SettingsSheet) -> Unit) {
         }
     }
 }
+
+/** Returns the short name of the Claude model of [id], such as « Fable 5.2 », or [id] for a model not listed. */
+private fun claudeModelName(id: String): String =
+    // The row is already named « Claude »: the value keeps the rest of the name.
+    ClaudeModel.entries.firstOrNull { it.id == id }?.title?.removePrefix("Claude ") ?: id
 
 /**
  * Draws the sheet of the provider of [sheet]: what it does, its key and, for Claude, the model. A key is typed hidden,

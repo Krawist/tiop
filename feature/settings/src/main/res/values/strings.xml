@@ -114,7 +114,7 @@
     <string name="settings_ai_gemini_refused">Ce n\'est pas une clé Google : elle commence par AIza.</string>
     <string name="settings_ai_gemini_use">Lit les vidéos YouTube des recettes.</string>
     <string name="settings_ai_key">Ta clé</string>
-    <string name="settings_ai_key_add">À configurer</string>
+    <string name="settings_ai_key_add">Ajouter une clé</string>
     <string name="settings_ai_key_refused">Anthropic refuse cette clé.</string>
     <string name="settings_ai_key_remove">Supprimer la clé</string>
     <string name="settings_ai_key_replace">Remplacer la clé</string>
@@ -138,27 +138,41 @@
     <string name="settings_cuisine_subtitle">Tiop la propose plus souvent, sans cacher les autres.</string>
     <string name="settings_display">Affichage</string>
     <string name="settings_exclusions">Jamais dans mes plats</string>
-    <string name="settings_exclusions_none">Aucun</string>
+    <string name="settings_exclusions_add">Ajouter</string>
+    <string name="settings_exclusions_note">Tiop ne te proposera jamais un plat qui en contient.</string>
     <string name="settings_first_name">Prénom</string>
+    <string name="settings_footer">Tiop %1$s · tout reste sur ton téléphone</string>
     <string name="settings_health">Santé et nutrition</string>
     <string name="settings_health_summary" translatable="false">%1$s · %2$s</string>
     <string name="settings_household">Personnes</string>
     <string name="settings_household_error">Un nombre entre %1$d et %2$d.</string>
     <string name="settings_links">Liens</string>
     <string name="settings_meals_per_day">Repas par jour</string>
-    <string name="settings_recipes">Recettes</string>
+    <string name="settings_profile_cuisine_cameroonian">cuisine camerounaise</string>
+    <string name="settings_profile_cuisine_international">cuisine internationale</string>
+    <string name="settings_profile_cuisine_west_african">cuisine d\'Afrique de l\'Ouest</string>
+    <plurals name="settings_profile_meals">
+        <item quantity="one">%d repas par jour</item>
+        <item quantity="other">%d repas par jour</item>
+    </plurals>
+    <string name="settings_profile_no_name">Ton prénom</string>
+    <plurals name="settings_profile_people">
+        <item quantity="one">%d personne</item>
+        <item quantity="other">%d personnes</item>
+    </plurals>
     <string name="settings_reminders">Rappels</string>
     <string name="settings_reminders_times">Heures des rappels</string>
     <string name="settings_samsung_health">Samsung Health</string>
     <string name="settings_samsung_health_off">Désactivé</string>
     <string name="settings_samsung_health_on">Repas envoyés</string>
     <string name="settings_sources">Sources de recettes</string>
-    <string name="settings_style">Style d\'affichage</string>
+    <plurals name="settings_sources_channels">
+        <item quantity="one">%d chaîne</item>
+        <item quantity="other">%d chaînes</item>
+    </plurals>
+    <string name="settings_style">Style</string>
     <string name="settings_style_classic">Classique</string>
-    <string name="settings_style_classic_subtitle">Des cartes pleines sur fond farine</string>
     <string name="settings_style_glass">Verre</string>
-    <string name="settings_style_glass_subtitle">Des surfaces translucides sur un fond coloré</string>
-    <string name="settings_style_sheet_subtitle">Tous les écrans changent tout de suite.</string>
     <string name="settings_title">Réglages</string>
     <string name="settings_you">Toi</string>
     <string name="sex_female">Femme</string>
