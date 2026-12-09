@@ -60,6 +60,7 @@ private val TabStart = 13.dp
 private val SelectedTabEnd = 16.dp
 private val LabelGap = 6.dp
 private val IconSize = 22.dp
+private val ActionGap = 10.dp
 
 // The icons are drawn on a grid of 24 units, with lines of 1.75 units.
 private const val ICON_GRID = 24f
@@ -70,9 +71,10 @@ private const val OPEN_MILLIS = 380
 private const val COLOR_MILLIS = 200
 
 /**
- * Floating pill at the bottom of the tabs, centred and as wide as its tabs, 20 dp from the bottom. A tab at rest shows
- * its icon only; the selected one opens into a amber capsule with its icon filled and its label beside it. It is a
- * glass surface in the Glass style and an opaque white pill with a soft shadow in the Classic style.
+ * Floating pill at the bottom of the tabs, centred and as wide as its tabs, 20 dp from the bottom, with an [action]
+ * such as the « + » 10 dp to its right. A tab at rest shows its icon only; the selected one opens into a green
+ * capsule with its icon filled and its label beside it. It is a glass surface in the Glass style and an opaque white
+ * pill with a soft shadow in the Classic style.
  *
  * @param selectedTab Index of the selected tab in [tabs].
  */
@@ -82,10 +84,12 @@ fun TiopBottomBar(
     selectedTab: Int,
     onTabSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    action: @Composable () -> Unit = {},
 ) {
-    Box(
+    Row(
         modifier = modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = BarBottom),
-        contentAlignment = Alignment.Center,
+        horizontalArrangement = Arrangement.spacedBy(ActionGap, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         GlassSurface(
             shape = CircleShape,
@@ -103,6 +107,7 @@ fun TiopBottomBar(
                 }
             }
         }
+        action()
     }
 }
 
@@ -111,13 +116,17 @@ fun TiopBottomBar(
 private fun Tab(tab: BottomBarTab, selected: Boolean, onClick: () -> Unit) {
     val palette = TiopTheme.palette
     val motion = TiopTheme.motion
+    // Green on white in the Classic style; on glass, the white capsule of the selected surfaces.
+    val glass = TiopTheme.style == TiopStyle.Glass
+    val capsuleColor = if (glass) palette.glassSelected else palette.greenSoft
+    val selectedInk = if (glass) palette.greenStrong else palette.greenInk
     val capsule by animateColorAsState(
-        targetValue = if (selected) palette.amberSoft else Color.Transparent,
+        targetValue = if (selected) capsuleColor else Color.Transparent,
         animationSpec = motion.tween(COLOR_MILLIS),
         label = "capsule",
     )
     val ink by animateColorAsState(
-        targetValue = if (selected) palette.greenStrong else palette.inkMuted,
+        targetValue = if (selected) selectedInk else palette.inkMuted,
         animationSpec = motion.tween(COLOR_MILLIS),
         label = "ink",
     )
@@ -136,7 +145,7 @@ private fun Tab(tab: BottomBarTab, selected: Boolean, onClick: () -> Unit) {
             .padding(start = TabStart, end = end),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TabGlyph(icon = tab.icon, filled = selected, ink = ink, capsule = palette.amberSoft)
+        TabGlyph(icon = tab.icon, filled = selected, ink = ink, capsule = capsuleColor)
         AnimatedVisibility(
             visible = selected,
             enter = expandHorizontally(motion.tween(OPEN_MILLIS, TiopMotion.Overshoot)) +

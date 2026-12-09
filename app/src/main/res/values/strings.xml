@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="add_fridge">Mon frigo</string>
+    <string name="add_fridge_detail">Ce que j\'ai sous la main</string>
+    <string name="add_meal">J\'ai mangé</string>
+    <string name="add_meal_detail">Enregistrer ton repas : un plat, des restes ou un achat</string>
+    <string name="add_photo">Photo du plat</string>
+    <string name="add_photo_detail">Tiop le reconnaît</string>
+    <string name="add_place">Un lieu</string>
+    <string name="add_place_detail">Où acheter, avec ses prix</string>
+    <string name="add_recipe">Une recette</string>
+    <string name="add_recipe_detail">Lien, vidéo ou photo</string>
+    <string name="add_title">Ajouter</string>
     <string name="app_name" translatable="false">Tiop</string>
     <string name="tab_history">Historique</string>
     <string name="tab_places">Carte</string>

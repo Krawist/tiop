@@ -19,41 +19,47 @@ import com.tiop.feature.recipes.R
 private val WebLink = Regex("""https?://\S+""")
 
 /**
- * Draws « Importer une recette », which opens a sheet: a link to paste, or the photo of a printed recipe to choose;
- * [onImport] receives what the user gave.
+ * Draws « Importer une recette », which opens [ImportRecipeSheet]; [onImport] receives what the user gave.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ImportLink(onImport: (ImportRequest) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
+    TiopTextLink(text = stringResource(R.string.recipes_import), onClick = { open = true })
+    if (open) ImportRecipeSheet(onImport = onImport, onDismiss = { open = false })
+}
+
+/**
+ * « Importer une recette »: a link to paste, or the photo of a printed recipe to choose; [onImport] receives what the
+ * user gave, after the sheet is closed by [onDismiss].
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ImportRecipeSheet(onImport: (ImportRequest) -> Unit, onDismiss: () -> Unit) {
     var link by rememberSaveable { mutableStateOf<String?>(null) }
     val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         uri?.let {
-            open = false
+            onDismiss()
             onImport(ImportRequest(link = null, imageUri = it.toString()))
         }
     }
-    TiopTextLink(text = stringResource(R.string.recipes_import), onClick = { open = true })
-    if (open) {
-        val notALink = stringResource(R.string.import_not_link)
-        TiopBottomSheet(title = stringResource(R.string.import_title), onDismiss = { open = false }) {
-            TiopSaveField(
-                label = stringResource(R.string.import_link),
-                initial = "",
-                onSave = { text ->
-                    link = WebLink.find(text)?.value
-                    notALink.takeIf { link == null }
-                },
-                onSaved = {
-                    open = false
-                    link?.let { onImport(ImportRequest(link = it, imageUri = null)) }
-                },
-                placeholder = stringResource(R.string.import_link_placeholder),
-            )
-            TiopSecondaryButton(
-                text = stringResource(R.string.import_choose_photo),
-                onClick = { photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-            )
-        }
+    val notALink = stringResource(R.string.import_not_link)
+    TiopBottomSheet(title = stringResource(R.string.import_title), onDismiss = onDismiss) {
+        TiopSaveField(
+            label = stringResource(R.string.import_link),
+            initial = "",
+            onSave = { text ->
+                link = WebLink.find(text)?.value
+                notALink.takeIf { link == null }
+            },
+            onSaved = {
+                onDismiss()
+                link?.let { onImport(ImportRequest(link = it, imageUri = null)) }
+            },
+            placeholder = stringResource(R.string.import_link_placeholder),
+        )
+        TiopSecondaryButton(
+            text = stringResource(R.string.import_choose_photo),
+            onClick = { photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+        )
     }
 }

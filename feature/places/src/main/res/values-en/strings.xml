@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="add_place_here">Add the place where I am</string>
+    <string name="add_place_name">Name of the place</string>
+    <string name="add_place_no_position">I can\'t tell where you are. Turn on location and try again.</string>
+    <string name="add_place_placeholder">Chez Mama Rose</string>
+    <string name="add_place_saving">Saving the place…</string>
+    <string name="add_place_subtitle">Are you there? Give it a name, I\'ll keep it on your map.</string>
+    <string name="add_place_title">Add a place</string>
     <string name="place_back">Back</string>
     <string name="place_dishes">Dishes and prices</string>
     <string name="place_go">Go there</string>

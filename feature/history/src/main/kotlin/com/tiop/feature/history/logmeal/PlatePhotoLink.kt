@@ -27,14 +27,7 @@ private const val JPEG_QUALITY = 85
  */
 @Composable
 internal fun PlatePhotoLink(recognizing: Boolean, taken: Boolean, onPhoto: (ByteArray) -> Unit) {
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
-        bitmap?.let {
-            val bytes = ByteArrayOutputStream()
-            it.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, bytes)
-            onPhoto(bytes.toByteArray())
-        }
-    }
-    val take = rememberCameraRequest { allowed -> if (allowed) camera.launch(null) }
+    val take = rememberPlatePhoto(onPhoto)
     if (recognizing) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(TiopSpacing.space3),
@@ -53,4 +46,20 @@ internal fun PlatePhotoLink(recognizing: Boolean, taken: Boolean, onPhoto: (Byte
             onClick = take,
         )
     }
+}
+
+/**
+ * Returns what takes the photo of a plate: it asks for the camera, then gives the photo to [onPhoto] as a JPEG; nothing
+ * happens when the camera is refused or the photo cancelled.
+ */
+@Composable
+internal fun rememberPlatePhoto(onPhoto: (ByteArray) -> Unit): () -> Unit {
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
+        bitmap?.let {
+            val bytes = ByteArrayOutputStream()
+            it.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, bytes)
+            onPhoto(bytes.toByteArray())
+        }
+    }
+    return rememberCameraRequest { allowed -> if (allowed) camera.launch(null) }
 }

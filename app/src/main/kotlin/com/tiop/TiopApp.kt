@@ -4,7 +4,11 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -21,6 +25,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.tiop.core.design.component.BottomBarTab
 import com.tiop.core.design.component.TabIcons
+import com.tiop.core.design.component.TiopAddFab
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopBottomBar
 import com.tiop.core.design.theme.TiopTheme
@@ -103,10 +108,12 @@ private fun TiopNavHost(
     // Chosen once: a new start destination would rebuild the graph under the back stack when the onboarding completes.
     val startDestination = remember { if (onboardingCompleted) TodayGraph else OnboardingGraph }
     val motion = TiopTheme.motion
+    var adding by rememberSaveable { mutableStateOf(AddSheet.None) }
+    QuickAddSheets(sheet = adding, onSheet = { adding = it }, navController = navController)
     GlassScreen(
         // Drawn once behind every screen, which are transparent: the backdrop of the Glass style, nothing in Classic.
         background = { TiopBackdrop() },
-        overlay = { TabsOverlay(navController = navController) },
+        overlay = { TabsOverlay(navController = navController, onAdd = { adding = AddSheet.Menu }) },
     ) {
         NavHost(
             navController = navController,
@@ -116,13 +123,21 @@ private fun TiopNavHost(
             popEnterTransition = { if (betweenTabs()) motion.tabEnter() else motion.screenPopEnter() },
             popExitTransition = { if (betweenTabs()) motion.tabExit() else motion.screenPopExit() },
         ) {
-            tiopGraphs(navController = navController, onOnboardingCompleted = onOnboardingCompleted)
+            tiopGraphs(
+                navController = navController,
+                onOnboardingCompleted = onOnboardingCompleted,
+                onAdd = { adding = AddSheet.Menu },
+            )
         }
     }
 }
 
-// Every feature's graph; the features reach each other through these callbacks only.
-private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboardingCompleted: () -> Unit) {
+// Every feature's graph; the features reach each other through these callbacks only. [onAdd] opens « Ajouter ».
+private fun NavGraphBuilder.tiopGraphs(
+    navController: NavHostController,
+    onOnboardingCompleted: () -> Unit,
+    onAdd: () -> Unit,
+) {
     onboardingGraph(
         onCompleted = {
             onOnboardingCompleted()
@@ -152,6 +167,7 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
     placesGraph(navController = navController, onLogMeal = { navController.navigateToLogMeal(placeId = it) })
     historyGraph(
         navController = navController,
+        onAdd = onAdd,
         onOpenNutrition = { dishId, portions -> navController.navigateToDishNutrition(dishId, portions) },
         onOpenDay = { navController.navigateToDaySummary(it) },
     )
@@ -159,9 +175,9 @@ private fun NavGraphBuilder.tiopGraphs(navController: NavHostController, onOnboa
     nutritionPages(navController = navController, onChangeGoal = { navController.navigateToHealthSettings() })
 }
 
-// The bottom bar, only on the tabs: it goes down on « Bienvenue » and on Réglages.
+// The bottom bar with its « + », which [onAdd] opens, only on the tabs: it goes down on « Bienvenue » and on Réglages.
 @Composable
-private fun BoxScope.TabsOverlay(navController: NavHostController) {
+private fun BoxScope.TabsOverlay(navController: NavHostController, onAdd: () -> Unit) {
     val destination = navController.currentBackStackEntryAsState().value?.destination
     val selectedTab = TabRoutes.indexOfFirst { route -> destination?.isIn(route) == true }
     val motion = TiopTheme.motion
@@ -180,6 +196,7 @@ private fun BoxScope.TabsOverlay(navController: NavHostController) {
             ),
             selectedTab = tab,
             onTabSelected = { index -> navController.navigateToTab(TabRoutes[index]) },
+            action = { TiopAddFab(contentDescription = stringResource(R.string.add_title), onClick = onAdd) },
         )
     }
 }

@@ -21,6 +21,9 @@ internal data object PlacesRoute
 @Serializable
 internal data class PlaceRoute(val placeId: String)
 
+/** Opens « Fiche d'un lieu » of the place [placeId]. */
+fun NavController.navigateToPlace(placeId: String) = navigate(PlaceRoute(placeId = placeId))
+
 /**
  * « Carte », the tab of the places where the user eats, and « Fiche d'un lieu » beside it, so that the floating bar
  * hides there; [navController] moves between them, [onLogMeal] notes a meal bought at a place.

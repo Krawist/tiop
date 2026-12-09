@@ -14,6 +14,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -49,6 +52,15 @@ import io.github.krawist.design.glass.GlassScreen
 internal fun LogMealRoute(links: LogMealLinks, scannedDishId: String?, viewModel: LogMealViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(state.saved) { if (state.saved) links.onSaved() }
+    // Opened from « Photo du plat »: the camera opens once, right away.
+    val takePhoto = rememberPlatePhoto(viewModel::onPhoto)
+    var photoAsked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (viewModel.photoFirst && !photoAsked) {
+            photoAsked = true
+            takePhoto()
+        }
+    }
     LaunchedEffect(scannedDishId) {
         scannedDishId?.let {
             viewModel.onScannedDish(it)

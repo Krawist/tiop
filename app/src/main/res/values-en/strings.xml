@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="add_fridge">My fridge</string>
+    <string name="add_fridge_detail">What I have at hand</string>
+    <string name="add_meal">I ate</string>
+    <string name="add_meal_detail">Log your meal: a dish, leftovers or something bought</string>
+    <string name="add_photo">Photo of the dish</string>
+    <string name="add_photo_detail">Tiop recognises it</string>
+    <string name="add_place">A place</string>
+    <string name="add_place_detail">Where to buy, with its prices</string>
+    <string name="add_recipe">A recipe</string>
+    <string name="add_recipe_detail">Link, video or photo</string>
+    <string name="add_title">Add</string>
     <string name="tab_history">History</string>
     <string name="tab_places">Map</string>
     <string name="tab_recipes">Recipes</string>

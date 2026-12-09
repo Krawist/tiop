@@ -593,3 +593,9 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   « Pour deux jours », then « Autre chose… »), a chip opening `AdaptSheet` with its wish already running;
   `TiopCookFab` slides away while scrolling down and back up (`TiopMotion.fabEnter`/`fabExit`); `TiopTextLink` shows
   its touch as a pill. Not yet seen on a phone.
+- [x] **TIO-55** — the « + » beside the bottom bar (`TiopAddFab`, the bar's new `action` slot) opens
+  `TiopQuickAddSheet` « Ajouter » (`QuickAddSheets` and `AddSheet` in `:app`): « J'ai mangé » (« Enregistrer un
+  repas »), « Photo du plat » (`navigateToPlatePhoto`: the camera opens at once, `rememberPlatePhoto`), « Mon frigo »
+  (`navigateToPantry`), « Une recette » (`ImportRecipeSheet`, now public) and « Un lieu » (`AddPlaceSheet` in
+  `:feature:places`: a name, the position of the phone, kept as « À essayer », then its page). The « + » of
+  Historique opens the same sheet. The selected tab is `greenSoft` with `greenInk` in Classic. Not yet seen on a phone.

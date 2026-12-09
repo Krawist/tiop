@@ -34,6 +34,7 @@ internal data class LogMealRoute(
     val placeId: String? = null,
     val expenseId: String? = null,
     val priceFcfa: Int = 0,
+    val photo: Boolean = false,
 )
 
 @Serializable
@@ -49,6 +50,9 @@ private const val SCANNED_DISH_KEY = "scannedDishId"
 fun NavController.navigateToLogMeal(dishId: String? = null, cookedPortions: Int = 0, placeId: String? = null) =
     navigate(LogMealRoute(dishId = dishId, cookedPortions = cookedPortions, placeId = placeId))
 
+/** Opens « Enregistrer un repas » with the camera, to take the photo of the plate first. */
+fun NavController.navigateToPlatePhoto() = navigate(LogMealRoute(photo = true))
+
 /**
  * Opens « Enregistrer un repas » for the expense [expenseId] of Cauri, a meal bought for [priceFcfa] CFA francs, at the
  * place [placeId] when Tiop knows it; the meal saved answers « C'était quoi ? ».
@@ -58,12 +62,14 @@ fun NavController.navigateToAnswerExpense(expenseId: String, priceFcfa: Int, pla
 
 /**
  * « Historique », the tab of the meals of the past days, and « Enregistrer un repas », which [navController] opens and
- * leaves. The meal screen sits beside the tab, so the floating bar hides while it shows. [onOpenNutrition] opens the
+ * leaves. The meal screen sits beside the tab, so the floating bar hides while it shows. Its « + » calls [onAdd], the
+ * sheet « Ajouter » of the app. [onOpenNutrition] opens the
  * nutrition of a meal eaten, with its dish and portion; [onOpenDay] opens the summary of a day, also once a meal is
  * recorded, in place of « Enregistrer un repas ».
  */
 fun NavGraphBuilder.historyGraph(
     navController: NavController,
+    onAdd: () -> Unit,
     onOpenNutrition: (dishId: String, portions: Double) -> Unit,
     onOpenDay: (LocalDate) -> Unit,
 ) {
@@ -71,7 +77,7 @@ fun NavGraphBuilder.historyGraph(
         composable<HistoryRoute> {
             HistoryRoute(
                 links = HistoryLinks(
-                    onAddMeal = { navController.navigateToLogMeal() },
+                    onAddMeal = onAdd,
                     onOpenNutrition = onOpenNutrition,
                     onOpenDay = onOpenDay,
                 ),

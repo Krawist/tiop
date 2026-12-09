@@ -29,6 +29,7 @@ private const val DISH_ID_KEY = "dishId"
 private const val COOKED_KEY = "cookedPortions"
 private const val PLACE_ID_KEY = "placeId"
 private const val EXPENSE_ID_KEY = "expenseId"
+private const val PHOTO_KEY = "photo"
 private const val PRICE_KEY = "priceFcfa"
 
 /**
@@ -44,6 +45,9 @@ internal class LogMealViewModel @Inject constructor(
 ) : ViewModel(),
     LogMealActions {
     private val cookedId = savedStateHandle.get<String>(DISH_ID_KEY)
+
+    /** Whether the screen was opened to take the photo of the plate first, from « Photo du plat ». */
+    val photoFirst = savedStateHandle.get<Boolean>(PHOTO_KEY) ?: false
     private val cookedPortions = savedStateHandle.get<Int>(COOKED_KEY)?.takeIf { it > 0 }
     private val placeId = savedStateHandle.get<String>(PLACE_ID_KEY)
     private val expenseId = savedStateHandle.get<String>(EXPENSE_ID_KEY)

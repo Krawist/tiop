@@ -57,6 +57,9 @@ internal data class ImportRoute(val link: String? = null, val imageUri: String? 
 @Serializable
 internal data class ImportFileRoute(val uri: String)
 
+/** Opens « Ton frigo », what the user has at hand. */
+fun NavController.navigateToPantry() = navigate(PantryRoute)
+
 /** Opens « Un partage » for the Tiop file at [uri], opened or shared from another app. */
 fun NavController.navigateToImportFile(uri: String) = navigate(ImportFileRoute(uri = uri))
 
