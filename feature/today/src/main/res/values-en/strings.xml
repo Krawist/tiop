@@ -111,6 +111,7 @@
     <string name="today_reason_protein">Rich in protein, which was missing lately.</string>
     <string name="today_reason_quick">Quick to make, for a busy day.</string>
     <string name="today_reason_variety">A change from the last days.</string>
+    <string name="today_settings">Settings</string>
     <string name="today_suggestion_label">Today\'s idea</string>
     <string name="today_tag_greens">Vegetables</string>
     <string name="today_tag_leftover">Leftovers</string>

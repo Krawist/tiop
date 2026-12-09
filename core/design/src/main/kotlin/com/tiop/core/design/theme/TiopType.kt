@@ -91,8 +91,8 @@ class TiopType internal constructor() {
     /** Labels of the bottom bar tabs. */
     val tab = inter(size = 11, lineHeight = 14)
 
-    /** Label of the selected bottom bar tab. */
-    val tabSelected = inter(size = 11, lineHeight = 14, weight = FontWeight.SemiBold)
+    /** Label of the selected bottom bar tab, beside its icon. */
+    val tabSelected = inter(size = 13, lineHeight = 18, weight = FontWeight.SemiBold)
 
     /** A nutritional figure in a tile, such as « 2 280 » kcal. */
     val figure = outfit(size = 24, lineHeight = 28)

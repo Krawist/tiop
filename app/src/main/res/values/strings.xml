@@ -4,6 +4,5 @@
     <string name="tab_history">Historique</string>
     <string name="tab_places">Carte</string>
     <string name="tab_recipes">Recettes</string>
-    <string name="tab_settings">Réglages</string>
     <string name="tab_today">Aujourd\'hui</string>
 </resources>

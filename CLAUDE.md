@@ -57,9 +57,9 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
   steps and weight (TIO-42) to compute the needs and portions from the real activity; everything read is optional, and
   the profile's weight and usual sport days stay the fallback. When the user eats relative to the sport (« Avant » or
   « Après le sport ») and at what time is a preference of each user.
-- **Réglages is the fifth tab (decided on 2026-12-08).** The floating bar holds Aujourd'hui, Recettes, Carte,
-  Historique and Réglages; the mockups still show four tabs and a gear on Aujourd'hui, which was removed. The pages
-  Réglages opens sit beside its tab, so the bar hides there.
+- **Réglages opens from a gear at the top of Aujourd'hui (decided on 2026-12-09).** The floating bar holds four
+  tabs, as in the mockups: Aujourd'hui, Recettes, Carte and Historique. Réglages and the pages it opens sit beside the
+  tabs, so the bar hides there. It was the fifth tab from 2026-12-08 to 2026-12-09.
 - **African dishes only, for now (decided on 2026-12-08).** The catalogue tool keeps the dishes whose area is African
   (`AfricanAreas`), Cameroonian ones included, and leaves out the others; the app itself does not sort by cuisine. A
   new catalogue retires the dishes of its sources it no longer holds, except those a meal or a leftover uses. The
@@ -108,7 +108,7 @@ the catalogue does not name, add it to the catalogue first instead of inventing 
 
 | Module                | Content                                                                          |
 |-----------------------|----------------------------------------------------------------------------------|
-| `:app`                | Application, `TiopApp`, navigation wiring, floating bottom bar (5 tabs), signing |
+| `:app`                | Application, `TiopApp`, navigation wiring, floating bottom bar (4 tabs), signing |
 | `:core:design`        | `TiopTheme`, palette, type, radii, spacing, the two styles, backdrop, components |
 | `:core:data`          | DataStore `UserPreferencesRepository`; Room `TiopDatabase` and repositories     |
 | `:core:engine`        | Pure Kotlin: shared models (`TiopStyle`, `Mood`, `Nutrient`…) and the rules     |

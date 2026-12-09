@@ -1,11 +1,17 @@
 package com.tiop.core.design.component
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,41 +21,58 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import com.tiop.core.design.R
 import com.tiop.core.design.catalog.TiopStyles
+import com.tiop.core.design.theme.TiopMotion
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.TiopStyle
 import io.github.krawist.design.glass.GlassScreen
 import io.github.krawist.design.glass.GlassSurface
 
-private val BarHeight = 64.dp
-private val BarPadding = 6.dp
-private val TabGap = 4.dp
+private val BarHeight = 56.dp
+private val BarPadding = 4.dp
+private val BarBottom = 20.dp
+private val BarElevation = 8.dp
+private val TabGap = 2.dp
+private val TabHeight = 48.dp
+private val TabStart = 13.dp
+private val SelectedTabEnd = 16.dp
+private val LabelGap = 6.dp
 private val IconSize = 22.dp
-private val LabelGap = 2.dp
-private val BarElevation = 12.dp
-private val SelectedElevation = 2.dp
 
-// Selected tab of the Classic style: a terracotta capsule at 14 %.
-private const val CLASSIC_SELECTED_ALPHA = 0.14f
+// The icons are drawn on a grid of 24 units, with lines of 1.75 units.
+private const val ICON_GRID = 24f
+private const val ICON_STROKE = 1.75f
+
+// The selected tab opens in 380 ms, a little past its width; its colours change in 200 ms.
+private const val OPEN_MILLIS = 380
+private const val COLOR_MILLIS = 200
 
 /**
- * Floating pill at the bottom of the tabs, 16 dp from the sides and 24 dp from the bottom. The selected tab is a
- * tinted capsule. It is a glass surface in the Glass style and an opaque white pill with a soft shadow in the Classic
- * style, the one elevated surface of that style.
+ * Floating pill at the bottom of the tabs, centred and as wide as its tabs, 20 dp from the bottom. A tab at rest shows
+ * its icon only; the selected one opens into a plantain capsule with its icon filled and its label beside it. It is a
+ * glass surface in the Glass style and an opaque white pill with a soft shadow in the Classic style.
  *
  * @param selectedTab Index of the selected tab in [tabs].
  */
@@ -60,61 +83,94 @@ fun TiopBottomBar(
     onTabSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlassSurface(
-        shape = CircleShape,
-        strong = true,
-        elevation = BarElevation,
-        modifier = modifier
-            .navigationBarsPadding()
-            .padding(start = TiopSpacing.space4, end = TiopSpacing.space4, bottom = TiopSpacing.space6)
-            .fillMaxWidth()
-            .height(BarHeight),
+    Box(
+        modifier = modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = BarBottom),
+        contentAlignment = Alignment.Center,
     ) {
-        Row(
-            modifier = Modifier.fillMaxSize().padding(BarPadding).selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(TabGap),
+        GlassSurface(
+            shape = CircleShape,
+            strong = true,
+            elevation = BarElevation,
+            modifier = Modifier.height(BarHeight),
         ) {
-            tabs.forEachIndexed { index, tab ->
-                Tab(
-                    tab = tab,
-                    selected = index == selectedTab,
-                    onClick = { onTabSelected(index) },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                )
+            Row(
+                modifier = Modifier.padding(BarPadding).selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(TabGap),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                tabs.forEachIndexed { index, tab ->
+                    Tab(tab = tab, selected = index == selectedTab, onClick = { onTabSelected(index) })
+                }
             }
         }
     }
 }
 
-/** Draws one [tab], its icon above its label, in a capsule when [selected]. */
+/** Draws one [tab]: its icon alone at rest, its filled icon and its label in a capsule when [selected]. */
 @Composable
-private fun Tab(tab: BottomBarTab, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun Tab(tab: BottomBarTab, selected: Boolean, onClick: () -> Unit) {
     val palette = TiopTheme.palette
-    val type = TiopTheme.type
-    val capsule = when {
-        !selected -> Modifier
-        TiopTheme.style == TiopStyle.Glass ->
-            Modifier
-                .shadow(elevation = SelectedElevation, shape = CircleShape, spotColor = palette.shadow)
-                .background(palette.glassSelected, CircleShape)
-        else -> Modifier.background(palette.terracotta.copy(alpha = CLASSIC_SELECTED_ALPHA), CircleShape)
-    }
-    val color = if (selected) palette.terracottaStrong else palette.tabInk
-    Column(
-        modifier = modifier
-            .then(capsule)
+    val motion = TiopTheme.motion
+    val capsule by animateColorAsState(
+        targetValue = if (selected) palette.plantainSoft else Color.Transparent,
+        animationSpec = motion.tween(COLOR_MILLIS),
+        label = "capsule",
+    )
+    val ink by animateColorAsState(
+        targetValue = if (selected) palette.terracottaStrong else palette.inkMuted,
+        animationSpec = motion.tween(COLOR_MILLIS),
+        label = "ink",
+    )
+    val end by animateDpAsState(
+        targetValue = if (selected) SelectedTabEnd else TabStart,
+        animationSpec = motion.tween(OPEN_MILLIS, TiopMotion.Overshoot),
+        label = "end",
+    )
+    Row(
+        modifier = Modifier
+            .height(TabHeight)
             .clip(CircleShape)
-            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(LabelGap, Alignment.CenterVertically),
+            .background(capsule)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .semantics { contentDescription = tab.label }
+            .padding(start = TabStart, end = end),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            painter = painterResource(tab.icon),
-            contentDescription = null,
-            tint = color,
-            modifier = Modifier.size(IconSize),
-        )
-        Text(text = tab.label, style = if (selected) type.tabSelected else type.tab, color = color)
+        TabGlyph(icon = tab.icon, filled = selected, ink = ink, capsule = palette.plantainSoft)
+        AnimatedVisibility(
+            visible = selected,
+            enter = expandHorizontally(motion.tween(OPEN_MILLIS, TiopMotion.Overshoot)) +
+                fadeIn(motion.tween(COLOR_MILLIS)),
+            exit = shrinkHorizontally(motion.tween(OPEN_MILLIS, TiopMotion.Overshoot)) +
+                fadeOut(motion.tween(COLOR_MILLIS)),
+        ) {
+            Text(
+                text = tab.label,
+                style = TiopTheme.type.tabSelected,
+                color = ink,
+                maxLines = 1,
+                // TalkBack reads the label once, from the tab itself.
+                modifier = Modifier.padding(start = LabelGap).clearAndSetSemantics {},
+            )
+        }
+    }
+}
+
+/**
+ * Draws the [icon] in [ink]: its shape outlined, or filled when [filled] with its details in the [capsule] colour so
+ * that they show through the fill.
+ */
+@Composable
+private fun TabGlyph(icon: TabIcon, filled: Boolean, ink: Color, capsule: Color) {
+    val shape = remember(icon) { PathParser().parsePathString(icon.shape).toPath() }
+    val line = remember(icon) { PathParser().parsePathString(icon.line).toPath() }
+    Canvas(modifier = Modifier.size(IconSize)) {
+        scale(scale = size.width / ICON_GRID, pivot = Offset.Zero) {
+            val stroke = Stroke(width = ICON_STROKE, cap = StrokeCap.Round, join = StrokeJoin.Round)
+            if (filled) drawPath(path = shape, color = ink)
+            drawPath(path = shape, color = ink, style = stroke)
+            drawPath(path = line, color = if (filled) capsule else ink, style = stroke)
+        }
     }
 }
 
@@ -126,14 +182,14 @@ private fun TiopBottomBarPreview(@PreviewParameter(TiopStyles::class) style: Tio
             Box(Modifier.fillMaxSize()) {
                 TiopBottomBar(
                     tabs = listOf(
-                        BottomBarTab(icon = R.drawable.ic_tab_today, label = "Aujourd'hui"),
-                        BottomBarTab(icon = R.drawable.ic_tab_recipes, label = "Recettes"),
-                        BottomBarTab(icon = R.drawable.ic_tab_places, label = "Carte"),
-                        BottomBarTab(icon = R.drawable.ic_tab_history, label = "Historique"),
+                        BottomBarTab(icon = TabIcons.Today, label = "Aujourd'hui"),
+                        BottomBarTab(icon = TabIcons.Recipes, label = "Recettes"),
+                        BottomBarTab(icon = TabIcons.Places, label = "Carte"),
+                        BottomBarTab(icon = TabIcons.History, label = "Historique"),
                     ),
                     selectedTab = 0,
                     onTabSelected = {},
-                    modifier = Modifier.align(Alignment.BottomCenter),
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = TiopSpacing.space2),
                 )
             }
         }

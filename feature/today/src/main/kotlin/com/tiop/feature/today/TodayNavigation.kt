@@ -7,7 +7,6 @@ import androidx.navigation.compose.navigation
 import com.tiop.feature.today.morning.MorningRoute
 import com.tiop.feature.today.plan.PlanRoute
 import com.tiop.feature.today.shopping.ShoppingRoute as ShoppingScreenRoute
-import java.time.LocalDate
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -29,25 +28,19 @@ internal data object ShoppingRoute
 fun NavController.navigateToMorning() = navigate(MorningRoute)
 
 /**
- * « Aujourd'hui », the first tab, and « Question du matin » beside it, which [navController] leaves; [onCook] opens
- * the page of a dish to cook, [onLogMeal] « Enregistrer un repas », [onOpenDay] « Ton bilan du jour » and
- * [onAnswerExpense] « Enregistrer un repas » for an expense of Cauri, with its price and its place when known.
+ * « Aujourd'hui », the first tab, and the pages it opens beside it, which [navController] moves between and leaves;
+ * [destinations] opens the pages of the other features.
  */
-fun NavGraphBuilder.todayGraph(
-    navController: NavController,
-    onCook: (String) -> Unit,
-    onLogMeal: () -> Unit,
-    onOpenDay: (LocalDate) -> Unit,
-    onAnswerExpense: (expenseId: String, priceFcfa: Int, placeId: String?) -> Unit,
-) {
+fun NavGraphBuilder.todayGraph(navController: NavController, destinations: TodayDestinations) {
     navigation<TodayGraph>(startDestination = TodayRoute) {
         composable<TodayRoute> {
             TodayRoute(
                 navigation = TodayLinks(
-                    onCook = onCook,
-                    onLogMeal = onLogMeal,
-                    onOpenDay = onOpenDay,
-                    onAnswer = { onAnswerExpense(it.expenseId, it.amountFcfa, it.placeId) },
+                    onOpenSettings = destinations.onOpenSettings,
+                    onCook = destinations.onCook,
+                    onLogMeal = destinations.onLogMeal,
+                    onOpenDay = destinations.onOpenDay,
+                    onAnswer = { destinations.onAnswerExpense(it.expenseId, it.amountFcfa, it.placeId) },
                     onOpenPlan = { navController.navigate(WeekPlanRoute) },
                 ),
             )

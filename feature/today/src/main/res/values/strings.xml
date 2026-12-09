@@ -111,6 +111,7 @@
     <string name="today_reason_protein">Riche en protéines, qui ont manqué ces jours-ci.</string>
     <string name="today_reason_quick">Vite fait, pour une journée chargée.</string>
     <string name="today_reason_variety">Ça change des derniers jours.</string>
+    <string name="today_settings">Réglages</string>
     <string name="today_suggestion_label">Suggestion du jour</string>
     <string name="today_tag_greens">Légumes</string>
     <string name="today_tag_leftover">Restes</string>

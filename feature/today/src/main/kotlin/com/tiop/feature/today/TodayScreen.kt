@@ -23,11 +23,13 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tiop.core.design.R as DesignR
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.SuggestionCardContent
 import com.tiop.core.design.component.TiopBackdrop
 import com.tiop.core.design.component.TiopButtonPair
 import com.tiop.core.design.component.TiopCard
+import com.tiop.core.design.component.TiopIconButton
 import com.tiop.core.design.component.TiopNote
 import com.tiop.core.design.component.TiopPlaceBox
 import com.tiop.core.design.component.TiopSuggestionCard
@@ -87,6 +89,11 @@ internal fun TodayScreen(
                     modifier = Modifier.weight(1f),
                 )
                 TiopMascot(mood = state.week?.mood ?: Mood.Neutral, size = HeaderMascotSize)
+                TiopIconButton(
+                    icon = DesignR.drawable.ic_settings,
+                    contentDescription = stringResource(R.string.today_settings),
+                    onClick = navigation.onOpenSettings,
+                )
             }
         }
         state.question?.let { question ->
@@ -231,7 +238,8 @@ private fun TodayScreenPreview(@PreviewParameter(TiopStyles::class) style: TiopS
                     cauriConnected = true,
                 ),
                 actions = PreviewTodayActions,
-                navigation = TodayLinks(onCook = {}, onLogMeal = {}, onOpenDay = {}, onAnswer = {}, onOpenPlan = {}),
+                navigation = TodayLinks(onOpenSettings = {
+                }, onCook = {}, onLogMeal = {}, onOpenDay = {}, onAnswer = {}, onOpenPlan = {}),
             )
         }
     }

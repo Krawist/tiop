@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,8 +14,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -32,6 +29,7 @@ import com.tiop.core.design.component.TiopEntrySheet
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopSection
 import com.tiop.core.design.component.TiopSingleSelectSheet
+import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Cuisine
@@ -73,20 +71,13 @@ internal fun SettingsScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .safeDrawingPadding()
-            // A tab: room at the top as on the other tabs, and below for the floating bar.
-            .padding(
-                start = TiopSpacing.space4,
-                end = TiopSpacing.space4,
-                top = TiopSpacing.space6,
-                bottom = TiopSpacing.bottomBarClearance,
-            ),
+            .padding(horizontal = TiopSpacing.space4, vertical = TiopSpacing.space4),
         verticalArrangement = Arrangement.spacedBy(TiopSpacing.space6),
     ) {
-        Text(
-            text = stringResource(R.string.settings_title),
-            style = TiopTheme.type.title,
-            color = TiopTheme.palette.ink,
-            modifier = Modifier.semantics { heading() },
+        TiopTopBar(
+            title = stringResource(R.string.settings_title),
+            backLabel = stringResource(R.string.settings_back),
+            onBack = links.onBack,
         )
         YouSection(
             uiState = uiState,
@@ -315,8 +306,13 @@ private fun SettingsScreenPreview(@PreviewParameter(TiopStyles::class) style: Ti
                     cauri = CauriStatus.Connected,
                 ),
                 actions = PreviewActions,
-                links = SettingsLinks(onOpenHealth = {
-                }, onOpenExclusions = {}, onOpenReminders = {}, onOpenSources = {}),
+                links = SettingsLinks(
+                    onBack = {},
+                    onOpenHealth = {},
+                    onOpenExclusions = {},
+                    onOpenReminders = {},
+                    onOpenSources = {},
+                ),
             )
         }
     }

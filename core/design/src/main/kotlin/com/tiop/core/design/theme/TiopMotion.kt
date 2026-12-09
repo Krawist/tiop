@@ -87,6 +87,9 @@ class TiopMotion(val reduced: Boolean) {
         /** What comes in: it arrives fast and settles slowly. */
         val Emphasized: Easing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 
+        /** Something that grows in place, such as the label of a tab: it goes a little past its size, then settles. */
+        val Overshoot: Easing = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.12f)
+
         /** What leaves: it starts slowly and goes away fast. */
         val Exit: Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
 
