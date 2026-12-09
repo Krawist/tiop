@@ -171,11 +171,11 @@ Since TIO-65 (decided on 2026-12-09), the Classic style draws a quiet green dood
   the debug build pass locally. Checked on a Galaxy S23: first launch, tabs and back, Réglages,
   style switch and restart. Left: the fallback without blur (the S23 blurs), CI green once the repository is pushed,
   release signing once `keystore.properties` exists.
-- [ ] **TIO-35** — nutrition components in `:core:design` (`nutrition/`): `TiopStatusPill`, `TiopNutrientBar`,
+- [x] **TIO-35** — nutrition components in `:core:design` (`nutrition/`): `TiopStatusPill`, `TiopNutrientBar`,
   `TiopNutrientRow`, `TiopNutritionSummary`, `TiopNutrientInfoSheet`, `TiopHealthSyncRow` (with `TiopSwitch`), built on
   `NutrientFigure`, `NutrientInfo` and `NutrientZone` (in `:core:engine`, ahead of TIO-30). The bar scale ends 20 % past
   the maximum, or at 1.8 times the minimum without a maximum. `TiopBottomSheet` takes a `null` title when the content
-  draws its own header. Checks pass locally. Left: checking on a phone once a screen uses them.
+  draws its own header. Checked on the S23 through the nutrition pages of TIO-38 and the recipe page.
 - [x] **TIO-30** — `Nutrient` (with its `limit` flag), `Sex`, `NutritionProfile` and `NutrientZoneOverride` in
   `:core:engine`. `TiopDatabase` (version 1) in `:core:data` with `nutrition_profiles` and `nutrient_zone_overrides`,
   keyed by `userId` (`LOCAL_USER_ID`); `NutritionProfileRepository` and its fake. The goal preference of TIO-01 was
@@ -247,8 +247,8 @@ Since TIO-65 (decided on 2026-12-09), the Classic style draws a quiet green dood
 - [x] **TIO-08** — `Exclusion` (ingredient, preparation or `null` for every form) in Room (`exclusions`, version 3),
   `ExclusionRepository` and `ExclusionRules.brokenBy(recipe, exclusions)` in `:core:engine`: a line whose preparation
   is unknown is not taken for the excluded one. Réglages « Jamais dans mes plats »: `TiopRemovableChip` per food and
-  `TiopAddChip`, which opens a search of the ingredients then « sous toutes ses formes » or « cru seulement ». Both
-  chips are not on the page « Composants » yet: add them there. The search finds nothing until TIO-32 imports the
+  `TiopAddChip`, which opens a search of the ingredients then « sous toutes ses formes » or « cru seulement ». The
+  chips of today are on the page « Composants » (artboard « Compagnon et ajouts récents »). The search finds nothing until TIO-32 imports the
   food table; the recipe page notice and the suggestion filter come with TIO-18 and TIO-24.
 - [x] **TIO-32** — the FAO/INFOODS table for Western Africa (2019), converted by `tools/fao/convert_wafct.py` from
   FAO's `WAFCT_2019.xlsx` (sheet « 05 NV_sum_57 », the file is not committed) into the asset
@@ -644,8 +644,8 @@ Since TIO-65 (decided on 2026-12-09), the Classic style draws a quiet green dood
   moins de 20 min » (`TiopRecipeTile`s from `QuickDishReader` in `:core:data`, with `PantryRules.missingOf`; « Tout
   voir » opens Recettes); « À acheter près de toi » (the two nearest places with a dish, « Carte »); « Le savais-tu ? »
   (`TiopTipCard`, `NutritionTip` and `TipRules` in `:core:engine`, never the tip of the preference `lastTip`), which
-  opens « Ton bilan du jour » with the nutrient's sheet (`DaySummaryRoute.nutrient`). The new components are not on
-  the page « Composants » yet. Not yet seen on a phone.
+  opens « Ton bilan du jour » with the nutrient's sheet (`DaySummaryRoute.nutrient`). The new components are on the
+  page « Composants », artboard « Compagnon et ajouts récents », with those of TIO-55 to TIO-65. Checked on the S23.
 - [x] **TIO-62** — Tiop becomes a companion. `TiopDoodleBackdrop(tone)` (`backdrop/`: the soft gradient, a glow and
   the food doodles and confetti of the mockups) behind « Bienvenue » and « Bien joué ». The mascot gets `MascotFace.Happy`
   and `MascotReaction` (Wave, Cheer, Proud, Think), set on `TiopMascot`; `TiopSpeechBubble` is shared with
