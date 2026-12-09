@@ -582,3 +582,8 @@ the flour background became plain white. Classic cards are white with a 1 dp `li
   fills inside a card. Classic cards get a 1 dp shadow; photo placeholders are `surfaceMuted`; the icon and the
   launch screen are green (`tiop_green`); `TagTone` is Amber, Green, Red, Blue. Checks pass; not yet seen on a phone
   (none connected).
+- [x] **TIO-54** — the recipe page ends with `TiopActionTiles` (`ActionTile`): Source (the origin's page, hidden for a
+  recipe written for Tiop), Collection (named after the collection that holds it, or « Aucune ») and Partager, which
+  opens `RecipeShareSheet` (the message of TIO-50, or the Tiop file of TIO-52). « Commencer la cuisson » became
+  `TiopCookFab` « Allons-y », floating at the bottom right with the white mascot (`MascotColors.eyeOutline`); the
+  list keeps 104 dp free under it. Not yet seen on a phone.

@@ -13,6 +13,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.isSpecified
+
+// The ring around the eyes of a white mascot, in units.
+private const val EYE_OUTLINE = 1.5f
 
 /** Width and height of the square the mascot is drawn on. */
 internal const val MASCOT_UNITS = 120f
@@ -123,6 +127,9 @@ private fun DrawScope.drawEyes(pose: MascotPose) {
 private fun DrawScope.drawEye(x: Float, look: Offset, pose: MascotPose) {
     scale(scaleX = 1f, scaleY = pose.eyesOpen, pivot = Offset(x, EYE_Y)) {
         drawCircle(color = pose.colors.eyeWhite, radius = 9f, center = Offset(x, EYE_Y))
+        pose.colors.eyeOutline.takeIf { it.isSpecified }?.let {
+            drawCircle(color = it, radius = 9f, center = Offset(x, EYE_Y), style = Stroke(width = EYE_OUTLINE))
+        }
         drawCircle(color = pose.colors.pupil, radius = 4.5f, center = Offset(x, EYE_Y) + look)
     }
 }

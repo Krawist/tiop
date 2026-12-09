@@ -94,6 +94,8 @@
     <string name="recipe_credit">Recipe: %1$s</string>
     <string name="recipe_credit_licence">Recipe: %1$s · %2$s</string>
     <string name="recipe_discovered">Found on the internet: keep it or cook it to add it to your recipes.</string>
+    <string name="recipe_fab">Let\'s go</string>
+    <string name="recipe_fab_description">Cook this recipe</string>
     <string name="recipe_fewer_people">One person less</string>
     <string name="recipe_for_people">For %1$d</string>
     <string name="recipe_for_your_day">For your day · your portion</string>
@@ -109,9 +111,15 @@
     <string name="recipe_photo_credit">Photo: %1$s</string>
     <string name="recipe_portion_not_enough">One portion does not cover your day: add another meal.</string>
     <string name="recipe_send">Send to someone</string>
+    <string name="recipe_share_file">To a friend who has Tiop</string>
     <string name="recipe_source">See the source</string>
     <string name="recipe_start">Start cooking</string>
     <string name="recipe_steps">Steps</string>
+    <string name="recipe_tile_collection">Collection</string>
+    <string name="recipe_tile_no_collection">None</string>
+    <string name="recipe_tile_share">Share</string>
+    <string name="recipe_tile_share_detail">WhatsApp…</string>
+    <string name="recipe_tile_source">Source</string>
     <string name="recipe_title">Recipe</string>
     <string name="recipe_video">Video</string>
     <string name="recipe_without">No %1$s</string>

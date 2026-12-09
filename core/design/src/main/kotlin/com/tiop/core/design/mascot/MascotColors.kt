@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
  * @property eyeWhite The whites of the open eyes.
  * @property pupil The pupils and the raised eyebrow.
  * @property steam The puffs of steam above the pot.
+ * @property eyeOutline A thin ring around the whites of the eyes, for a white mascot; [Color.Unspecified] for none.
  */
 internal data class MascotColors(
     val body: Color,
@@ -19,4 +20,5 @@ internal data class MascotColors(
     val eyeWhite: Color,
     val pupil: Color,
     val steam: Color,
+    val eyeOutline: Color = Color.Unspecified,
 )

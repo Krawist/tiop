@@ -8,30 +8,28 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import com.tiop.core.design.R as DesignR
+import com.tiop.core.design.component.ActionTile
 import com.tiop.core.design.component.GalleryItem
+import com.tiop.core.design.component.TiopActionTiles
 import com.tiop.core.design.component.TiopCard
 import com.tiop.core.design.component.TiopListRow
 import com.tiop.core.design.component.TiopMediaGallery
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepper
-import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.nutrition.TiopNutritionSummary
 import com.tiop.core.design.nutrition.nutrientFigure
-import com.tiop.core.design.share.menuText
-import com.tiop.core.design.share.sendMenu
 import com.tiop.core.design.theme.TiopSpacing
 import com.tiop.core.design.theme.TiopTheme
 import com.tiop.core.engine.model.Nutrient
 import com.tiop.core.engine.model.NutrientStatus
 import com.tiop.core.engine.nutrition.PortionNutrition
-import com.tiop.core.engine.share.Menu
 import com.tiop.feature.recipes.R
 import com.tiop.feature.recipes.sourceName
 
@@ -132,26 +130,52 @@ internal fun RecipeIngredients(detail: RecipeDetail, onFewerPeople: (() -> Unit)
     }
 }
 
-/** Draws where the recipe comes from, with its licence and a link to its page when it has one. */
+/** Draws who wrote the recipe of [detail] and under which licence. */
 @Composable
-internal fun RecipeSource(detail: RecipeDetail) {
-    val uriHandler = LocalUriHandler.current
+internal fun RecipeCredit(detail: RecipeDetail) {
     detail.origin?.let { origin ->
-        Column {
-            Text(
-                text = origin.licence?.let { stringResource(R.string.recipe_credit_licence, origin.attribution, it) }
-                    ?: stringResource(R.string.recipe_credit, origin.attribution),
-                style = TiopTheme.type.caption,
-                color = TiopTheme.inkMuted,
-            )
-            // A recipe written for Tiop has no page of its own.
-            if (origin.url.isNotBlank()) {
-                TiopTextLink(text = stringResource(R.string.recipe_source), onClick = {
-                    uriHandler.openUri(origin.url)
-                })
-            }
-        }
+        Text(
+            text = origin.licence?.let { stringResource(R.string.recipe_credit_licence, origin.attribution, it) }
+                ?: stringResource(R.string.recipe_credit, origin.attribution),
+            style = TiopTheme.type.caption,
+            color = TiopTheme.inkMuted,
+        )
     }
+}
+
+/**
+ * Draws the tiles at the end of the recipe of [detail]: Source when the recipe has a page of its own, Collection
+ * naming the [collection] that holds it (or « Aucune »), and Partager.
+ */
+@Composable
+internal fun RecipeTiles(detail: RecipeDetail, actions: RecipeActions, collection: String?) {
+    val uriHandler = LocalUriHandler.current
+    // A recipe written for Tiop has no page of its own.
+    val source = detail.origin?.takeIf { it.url.isNotBlank() }?.let { origin ->
+        ActionTile(
+            icon = DesignR.drawable.ic_open_link,
+            label = stringResource(R.string.recipe_tile_source),
+            detail = sourceName(origin.source),
+            onClick = { uriHandler.openUri(origin.url) },
+        )
+    }
+    TiopActionTiles(
+        tiles = listOfNotNull(
+            source,
+            ActionTile(
+                icon = DesignR.drawable.ic_bookmark,
+                label = stringResource(R.string.recipe_tile_collection),
+                detail = collection ?: stringResource(R.string.recipe_tile_no_collection),
+                onClick = actions.onCollect,
+            ),
+            ActionTile(
+                icon = DesignR.drawable.ic_share,
+                label = stringResource(R.string.recipe_tile_share),
+                detail = stringResource(R.string.recipe_tile_share_detail),
+                onClick = actions.onShare,
+            ),
+        ),
+    )
 }
 
 /**
@@ -168,21 +192,4 @@ internal fun DiscoveredNotice(adapted: Boolean, onKeep: () -> Unit) {
         )
         TiopSecondaryButton(text = stringResource(R.string.recipe_keep), onClick = onKeep)
     }
-}
-
-/** Draws « Envoyer à quelqu'un », which sends the recipe of [detail], for its people, to the person who cooks it. */
-@Composable
-internal fun SendMenuLink(detail: RecipeDetail) {
-    val context = LocalContext.current
-    val text = menuText(
-        Menu(
-            dishName = detail.name,
-            people = detail.people,
-            days = 1,
-            lines = detail.lines,
-            steps = detail.steps.map { it.text },
-            link = detail.origin?.url?.takeIf { it.isNotBlank() },
-        ),
-    )
-    TiopTextLink(text = stringResource(R.string.recipe_send), onClick = { context.sendMenu(text) })
 }

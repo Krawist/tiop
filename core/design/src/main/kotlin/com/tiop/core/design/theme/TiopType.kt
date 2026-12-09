@@ -111,6 +111,15 @@ class TiopType internal constructor() {
 
     /** Text of the secondary buttons. */
     val buttonSecondary = inter(size = 16, lineHeight = 20, weight = FontWeight.Medium)
+
+    /** The label of the floating cook button, « Allons-y ». */
+    val fab = inter(size = 17, lineHeight = 22, weight = FontWeight.SemiBold)
+
+    /** The label of an action tile, such as « Source ». */
+    val tileLabel = inter(size = 13, lineHeight = 18, weight = FontWeight.Medium)
+
+    /** The detail under the label of an action tile, such as « YouTube ». */
+    val tileDetail = inter(size = 11, lineHeight = 14)
 }
 
 /** The Material scale, for the Material components that read it; Tiop's own components read [TiopType]. */

@@ -11,7 +11,7 @@ package com.tiop.feature.recipes.detail
  * @property onKeep Adds a recipe discovered to the user's recipes.
  * @property onAdapt Opens « Adapter avec l'IA ».
  * @property onCollect Opens « Ajouter à une collection ».
- * @property onShare Sends the recipe to a friend as a Tiop file.
+ * @property onShare Opens « Partager la recette ».
  */
 internal data class RecipeActions(
     val onBack: () -> Unit,

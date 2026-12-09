@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -20,15 +21,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tiop.core.design.catalog.TiopStyles
 import com.tiop.core.design.component.TiopBackdrop
-import com.tiop.core.design.component.TiopPrimaryButton
+import com.tiop.core.design.component.TiopCookFab
 import com.tiop.core.design.component.TiopSecondaryButton
 import com.tiop.core.design.component.TiopSectionLabel
 import com.tiop.core.design.component.TiopStepList
-import com.tiop.core.design.component.TiopTextLink
 import com.tiop.core.design.component.TiopTopBar
 import com.tiop.core.design.mascot.LoaderKind
 import com.tiop.core.design.mascot.TiopLoader
@@ -46,12 +47,18 @@ import com.tiop.core.engine.nutrition.PortionNutrition
 import com.tiop.feature.recipes.R
 import com.tiop.feature.recipes.adapt.AdaptSheet
 import com.tiop.feature.recipes.collections.CollectionSheet
+import com.tiop.feature.recipes.collections.CollectionsViewModel
 import com.tiop.feature.recipes.sharing.ShareViewModel
 import io.github.krawist.design.glass.GlassScreen
 import kotlinx.coroutines.launch
 
 // The source of a recipe the model adapted from another.
 private const val ADAPTED = "adapted"
+
+// « Allons-y » floats 20 dp from the right and 28 dp from the bottom; the list keeps room under it.
+private val FabEnd = 20.dp
+private val FabBottom = 28.dp
+private val FabRoom = 104.dp
 
 /**
  * The page of the recipe of the dish [dishId] with its view model; [onOpenNutrition] opens the nutrition of one
@@ -67,13 +74,27 @@ internal fun RecipeRoute(
     onOpenRecipe: (String) -> Unit,
     viewModel: RecipeViewModel = hiltViewModel(),
     share: ShareViewModel = hiltViewModel(),
+    collections: CollectionsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val chosen by collections.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var adapting by rememberSaveable { mutableStateOf(false) }
     var collecting by rememberSaveable { mutableStateOf(false) }
+    var sharing by rememberSaveable { mutableStateOf(false) }
     if (collecting) CollectionSheet(dishId = dishId, onDismiss = { collecting = false })
+    (state as? RecipeUiState.Shown)?.takeIf { sharing }?.let { shown ->
+        RecipeShareSheet(
+            detail = shown.detail,
+            onShareFile = {
+                scope.launch {
+                    share.recipeFile(dishId)?.let { context.sendTiopFile(text = it, name = shown.detail.name) }
+                }
+            },
+            onDismiss = { sharing = false },
+        )
+    }
     if (adapting) {
         AdaptSheet(
             onOpenRecipe = {
@@ -99,29 +120,48 @@ internal fun RecipeRoute(
             onKeep = viewModel::onKeep,
             onAdapt = { adapting = true },
             onCollect = { collecting = true },
-            onShare = {
-                scope.launch {
-                    share.recipeFile(dishId)?.let { text ->
-                        context.sendTiopFile(
-                            text = text,
-                            name = (state as? RecipeUiState.Shown)?.detail?.name ?: dishId,
-                        )
-                    }
-                }
-            },
+            onShare = { sharing = true },
         ),
+        collection = chosen.collections.firstOrNull { dishId in it.dishIds }?.name,
     )
 }
 
 /**
  * The page of one recipe: its pictures, its name, what one portion brings to the day, the ingredients for the people
- * chosen, the steps, its source, then « Commencer la cuisson ». A loader while it loads.
+ * chosen, the steps, its source, then the tiles Source, Collection (naming the [collection] that holds it, `null` for
+ * none) and Partager. « Allons-y » floats at the bottom right. A loader while it loads.
  */
 @Composable
-internal fun RecipeScreen(state: RecipeUiState?, actions: RecipeActions, modifier: Modifier = Modifier) {
+internal fun RecipeScreen(
+    state: RecipeUiState?,
+    actions: RecipeActions,
+    collection: String?,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier.fillMaxSize().safeDrawingPadding()) {
+        RecipeList(state = state, actions = actions, collection = collection)
+        if (state is RecipeUiState.Shown) {
+            TiopCookFab(
+                text = stringResource(R.string.recipe_fab),
+                contentDescription = stringResource(R.string.recipe_fab_description),
+                onClick = actions.onCook,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = FabEnd, bottom = FabBottom),
+            )
+        }
+    }
+}
+
+/** Draws the scrolling content of the recipe page, leaving room at its end for the floating « Allons-y ». */
+@Composable
+private fun RecipeList(state: RecipeUiState?, actions: RecipeActions, collection: String?) {
     LazyColumn(
-        modifier = modifier.fillMaxSize().safeDrawingPadding(),
-        contentPadding = PaddingValues(horizontal = TiopSpacing.space5, vertical = TiopSpacing.space4),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = TiopSpacing.space5,
+            end = TiopSpacing.space5,
+            top = TiopSpacing.space4,
+            bottom = FabRoom,
+        ),
         verticalArrangement = Arrangement.spacedBy(TiopSpacing.space4),
     ) {
         item(key = "top") {
@@ -162,28 +202,23 @@ internal fun RecipeScreen(state: RecipeUiState?, actions: RecipeActions, modifie
                     item(key = "steps-title") { TiopSectionLabel(text = stringResource(R.string.recipe_steps)) }
                     item(key = "steps") { TiopStepList(steps = detail.steps.map { it.text }) }
                 }
-                recipeEnd(detail = detail, actions = actions)
+                recipeEnd(detail = detail, actions = actions, collection = collection)
             }
         }
     }
 }
 
 /**
- * Adds the end of the page of the recipe of [detail]: its source, the notice of a recipe not kept yet, « Adapter avec
- * l'IA », then « Commencer la cuisson ».
+ * Adds the end of the page of the recipe of [detail]: « Adapter avec l'IA », its credit, the notice of a recipe not
+ * kept yet, then the tiles Source, Collection (naming the [collection] that holds it) and Partager.
  */
-private fun LazyListScope.recipeEnd(detail: RecipeDetail, actions: RecipeActions) {
-    item(key = "source") { RecipeSource(detail = detail) }
+private fun LazyListScope.recipeEnd(detail: RecipeDetail, actions: RecipeActions, collection: String?) {
+    item(key = "adapt") { TiopSecondaryButton(text = stringResource(R.string.adapt_button), onClick = actions.onAdapt) }
+    item(key = "source") { RecipeCredit(detail = detail) }
     if (detail.discovered) {
         item(key = "keep") { DiscoveredNotice(adapted = detail.origin?.source == ADAPTED, onKeep = actions.onKeep) }
     }
-    item(key = "collect") {
-        TiopTextLink(text = stringResource(R.string.collections_add), onClick = actions.onCollect)
-    }
-    item(key = "send") { SendMenuLink(detail = detail) }
-    item(key = "share") { TiopTextLink(text = stringResource(R.string.share_recipe), onClick = actions.onShare) }
-    item(key = "adapt") { TiopSecondaryButton(text = stringResource(R.string.adapt_button), onClick = actions.onAdapt) }
-    item(key = "start") { TiopPrimaryButton(text = stringResource(R.string.recipe_start), onClick = actions.onCook) }
+    item(key = "tiles") { RecipeTiles(detail = detail, actions = actions, collection = collection) }
 }
 
 // The figures of the mockup, for the preview.
@@ -242,6 +277,7 @@ private fun RecipeScreenPreview(@PreviewParameter(TiopStyles::class) style: Tiop
                     onCollect = {},
                     onShare = {},
                 ),
+                collection = "Rapide",
             )
         }
     }
